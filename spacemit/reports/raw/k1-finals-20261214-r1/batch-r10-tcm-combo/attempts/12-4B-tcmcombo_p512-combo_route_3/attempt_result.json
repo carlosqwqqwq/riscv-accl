@@ -1,0 +1,25 @@
+{
+  "cell_id": "12-4B-tcmcombo_p512-combo_route_3",
+  "status": "passed",
+  "failure_reason": null,
+  "metrics": {
+    "prompt_n": 512,
+    "predicted_n": 64,
+    "prompt_ms": 45401.132,
+    "prompt_per_second": 11.277251853544092,
+    "predicted_ms": 30299.295,
+    "predicted_per_second": 2.1122603677742338,
+    "client_ttft_ms": 45405.64658900075,
+    "client_total_ms": 75706.7674530008,
+    "peak_vmhwm_kib": 5469228
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply_prefix": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</thi"
+  },
+  "lib_verification": {
+    "ok": true,
+    "detail": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-finals-20261214-r1/build/bin/libggml-cpu.so.0.16.0"
+  },
+  "server_exit_code": 0
+}
