@@ -1,0 +1,461 @@
+{
+  "planned": 16,
+  "completed": 16,
+  "counts": {
+    "passed": 16,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "records": [
+    {
+      "cell_id": "01-2B-2b_p8192-base_r1_f16",
+      "group": "2b_p8192",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 8192,
+        "predicted_n": 64,
+        "prompt_ms": 374229.181,
+        "prompt_per_second": 21.890329284610225,
+        "predicted_ms": 18017.953,
+        "predicted_per_second": 3.5520128174382513,
+        "client_ttft_ms": 374244.8231369999,
+        "client_total_ms": 392268.9495510021,
+        "peak_vmhwm_kib": 2530248
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261. Remember it exactly. 739261."
+      }
+    },
+    {
+      "cell_id": "02-2B-2b_p8192-combo_f16_8c",
+      "group": "2b_p8192",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 8192,
+        "predicted_n": 64,
+        "prompt_ms": 322532.252,
+        "prompt_per_second": 25.399010329050753,
+        "predicted_ms": 16653.712,
+        "predicted_per_second": 3.842987076995207,
+        "client_ttft_ms": 322547.87792700157,
+        "client_total_ms": 339207.0027250011,
+        "peak_vmhwm_kib": 2529208
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261. Remember it exactly. 739261."
+      }
+    },
+    {
+      "cell_id": "03-2B-2b_p8192-base_r1_q8_generic",
+      "group": "2b_p8192",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_q8_generic",
+      "threads": 4,
+      "kv_type": "q8_0",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 8192,
+        "predicted_n": 64,
+        "prompt_ms": 1188752.796,
+        "prompt_per_second": 6.891256136317848,
+        "predicted_ms": 27168.45,
+        "predicted_per_second": 2.3556735846174512,
+        "client_ttft_ms": 1188768.2123619998,
+        "client_total_ms": 1215941.710009003,
+        "peak_vmhwm_kib": 2461104
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261. Remember it exactly. 739261."
+      }
+    },
+    {
+      "cell_id": "04-2B-2b_p8192-combo_q8_8c",
+      "group": "2b_p8192",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_q8_8c",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 8192,
+        "predicted_n": 64,
+        "prompt_ms": 334479.167,
+        "prompt_per_second": 24.491809380761822,
+        "predicted_ms": 16067.672,
+        "predicted_per_second": 3.9831532533151037,
+        "client_ttft_ms": 334494.82711600285,
+        "client_total_ms": 350567.5550170017,
+        "peak_vmhwm_kib": 2460328
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261. Remember it exactly.  The ar"
+      }
+    },
+    {
+      "cell_id": "05-2B-2b_p8192-combo_q8_8c",
+      "group": "2b_p8192",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_q8_8c",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 8192,
+        "predicted_n": 64,
+        "prompt_ms": 329023.473,
+        "prompt_per_second": 24.89791966909303,
+        "predicted_ms": 16900.731,
+        "predicted_per_second": 3.7868184518172616,
+        "client_ttft_ms": 329039.4162110024,
+        "client_total_ms": 345945.3069460032,
+        "peak_vmhwm_kib": 2460612
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261. Remember it exactly.  The ar"
+      }
+    },
+    {
+      "cell_id": "06-2B-2b_p8192-base_r1_q8_generic",
+      "group": "2b_p8192",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_q8_generic",
+      "threads": 4,
+      "kv_type": "q8_0",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 8192,
+        "predicted_n": 64,
+        "prompt_ms": 1186069.014,
+        "prompt_per_second": 6.906849351348116,
+        "predicted_ms": 27902.183,
+        "predicted_per_second": 2.2937273402586458,
+        "client_ttft_ms": 1186089.2873129996,
+        "client_total_ms": 1213992.1970610013,
+        "peak_vmhwm_kib": 2460968
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261. Remember it exactly. 739261."
+      }
+    },
+    {
+      "cell_id": "07-2B-2b_p8192-combo_f16_8c",
+      "group": "2b_p8192",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 8192,
+        "predicted_n": 64,
+        "prompt_ms": 317653.407,
+        "prompt_per_second": 25.78911423418166,
+        "predicted_ms": 16512.983,
+        "predicted_per_second": 3.8757382600103205,
+        "client_ttft_ms": 317669.2219200013,
+        "client_total_ms": 334187.5588380026,
+        "peak_vmhwm_kib": 2529264
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261. Remember it exactly. 739261."
+      }
+    },
+    {
+      "cell_id": "08-2B-2b_p8192-base_r1_f16",
+      "group": "2b_p8192",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 8192,
+        "predicted_n": 64,
+        "prompt_ms": 377465.306,
+        "prompt_per_second": 21.70265682642632,
+        "predicted_ms": 18140.408,
+        "predicted_per_second": 3.528035312105439,
+        "client_ttft_ms": 377480.7387180008,
+        "client_total_ms": 395626.3589520022,
+        "peak_vmhwm_kib": 2530568
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261. Remember it exactly. 739261."
+      }
+    },
+    {
+      "cell_id": "09-2B-2b_p8192-base_r1_f16",
+      "group": "2b_p8192",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 8192,
+        "predicted_n": 64,
+        "prompt_ms": 377424.161,
+        "prompt_per_second": 21.70502274760306,
+        "predicted_ms": 18040.045,
+        "predicted_per_second": 3.547662990862828,
+        "client_ttft_ms": 377439.74217600044,
+        "client_total_ms": 395485.02184300014,
+        "peak_vmhwm_kib": 2530544
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261. Remember it exactly. 739261."
+      }
+    },
+    {
+      "cell_id": "10-2B-2b_p8192-combo_f16_8c",
+      "group": "2b_p8192",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 8192,
+        "predicted_n": 64,
+        "prompt_ms": 318304.551,
+        "prompt_per_second": 25.736358384646536,
+        "predicted_ms": 17320.343,
+        "predicted_per_second": 3.695076939296179,
+        "client_ttft_ms": 318320.66886499885,
+        "client_total_ms": 335646.18474700185,
+        "peak_vmhwm_kib": 2529240
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261. Remember it exactly. 739261."
+      }
+    },
+    {
+      "cell_id": "11-2B-2b_p8192-base_r1_q8_generic",
+      "group": "2b_p8192",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_q8_generic",
+      "threads": 4,
+      "kv_type": "q8_0",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 8192,
+        "predicted_n": 64,
+        "prompt_ms": 1185633.312,
+        "prompt_per_second": 6.909387512215919,
+        "predicted_ms": 27993.447,
+        "predicted_per_second": 2.286249349713881,
+        "client_ttft_ms": 1185648.7988890004,
+        "client_total_ms": 1213647.456308001,
+        "peak_vmhwm_kib": 2461060
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261. Remember it exactly. 739261."
+      }
+    },
+    {
+      "cell_id": "12-2B-2b_p8192-combo_q8_8c",
+      "group": "2b_p8192",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_q8_8c",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 8192,
+        "predicted_n": 64,
+        "prompt_ms": 319730.301,
+        "prompt_per_second": 25.621594119726552,
+        "predicted_ms": 16901.409,
+        "predicted_per_second": 3.786666543600004,
+        "client_ttft_ms": 319745.6681389995,
+        "client_total_ms": 336652.0723549984,
+        "peak_vmhwm_kib": 2460692
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261. Remember it exactly.  The ar"
+      }
+    },
+    {
+      "cell_id": "13-2B-2b_p8192-combo_q8_8c",
+      "group": "2b_p8192",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_q8_8c",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 8192,
+        "predicted_n": 64,
+        "prompt_ms": 324141.435,
+        "prompt_per_second": 25.272918286426417,
+        "predicted_ms": 16826.012,
+        "predicted_per_second": 3.8036345154157742,
+        "client_ttft_ms": 324157.61013500014,
+        "client_total_ms": 340988.8559270003,
+        "peak_vmhwm_kib": 2460336
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261. Remember it exactly.  The ar"
+      }
+    },
+    {
+      "cell_id": "14-2B-2b_p8192-base_r1_q8_generic",
+      "group": "2b_p8192",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_q8_generic",
+      "threads": 4,
+      "kv_type": "q8_0",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 8192,
+        "predicted_n": 64,
+        "prompt_ms": 1187639.238,
+        "prompt_per_second": 6.89771753735203,
+        "predicted_ms": 27194.6,
+        "predicted_per_second": 2.3534083972553375,
+        "client_ttft_ms": 1187654.8502829974,
+        "client_total_ms": 1214854.6682039995,
+        "peak_vmhwm_kib": 2461004
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261. Remember it exactly. 739261."
+      }
+    },
+    {
+      "cell_id": "15-2B-2b_p8192-combo_f16_8c",
+      "group": "2b_p8192",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 8192,
+        "predicted_n": 64,
+        "prompt_ms": 317324.157,
+        "prompt_per_second": 25.815872568441108,
+        "predicted_ms": 16605.286,
+        "predicted_per_second": 3.8541943812349873,
+        "client_ttft_ms": 317340.159880001,
+        "client_total_ms": 333950.9460019981,
+        "peak_vmhwm_kib": 2529044
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261. Remember it exactly. 739261."
+      }
+    },
+    {
+      "cell_id": "16-2B-2b_p8192-base_r1_f16",
+      "group": "2b_p8192",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 8192,
+        "predicted_n": 64,
+        "prompt_ms": 377399.743,
+        "prompt_per_second": 21.70642707618378,
+        "predicted_ms": 17928.308,
+        "predicted_per_second": 3.5697735670315347,
+        "client_ttft_ms": 377415.24450499855,
+        "client_total_ms": 395349.9687129988,
+        "peak_vmhwm_kib": 2530236
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261. Remember it exactly. 739261."
+      }
+    }
+  ]
+}

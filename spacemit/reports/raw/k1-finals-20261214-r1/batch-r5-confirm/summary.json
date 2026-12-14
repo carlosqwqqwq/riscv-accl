@@ -1,0 +1,1167 @@
+{
+  "planned": 36,
+  "counts": {
+    "passed": 36,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "gate_passed": true,
+  "arm_summaries": [
+    {
+      "group": "2b_p2048",
+      "model": "2B",
+      "prompt_tokens": 2048,
+      "kv_type": "f16",
+      "arm": "base_r1_f16",
+      "planned_samples": 6,
+      "passed_samples": 6,
+      "excluded_samples": 0,
+      "quality_passed": 6,
+      "quality_failed": 0,
+      "prompt_tps_median": 25.784388938715164,
+      "prompt_tps_min": 25.68919738894396,
+      "prompt_tps_max": 25.837024339814196,
+      "decode_tps_median": 4.206682665108705,
+      "decode_tps_min": 4.165396708802908,
+      "decode_tps_max": 4.251558046555225,
+      "prompt_ms_median": 79427.907,
+      "decode_ms_median": 15214.4115,
+      "ttft_ms_median": 79434.4223070002,
+      "peak_vmhwm_kib_max": 2528784,
+      "prompt_speedup_vs_base": 1.0,
+      "decode_speedup_vs_base": 1.0
+    },
+    {
+      "group": "2b_p2048",
+      "model": "2B",
+      "prompt_tokens": 2048,
+      "kv_type": "f16",
+      "arm": "combo_f16_8c",
+      "planned_samples": 6,
+      "passed_samples": 6,
+      "excluded_samples": 0,
+      "quality_passed": 6,
+      "quality_failed": 0,
+      "prompt_tps_median": 29.042039456594132,
+      "prompt_tps_min": 28.93259028564547,
+      "prompt_tps_max": 29.097883489858063,
+      "decode_tps_median": 4.33006978665415,
+      "decode_tps_min": 4.149199509201563,
+      "decode_tps_max": 4.34676006767362,
+      "prompt_ms_median": 70518.5055,
+      "decode_ms_median": 14780.372500000001,
+      "ttft_ms_median": 70524.71666600104,
+      "peak_vmhwm_kib_max": 2528488,
+      "prompt_speedup_vs_base": 1.1263419709352747,
+      "decode_speedup_vs_base": 1.0293312168680677
+    },
+    {
+      "group": "2b_p2048",
+      "model": "2B",
+      "prompt_tokens": 2048,
+      "kv_type": "q8_0",
+      "arm": "base_r1_q8_generic",
+      "planned_samples": 6,
+      "passed_samples": 6,
+      "excluded_samples": 0,
+      "quality_passed": 6,
+      "quality_failed": 0,
+      "prompt_tps_median": 15.848324009437318,
+      "prompt_tps_min": 15.830284386807712,
+      "prompt_tps_max": 15.877829406135456,
+      "decode_tps_median": 3.6333976627648603,
+      "decode_tps_min": 3.543680092950729,
+      "decode_tps_max": 3.7113936770377696,
+      "prompt_ms_median": 129225.0955,
+      "decode_ms_median": 17620.738,
+      "ttft_ms_median": 129232.05032799888,
+      "peak_vmhwm_kib_max": 2459464,
+      "prompt_speedup_vs_base": 0.6146480355654703,
+      "decode_speedup_vs_base": 0.8637204067949275
+    },
+    {
+      "group": "2b_p2048",
+      "model": "2B",
+      "prompt_tokens": 2048,
+      "kv_type": "q8_0",
+      "arm": "combo_q8_8c",
+      "planned_samples": 6,
+      "passed_samples": 6,
+      "excluded_samples": 0,
+      "quality_passed": 6,
+      "quality_failed": 0,
+      "prompt_tps_median": 28.80524130882937,
+      "prompt_tps_min": 28.660662873551086,
+      "prompt_tps_max": 28.896291337375814,
+      "decode_tps_median": 4.400265553521249,
+      "decode_tps_min": 4.194786483401689,
+      "decode_tps_max": 4.420183469384048,
+      "prompt_ms_median": 71098.334,
+      "decode_ms_median": 14544.655999999999,
+      "ttft_ms_median": 71105.13281899875,
+      "peak_vmhwm_kib_max": 2459724,
+      "prompt_speedup_vs_base": 1.1171581912332391,
+      "decode_speedup_vs_base": 1.0460179442623925
+    },
+    {
+      "group": "4b_p512",
+      "model": "4B",
+      "prompt_tokens": 512,
+      "kv_type": "f16",
+      "arm": "base_r1_f16",
+      "planned_samples": 6,
+      "passed_samples": 6,
+      "excluded_samples": 0,
+      "quality_passed": 6,
+      "quality_failed": 0,
+      "prompt_tps_median": 10.431491830395155,
+      "prompt_tps_min": 10.283164198713953,
+      "prompt_tps_max": 10.515423764800202,
+      "decode_tps_median": 2.1616555540963454,
+      "decode_tps_min": 2.1566854198326837,
+      "decode_tps_max": 2.169361952008155,
+      "prompt_ms_median": 49082.153000000006,
+      "decode_ms_median": 29606.9385,
+      "ttft_ms_median": 49086.8274634995,
+      "peak_vmhwm_kib_max": 5468880,
+      "prompt_speedup_vs_base": 1.0,
+      "decode_speedup_vs_base": 1.0
+    },
+    {
+      "group": "4b_p512",
+      "model": "4B",
+      "prompt_tokens": 512,
+      "kv_type": "f16",
+      "arm": "combo_f16_8c",
+      "planned_samples": 6,
+      "passed_samples": 6,
+      "excluded_samples": 0,
+      "quality_passed": 6,
+      "quality_failed": 0,
+      "prompt_tps_median": 11.371740117735643,
+      "prompt_tps_min": 11.319267478026749,
+      "prompt_tps_max": 11.564329950751764,
+      "decode_tps_median": 2.157090663286656,
+      "decode_tps_min": 2.1178308818723903,
+      "decode_tps_max": 2.2053148086889403,
+      "prompt_ms_median": 45023.9045,
+      "decode_ms_median": 29676.758,
+      "ttft_ms_median": 45028.780686501705,
+      "peak_vmhwm_kib_max": 5469472,
+      "prompt_speedup_vs_base": 1.0901355532485588,
+      "decode_speedup_vs_base": 0.9978882432027439
+    }
+  ],
+  "records": [
+    {
+      "cell_id": "01-2B-2b_p2048-base_r1_f16",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 79439.898,
+        "prompt_per_second": 25.780496344544652,
+        "predicted_ms": 15120.991,
+        "predicted_per_second": 4.232526823142742,
+        "client_ttft_ms": 79446.41848100218,
+        "client_total_ms": 94570.32594900011,
+        "peak_vmhwm_kib": 2528716
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of th"
+      }
+    },
+    {
+      "cell_id": "02-2B-2b_p2048-combo_f16_8c",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 70785.228,
+        "prompt_per_second": 28.93259028564547,
+        "predicted_ms": 14723.61,
+        "predicted_per_second": 4.34676006767362,
+        "client_ttft_ms": 70791.76010199808,
+        "client_total_ms": 85517.86955300122,
+        "peak_vmhwm_kib": 2528268
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of th"
+      }
+    },
+    {
+      "cell_id": "03-2B-2b_p2048-base_r1_q8_generic",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_q8_generic",
+      "threads": 4,
+      "kv_type": "q8_0",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 129323.336,
+        "prompt_per_second": 15.83627567417531,
+        "predicted_ms": 17285.631,
+        "predicted_per_second": 3.7024971781475604,
+        "client_ttft_ms": 129329.84940499955,
+        "client_total_ms": 146617.8743149976,
+        "peak_vmhwm_kib": 2459212
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repeated phrase "
+      }
+    },
+    {
+      "cell_id": "04-2B-2b_p2048-combo_q8_8c",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_q8_8c",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 71430.651,
+        "prompt_per_second": 28.6711652676944,
+        "predicted_ms": 14578.61,
+        "predicted_per_second": 4.389993284682147,
+        "client_ttft_ms": 71437.36940500094,
+        "client_total_ms": 86018.0496239991,
+        "peak_vmhwm_kib": 2459464
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repeated phrase "
+      }
+    },
+    {
+      "cell_id": "05-2B-2b_p2048-combo_q8_8c",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_q8_8c",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 70991.0,
+        "prompt_per_second": 28.848727303461,
+        "predicted_ms": 15167.331,
+        "predicted_per_second": 4.219595392228204,
+        "client_ttft_ms": 70997.32013799803,
+        "client_total_ms": 86166.67793799934,
+        "peak_vmhwm_kib": 2459600
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repeated phrase "
+      }
+    },
+    {
+      "cell_id": "06-2B-2b_p2048-base_r1_q8_generic",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_q8_generic",
+      "threads": 4,
+      "kv_type": "q8_0",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 129329.484,
+        "prompt_per_second": 15.835522857262772,
+        "predicted_ms": 18060.321,
+        "predicted_per_second": 3.543680092950729,
+        "client_ttft_ms": 129336.04803500202,
+        "client_total_ms": 147398.79971100163,
+        "peak_vmhwm_kib": 2459444
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repeated phrase "
+      }
+    },
+    {
+      "cell_id": "07-2B-2b_p2048-combo_f16_8c",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 70572.914,
+        "prompt_per_second": 29.019632092845136,
+        "predicted_ms": 14827.977,
+        "predicted_per_second": 4.316165313717441,
+        "client_ttft_ms": 70579.1409170015,
+        "client_total_ms": 85409.56644000107,
+        "peak_vmhwm_kib": 2528464
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of th"
+      }
+    },
+    {
+      "cell_id": "08-2B-2b_p2048-base_r1_f16",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 79346.201,
+        "prompt_per_second": 25.81093958108971,
+        "predicted_ms": 15053.305,
+        "predicted_per_second": 4.251558046555225,
+        "client_ttft_ms": 79352.99486999793,
+        "client_total_ms": 94409.03831499963,
+        "peak_vmhwm_kib": 2528568
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of th"
+      }
+    },
+    {
+      "cell_id": "09-2B-2b_p2048-base_r1_f16",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 79722.226,
+        "prompt_per_second": 25.68919738894396,
+        "predicted_ms": 15364.683,
+        "predicted_per_second": 4.165396708802908,
+        "client_ttft_ms": 79728.61815999931,
+        "client_total_ms": 95096.06229199926,
+        "peak_vmhwm_kib": 2528600
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of th"
+      }
+    },
+    {
+      "cell_id": "10-2B-2b_p2048-combo_f16_8c",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 70629.287,
+        "prompt_per_second": 28.996469977107374,
+        "predicted_ms": 14792.683,
+        "predicted_per_second": 4.326463292696801,
+        "client_ttft_ms": 70635.94962700154,
+        "client_total_ms": 85431.44246500015,
+        "peak_vmhwm_kib": 2528488
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of th"
+      }
+    },
+    {
+      "cell_id": "11-2B-2b_p2048-base_r1_q8_generic",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_q8_generic",
+      "threads": 4,
+      "kv_type": "q8_0",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 129372.281,
+        "prompt_per_second": 15.830284386807712,
+        "predicted_ms": 18044.662,
+        "predicted_per_second": 3.54675526756888,
+        "client_ttft_ms": 129378.79270299891,
+        "client_total_ms": 147426.02281400104,
+        "peak_vmhwm_kib": 2459340
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repeated phrase "
+      }
+    },
+    {
+      "cell_id": "12-2B-2b_p2048-combo_q8_8c",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_q8_8c",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 70903.475,
+        "prompt_per_second": 28.88433888465974,
+        "predicted_ms": 14510.702,
+        "predicted_per_second": 4.410537822360352,
+        "client_ttft_ms": 70909.86569400047,
+        "client_total_ms": 85423.28747300053,
+        "peak_vmhwm_kib": 2459724
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repeated phrase "
+      }
+    },
+    {
+      "cell_id": "13-2B-2b_p2048-combo_q8_8c",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_q8_8c",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 71456.826,
+        "prompt_per_second": 28.660662873551086,
+        "predicted_ms": 15257.034,
+        "predicted_per_second": 4.194786483401689,
+        "client_ttft_ms": 71463.64338300191,
+        "client_total_ms": 86723.17638399909,
+        "peak_vmhwm_kib": 2459512
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repeated phrase "
+      }
+    },
+    {
+      "cell_id": "14-2B-2b_p2048-base_r1_q8_generic",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_q8_generic",
+      "threads": 4,
+      "kv_type": "q8_0",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 128984.885,
+        "prompt_per_second": 15.877829406135456,
+        "predicted_ms": 17955.792,
+        "predicted_per_second": 3.564309499686786,
+        "client_ttft_ms": 128991.68357700182,
+        "client_total_ms": 146950.65982899905,
+        "peak_vmhwm_kib": 2459284
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repeated phrase "
+      }
+    },
+    {
+      "cell_id": "15-2B-2b_p2048-combo_f16_8c",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 70443.427,
+        "prompt_per_second": 29.072975112355056,
+        "predicted_ms": 14762.781,
+        "predicted_per_second": 4.33522654031107,
+        "client_ttft_ms": 70449.77686900165,
+        "client_total_ms": 85214.71445400311,
+        "peak_vmhwm_kib": 2528240
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of th"
+      }
+    },
+    {
+      "cell_id": "16-2B-2b_p2048-base_r1_f16",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 79415.916,
+        "prompt_per_second": 25.788281532885676,
+        "predicted_ms": 15317.395,
+        "predicted_per_second": 4.178256159092326,
+        "client_ttft_ms": 79422.42613299823,
+        "client_total_ms": 94743.066078001,
+        "peak_vmhwm_kib": 2528620
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of th"
+      }
+    },
+    {
+      "cell_id": "17-2B-2b_p2048-base_r1_f16",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 79555.851,
+        "prompt_per_second": 25.742921158621005,
+        "predicted_ms": 15303.635,
+        "predicted_per_second": 4.182012966200514,
+        "client_ttft_ms": 79562.6813380004,
+        "client_total_ms": 94869.06792700029,
+        "peak_vmhwm_kib": 2528672
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of th"
+      }
+    },
+    {
+      "cell_id": "18-2B-2b_p2048-combo_f16_8c",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 70383.126,
+        "prompt_per_second": 29.097883489858063,
+        "predicted_ms": 14768.062,
+        "predicted_per_second": 4.333676280611498,
+        "client_ttft_ms": 70389.70575699932,
+        "client_total_ms": 85159.97318099835,
+        "peak_vmhwm_kib": 2528336
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of th"
+      }
+    },
+    {
+      "cell_id": "19-2B-2b_p2048-base_r1_q8_generic",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_q8_generic",
+      "threads": 4,
+      "kv_type": "q8_0",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 129051.444,
+        "prompt_per_second": 15.869640327310092,
+        "predicted_ms": 17285.684,
+        "predicted_per_second": 3.7024858258429343,
+        "client_ttft_ms": 129057.87428099939,
+        "client_total_ms": 146346.39562200027,
+        "peak_vmhwm_kib": 2459464
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repeated phrase "
+      }
+    },
+    {
+      "cell_id": "20-2B-2b_p2048-combo_q8_8c",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_q8_8c",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 71205.668,
+        "prompt_per_second": 28.76175531419774,
+        "predicted_ms": 14487.641,
+        "predicted_per_second": 4.41755838648956,
+        "client_ttft_ms": 71212.94549999948,
+        "client_total_ms": 85702.69753799948,
+        "peak_vmhwm_kib": 2459448
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repeated phrase "
+      }
+    },
+    {
+      "cell_id": "21-2B-2b_p2048-combo_q8_8c",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_q8_8c",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 70874.147,
+        "prompt_per_second": 28.896291337375814,
+        "predicted_ms": 14479.037,
+        "predicted_per_second": 4.420183469384048,
+        "client_ttft_ms": 70880.56601199787,
+        "client_total_ms": 85361.74435199791,
+        "peak_vmhwm_kib": 2459544
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repeated phrase "
+      }
+    },
+    {
+      "cell_id": "22-2B-2b_p2048-base_r1_q8_generic",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_q8_generic",
+      "threads": 4,
+      "kv_type": "q8_0",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 129126.855,
+        "prompt_per_second": 15.860372344699327,
+        "predicted_ms": 17244.196,
+        "predicted_per_second": 3.7113936770377696,
+        "client_ttft_ms": 129134.2512509982,
+        "client_total_ms": 146380.8252150011,
+        "peak_vmhwm_kib": 2459336
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repeated phrase "
+      }
+    },
+    {
+      "cell_id": "23-2B-2b_p2048-combo_f16_8c",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 70464.097,
+        "prompt_per_second": 29.064446820343132,
+        "predicted_ms": 15424.662,
+        "predicted_per_second": 4.149199509201563,
+        "client_ttft_ms": 70470.29241500059,
+        "client_total_ms": 85897.52143000078,
+        "peak_vmhwm_kib": 2528452
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of th"
+      }
+    },
+    {
+      "cell_id": "24-2B-2b_p2048-base_r1_f16",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 79266.094,
+        "prompt_per_second": 25.837024339814196,
+        "predicted_ms": 15125.188,
+        "predicted_per_second": 4.231352364016897,
+        "client_ttft_ms": 79272.59964800032,
+        "client_total_ms": 94400.32687599887,
+        "peak_vmhwm_kib": 2528784
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of th"
+      }
+    },
+    {
+      "cell_id": "25-4B-4b_p512-base_r1_f16",
+      "group": "4b_p512",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 48744.888,
+        "prompt_per_second": 10.503665533091388,
+        "predicted_ms": 29613.4,
+        "predicted_per_second": 2.161183788420107,
+        "client_ttft_ms": 48749.4497459993,
+        "client_total_ms": 78364.45595599798,
+        "peak_vmhwm_kib": 5468540
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</thi"
+      }
+    },
+    {
+      "cell_id": "26-4B-4b_p512-combo_f16_8c",
+      "group": "4b_p512",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 45232.609,
+        "prompt_per_second": 11.319267478026749,
+        "predicted_ms": 30141.645,
+        "predicted_per_second": 2.1233081339787527,
+        "client_ttft_ms": 45236.872985002265,
+        "client_total_ms": 75380.3230500016,
+        "peak_vmhwm_kib": 5469360
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</thi"
+      }
+    },
+    {
+      "cell_id": "27-4B-4b_p512-combo_f16_8c",
+      "group": "4b_p512",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 45000.272,
+        "prompt_per_second": 11.377709005847787,
+        "predicted_ms": 29020.8,
+        "predicted_per_second": 2.2053148086889403,
+        "client_ttft_ms": 45005.60191100158,
+        "client_total_ms": 74027.92172300178,
+        "peak_vmhwm_kib": 5469148
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</thi"
+      }
+    },
+    {
+      "cell_id": "28-4B-4b_p512-base_r1_f16",
+      "group": "4b_p512",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 49214.658,
+        "prompt_per_second": 10.403404611691094,
+        "predicted_ms": 29501.762,
+        "predicted_per_second": 2.169361952008155,
+        "client_ttft_ms": 49218.918739999935,
+        "client_total_ms": 78722.53029199783,
+        "peak_vmhwm_kib": 5468336
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</thi"
+      }
+    },
+    {
+      "cell_id": "29-4B-4b_p512-base_r1_f16",
+      "group": "4b_p512",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 49062.991,
+        "prompt_per_second": 10.435564354403098,
+        "predicted_ms": 29600.477,
+        "predicted_per_second": 2.1621273197725834,
+        "client_ttft_ms": 49067.639905999386,
+        "client_total_ms": 78669.88613699868,
+        "peak_vmhwm_kib": 5468572
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</thi"
+      }
+    },
+    {
+      "cell_id": "30-4B-4b_p512-combo_f16_8c",
+      "group": "4b_p512",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 45181.01,
+        "prompt_per_second": 11.332194654347036,
+        "predicted_ms": 30219.599,
+        "predicted_per_second": 2.1178308818723903,
+        "client_ttft_ms": 45185.40605200178,
+        "client_total_ms": 75406.97739700045,
+        "peak_vmhwm_kib": 5469236
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</thi"
+      }
+    },
+    {
+      "cell_id": "31-4B-4b_p512-combo_f16_8c",
+      "group": "4b_p512",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 45047.537,
+        "prompt_per_second": 11.365771229623498,
+        "predicted_ms": 29215.605,
+        "predicted_per_second": 2.1906101208583566,
+        "client_ttft_ms": 45051.95946200183,
+        "client_total_ms": 74269.07451499937,
+        "peak_vmhwm_kib": 5469236
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</thi"
+      }
+    },
+    {
+      "cell_id": "32-4B-4b_p512-base_r1_f16",
+      "group": "4b_p512",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 49101.315,
+        "prompt_per_second": 10.427419306387211,
+        "predicted_ms": 29624.523,
+        "predicted_per_second": 2.1603723374718977,
+        "client_ttft_ms": 49106.01502099962,
+        "client_total_ms": 78732.83606400219,
+        "peak_vmhwm_kib": 5468576
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</thi"
+      }
+    },
+    {
+      "cell_id": "33-4B-4b_p512-base_r1_f16",
+      "group": "4b_p512",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 49790.122,
+        "prompt_per_second": 10.283164198713953,
+        "predicted_ms": 29575.242,
+        "predicted_per_second": 2.163972149407941,
+        "client_ttft_ms": 49794.19047900228,
+        "client_total_ms": 79371.80477400034,
+        "peak_vmhwm_kib": 5468880
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</thi"
+      }
+    },
+    {
+      "cell_id": "34-4B-4b_p512-combo_f16_8c",
+      "group": "4b_p512",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 44274.074,
+        "prompt_per_second": 11.564329950751764,
+        "predicted_ms": 29126.159,
+        "predicted_per_second": 2.197337451876164,
+        "client_ttft_ms": 44278.31400300056,
+        "client_total_ms": 73406.04920800251,
+        "peak_vmhwm_kib": 5469456
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</thi"
+      }
+    },
+    {
+      "cell_id": "35-4B-4b_p512-combo_f16_8c",
+      "group": "4b_p512",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 44316.537,
+        "prompt_per_second": 11.55324929833755,
+        "predicted_ms": 30137.911,
+        "predicted_per_second": 2.123571205714955,
+        "client_ttft_ms": 44321.90631499907,
+        "client_total_ms": 74461.49436199994,
+        "peak_vmhwm_kib": 5469472
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</thi"
+      }
+    },
+    {
+      "cell_id": "36-4B-4b_p512-base_r1_f16",
+      "group": "4b_p512",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 48690.382,
+        "prompt_per_second": 10.515423764800202,
+        "predicted_ms": 29675.167,
+        "predicted_per_second": 2.1566854198326837,
+        "client_ttft_ms": 48694.49866600189,
+        "client_total_ms": 78371.27468299877,
+        "peak_vmhwm_kib": 5468568
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</thi"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+== Running preflight failure-injection test ==
+== Running 44-cell ABBA + quality batch (/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-finals-20261214-r1/batch-r2) ==
+{
+  "planned": 44,
+  "counts": {
+    "passed": 32,
+    "failed": 12,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "gate_passed": false
+}

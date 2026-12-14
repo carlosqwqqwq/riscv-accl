@@ -23,3 +23,5 @@ python3 spacemit/bench/finals-candidates/prepare.py
 python3 spacemit/bench/finals-candidates/verify_local.py lab/finals-candidates-20261214
 python3 -m unittest discover -s spacemit/bench/finals-candidates -p 'test_*.py' -v
 ```
+
+板端实测收据保存在 [reports/raw/k1-finals-20261214-r1](../../reports/raw/k1-finals-20261214-r1)，数字与结论见 [2026-12-14-finals-candidates.md](../../experiments/2026-12-14-finals-candidates.md)。

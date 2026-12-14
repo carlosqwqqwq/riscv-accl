@@ -1,0 +1,25 @@
+{
+  "cell_id": "32-4B-4b_p512-base_r1_f16",
+  "status": "failed",
+  "failure_reason": "quality_failure_recall",
+  "metrics": {
+    "prompt_n": 512,
+    "predicted_n": 64,
+    "prompt_ms": 49427.17,
+    "prompt_per_second": 10.358675198276575,
+    "predicted_ms": 29518.08,
+    "predicted_per_second": 2.1681626989289273,
+    "client_ttft_ms": 49431.40581300031,
+    "client_total_ms": 78951.13069500076,
+    "peak_vmhwm_kib": 5468520
+  },
+  "quality": {
+    "recall_ok": false,
+    "reply_prefix": "\n\n<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A text "
+  },
+  "lib_verification": {
+    "ok": true,
+    "detail": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-finals-20261214-r1/build/bin/libggml-cpu.so.0.16.0"
+  },
+  "server_exit_code": 0
+}

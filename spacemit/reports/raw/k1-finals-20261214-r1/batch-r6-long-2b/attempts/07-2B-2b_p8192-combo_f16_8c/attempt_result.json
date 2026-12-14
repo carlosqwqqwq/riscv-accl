@@ -1,0 +1,25 @@
+{
+  "cell_id": "07-2B-2b_p8192-combo_f16_8c",
+  "status": "passed",
+  "failure_reason": null,
+  "metrics": {
+    "prompt_n": 8192,
+    "predicted_n": 64,
+    "prompt_ms": 317653.407,
+    "prompt_per_second": 25.78911423418166,
+    "predicted_ms": 16512.983,
+    "predicted_per_second": 3.8757382600103205,
+    "client_ttft_ms": 317669.2219200013,
+    "client_total_ms": 334187.5588380026,
+    "peak_vmhwm_kib": 2529264
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply_prefix": "739261\n\nThe access code for this session is 739261. Remember it exactly. 739261."
+  },
+  "lib_verification": {
+    "ok": true,
+    "detail": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-finals-20261214-r1/build/bin/libggml-cpu.so.0.16.0"
+  },
+  "server_exit_code": 0
+}

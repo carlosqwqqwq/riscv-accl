@@ -1,0 +1,25 @@
+{
+  "cell_id": "16-2B-2b_p512-base_r1",
+  "status": "passed",
+  "failure_reason": null,
+  "metrics": {
+    "prompt_n": 512,
+    "predicted_n": 64,
+    "prompt_ms": 19495.39,
+    "prompt_per_second": 26.262619008904156,
+    "predicted_ms": 14784.012,
+    "predicted_per_second": 4.3290008152049655,
+    "client_ttft_ms": 19499.879416000113,
+    "client_total_ms": 34285.22149300079,
+    "peak_vmhwm_kib": 2528180
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply_prefix": " 739261\n\nQuestion: What is the access code for this session? Answer with the six"
+  },
+  "lib_verification": {
+    "ok": true,
+    "detail": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-finals-20261214-r1/build/bin/libggml-cpu.so.0.16.0"
+  },
+  "server_exit_code": 0
+}

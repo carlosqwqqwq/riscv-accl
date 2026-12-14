@@ -1,0 +1,38 @@
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.016.942 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.018.338 W srv  llama_server: -----------------
+0.00.018.362 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.018.365 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.018.367 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.018.369 W srv  llama_server: -----------------
+0.00.020.393 I srv    load_model: loading model '/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf'
+K1_GEMM_ROUTE mode=3 phase=prefill eligible=1 bypass=1 buffer_size=131072
+SPINE_FA_WIDE_TILE: RVV tiled attention enabled for 256-dim heads
+SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled (G=4)
+K1_GEMM_ROUTE mode=3 phase=single eligible=1 bypass=1 buffer_size=131072
+K1_EFFECTIVE_DEFAULTS threads=4 batch_threads=4 batch=64 ubatch=32 context=12288 slots=1 flash=1 gpu=0 key=f16 value=f16 mask=3
+0.15.260.403 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 12288, kv_unified = 'false'
+0.15.437.901 I srv  llama_server: model loaded
+0.15.437.942 I srv  llama_server: listening on http://127.0.0.1:18595
+0.15.774.182 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+0.15.774.390 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.21.678.813 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =     64, progress = 0.12, t =   5.90 s / 10.84 tokens per second
+0.27.648.299 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    128, progress = 0.25, t =  11.87 s / 10.78 tokens per second
+0.33.654.651 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    192, progress = 0.38, t =  17.88 s / 10.74 tokens per second
+0.39.604.734 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    256, progress = 0.50, t =  23.83 s / 10.74 tokens per second
+0.45.834.582 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    320, progress = 0.62, t =  30.06 s / 10.65 tokens per second
+0.51.850.016 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    384, progress = 0.75, t =  36.08 s / 10.64 tokens per second
+0.58.000.326 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    448, progress = 0.88, t =  42.23 s / 10.61 tokens per second
+1.00.920.122 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    476, progress = 0.93, t =  45.15 s / 10.54 tokens per second
+1.04.069.359 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    508, progress = 0.99, t =  48.29 s / 10.52 tokens per second
+1.34.490.985 I slot print_timing: id  0 | task 0 | prompt eval time =   49214.66 ms /   512 tokens (   96.12 ms per token,    10.40 tokens per second)
+1.34.491.011 I slot print_timing: id  0 | task 0 |        eval time =   29501.76 ms /    64 tokens (  460.97 ms per token,     2.17 tokens per second)
+1.34.491.018 I slot print_timing: id  0 | task 0 |       total time =   78716.42 ms /   576 tokens
+1.34.491.053 I slot print_timing: id  0 | task 0 |    graphs reused =         74
+1.34.491.265 I slot      release: id  0 | task 0 | stop processing: n_tokens = 575, truncated = 0
+1.34.496.060 I srv    operator(): operator(): cleaning up before exit...

@@ -1,0 +1,237 @@
+{
+  "planned": 8,
+  "completed": 8,
+  "counts": {
+    "passed": 8,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "records": [
+    {
+      "cell_id": "01-4B-4b_p8192-base_r1_f16",
+      "group": "4b_p8192",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 8192,
+        "predicted_n": 64,
+        "prompt_ms": 972338.073,
+        "prompt_per_second": 8.425053206776981,
+        "predicted_ms": 43497.746,
+        "predicted_per_second": 1.4713406069362767,
+        "client_ttft_ms": 972353.7251180024,
+        "client_total_ms": 1015856.6989440005,
+        "peak_vmhwm_kib": 5470148
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\nThe archive holds reports about weather, shipping schedules and harbour m"
+      }
+    },
+    {
+      "cell_id": "02-4B-4b_p8192-combo_f16_8c",
+      "group": "4b_p8192",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 8192,
+        "predicted_n": 64,
+        "prompt_ms": 834337.343,
+        "prompt_per_second": 9.818570472399436,
+        "predicted_ms": 38515.974,
+        "predicted_per_second": 1.661648229381399,
+        "client_ttft_ms": 834352.7379789994,
+        "client_total_ms": 872873.7556149972,
+        "peak_vmhwm_kib": 5470620
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</thi"
+      }
+    },
+    {
+      "cell_id": "03-4B-4b_p8192-base_r1_q8_generic",
+      "group": "4b_p8192",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "base_r1_q8_generic",
+      "threads": 4,
+      "kv_type": "q8_0",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 8192,
+        "predicted_n": 64,
+        "prompt_ms": 3468488.977,
+        "prompt_per_second": 2.361835385472525,
+        "predicted_ms": 70241.821,
+        "predicted_per_second": 0.9111381095885883,
+        "client_ttft_ms": 3468505.007800999,
+        "client_total_ms": 3538752.0176049983,
+        "peak_vmhwm_kib": 5286328
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\nThe archive holds reports about weather, shipping schedules and harbour m"
+      }
+    },
+    {
+      "cell_id": "04-4B-4b_p8192-combo_q8_8c",
+      "group": "4b_p8192",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "combo_q8_8c",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 8192,
+        "predicted_n": 64,
+        "prompt_ms": 826240.873,
+        "prompt_per_second": 9.91478425686646,
+        "predicted_ms": 35773.947,
+        "predicted_per_second": 1.7890114277857012,
+        "client_ttft_ms": 826256.9829560015,
+        "client_total_ms": 862036.0482780016,
+        "peak_vmhwm_kib": 5286564
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</thi"
+      }
+    },
+    {
+      "cell_id": "05-4B-4b_p8192-combo_q8_8c",
+      "group": "4b_p8192",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "combo_q8_8c",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 8192,
+        "predicted_n": 64,
+        "prompt_ms": 825046.397,
+        "prompt_per_second": 9.929138566979283,
+        "predicted_ms": 36921.293,
+        "predicted_per_second": 1.733417082657425,
+        "client_ttft_ms": 825062.3345200001,
+        "client_total_ms": 861988.7788159976,
+        "peak_vmhwm_kib": 5286428
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</thi"
+      }
+    },
+    {
+      "cell_id": "06-4B-4b_p8192-base_r1_q8_generic",
+      "group": "4b_p8192",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "base_r1_q8_generic",
+      "threads": 4,
+      "kv_type": "q8_0",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 8192,
+        "predicted_n": 64,
+        "prompt_ms": 3465015.987,
+        "prompt_per_second": 2.3642026561304865,
+        "predicted_ms": 70406.334,
+        "predicted_per_second": 0.9090091240938635,
+        "client_ttft_ms": 3465032.1401539985,
+        "client_total_ms": 3535443.6374470023,
+        "peak_vmhwm_kib": 5286464
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\nThe archive holds reports about weather, shipping schedules and harbour m"
+      }
+    },
+    {
+      "cell_id": "07-4B-4b_p8192-combo_f16_8c",
+      "group": "4b_p8192",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 8192,
+        "predicted_n": 64,
+        "prompt_ms": 822533.859,
+        "prompt_per_second": 9.95946842839937,
+        "predicted_ms": 39727.877,
+        "predicted_per_second": 1.6109594781518277,
+        "client_ttft_ms": 822549.2766400056,
+        "client_total_ms": 862282.0890130023,
+        "peak_vmhwm_kib": 5470516
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</thi"
+      }
+    },
+    {
+      "cell_id": "08-4B-4b_p8192-base_r1_f16",
+      "group": "4b_p8192",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 8192,
+        "predicted_n": 64,
+        "prompt_ms": 974053.855,
+        "prompt_per_second": 8.410212595483234,
+        "predicted_ms": 43171.635,
+        "predicted_per_second": 1.4824548572228038,
+        "client_ttft_ms": 974070.1859379988,
+        "client_total_ms": 1017246.9411959974,
+        "peak_vmhwm_kib": 5470184
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\nThe archive holds reports about weather, shipping schedules and harbour m"
+      }
+    }
+  ]
+}

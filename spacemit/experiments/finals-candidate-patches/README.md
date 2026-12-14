@@ -18,3 +18,4 @@
 ## 使用说明
 
 使用 [prepare.py](../../bench/finals-candidates/prepare.py) 从干净源码树重新生成并校验全部补丁，使用 [verify_local.py](../../bench/finals-candidates/verify_local.py) 在宿主机运行 RISC-V 交叉编译与 QEMU 核验。
+详细设计分析与板端测试协议见[决赛预分析与候选补丁报告](../2026-12-14-finals-candidates.md)。

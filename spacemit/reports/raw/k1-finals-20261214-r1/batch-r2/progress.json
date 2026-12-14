@@ -1,0 +1,1215 @@
+{
+  "planned": 44,
+  "completed": 44,
+  "counts": {
+    "passed": 32,
+    "failed": 12,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "records": [
+    {
+      "cell_id": "01-2B-2b_p512-base_r1",
+      "group": "2b_p512",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 19497.247,
+        "prompt_per_second": 26.260117646352843,
+        "predicted_ms": 14857.283,
+        "predicted_per_second": 4.307651674939489,
+        "client_ttft_ms": 19502.547046000473,
+        "client_total_ms": 34361.333569000635,
+        "peak_vmhwm_kib": 2528352
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": " 739261\n\nQuestion: What is the access code for this session? Answer with the six"
+      }
+    },
+    {
+      "cell_id": "02-2B-2b_p512-p1_fuse_elide",
+      "group": "2b_p512",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "p1_fuse_elide",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 19332.732,
+        "prompt_per_second": 26.483582351423482,
+        "predicted_ms": 14642.729,
+        "predicted_per_second": 4.370769956884403,
+        "client_ttft_ms": 19336.783865999678,
+        "client_total_ms": 33981.40899499958,
+        "peak_vmhwm_kib": 2528268
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": " 739261\n\nQuestion: What is the access code for this session? Answer with the six"
+      }
+    },
+    {
+      "cell_id": "03-2B-2b_p512-p2_persist",
+      "group": "2b_p512",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "p2_persist",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 19546.827,
+        "prompt_per_second": 26.193509565516692,
+        "predicted_ms": 14572.611,
+        "predicted_per_second": 4.391800481053121,
+        "client_ttft_ms": 19551.094333000947,
+        "client_total_ms": 34125.42402799954,
+        "peak_vmhwm_kib": 2528364
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": " 739261\n\nQuestion: What is the access code for this session? Answer with the six"
+      }
+    },
+    {
+      "cell_id": "04-2B-2b_p512-p3_gqa_v2",
+      "group": "2b_p512",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "p3_gqa_v2",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 19543.811,
+        "prompt_per_second": 26.197551746688504,
+        "predicted_ms": 14665.449,
+        "predicted_per_second": 4.363998674708152,
+        "client_ttft_ms": 19548.16227899937,
+        "client_total_ms": 34215.11868299967,
+        "peak_vmhwm_kib": 2528440
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": " 739261\n\nQuestion: What is the access code for this session? Answer with the six"
+      }
+    },
+    {
+      "cell_id": "05-2B-2b_p512-p5_fast_barrier",
+      "group": "2b_p512",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "p5_fast_barrier",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 19579.532,
+        "prompt_per_second": 26.14975679704704,
+        "predicted_ms": 14831.022,
+        "predicted_per_second": 4.315279149339809,
+        "client_ttft_ms": 19584.247083001173,
+        "client_total_ms": 34416.83333900073,
+        "peak_vmhwm_kib": 2528588
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": " 739261\n\nQuestion: What is the access code for this session? Answer with the six"
+      }
+    },
+    {
+      "cell_id": "06-2B-2b_p512-p5_native_4c",
+      "group": "2b_p512",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "p5_native_4c",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 19501.883,
+        "prompt_per_second": 26.253875074524853,
+        "predicted_ms": 14761.026,
+        "predicted_per_second": 4.335741973491545,
+        "client_ttft_ms": 19506.285677998676,
+        "client_total_ms": 34269.59366799929,
+        "peak_vmhwm_kib": 2527012
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": " 739261\n\nQuestion: What is the access code for this session? Answer with the six"
+      }
+    },
+    {
+      "cell_id": "07-2B-2b_p512-p5_hetero_8c",
+      "group": "2b_p512",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "p5_hetero_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 17674.62,
+        "prompt_per_second": 28.96809096885817,
+        "predicted_ms": 14486.854,
+        "predicted_per_second": 4.417798370854017,
+        "client_ttft_ms": 17678.635270000086,
+        "client_total_ms": 32166.810357999566,
+        "peak_vmhwm_kib": 2527852
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": " 739261\n\nQuestion: What is the access code for this session? Answer with the six"
+      }
+    },
+    {
+      "cell_id": "08-2B-2b_p512-combo_f16_8c",
+      "group": "2b_p512",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 17502.477,
+        "prompt_per_second": 29.2530023036168,
+        "predicted_ms": 14443.928,
+        "predicted_per_second": 4.430927653474872,
+        "client_ttft_ms": 17507.22828799917,
+        "client_total_ms": 31953.378751000855,
+        "peak_vmhwm_kib": 2527972
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": " 739261\n\nQuestion: What is the access code for this session? Answer with the six"
+      }
+    },
+    {
+      "cell_id": "09-2B-2b_p512-combo_f16_8c",
+      "group": "2b_p512",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 17508.449,
+        "prompt_per_second": 29.243024324998746,
+        "predicted_ms": 14678.545,
+        "predicted_per_second": 4.360105173911992,
+        "client_ttft_ms": 17512.777914000253,
+        "client_total_ms": 32193.250282000008,
+        "peak_vmhwm_kib": 2528200
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": " 739261\n\nQuestion: What is the access code for this session? Answer with the six"
+      }
+    },
+    {
+      "cell_id": "10-2B-2b_p512-p5_hetero_8c",
+      "group": "2b_p512",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "p5_hetero_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 17715.623,
+        "prompt_per_second": 28.901044010701742,
+        "predicted_ms": 15314.49,
+        "predicted_per_second": 4.179048730973085,
+        "client_ttft_ms": 17719.681239001147,
+        "client_total_ms": 33036.546379000356,
+        "peak_vmhwm_kib": 2528096
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": " 739261\n\nQuestion: What is the access code for this session? Answer with the six"
+      }
+    },
+    {
+      "cell_id": "11-2B-2b_p512-p5_native_4c",
+      "group": "2b_p512",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "p5_native_4c",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 19509.617,
+        "prompt_per_second": 26.24346751655863,
+        "predicted_ms": 14598.008,
+        "predicted_per_second": 4.384159811393445,
+        "client_ttft_ms": 19514.123230001132,
+        "client_total_ms": 34114.23372900026,
+        "peak_vmhwm_kib": 2526808
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": " 739261\n\nQuestion: What is the access code for this session? Answer with the six"
+      }
+    },
+    {
+      "cell_id": "12-2B-2b_p512-p5_fast_barrier",
+      "group": "2b_p512",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "p5_fast_barrier",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 19516.938,
+        "prompt_per_second": 26.233623327593705,
+        "predicted_ms": 14607.417,
+        "predicted_per_second": 4.381335865197797,
+        "client_ttft_ms": 19521.163903000343,
+        "client_total_ms": 34129.94450599945,
+        "peak_vmhwm_kib": 2528124
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": " 739261\n\nQuestion: What is the access code for this session? Answer with the six"
+      }
+    },
+    {
+      "cell_id": "13-2B-2b_p512-p3_gqa_v2",
+      "group": "2b_p512",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "p3_gqa_v2",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 19563.964,
+        "prompt_per_second": 26.17056543346737,
+        "predicted_ms": 14852.242,
+        "predicted_per_second": 4.309113735151905,
+        "client_ttft_ms": 19568.26113599891,
+        "client_total_ms": 34422.91547399873,
+        "peak_vmhwm_kib": 2528360
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": " 739261\n\nQuestion: What is the access code for this session? Answer with the six"
+      }
+    },
+    {
+      "cell_id": "14-2B-2b_p512-p2_persist",
+      "group": "2b_p512",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "p2_persist",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 19518.693,
+        "prompt_per_second": 26.231264562642593,
+        "predicted_ms": 14614.879,
+        "predicted_per_second": 4.379098862193795,
+        "client_ttft_ms": 19522.803957001088,
+        "client_total_ms": 34139.56625600076,
+        "peak_vmhwm_kib": 2528440
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": " 739261\n\nQuestion: What is the access code for this session? Answer with the six"
+      }
+    },
+    {
+      "cell_id": "15-2B-2b_p512-p1_fuse_elide",
+      "group": "2b_p512",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "p1_fuse_elide",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 19274.486,
+        "prompt_per_second": 26.563613680800618,
+        "predicted_ms": 14620.858,
+        "predicted_per_second": 4.3773080895799685,
+        "client_ttft_ms": 19279.07149800012,
+        "client_total_ms": 33901.52586900149,
+        "peak_vmhwm_kib": 2528432
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": " 739261\n\nQuestion: What is the access code for this session? Answer with the six"
+      }
+    },
+    {
+      "cell_id": "16-2B-2b_p512-base_r1",
+      "group": "2b_p512",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 19495.39,
+        "prompt_per_second": 26.262619008904156,
+        "predicted_ms": 14784.012,
+        "predicted_per_second": 4.3290008152049655,
+        "client_ttft_ms": 19499.879416000113,
+        "client_total_ms": 34285.22149300079,
+        "peak_vmhwm_kib": 2528180
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": " 739261\n\nQuestion: What is the access code for this session? Answer with the six"
+      }
+    },
+    {
+      "cell_id": "17-2B-2b_p2048-base_r1_f16",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 80339.384,
+        "prompt_per_second": 25.49185589971663,
+        "predicted_ms": 15434.857,
+        "predicted_per_second": 4.14645888847561,
+        "client_ttft_ms": 80346.19527500035,
+        "client_total_ms": 95783.82030400098,
+        "peak_vmhwm_kib": 2528636
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "\n\n739261\n\nThe user repeated the question and answer multiple times in the input."
+      }
+    },
+    {
+      "cell_id": "18-2B-2b_p2048-combo_f16_8c",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 71620.966,
+        "prompt_per_second": 28.594978738488393,
+        "predicted_ms": 15881.698,
+        "predicted_per_second": 4.029795806468552,
+        "client_ttft_ms": 71627.73829800062,
+        "client_total_ms": 87511.61393599978,
+        "peak_vmhwm_kib": 2527932
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "\n\n739261\n\nThe user repeated the question and answer multiple times in the prompt"
+      }
+    },
+    {
+      "cell_id": "19-2B-2b_p2048-base_r1_q8_generic",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_q8_generic",
+      "threads": 4,
+      "kv_type": "q8_0",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 129748.926,
+        "prompt_per_second": 15.784331039472342,
+        "predicted_ms": 17632.622,
+        "predicted_per_second": 3.6296360235023473,
+        "client_ttft_ms": 129755.58688099954,
+        "client_total_ms": 147391.14766499915,
+        "peak_vmhwm_kib": 2458900
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": " 739261\n\nQuestion: What is the access code for this session? Answer with the six"
+      }
+    },
+    {
+      "cell_id": "20-2B-2b_p2048-p4_q8_4c",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "p4_q8_4c",
+      "threads": 4,
+      "kv_type": "q8_0",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 80553.163,
+        "prompt_per_second": 25.424203392236752,
+        "predicted_ms": 15374.598,
+        "predicted_per_second": 4.1627104656655085,
+        "client_ttft_ms": 80559.91225800062,
+        "client_total_ms": 95937.26203500046,
+        "peak_vmhwm_kib": 2459748
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": " 739261\n\nQuestion: What is the access code for this session? Answer with the six"
+      }
+    },
+    {
+      "cell_id": "21-2B-2b_p2048-combo_q8_8c",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_q8_8c",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 72213.074,
+        "prompt_per_second": 28.360515437966264,
+        "predicted_ms": 15681.349,
+        "predicted_per_second": 4.081281527501237,
+        "client_ttft_ms": 72219.51291500045,
+        "client_total_ms": 87903.37076300057,
+        "peak_vmhwm_kib": 2459440
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "\n\n739261\n\nThe user repeated the question and answer multiple times in the prompt"
+      }
+    },
+    {
+      "cell_id": "22-2B-2b_p2048-combo_q8_8c",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_q8_8c",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 71972.407,
+        "prompt_per_second": 28.45534956195087,
+        "predicted_ms": 14871.284,
+        "predicted_per_second": 4.303596111808503,
+        "client_ttft_ms": 71979.42192400114,
+        "client_total_ms": 86853.55234900089,
+        "peak_vmhwm_kib": 2459572
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "\n\n739261\n\nThe user repeated the question and answer multiple times in the prompt"
+      }
+    },
+    {
+      "cell_id": "23-2B-2b_p2048-p4_q8_4c",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "p4_q8_4c",
+      "threads": 4,
+      "kv_type": "q8_0",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 80688.517,
+        "prompt_per_second": 25.381554602125107,
+        "predicted_ms": 15390.78,
+        "predicted_per_second": 4.158333755664105,
+        "client_ttft_ms": 80695.00053600132,
+        "client_total_ms": 96088.611571,
+        "peak_vmhwm_kib": 2459780
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": " 739261\n\nQuestion: What is the access code for this session? Answer with the six"
+      }
+    },
+    {
+      "cell_id": "24-2B-2b_p2048-base_r1_q8_generic",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_q8_generic",
+      "threads": 4,
+      "kv_type": "q8_0",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 129999.017,
+        "prompt_per_second": 15.753965278060525,
+        "predicted_ms": 18435.259,
+        "predicted_per_second": 3.4716083999687775,
+        "client_ttft_ms": 130006.02609799898,
+        "client_total_ms": 148444.0404879988,
+        "peak_vmhwm_kib": 2458936
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": " 739261\n\nQuestion: What is the access code for this session? Answer with the six"
+      }
+    },
+    {
+      "cell_id": "25-2B-2b_p2048-combo_f16_8c",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 71555.245,
+        "prompt_per_second": 28.62124223039136,
+        "predicted_ms": 15862.596,
+        "predicted_per_second": 4.034648553111988,
+        "client_ttft_ms": 71561.97695000083,
+        "client_total_ms": 87427.02729200028,
+        "peak_vmhwm_kib": 2528460
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "\n\n739261\n\nThe user repeated the question and answer multiple times in the prompt"
+      }
+    },
+    {
+      "cell_id": "26-2B-2b_p2048-base_r1_f16",
+      "group": "2b_p2048",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 80195.91,
+        "prompt_per_second": 25.5374619478724,
+        "predicted_ms": 15476.209,
+        "predicted_per_second": 4.135379665653262,
+        "client_ttft_ms": 80202.27540700034,
+        "client_total_ms": 95680.79811499956,
+        "peak_vmhwm_kib": 2528620
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "\n\n739261\n\nThe user repeated the question and answer multiple times in the input."
+      }
+    },
+    {
+      "cell_id": "27-4B-4b_p512-base_r1_f16",
+      "group": "4b_p512",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "failed",
+      "failure_reason": "quality_failure_recall",
+      "exit_status": 2,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 48741.745,
+        "prompt_per_second": 10.504342837951329,
+        "predicted_ms": 29757.336,
+        "predicted_per_second": 2.1507301594470687,
+        "client_ttft_ms": 48746.39317499896,
+        "client_total_ms": 78505.62225499925,
+        "peak_vmhwm_kib": 5468396
+      },
+      "quality": {
+        "recall_ok": false,
+        "reply_prefix": "\n\n<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A text "
+      }
+    },
+    {
+      "cell_id": "28-4B-4b_p512-combo_f16_4c",
+      "group": "4b_p512",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "combo_f16_4c",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "failed",
+      "failure_reason": "quality_failure_recall",
+      "exit_status": 2,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 48989.136,
+        "prompt_per_second": 10.451296793640125,
+        "predicted_ms": 29878.21,
+        "predicted_per_second": 2.1420292581115135,
+        "client_ttft_ms": 48993.808717999855,
+        "client_total_ms": 78873.76433300051,
+        "peak_vmhwm_kib": 5467848
+      },
+      "quality": {
+        "recall_ok": false,
+        "reply_prefix": "\n\n<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A text "
+      }
+    },
+    {
+      "cell_id": "29-4B-4b_p512-combo_f16_8c",
+      "group": "4b_p512",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "failed",
+      "failure_reason": "quality_failure_recall",
+      "exit_status": 2,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 44461.654,
+        "prompt_per_second": 11.515541009787894,
+        "predicted_ms": 30023.044,
+        "predicted_per_second": 2.1316959066509042,
+        "client_ttft_ms": 44466.72489899902,
+        "client_total_ms": 74492.01245499899,
+        "peak_vmhwm_kib": 5469356
+      },
+      "quality": {
+        "recall_ok": false,
+        "reply_prefix": "\n\n<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A text "
+      }
+    },
+    {
+      "cell_id": "30-4B-4b_p512-combo_f16_8c",
+      "group": "4b_p512",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "failed",
+      "failure_reason": "quality_failure_recall",
+      "exit_status": 2,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 44333.767,
+        "prompt_per_second": 11.548759211009523,
+        "predicted_ms": 29105.284,
+        "predicted_per_second": 2.1989134344128027,
+        "client_ttft_ms": 44338.30053299971,
+        "client_total_ms": 73445.36816999971,
+        "peak_vmhwm_kib": 5469212
+      },
+      "quality": {
+        "recall_ok": false,
+        "reply_prefix": "\n\n<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A text "
+      }
+    },
+    {
+      "cell_id": "31-4B-4b_p512-combo_f16_4c",
+      "group": "4b_p512",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "combo_f16_4c",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "failed",
+      "failure_reason": "quality_failure_recall",
+      "exit_status": 2,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 48581.655,
+        "prompt_per_second": 10.538957555068883,
+        "predicted_ms": 29769.277,
+        "predicted_per_second": 2.1498674623505303,
+        "client_ttft_ms": 48585.76108300076,
+        "client_total_ms": 78356.665153,
+        "peak_vmhwm_kib": 5467844
+      },
+      "quality": {
+        "recall_ok": false,
+        "reply_prefix": "\n\n<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A text "
+      }
+    },
+    {
+      "cell_id": "32-4B-4b_p512-base_r1_f16",
+      "group": "4b_p512",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "failed",
+      "failure_reason": "quality_failure_recall",
+      "exit_status": 2,
+      "metrics": {
+        "prompt_n": 512,
+        "predicted_n": 64,
+        "prompt_ms": 49427.17,
+        "prompt_per_second": 10.358675198276575,
+        "predicted_ms": 29518.08,
+        "predicted_per_second": 2.1681626989289273,
+        "client_ttft_ms": 49431.40581300031,
+        "client_total_ms": 78951.13069500076,
+        "peak_vmhwm_kib": 5468520
+      },
+      "quality": {
+        "recall_ok": false,
+        "reply_prefix": "\n\n<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A text "
+      }
+    },
+    {
+      "cell_id": "33-4B-4b_p2048-base_r1_f16",
+      "group": "4b_p2048",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "failed",
+      "failure_reason": "quality_failure_recall",
+      "exit_status": 2,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 201500.224,
+        "prompt_per_second": 10.163760413487184,
+        "predicted_ms": 32407.613,
+        "predicted_per_second": 1.9748446144429088,
+        "client_ttft_ms": 201506.60061800043,
+        "client_total_ms": 233915.71126000053,
+        "peak_vmhwm_kib": 5468676
+      },
+      "quality": {
+        "recall_ok": false,
+        "reply_prefix": "\n\n<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A text "
+      }
+    },
+    {
+      "cell_id": "34-4B-4b_p2048-combo_f16_8c",
+      "group": "4b_p2048",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "failed",
+      "failure_reason": "quality_failure_recall",
+      "exit_status": 2,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 180679.274,
+        "prompt_per_second": 11.335002375535337,
+        "predicted_ms": 30982.019,
+        "predicted_per_second": 2.065714309967985,
+        "client_ttft_ms": 180685.57839500136,
+        "client_total_ms": 211670.4231750009,
+        "peak_vmhwm_kib": 5469400
+      },
+      "quality": {
+        "recall_ok": false,
+        "reply_prefix": "\n\n<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A text "
+      }
+    },
+    {
+      "cell_id": "35-4B-4b_p2048-combo_q8_8c",
+      "group": "4b_p2048",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "combo_q8_8c",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 2048,
+      "status": "failed",
+      "failure_reason": "quality_failure_recall",
+      "exit_status": 2,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 184382.263,
+        "prompt_per_second": 11.107359063056949,
+        "predicted_ms": 31309.618,
+        "predicted_per_second": 2.0441003144784458,
+        "client_ttft_ms": 184388.7077649997,
+        "client_total_ms": 215701.59478299867,
+        "peak_vmhwm_kib": 5285368
+      },
+      "quality": {
+        "recall_ok": false,
+        "reply_prefix": "\n\n<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A text "
+      }
+    },
+    {
+      "cell_id": "36-4B-4b_p2048-combo_q8_8c",
+      "group": "4b_p2048",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "combo_q8_8c",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 2048,
+      "status": "failed",
+      "failure_reason": "quality_failure_recall",
+      "exit_status": 2,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 182683.071,
+        "prompt_per_second": 11.210672060576428,
+        "predicted_ms": 31497.338,
+        "predicted_per_second": 2.031917744921809,
+        "client_ttft_ms": 182689.85995699948,
+        "client_total_ms": 214190.1838039994,
+        "peak_vmhwm_kib": 5285272
+      },
+      "quality": {
+        "recall_ok": false,
+        "reply_prefix": "\n\n<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A text "
+      }
+    },
+    {
+      "cell_id": "37-4B-4b_p2048-combo_f16_8c",
+      "group": "4b_p2048",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "failed",
+      "failure_reason": "quality_failure_recall",
+      "exit_status": 2,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 180140.811,
+        "prompt_per_second": 11.36888408923617,
+        "predicted_ms": 31034.927,
+        "predicted_per_second": 2.06219270307934,
+        "client_ttft_ms": 180147.49732199925,
+        "client_total_ms": 211184.6294469997,
+        "peak_vmhwm_kib": 5469560
+      },
+      "quality": {
+        "recall_ok": false,
+        "reply_prefix": "\n\n<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A text "
+      }
+    },
+    {
+      "cell_id": "38-4B-4b_p2048-base_r1_f16",
+      "group": "4b_p2048",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "failed",
+      "failure_reason": "quality_failure_recall",
+      "exit_status": 2,
+      "metrics": {
+        "prompt_n": 2048,
+        "predicted_n": 64,
+        "prompt_ms": 202715.575,
+        "prompt_per_second": 10.102825103596505,
+        "predicted_ms": 32679.313,
+        "predicted_per_second": 1.9584255030085853,
+        "client_ttft_ms": 202722.06197699963,
+        "client_total_ms": 235404.13848900062,
+        "peak_vmhwm_kib": 5468836
+      },
+      "quality": {
+        "recall_ok": false,
+        "reply_prefix": "\n\n<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A text "
+      }
+    },
+    {
+      "cell_id": "39-2B-quality-base_r1_f16",
+      "group": "quality",
+      "kind": "natural_quality",
+      "model": "2B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2588952
+      },
+      "quality": {
+        "qa_ok": true,
+        "qa_reply": "**Paris** is the capital of France. A 64-bit RISC-V register contains **64 bits**.",
+        "code_ok": true,
+        "code_detail": "ok",
+        "code_reply": "```python\ndef sum_cubes(a, b):\n    return a**3 + b**3\n```"
+      }
+    },
+    {
+      "cell_id": "40-2B-quality-combo_f16_8c",
+      "group": "quality",
+      "kind": "natural_quality",
+      "model": "2B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2588116
+      },
+      "quality": {
+        "qa_ok": true,
+        "qa_reply": "**Paris** is the capital of France. A 64-bit RISC-V register contains **64 bits**.",
+        "code_ok": true,
+        "code_detail": "ok",
+        "code_reply": "```python\ndef sum_cubes(a, b):\n    return a**3 + b**3\n```"
+      }
+    },
+    {
+      "cell_id": "41-2B-quality-combo_q8_8c",
+      "group": "quality",
+      "kind": "natural_quality",
+      "model": "2B",
+      "arm": "combo_q8_8c",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2519032
+      },
+      "quality": {
+        "qa_ok": true,
+        "qa_reply": "**Paris** is the capital of France. A 64-bit RISC-V register contains **64 bits**.",
+        "code_ok": true,
+        "code_detail": "ok",
+        "code_reply": "```python\ndef sum_cubes(a, b):\n    return a**3 + b**3\n```"
+      }
+    },
+    {
+      "cell_id": "42-4B-quality-base_r1_f16",
+      "group": "quality",
+      "kind": "natural_quality",
+      "model": "4B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 5625284
+      },
+      "quality": {
+        "qa_ok": true,
+        "qa_reply": "The capital of France is **Paris**. A 64-bit RISC-V register contains **64 bits**.",
+        "code_ok": true,
+        "code_detail": "ok",
+        "code_reply": "```python\ndef sum_cubes(a, b):\n    return a**3 + b**3\n```"
+      }
+    },
+    {
+      "cell_id": "43-4B-quality-combo_f16_8c",
+      "group": "quality",
+      "kind": "natural_quality",
+      "model": "4B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 5625996
+      },
+      "quality": {
+        "qa_ok": true,
+        "qa_reply": "The capital of France is **Paris**. A 64-bit RISC-V register contains **64 bits**.",
+        "code_ok": true,
+        "code_detail": "ok",
+        "code_reply": "```python\ndef sum_cubes(a, b):\n    return a**3 + b**3\n```"
+      }
+    },
+    {
+      "cell_id": "44-4B-quality-combo_q8_8c",
+      "group": "quality",
+      "kind": "natural_quality",
+      "model": "4B",
+      "arm": "combo_q8_8c",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 5440712
+      },
+      "quality": {
+        "qa_ok": true,
+        "qa_reply": "The capital of France is **Paris**. A 64-bit RISC-V register contains **64 bits**.",
+        "code_ok": true,
+        "code_detail": "ok",
+        "code_reply": "```python\ndef sum_cubes(a, b):\n    return a**3 + b**3\n```"
+      }
+    }
+  ]
+}
