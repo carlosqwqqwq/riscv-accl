@@ -79,6 +79,8 @@ class BoardControllerTest(unittest.TestCase):
             models.mkdir()
             (models / ctrl.MODEL_FILES['2B']).write_bytes(b'2b')
             (models / ctrl.MODEL_FILES['4B']).write_bytes(b'4b')
+            (root / 'build-receipt.json').write_text(
+                json.dumps({'libggml_cpu_sha256': 'a' * 64}), encoding='utf-8')
             default_plan = ctrl.make_default_plan(models, 18595, 'abc')
             self.assertEqual(len(default_plan['cells']), 44)
             plan_4b = ctrl.make_4b_plan(models, 18595, 'abc')
@@ -125,6 +127,7 @@ class BoardControllerTest(unittest.TestCase):
                     sys.executable, str(HERE / 'board_controller.py'),
                     '--batch-dir', str(batch_dir),
                     '--build-bin', str(root),
+                    '--build-receipt', str(root / 'build-receipt.json'),
                     '--models-dir', str(models),
                     '--spert-lib', str(root),
                     '--tcm-dir', str(root),
@@ -149,6 +152,8 @@ class BoardControllerTest(unittest.TestCase):
             root = Path(tmp)
             models = root / 'models'
             models.mkdir()
+            (root / 'build-receipt.json').write_text(
+                json.dumps({'libggml_cpu_sha256': 'a' * 64}), encoding='utf-8')
             m2b = models / ctrl.MODEL_FILES['2B']
             m2b.write_bytes(b'2b')
             worker = root / 'fake_worker.py'
@@ -172,6 +177,7 @@ class BoardControllerTest(unittest.TestCase):
                     sys.executable, str(HERE / 'board_controller.py'),
                     '--batch-dir', str(batch_dir),
                     '--build-bin', str(root),
+                    '--build-receipt', str(root / 'build-receipt.json'),
                     '--models-dir', str(models),
                     '--spert-lib', str(root),
                     '--tcm-dir', str(root),

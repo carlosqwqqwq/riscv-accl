@@ -399,7 +399,7 @@ def run_cell(cell: dict, build_bin: Path, spert_lib: Path, tcm_dir: Path, attemp
 
         raise ValueError(f'unknown cell kind: {kind}')
     except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, socket.timeout, OSError,
-            json.JSONDecodeError, RuntimeError) as exc:
+            json.JSONDecodeError) as exc:
         if monitor_violation:
             result['failure_reason'] = monitor_violation[0]
         else:

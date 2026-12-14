@@ -22,6 +22,17 @@ MODEL_FILES = {
 }
 
 
+def expected_cpu_sha256_from_receipt(receipt: Path) -> str:
+    """Read the build-time library hash. The controller does not hash the same file it checks."""
+    if not receipt.is_file():
+        raise SystemExit(f'build receipt missing: {receipt}')
+    data = json.loads(receipt.read_text(encoding='utf-8'))
+    sha = str(data.get('libggml_cpu_sha256') or '')
+    if len(sha) != 64:
+        raise SystemExit(f'build receipt has no valid libggml_cpu_sha256: {receipt}')
+    return sha
+
+
 def abba_order(arms: list[dict]) -> list[dict]:
     return list(arms) + list(reversed(arms))
 
@@ -230,8 +241,8 @@ def reduce_results(cells: list[dict], records: list[dict]) -> dict:
             'planned_samples': len(items),
             'passed_samples': len(passed),
             'excluded_samples': excluded,
-            'quality_passed': len(passed),
-            'quality_failed': excluded,
+            'quality_passed': sum(1 for r in passed if (r.get('quality') or {}).get('recall_ok') is True),
+            'quality_failed': sum(1 for r in items if (r.get('quality') or {}).get('recall_ok') is False),
             'prompt_tps_median': statistics.median(prompt_tps) if prompt_tps else None,
             'prompt_tps_min': min(prompt_tps) if prompt_tps else None,
             'prompt_tps_max': max(prompt_tps) if prompt_tps else None,
@@ -391,12 +402,13 @@ def main() -> int:
     parser.add_argument('--tcm-dir', type=Path, required=True)
     parser.add_argument('--port', type=int, default=18595)
     parser.add_argument('--plan-json', type=Path)
+    parser.add_argument('--build-receipt', type=Path, default=None)
     parser.add_argument('--suite', choices=('full', '4b'), default='full')
     parser.add_argument('--worker-script', type=Path, default=HERE / 'board_worker.py')
     args = parser.parse_args()
 
-    cpu_lib = args.build_bin / 'libggml-cpu.so.0.16.0'
-    expected_sha = sha256_file(cpu_lib) if cpu_lib.is_file() else ''
+    receipt = args.build_receipt or (args.build_bin.parent.parent / 'build-receipt.json')
+    expected_sha = expected_cpu_sha256_from_receipt(receipt)
     if args.plan_json:
         plan = json.loads(args.plan_json.read_text(encoding='utf-8'))
     elif args.suite == '4b':

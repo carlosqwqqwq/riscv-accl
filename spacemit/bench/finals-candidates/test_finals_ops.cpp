@@ -391,6 +391,8 @@ struct MockImeState {
     std::atomic<int>      bad_nth { 0 };
 };
 
+static bool ime_hetero_mask_ok(uint32_t mask) { return mask == 0x0Fu; }
+
 class MockImeTraits : public ggml::cpu::tensor_traits {
   public:
     MockImeState * state;
@@ -541,14 +543,15 @@ static double test_p5_hetero_native_runtime(
     require(native_spert_reqs == 0, "p5 native bypassed spert stream");
     require(spert_mock_sync_count() == 0, "p5 native bypassed spert sync");
     ime_mask_out = ime_state.mask.load(std::memory_order_relaxed);
-    require(ime_mask_out == 0x0Fu, "p5 IME ran exclusively on threads 0..3");
+    require(ime_hetero_mask_ok(ime_mask_out), "p5 IME ran exclusively on threads 0..3");
     require(ime_state.bad_nth.load(std::memory_order_relaxed) == 0, "p5 IME bad nth");
     std::vector<float> opt_out(static_cast<float *>(out_n->data), static_cast<float *>(out_n->data) + ggml_nelements(out_n));
     double max_diff = static_cast<double>(max_abs_diff(ref_out, opt_out));
     require(max_diff < 1e-4, "p5 hetero diff");
 
-    // Negative check: reject invalid IME thread mask (!= 0x0F)
-    neg_rejected = ((ime_mask_out | 0x10u) != 0x0Fu);
+    // Negative check: the gate rejects a mask with a thread outside 0..3 and an empty mask.
+    neg_rejected = !ime_hetero_mask_ok(ime_mask_out | 0x10u) && !ime_hetero_mask_ok(0u);
+    require(neg_rejected, "p5 mask gate negative check");
     ggml_free(ctx);
 
     // 3. Test 8-thread native pool on 2B wide_gqa prefill (G=1) & 8-thread B1 decode (F16 & Q8_0)
