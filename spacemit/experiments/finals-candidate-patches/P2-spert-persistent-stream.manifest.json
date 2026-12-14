@@ -1,0 +1,11 @@
+{
+  "name": "P2-spert-persistent-stream",
+  "patch_file": "P2-spert-persistent-stream.patch",
+  "patch_sha256": "f43a71aede969084f61aeb9ca1a85fcf738f284174d87845e94dc0abb823de96",
+  "files": {
+    "ggml/src/ggml-cpu/spacemit/spacemit_spert_adapter.cpp": {
+      "before_sha256": "0a101c364aab377cd9f6510421f5540c784de0ed8d8de87ed2f2506dd7bb7294",
+      "after_sha256": "3d85f2431c5d1beeede14277084f4096f5999ccc2ef3959cd4b4fa25ae5ac089"
+    }
+  }
+}

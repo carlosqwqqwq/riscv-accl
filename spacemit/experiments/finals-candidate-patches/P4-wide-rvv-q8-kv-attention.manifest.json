@@ -1,0 +1,23 @@
+{
+  "name": "P4-wide-rvv-q8-kv-attention",
+  "patch_file": "P4-wide-rvv-q8-kv-attention.patch",
+  "patch_sha256": "d79929a534759e43d2f1b4aa6f248bc51a0f071d6b65277c139e2bd38d043af8",
+  "files": {
+    "ggml/src/ggml-cpu/ops.cpp": {
+      "before_sha256": "c92c3eacf9a455265fae04de5dc44834ee578acbfdc07d3157189f43d665799d",
+      "after_sha256": "1d12961771768a8e2586027f50a47aed23134e1e3a252785c5a981725aa584be"
+    },
+    "ggml/src/ggml-cpu/spacemit/ime.cpp": {
+      "before_sha256": "cc754497f456a8388590b83ac982e0f826749c28a730982132a79eb901277405",
+      "after_sha256": "712a003debd23c8dda25dd966e428ed4ad3f246847cd4189406aae80aa7d0506"
+    },
+    "ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp": {
+      "before_sha256": "dd9ec2d5596abde791281d7fa9eef75c997011d36624ae76d8fe5648c1cbbeba",
+      "after_sha256": "792e5fb8428e668ed9ce34eaa258286064f828d387955c1c1dbc1a322cc50286"
+    },
+    "ggml/src/ggml-cpu/spine-k1-local-attention.h": {
+      "before_sha256": "5aea657e6bdb81b752a032d3939d45066f30084a841271d579827bb8f4231663",
+      "after_sha256": "08dd8a32aa0932d5102c171c468092daedfc050b87b8d8c46c6aabe14687a374"
+    }
+  }
+}

@@ -1,0 +1,444 @@
+--- a/ggml/src/ggml-cpu/ggml-cpu.c
++++ b/ggml/src/ggml-cpu/ggml-cpu.c
+@@ -3075,6 +3075,16 @@
+ 
+ // Graph traversal callback for spert whole-graph kernel.
+ // Runs inside each AI core tile, called from adapter after setting t_spert_ctx.
++static inline bool spert_node_requires_ime(const struct ggml_tensor * node) {
++    if (!node || (node->op != GGML_OP_MUL_MAT && node->op != GGML_OP_MUL_MAT_ID)) {
++        return false;
++    }
++    const struct ggml_tensor * src0 = node->src[0];
++    return src0 && src0->buffer &&
++           src0->buffer->buft == ggml_backend_cpu_riscv64_spacemit_buffer_type() &&
++           src0->extra != NULL;
++}
++
+ static void ggml_graph_compute_spert_kernel(int ith, int nth, void * user_data) {
+     struct ggml_spert_context * sctx = (struct ggml_spert_context *) user_data;
+ 
+@@ -3102,12 +3112,26 @@
+             continue;
+         }
+         
+-        // Execute the operator (all ops go through here, including IME-accelerated ones)
+-        const int n_fused = ggml_cpu_try_fuse_ops(cgraph, node_n, &params, cplan);
+-        if (n_fused > 0) {
+-            node_n += n_fused;
++        const int n_ai = (int) ggml_backend_cpu_riscv64_spacemit_num_prefer_cores();
++        const int ime_nth = (n_ai > 0 && n_ai < nth) ? n_ai : nth;
++        const bool is_ime = (ime_nth < nth) && spert_node_requires_ime(node);
++
++        if (is_ime) {
++            if (ith < ime_nth) {
++                params.nth = ime_nth;
++                spacemit_spert_set_active_group(1);
++                ggml_compute_forward(&params, node);
++                spacemit_spert_set_active_group(0);
++                params.nth = nth;
++            }
+         } else {
+-            ggml_compute_forward(&params, node);
++            // Execute the operator (all ops go through here, including IME-accelerated ones)
++            const int n_fused = ggml_cpu_try_fuse_ops(cgraph, node_n, &params, cplan);
++            if (n_fused > 0) {
++                node_n += n_fused;
++            } else {
++                ggml_compute_forward(&params, node);
++            }
+         }
+         
+         // Sync after each node (replaces ggml_barrier in original threadpool path)
+@@ -3451,8 +3475,10 @@
+     // Launch one spert stream sized to num_prefer_cores (8 on K3), traverse the whole graph
+     // inside AI cores. No pthread creation, no TCM wait/release.
+     {
+-        const int n_ai_cores = (int)ggml_backend_cpu_riscv64_spacemit_num_prefer_cores();
+-        const int n_tiles    = (n_ai_cores > 0 && n_ai_cores < n_threads) ? n_ai_cores : n_threads;
++        const int n_max_cores = spacemit_spert_native_pool_enabled()
++            ? spacemit_spert_max_native_cores()
++            : (int)ggml_backend_cpu_riscv64_spacemit_num_prefer_cores();
++        const int n_tiles     = (n_max_cores > 0 && n_max_cores < n_threads) ? n_max_cores : n_threads;
+ 
+         struct ggml_spert_context spert_ctx = {0};
+         spert_ctx.cgraph        = cgraph;
+--- a/ggml/src/ggml-cpu/ops.cpp
++++ b/ggml/src/ggml-cpu/ops.cpp
+@@ -9117,7 +9117,8 @@
+     const bool use_ref = params->use_ref;
+ 
+     const bool kv_is_f32_or_f16 = (k->type == GGML_TYPE_F32 || k->type == GGML_TYPE_F16);
+-    const bool use_split_kv_path = !use_ref && (neq1 == 1 && neq3 == 1) && kv_is_f32_or_f16 && (k->type == v->type) && q->type == GGML_TYPE_F32 && nek1 >= 512;
++    const int64_t split_kv_min = (spine_k1_flag("SPINE_K1_NATIVE_POOL") && nek2 < nth) ? 64 : 512;
++    const bool use_split_kv_path = !use_ref && (neq1 == 1 && neq3 == 1) && kv_is_f32_or_f16 && (k->type == v->type) && q->type == GGML_TYPE_F32 && nek1 >= split_kv_min;
+ 
+     const bool requested_a = spine_k1_flag("SPINE_K1_FA_DECODE");
+     const bool requested_b = spine_k1_flag("SPINE_K1_FA_GQA");
+@@ -9134,7 +9135,7 @@
+     }
+     if (spine_k1_flag("SPINE_K1_FA_GQA") && !spine_k1_flag("SPINE_K1_FA_DECODE") &&
+             spine_k1_fa_shape(params, dst) && neq2 == 4*nek2 &&
+-            (use_split_kv_path || nek2 >= nth)) {
++            (use_split_kv_path || nek2 >= nth || spine_k1_flag("SPINE_K1_NATIVE_POOL"))) {
+         const int64_t chunk_size = (nek1 + nth - 1)/nth;
+         const int64_t first = use_split_kv_path ? ith*chunk_size : 0;
+         const int64_t last = use_split_kv_path ? std::min(first + chunk_size, nek1) : nek1;
+--- a/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp
++++ b/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp
+@@ -1773,6 +1773,8 @@
+         G = 4;
+     } else if (rk2 % 2 == 0 && (neq2 / 2) * neq3 >= nth) {
+         G = 2;
++    } else if (neq2 * neq3 >= nth) {
++        G = 1;
+     } else {
+         return false;
+     }
+--- a/ggml/src/ggml-cpu/spacemit/spacemit_spert_adapter.cpp
++++ b/ggml/src/ggml-cpu/spacemit/spacemit_spert_adapter.cpp
+@@ -15,17 +15,256 @@
+ #include "spert_abi.h"
+ #include "spert_engine.hpp"
+ 
++#include <algorithm>
++#include <atomic>
++#include <condition_variable>
+ #include <cstdio>
++#include <cstdlib>
++#include <mutex>
++#include <pthread.h>
++#include <sched.h>
++#include <thread>
+ #include <vector>
+ 
+ // Thread-local tile handle for the AI core currently running the graph kernel.
+ // Set before calling the graph callback, cleared after. The C ABI passes the
+ // tile context as an int64 handle (== spert::detail::Tile* reinterpreted).
+-static thread_local int64_t t_ctx = 0;
++namespace {
++
++struct alignas(64) k1_fast_barrier_t {
++    alignas(64) std::atomic<uint32_t> arrived { 0 };
++    alignas(64) std::atomic<uint32_t> phase { 0 };
++    alignas(64) uint32_t              total { 0 };
++};
++
++inline void k1_fast_barrier_init(k1_fast_barrier_t * b, uint32_t total) {
++    b->arrived.store(0, std::memory_order_relaxed);
++    b->phase.store(0, std::memory_order_relaxed);
++    b->total = total;
++}
++
++inline void k1_fast_barrier_wait(k1_fast_barrier_t * b) {
++    if (!b || b->total <= 1) {
++        return;
++    }
++    const uint32_t p = b->phase.load(std::memory_order_relaxed);
++    if (b->arrived.fetch_add(1, std::memory_order_acq_rel) + 1 == b->total) {
++        b->arrived.store(0, std::memory_order_relaxed);
++        b->phase.store(p + 1, std::memory_order_release);
++    } else {
++        while (b->phase.load(std::memory_order_acquire) == p) {
++            __asm__ volatile("pause" ::: "memory");
++        }
++    }
++}
++
++bool k1_env_flag_enabled(const char * name) {
++    const char * v = std::getenv(name);
++    return v && v[0] == '1' && v[1] == '\0';
++}
++
++void k1_pin_current_thread(int core_id) {
++    if (k1_env_flag_enabled("SPINE_K1_NO_PIN") || core_id < 0) {
++        return;
++    }
++    cpu_set_t set;
++    CPU_ZERO(&set);
++    CPU_SET(core_id, &set);
++    (void) pthread_setaffinity_np(pthread_self(), sizeof(set), &set);
++}
++
++struct NativeHeteroPool {
++    std::mutex              launch_mu;
++    std::mutex              wake_mu;
++    std::condition_variable cv;
++    std::vector<int>        ordered_cores;
++    std::vector<void *>     scratch_buffers;
++    std::vector<std::thread> workers;
++    int                     n_ime_cores = 0;
++    uint64_t                job_gen     = 0;
++    bool                    stop        = false;
++    bool                    initialized = false;
++
++    void (*active_fn)(int ith, int nth, void * ud) = nullptr;
++    void *            active_ud    = nullptr;
++    int               active_tiles = 0;
++    k1_fast_barrier_t barrier_all;
++    k1_fast_barrier_t barrier_ime;
++    k1_fast_barrier_t done_barrier;
++
++    static constexpr long kScratchBytes = 131072;
++
++    void ensure_topology() {
++        if (!ordered_cores.empty()) {
++            return;
++        }
++        const auto & env = ggml::cpu::riscv64_spacemit::global_spine_env_info;
++        for (int cid : env.perfer_core_ids) {
++            if (std::find(ordered_cores.begin(), ordered_cores.end(), cid) == ordered_cores.end()) {
++                ordered_cores.push_back(cid);
++            }
++        }
++        n_ime_cores = static_cast<int>(ordered_cores.size());
++        const int hw_total = std::min(16, std::max<int>(env.num_cores, n_ime_cores));
++        for (int cid = 0; cid < hw_total; ++cid) {
++            if (std::find(ordered_cores.begin(), ordered_cores.end(), cid) == ordered_cores.end()) {
++                ordered_cores.push_back(cid);
++            }
++        }
++        if (ordered_cores.empty()) {
++            ordered_cores.push_back(0);
++        }
++        if (n_ime_cores <= 0) {
++            n_ime_cores = static_cast<int>(ordered_cores.size());
++        }
++    }
++
++    void ensure_started() {
++        ensure_topology();
++        if (initialized) {
++            return;
++        }
++        const size_t n = ordered_cores.size();
++        scratch_buffers.assign(n, nullptr);
++        for (size_t i = 0; i < n; ++i) {
++            void * ptr = nullptr;
++            if (posix_memalign(&ptr, 64, static_cast<size_t>(kScratchBytes)) == 0) {
++                scratch_buffers[i] = ptr;
++            }
++        }
++        for (size_t i = 1; i < n; ++i) {
++            workers.emplace_back([this, slot = static_cast<int>(i)]() {
++                k1_pin_current_thread(ordered_cores[static_cast<size_t>(slot)]);
++                uint64_t seen_gen = 0;
++                for (;;) {
++                    {
++                        std::unique_lock<std::mutex> lk(wake_mu);
++                        cv.wait(lk, [this, &seen_gen]() { return stop || job_gen != seen_gen; });
++                        if (stop) {
++                            return;
++                        }
++                        seen_gen = job_gen;
++                    }
++                    if (slot < active_tiles) {
++                        run_slot(slot);
++                        k1_fast_barrier_wait(&done_barrier);
++                    }
++                }
++            });
++        }
++        initialized = true;
++    }
++
++    ~NativeHeteroPool() {
++        if (initialized) {
++            {
++                std::lock_guard<std::mutex> lk(wake_mu);
++                stop = true;
++            }
++            cv.notify_all();
++            for (auto & t : workers) {
++                if (t.joinable()) {
++                    t.join();
++                }
++            }
++        }
++        for (void * ptr : scratch_buffers) {
++            std::free(ptr);
++        }
++    }
++
++    void run_slot(int slot);
++
++    int launch(void (*fn)(int ith, int nth, void * ud), void * ud, int n_tiles) {
++        std::lock_guard<std::mutex> guard(launch_mu);
++        ensure_started();
++        if (n_tiles <= 0 || static_cast<size_t>(n_tiles) > ordered_cores.size()) {
++            fprintf(stderr, "[spert_adapter] invalid native tile count %d for %zu cores\n",
++                    n_tiles, ordered_cores.size());
++            return -1;
++        }
++
++        cpu_set_t prev_set;
++        const bool restore_aff = !k1_env_flag_enabled("SPINE_K1_NO_PIN") &&
++                                 pthread_getaffinity_np(pthread_self(), sizeof(prev_set), &prev_set) == 0;
++        k1_pin_current_thread(ordered_cores[0]);
++
++        k1_fast_barrier_init(&barrier_all, static_cast<uint32_t>(n_tiles));
++        k1_fast_barrier_init(&barrier_ime, static_cast<uint32_t>(std::min(n_tiles, n_ime_cores)));
++        k1_fast_barrier_init(&done_barrier, static_cast<uint32_t>(n_tiles));
++        {
++            std::lock_guard<std::mutex> lk(wake_mu);
++            active_fn    = fn;
++            active_ud    = ud;
++            active_tiles = n_tiles;
++            ++job_gen;
++        }
++        cv.notify_all();
++
++        run_slot(0);
++        k1_fast_barrier_wait(&done_barrier);
++
++        if (restore_aff) {
++            (void) pthread_setaffinity_np(pthread_self(), sizeof(prev_set), &prev_set);
++        }
++        return 0;
++    }
++};
++
++NativeHeteroPool & native_hetero_pool() {
++    static NativeHeteroPool pool;
++    return pool;
++}
++
++}  // namespace
++
++static thread_local int64_t             t_ctx             = 0;
++static thread_local k1_fast_barrier_t * t_fast_barrier    = nullptr;
++static thread_local k1_fast_barrier_t * t_barrier_all     = nullptr;
++static thread_local k1_fast_barrier_t * t_barrier_ime     = nullptr;
++static thread_local void *              t_native_buf      = nullptr;
++static thread_local long                t_native_buf_size = 0;
++static thread_local bool                t_native_active   = false;
++
++void NativeHeteroPool::run_slot(int slot) {
++    t_native_active   = true;
++    t_native_buf      = scratch_buffers[static_cast<size_t>(slot)];
++    t_native_buf_size = t_native_buf ? kScratchBytes : 0;
++    t_barrier_all     = &barrier_all;
++    t_barrier_ime     = &barrier_ime;
++    t_fast_barrier    = t_barrier_all;
++    active_fn(slot, active_tiles, active_ud);
++    t_fast_barrier    = nullptr;
++    t_barrier_all     = nullptr;
++    t_barrier_ime     = nullptr;
++    t_native_buf      = nullptr;
++    t_native_buf_size = 0;
++    t_native_active   = false;
++}
+ 
+ extern "C" {
+ 
++int spacemit_spert_native_pool_enabled(void) {
++    return k1_env_flag_enabled("SPINE_K1_NATIVE_POOL") ? 1 : 0;
++}
++
++int spacemit_spert_max_native_cores(void) {
++    auto & pool = native_hetero_pool();
++    pool.ensure_topology();
++    return static_cast<int>(pool.ordered_cores.size());
++}
++
++void spacemit_spert_set_active_group(int use_ime_subset) {
++    if (t_native_active) {
++        t_fast_barrier = use_ime_subset ? t_barrier_ime : t_barrier_all;
++    }
++}
++
+ void spacemit_spert_grid_sync(void) {
++    if (t_fast_barrier != nullptr) {
++        k1_fast_barrier_wait(t_fast_barrier);
++        return;
++    }
+     if (t_ctx) {
+         // Whole-grid barrier: synchronize all tiles of this launch via the
+         // spine-runtime C ABI.
+@@ -34,6 +273,12 @@
+ }
+ 
+ void * spacemit_spert_shared_buffer(long * out_size) {
++    if (t_native_active) {
++        if (out_size) {
++            *out_size = t_native_buf_size;
++        }
++        return t_native_buf;
++    }
+     if (t_ctx) {
+         spert::SharedBufferView v = spert::detail::ctx_shared_buffer();
+         if (out_size) {
+@@ -49,22 +294,32 @@
+ 
+ struct graph_kernel_ctx {
+     void (*fn)(int ith, int nth, void * ud);
+-    void * user_data;
+-    int    n_tiles;
++    void *              user_data;
++    int                 n_tiles;
++    bool                use_fast_barrier;
++    k1_fast_barrier_t   fast_barrier;
+ };
+ 
+ // C ABI kernel entry: void(int64_t ctx, void * function_args), invoked once per tile.
+ static void graph_kernel_wrapper(int64_t ctx, void * function_args) {
+     graph_kernel_ctx * gk = (graph_kernel_ctx *) function_args;
+     t_ctx = ctx;
++    if (gk->use_fast_barrier) {
++        t_fast_barrier = &gk->fast_barrier;
++    }
+     const int ith = (int) spine_grid(ctx, 0);
+     gk->fn(ith, gk->n_tiles, gk->user_data);
++    t_fast_barrier = nullptr;
+     t_ctx = 0;
+ }
+ 
+ int spacemit_spert_launch_graph_kernel(void (*graph_kernel_fn)(int ith, int nth, void * user_data),
+                                        void * user_data,
+                                        int    n_tiles) {
++    if (spacemit_spert_native_pool_enabled()) {
++        return native_hetero_pool().launch(graph_kernel_fn, user_data, n_tiles);
++    }
++
+     // Acquire a fresh stream (checks out n_tiles AI cores from the SHM arbiter) per graph
+     // compute and release it on return. Keeping a stream alive across calls would pin those
+     // cores forever and starve other backends (e.g. the ONNX runtime used for multimodal
+@@ -92,9 +347,13 @@
+     }
+ 
+     graph_kernel_ctx gk;
+-    gk.fn        = graph_kernel_fn;
+-    gk.user_data = user_data;
+-    gk.n_tiles   = n_tiles;
++    gk.fn               = graph_kernel_fn;
++    gk.user_data        = user_data;
++    gk.n_tiles          = n_tiles;
++    gk.use_fast_barrier = k1_env_flag_enabled("SPINE_K1_FAST_BARRIER");
++    if (gk.use_fast_barrier) {
++        k1_fast_barrier_init(&gk.fast_barrier, static_cast<uint32_t>(n_tiles));
++    }
+ 
+     // Synchronous dispatch: launches the 1D grid and waits for all tiles to terminate.
+     spine_parallel_dispatch_1d(stream, (void *) graph_kernel_wrapper, &gk, n_tiles);
+--- a/ggml/src/ggml-cpu/spacemit/spacemit_spert_adapter.h
++++ b/ggml/src/ggml-cpu/spacemit/spacemit_spert_adapter.h
+@@ -22,6 +22,9 @@
+ // No-op when called outside a tile.
+ void  spacemit_spert_grid_sync(void);           // whole-grid barrier (replaces ggml_barrier)
+ void *spacemit_spert_shared_buffer(long *size); // per-tile TCM scratch
++int   spacemit_spert_native_pool_enabled(void);
++int   spacemit_spert_max_native_cores(void);
++void  spacemit_spert_set_active_group(int use_ime_subset);
+ 
+ #ifdef __cplusplus
+ }
+--- a/ggml/src/ggml-cpu/spine-k1-local-attention.h
++++ b/ggml/src/ggml-cpu/spine-k1-local-attention.h
+@@ -25,7 +25,7 @@
+     float bias, cap;
+     memcpy(&bias, dst->op_params + 1, sizeof(bias));
+     memcpy(&cap, dst->op_params + 2, sizeof(cap));
+-    return !p->use_ref && p->nth == 4 &&
++    return !p->use_ref && (p->nth == 4 || (spine_k1_flag("SPINE_K1_NATIVE_POOL") && p->nth == 8)) &&
+         q->type == GGML_TYPE_F32 && k->type == GGML_TYPE_F16 && v->type == GGML_TYPE_F16 &&
+         q->ne[0] == 256 && k->ne[0] == 256 && v->ne[0] == 256 &&
+         q->ne[1] == 1 && q->ne[3] == 1 && k->ne[3] == 1 && v->ne[3] == 1 &&

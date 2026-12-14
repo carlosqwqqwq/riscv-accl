@@ -1,0 +1,91 @@
+--- a/ggml/src/ggml-cpu/spacemit/spacemit_spert_adapter.cpp
++++ b/ggml/src/ggml-cpu/spacemit/spacemit_spert_adapter.cpp
+@@ -16,6 +16,8 @@
+ #include "spert_engine.hpp"
+ 
+ #include <cstdio>
++#include <cstdlib>
++#include <mutex>
+ #include <vector>
+ 
+ // Thread-local tile handle for the AI core currently running the graph kernel.
+@@ -62,13 +64,29 @@
+     t_ctx = 0;
+ }
+ 
++namespace {
++struct PersistentSpertStream {
++    std::mutex           mu;
++    int64_t              stream = 0;
++    std::vector<int64_t> core_ids;
++
++    ~PersistentSpertStream() {
++        if (stream) {
++            spine_release_stream(stream);
++            stream = 0;
++        }
++    }
++};
++
++PersistentSpertStream & persistent_spert_stream() {
++    static PersistentSpertStream holder;
++    return holder;
++}
++}  // namespace
++
+ int spacemit_spert_launch_graph_kernel(void (*graph_kernel_fn)(int ith, int nth, void * user_data),
+                                        void * user_data,
+                                        int    n_tiles) {
+-    // Acquire a fresh stream (checks out n_tiles AI cores from the SHM arbiter) per graph
+-    // compute and release it on return. Keeping a stream alive across calls would pin those
+-    // cores forever and starve other backends (e.g. the ONNX runtime used for multimodal
+-    // inference); scoping it to this call releases the cores between graph computes.
+     const auto & preferred_core_ids =
+         ggml::cpu::riscv64_spacemit::global_spine_env_info.perfer_core_ids;
+     if (n_tiles <= 0 || static_cast<size_t>(n_tiles) > preferred_core_ids.size()) {
+@@ -85,16 +103,40 @@
+         core_ids.push_back(preferred_core_ids[static_cast<size_t>(i)]);
+     }
+ 
++    const char * persist_env = std::getenv("SPINE_K1_PERSIST_STREAM");
++    const bool   persist     = persist_env && persist_env[0] == '1' && persist_env[1] == '\0';
++
++    graph_kernel_ctx gk;
++    gk.fn        = graph_kernel_fn;
++    gk.user_data = user_data;
++    gk.n_tiles   = n_tiles;
++
++    if (persist) {
++        auto & holder = persistent_spert_stream();
++        std::lock_guard<std::mutex> lock(holder.mu);
++        if (!holder.stream || holder.core_ids != core_ids) {
++            if (holder.stream) {
++                spine_release_stream(holder.stream);
++                holder.stream = 0;
++                holder.core_ids.clear();
++            }
++            int64_t new_stream = spine_require_stream_with_config(n_tiles, core_ids.data());
++            if (!new_stream) {
++                fprintf(stderr, "[spert_adapter] spine_require_stream_with_config failed\n");
++                return -1;
++            }
++            holder.stream   = new_stream;
++            holder.core_ids = std::move(core_ids);
++        }
++        spine_parallel_dispatch_1d(holder.stream, (void *) graph_kernel_wrapper, &gk, n_tiles);
++        return 0;
++    }
++
+     int64_t stream = spine_require_stream_with_config(n_tiles, core_ids.data());
+     if (!stream) {
+         fprintf(stderr, "[spert_adapter] spine_require_stream_with_config failed\n");
+         return -1;
+     }
+-
+-    graph_kernel_ctx gk;
+-    gk.fn        = graph_kernel_fn;
+-    gk.user_data = user_data;
+-    gk.n_tiles   = n_tiles;
+ 
+     // Synchronous dispatch: launches the 1D grid and waits for all tiles to terminate.
+     spine_parallel_dispatch_1d(stream, (void *) graph_kernel_wrapper, &gk, n_tiles);

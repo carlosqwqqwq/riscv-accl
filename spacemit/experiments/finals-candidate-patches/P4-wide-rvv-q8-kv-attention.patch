@@ -1,0 +1,359 @@
+--- a/ggml/src/ggml-cpu/ops.cpp
++++ b/ggml/src/ggml-cpu/ops.cpp
+@@ -9119,6 +9119,32 @@
+     const bool kv_is_f32_or_f16 = (k->type == GGML_TYPE_F32 || k->type == GGML_TYPE_F16);
+     const bool use_split_kv_path = !use_ref && (neq1 == 1 && neq3 == 1) && kv_is_f32_or_f16 && (k->type == v->type) && q->type == GGML_TYPE_F32 && nek1 >= 512;
+ 
++    if (spine_k1_flag("SPINE_K1_FA_Q8_KV") && spine_k1_flag("SPINE_K1_FA_GQA") &&
++            !spine_k1_flag("SPINE_K1_FA_DECODE") && spine_k1_fa_q8_shape(params, dst)) {
++        const bool q8_split_kv = nek1 >= (nek2 < nth ? 64 : 512);
++        if (q8_split_kv || nek2 >= nth) {
++            const int64_t chunk_size = (nek1 + nth - 1)/nth;
++            const int64_t first = q8_split_kv ? ith*chunk_size : 0;
++            const int64_t last  = q8_split_kv ? std::min(first + chunk_size, nek1) : nek1;
++            spine_k1_fa_trace(params, dst, "B1-Q8", first, last);
++            if (q8_split_kv) {
++                const int64_t partial_size = 2 + DV;
++                float * base = (float *) params->wdata + nth*(DK + 2*DV + CACHE_LINE_SIZE_F32);
++                for (int64_t group = 0; group < nek2; ++group) {
++                    spine_k1_gqa_chunk_q8_0(params, dst, group, first, last,
++                        base + ith*partial_size, nth*partial_size);
++                }
++                ggml_barrier(params->threadpool);
++                ggml_flash_attn_ext_reduce_partials(params, dst, nth, chunk_size);
++            } else {
++                for (int64_t group = ith; group < nek2; group += nth) {
++                    spine_k1_gqa_chunk_q8_0(params, dst, group, 0, nek1, nullptr, 0);
++                }
++            }
++            return;
++        }
++    }
++
+     const bool requested_a = spine_k1_flag("SPINE_K1_FA_DECODE");
+     const bool requested_b = spine_k1_flag("SPINE_K1_FA_GQA");
+     if ((requested_a || requested_b) &&
+--- a/ggml/src/ggml-cpu/spacemit/ime.cpp
++++ b/ggml/src/ggml-cpu/spacemit/ime.cpp
+@@ -1278,15 +1278,22 @@
+         }
+ 
+         const bool supported_prec  = (dst->op_params[3] == GGML_PREC_F32 || dst->op_params[3] == GGML_PREC_DEFAULT);
+-        const bool supported_types = (q->type == GGML_TYPE_F32 && k->type == GGML_TYPE_F16 && v->type == GGML_TYPE_F16);
+-        // The 256-wide Qwen3.5 head uses the tiled kernel only. The one-chunk
+-        // path has vector loads that assume the head fits within 128 lanes.
+         static const bool enable_wide_tile = [] {
+             const char * env = std::getenv("SPINE_FA_WIDE_TILE");
+             return !env || (env[0] == '1' && env[1] == '\0');
+         }();
+-        const bool wide_tile = enable_wide_tile && !params->use_ref &&
+-                               DK == 256 && DV == 256 && neq1 >= 2;
++        static const bool enable_q8_kv = [] {
++            const char * env = std::getenv("SPINE_K1_FA_Q8_KV");
++            return env && env[0] == '1' && env[1] == '\0';
++        }();
++        const bool wide_f16 = enable_wide_tile && !params->use_ref &&
++                              q->type == GGML_TYPE_F32 && k->type == GGML_TYPE_F16 && v->type == GGML_TYPE_F16 &&
++                              DK == 256 && DV == 256 && neq1 >= 2;
++        const bool wide_q8  = enable_q8_kv && enable_wide_tile && !params->use_ref &&
++                              q->type == GGML_TYPE_F32 && k->type == GGML_TYPE_Q8_0 && v->type == GGML_TYPE_Q8_0 &&
++                              DK == 256 && DV == 256 && neq1 >= 2;
++        const bool wide_tile       = wide_f16 || wide_q8;
++        const bool supported_types = (q->type == GGML_TYPE_F32 && k->type == GGML_TYPE_F16 && v->type == GGML_TYPE_F16) || wide_q8;
+         const bool supported_shape = (DK > 0 && DK <= 128 && DV > 0 && DV <= 128) || wide_tile;
+         // The wide tiled dot helper below loops over all 64 KV cells on VLEN=256.
+         // Keep the original VLEN=1024 condition for the unmodified kernels.
+@@ -1303,6 +1310,10 @@
+                 fprintf(stderr, "SPINE_FA_WIDE_TILE: RVV tiled attention enabled for 256-dim heads\n");
+             }
+             if (spacemit_kernels::rvv::forward_flash_attn_ext_f16_tiled_wide_gqa(params, dst)) {
++                return;
++            }
++            if (wide_q8) {
++                ggml_compute_forward_flash_attn_ext(params, dst);
+                 return;
+             }
+         }
+--- a/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp
++++ b/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp
+@@ -1,6 +1,10 @@
+ #include "rvv_kernels.h"
+ 
+ #include "common.h"
++#if !defined(GGML_COMMON_DECL) && !defined(GGML_COMMON_DECL_CPP)
++#define GGML_COMMON_DECL_CPP
++#endif
++#include "ggml-common.h"
+ #include "ggml.h"
+ #include "ops.h"
+ #include "string.h"
+@@ -1701,11 +1705,44 @@
+     }
+ }
+ 
++static inline void rvv_unpack_q8_0_rows_to_f16(_Float16 * dst, const char * src, size_t src_stride, int kv_tile) {
++    const size_t vl = __riscv_vsetvl_e8m1(32);
++    for (int r = 0; r < kv_tile; ++r) {
++        const block_q8_0 * row = (const block_q8_0 *) (src + (size_t) r * src_stride);
++        _Float16 * dst_row = dst + r * 256;
++        for (int b = 0; b < 8; ++b) {
++            _Float16 d_f16;
++            memcpy(&d_f16, &row[b].d, sizeof(d_f16));
++            const vint8m1_t   vq8  = __riscv_vle8_v_i8m1(row[b].qs, vl);
++            const vint16m2_t  vq16 = __riscv_vsext_vf2_i16m2(vq8, vl);
++            const vfloat16m2_t vf  = __riscv_vfmul_vf_f16m2(__riscv_vfcvt_f_x_v_f16m2(vq16, vl), d_f16, vl);
++            __riscv_vse16_v_f16m2(dst_row + b * 32, vf, vl);
++        }
++    }
++}
++
++static inline void rvv_unpack_q8_0_transposed_to_f16(_Float16 * dst_nm, int64_t dst_stride, const char * src, size_t src_stride, int kv_tile) {
++    constexpr int STRIP = 16;
++    alignas(64) _Float16 tmp[STRIP * 256];
++    for (int base = 0; base < kv_tile; base += STRIP) {
++        const int n = std::min(STRIP, kv_tile - base);
++        rvv_unpack_q8_0_rows_to_f16(tmp, src + (size_t) base * src_stride, src_stride, n);
++        rvv_transposed_s16_mn_to_nm(
++            (int8_t *) (dst_nm + base), dst_stride,
++            (int8_t *) tmp, 256 * (int64_t) sizeof(_Float16),
++            n, 256);
++    }
++}
++
+ bool forward_flash_attn_ext_f16_tiled_wide_gqa(const ggml_compute_params * params, ggml_tensor * dst) {
+     static const bool enable_wide_gqa = [] {
+         const char * env = std::getenv("SPINE_FA_WIDE_GQA");
+         return !env || (env[0] == '1' && env[1] == '\0');
+     }();
++    static const bool enable_q8_kv = [] {
++        const char * env = std::getenv("SPINE_K1_FA_Q8_KV");
++        return env && env[0] == '1' && env[1] == '\0';
++    }();
+     if (!enable_wide_gqa || params->use_ref || __riscv_vlenb() != 32) {
+         return false;
+     }
+@@ -1716,7 +1753,9 @@
+     const ggml_tensor * mask  = dst->src[3];
+     const ggml_tensor * sinks = dst->src[4];
+ 
+-    if (q->type != GGML_TYPE_F32 || k->type != GGML_TYPE_F16 || v->type != GGML_TYPE_F16) {
++    const bool kv_is_f16  = (k->type == GGML_TYPE_F16  && v->type == GGML_TYPE_F16);
++    const bool kv_is_q8_0 = enable_q8_kv && (k->type == GGML_TYPE_Q8_0 && v->type == GGML_TYPE_Q8_0);
++    if (q->type != GGML_TYPE_F32 || (!kv_is_f16 && !kv_is_q8_0)) {
+         return false;
+     }
+ 
+@@ -1739,7 +1778,8 @@
+     if (neq0 != DK || nek0 != DK || nev0 != DV || ne0 != DV || neq1 < 2) {
+         return false;
+     }
+-    if (nbq0 != sizeof(float) || nbk0 != sizeof(_Float16) || nbv0 != sizeof(_Float16) || nb0 != sizeof(float)) {
++    const size_t expected_kv_nb0 = kv_is_q8_0 ? sizeof(block_q8_0) : sizeof(_Float16);
++    if (nbq0 != sizeof(float) || nbk0 != expected_kv_nb0 || nbv0 != expected_kv_nb0 || nb0 != sizeof(float)) {
+         return false;
+     }
+     if (mask && (mask->type != GGML_TYPE_F16 || mask->ne[2] != 1 || mask->nb[0] != sizeof(ggml_fp16_t))) {
+@@ -1860,8 +1900,13 @@
+                     }
+                 }
+ 
+-                rvv_transposed_s16_mn_to_nm((int8_t *) KV_f16, KV_TILE_SZ * sizeof(_Float16),
+-                                            (int8_t *) (k_base_ptr + ic * nbk1), nbk1, kv_tile, DK);
++                if (kv_is_q8_0) {
++                    rvv_unpack_q8_0_transposed_to_f16(KV_f16, KV_TILE_SZ * sizeof(_Float16),
++                                                      k_base_ptr + ic * nbk1, nbk1, kv_tile);
++                } else {
++                    rvv_transposed_s16_mn_to_nm((int8_t *) KV_f16, KV_TILE_SZ * sizeof(_Float16),
++                                                (int8_t *) (k_base_ptr + ic * nbk1), nbk1, kv_tile, DK);
++                }
+ 
+                 bool any_active = false;
+                 for (int64_t g = 0; g < G; ++g) {
+@@ -1918,7 +1963,11 @@
+                     continue;
+                 }
+ 
+-                rvv_copy_512b_rows_f16(KV_f16, v_base_ptr + ic * nbv1, (int64_t) nbv1, kv_tile);
++                if (kv_is_q8_0) {
++                    rvv_unpack_q8_0_rows_to_f16(KV_f16, v_base_ptr + ic * nbv1, nbv1, kv_tile);
++                } else {
++                    rvv_copy_512b_rows_f16(KV_f16, v_base_ptr + ic * nbv1, (int64_t) nbv1, kv_tile);
++                }
+ 
+                 for (int64_t g = 0; g < G; ++g) {
+                     const float * kqg = KQ + g * Q_GROUP_TILE * KV_TILE_SZ;
+--- a/ggml/src/ggml-cpu/spine-k1-local-attention.h
++++ b/ggml/src/ggml-cpu/spine-k1-local-attention.h
+@@ -1,4 +1,8 @@
+ #pragma once
++#if !defined(GGML_COMMON_DECL) && !defined(GGML_COMMON_DECL_CPP)
++#define GGML_COMMON_DECL_CPP
++#endif
++#include "ggml-common.h"
+ #include "spine-k1-defaults.h"
+ #include <cstdio>
+ #include <cstdlib>
+@@ -190,3 +194,163 @@
+         }
+     }
+ }
++
++static bool spine_k1_fa_q8_shape(const ggml_compute_params * p, const ggml_tensor * dst) {
++#if defined(__riscv_v_intrinsic) && defined(__riscv_zvfh)
++    if (__riscv_vsetvlmax_e8m1() != 32) return false;
++#else
++    return false;
++#endif
++    const auto * q = dst->src[0];
++    const auto * k = dst->src[1];
++    const auto * v = dst->src[2];
++    float bias, cap;
++    memcpy(&bias, dst->op_params + 1, sizeof(bias));
++    memcpy(&cap, dst->op_params + 2, sizeof(cap));
++    return !p->use_ref && p->nth == 4 &&
++        q->type == GGML_TYPE_F32 && k->type == GGML_TYPE_Q8_0 && v->type == GGML_TYPE_Q8_0 &&
++        q->ne[0] == 256 && k->ne[0] == 256 && v->ne[0] == 256 &&
++        q->ne[1] == 1 && q->ne[3] == 1 && k->ne[3] == 1 && v->ne[3] == 1 &&
++        k->ne[1] > 0 && k->ne[1] == v->ne[1] &&
++        k->ne[2] > 0 && k->ne[2] == v->ne[2] && q->ne[2] == 4 * k->ne[2] &&
++        q->nb[0] == sizeof(float) && k->nb[0] == sizeof(block_q8_0) && v->nb[0] == sizeof(block_q8_0) &&
++        dst->nb[0] == sizeof(float) && dst->nb[1] == 256 * sizeof(float) &&
++        bias == 0.0f && cap == 0.0f && dst->src[4] == nullptr;
++}
++
++struct alignas(64) spine_k1_group_scratch_q8 {
++    float query[4][256];
++    float value_f32[4][256];
++    float maximum[4];
++    float total[4];
++};
++
++static inline void spine_k1_dot4_q8_0(const block_q8_0 * kb,
++        const float query[4][256], float result[4]) {
++#if defined(__riscv_v_intrinsic)
++    const size_t vl8  = __riscv_vsetvl_e8m1(32);
++    const size_t vl32 = __riscv_vsetvlmax_e32m4();
++    vfloat32m4_t s0 = __riscv_vfmv_v_f_f32m4(0.0f, vl32);
++    vfloat32m4_t s1 = s0, s2 = s0, s3 = s0;
++    for (int b = 0; b < 8; ++b) {
++        const float d = GGML_CPU_FP16_TO_FP32(kb[b].d);
++        const vint8m1_t   vq8  = __riscv_vle8_v_i8m1(kb[b].qs, vl8);
++        const vint32m4_t  vq32 = __riscv_vsext_vf4_i32m4(vq8, vl32);
++        const vfloat32m4_t vk  = __riscv_vfmul_vf_f32m4(__riscv_vfcvt_f_x_v_f32m4(vq32, vl32), d, vl32);
++        const int off = b * 32;
++        s0 = __riscv_vfmacc_vv_f32m4(s0, vk, __riscv_vle32_v_f32m4(query[0] + off, vl32), vl32);
++        s1 = __riscv_vfmacc_vv_f32m4(s1, vk, __riscv_vle32_v_f32m4(query[1] + off, vl32), vl32);
++        s2 = __riscv_vfmacc_vv_f32m4(s2, vk, __riscv_vle32_v_f32m4(query[2] + off, vl32), vl32);
++        s3 = __riscv_vfmacc_vv_f32m4(s3, vk, __riscv_vle32_v_f32m4(query[3] + off, vl32), vl32);
++    }
++    const size_t vl1 = __riscv_vsetvlmax_e32m1();
++    const vfloat32m1_t vzero = __riscv_vfmv_v_f_f32m1(0.0f, vl1);
++#define SPINE_REDUCE_Q8(H) {         const vfloat32m1_t p01 = __riscv_vfadd_vv_f32m1(__riscv_vget_v_f32m4_f32m1(s##H, 0), __riscv_vget_v_f32m4_f32m1(s##H, 1), vl1);         const vfloat32m1_t p23 = __riscv_vfadd_vv_f32m1(__riscv_vget_v_f32m4_f32m1(s##H, 2), __riscv_vget_v_f32m4_f32m1(s##H, 3), vl1);         const vfloat32m1_t red = __riscv_vfredusum_vs_f32m1_f32m1(__riscv_vfadd_vv_f32m1(p01, p23, vl1), vzero, vl1);         result[H] = __riscv_vfmv_f_s_f32m1_f32(red); }
++    SPINE_REDUCE_Q8(0); SPINE_REDUCE_Q8(1); SPINE_REDUCE_Q8(2); SPINE_REDUCE_Q8(3);
++#undef SPINE_REDUCE_Q8
++#else
++    for (int h = 0; h < 4; ++h) {
++        float acc = 0.0f;
++        for (int b = 0; b < 8; ++b) {
++            const float d = GGML_CPU_FP16_TO_FP32(kb[b].d);
++            for (int i = 0; i < 32; ++i) {
++                acc += d * (float) kb[b].qs[i] * query[h][b * 32 + i];
++            }
++        }
++        result[h] = acc;
++    }
++#endif
++}
++
++static inline void spine_k1_mad4_q8_0(float acc[4][256], const block_q8_0 * vb,
++        const float weight[4], const bool active[4]) {
++#if defined(__riscv_v_intrinsic)
++    const size_t vl8  = __riscv_vsetvl_e8m1(32);
++    const size_t vl32 = __riscv_vsetvlmax_e32m4();
++    for (int b = 0; b < 8; ++b) {
++        const float d = GGML_CPU_FP16_TO_FP32(vb[b].d);
++        const vint8m1_t   vq8  = __riscv_vle8_v_i8m1(vb[b].qs, vl8);
++        const vint32m4_t  vq32 = __riscv_vsext_vf4_i32m4(vq8, vl32);
++        const vfloat32m4_t vq  = __riscv_vfcvt_f_x_v_f32m4(vq32, vl32);
++        const int off = b * 32;
++        for (int h = 0; h < 4; ++h) {
++            if (active[h]) {
++                const float eff_w = weight[h] * d;
++                vfloat32m4_t vy = __riscv_vle32_v_f32m4(acc[h] + off, vl32);
++                vy = __riscv_vfmacc_vf_f32m4(vy, eff_w, vq, vl32);
++                __riscv_vse32_v_f32m4(acc[h] + off, vy, vl32);
++            }
++        }
++    }
++#else
++    for (int b = 0; b < 8; ++b) {
++        const float d = GGML_CPU_FP16_TO_FP32(vb[b].d);
++        for (int h = 0; h < 4; ++h) {
++            if (active[h]) {
++                const float eff_w = weight[h] * d;
++                for (int i = 0; i < 32; ++i) {
++                    acc[h][b * 32 + i] += eff_w * (float) vb[b].qs[i];
++                }
++            }
++        }
++    }
++#endif
++}
++
++static void spine_k1_gqa_chunk_q8_0(const ggml_compute_params * p, ggml_tensor * dst,
++        int64_t group, int64_t first, int64_t last, float * partials, int64_t stride) {
++    GGML_UNUSED(p);
++    spine_k1_group_scratch_q8 scratch;
++    const auto * q = dst->src[0];
++    const auto * k = dst->src[1];
++    const auto * v = dst->src[2];
++    const auto * mask = dst->src[3];
++    const ggml_fp16_t * masks[4];
++    float scale;
++    memcpy(&scale, dst->op_params, sizeof(scale));
++    for (int h = 0; h < 4; ++h) {
++        const int64_t head = 4*group + h;
++        memcpy(scratch.query[h], (const char *) q->data + head*q->nb[2], sizeof(scratch.query[h]));
++        memset(scratch.value_f32[h], 0, sizeof(scratch.value_f32[h]));
++        scratch.maximum[h] = -INFINITY;
++        scratch.total[h] = 0.0f;
++        masks[h] = mask ? (const ggml_fp16_t *) ((const char *) mask->data +
++            (head % mask->ne[2])*mask->nb[2]) : nullptr;
++    }
++    for (int64_t ic = first; ic < last; ++ic) {
++        float score[4], weight[4] = {1, 1, 1, 1};
++        bool active[4];
++        const auto * kb = (const block_q8_0 *) ((const char *) k->data + ic*k->nb[1] + group*k->nb[2]);
++        const auto * vb = (const block_q8_0 *) ((const char *) v->data + ic*v->nb[1] + group*v->nb[2]);
++        spine_k1_dot4_q8_0(kb, scratch.query, score);
++        for (int h = 0; h < 4; ++h) {
++            const float mv = masks[h] ? GGML_CPU_FP16_TO_FP32(masks[h][ic]) : 0.0f;
++            active[h] = mv != -INFINITY;
++            if (!active[h]) continue;
++            const float s = score[h]*scale + mv;
++            float ms = 1.0f;
++            if (s > scratch.maximum[h]) {
++                ms = expf(scratch.maximum[h] - s);
++                scratch.maximum[h] = s;
++                ggml_vec_scale_f32(256, scratch.value_f32[h], ms);
++            } else {
++                weight[h] = expf(s - scratch.maximum[h]);
++            }
++            scratch.total[h] = scratch.total[h]*ms + weight[h];
++        }
++        spine_k1_mad4_q8_0(scratch.value_f32, vb, weight, active);
++    }
++    for (int h = 0; h < 4; ++h) {
++        const int64_t head = 4*group + h;
++        if (partials) {
++            float * out = partials + head*stride;
++            out[0] = scratch.maximum[h];
++            out[1] = scratch.total[h];
++            memcpy(out + 2, scratch.value_f32[h], sizeof(scratch.value_f32[h]));
++        } else {
++            const float inv = scratch.total[h] == 0.0f ? 0.0f : 1.0f/scratch.total[h];
++            ggml_vec_scale_f32(256, scratch.value_f32[h], inv);
++            memcpy((char *) dst->data + head*dst->nb[1], scratch.value_f32[h], sizeof(scratch.value_f32[h]));
++        }
++    }
++}

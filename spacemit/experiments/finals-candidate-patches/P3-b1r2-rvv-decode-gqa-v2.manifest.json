@@ -1,0 +1,15 @@
+{
+  "name": "P3-b1r2-rvv-decode-gqa-v2",
+  "patch_file": "P3-b1r2-rvv-decode-gqa-v2.patch",
+  "patch_sha256": "d7897a1cfbd6643cbae920fc09e31eecae07f3c1941e854ab9fe0c37566aef12",
+  "files": {
+    "ggml/src/ggml-cpu/ops.cpp": {
+      "before_sha256": "c92c3eacf9a455265fae04de5dc44834ee578acbfdc07d3157189f43d665799d",
+      "after_sha256": "b62ea538bd2323a057d609a2785c4637fc8bb8bf06c3ac52d6454f30c7451283"
+    },
+    "ggml/src/ggml-cpu/spine-k1-local-attention.h": {
+      "before_sha256": "5aea657e6bdb81b752a032d3939d45066f30084a841271d579827bb8f4231663",
+      "after_sha256": "635708cae3013de7218922ea71200c12f2d3c6903c4f65348eae3407b8381edd"
+    }
+  }
+}
