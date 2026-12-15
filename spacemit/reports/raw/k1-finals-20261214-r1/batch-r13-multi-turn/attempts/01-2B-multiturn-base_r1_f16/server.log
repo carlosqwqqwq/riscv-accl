@@ -1,0 +1,43 @@
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.017.868 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.019.389 W srv  llama_server: -----------------
+0.00.019.423 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.019.427 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.019.429 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.019.431 W srv  llama_server: -----------------
+0.00.021.642 I srv    load_model: loading model '/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf'
+K1_GEMM_ROUTE mode=3 phase=prefill eligible=1 bypass=1 buffer_size=131072
+SPINE_FA_WIDE_TILE: RVV tiled attention enabled for 256-dim heads
+SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled (G=2)
+K1_GEMM_ROUTE mode=3 phase=single eligible=1 bypass=1 buffer_size=131072
+K1_EFFECTIVE_DEFAULTS threads=4 batch_threads=4 batch=64 ubatch=32 context=4096 slots=1 flash=1 gpu=0 key=f16 value=f16 mask=3
+0.07.432.656 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+0.07.616.884 I srv  llama_server: model loaded
+0.07.616.928 I srv  llama_server: listening on http://127.0.0.1:18595
+0.08.082.279 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+0.08.082.687 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.13.033.502 I slot print_timing: id  0 | task 0 | prompt eval time =    1567.68 ms /    31 tokens (   50.57 ms per token,    19.77 tokens per second)
+0.13.033.533 I slot print_timing: id  0 | task 0 |        eval time =    3383.00 ms /    16 tokens (  211.44 ms per token,     4.73 tokens per second)
+0.13.033.540 I slot print_timing: id  0 | task 0 |       total time =    4950.68 ms /    47 tokens
+0.13.033.577 I slot print_timing: id  0 | task 0 |    graphs reused =         15
+0.13.033.753 I slot      release: id  0 | task 0 | stop processing: n_tokens = 46, truncated = 0
+0.13.194.797 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.325 (> 0.100 thold), f_keep = 0.587
+0.13.195.155 I slot launch_slot_: id  0 | task 18 | processing task, is_child = 0
+0.21.034.048 I slot print_timing: id  0 | task 18 | prompt eval time =    2638.36 ms /    56 tokens (   47.11 ms per token,    21.23 tokens per second)
+0.21.034.094 I slot print_timing: id  0 | task 18 |        eval time =    5200.41 ms /    24 tokens (  216.68 ms per token,     4.62 tokens per second)
+0.21.034.101 I slot print_timing: id  0 | task 18 |       total time =    7838.78 ms /    80 tokens
+0.21.034.107 I slot print_timing: id  0 | task 18 |    graphs reused =         37
+0.21.034.272 I slot      release: id  0 | task 18 | stop processing: n_tokens = 106, truncated = 0
+0.21.212.581 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.598 (> 0.100 thold), f_keep = 0.745
+0.21.212.905 I slot launch_slot_: id  0 | task 46 | processing task, is_child = 0
+0.25.078.062 I slot print_timing: id  0 | task 46 | prompt eval time =    2492.55 ms /    53 tokens (   47.03 ms per token,    21.26 tokens per second)
+0.25.078.106 I slot print_timing: id  0 | task 46 |        eval time =    1372.50 ms /     7 tokens (  196.07 ms per token,     5.10 tokens per second)
+0.25.078.114 I slot print_timing: id  0 | task 46 |       total time =    3865.05 ms /    60 tokens
+0.25.078.120 I slot print_timing: id  0 | task 46 |    graphs reused =         42
+0.25.078.301 I slot      release: id  0 | task 46 | stop processing: n_tokens = 138, truncated = 0
+0.25.082.697 I srv    operator(): operator(): cleaning up before exit...

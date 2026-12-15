@@ -1,0 +1,19 @@
+{
+  "cell_id": "03-2B-multiturn-combo_f16_8c",
+  "status": "passed",
+  "failure_reason": null,
+  "metrics": {
+    "peak_vmhwm_kib": 2469736
+  },
+  "quality": {
+    "recall_ok": true,
+    "code_ok": true,
+    "code_detail": "ok",
+    "answer_prefix": "739261"
+  },
+  "lib_verification": {
+    "ok": true,
+    "detail": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-finals-20261214-r1/build/bin/libggml-cpu.so.0.16.0"
+  },
+  "server_exit_code": 0
+}

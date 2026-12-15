@@ -1,0 +1,87 @@
+{
+  "retry_count": 0,
+  "cells": [
+    {
+      "cell_id": "01-2B-multiturn-base_r1_f16",
+      "group": "multi_turn_2B",
+      "kind": "multi_turn",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "n_predict": 64,
+      "context": 4096,
+      "port": 18595,
+      "deadline_s": 900,
+      "chatml_nothink": true,
+      "expected_cpu_sha256": "484f9187ef0d6fb07128337e9be5a7794df27f5697e63507cc3ee689fd343653",
+      "env_extra": {}
+    },
+    {
+      "cell_id": "02-2B-multiturn-combo_f16_8c",
+      "group": "multi_turn_2B",
+      "kind": "multi_turn",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "n_predict": 64,
+      "context": 4096,
+      "port": 18595,
+      "deadline_s": 900,
+      "chatml_nothink": true,
+      "expected_cpu_sha256": "484f9187ef0d6fb07128337e9be5a7794df27f5697e63507cc3ee689fd343653",
+      "env_extra": {
+        "SPINE_K1_FUSE_V2": "1",
+        "SPINE_K1_SYNC_ELIDE": "1",
+        "SPINE_K1_FA_GQA_V2": "1",
+        "SPINE_K1_NATIVE_POOL": "1"
+      }
+    },
+    {
+      "cell_id": "03-2B-multiturn-combo_f16_8c",
+      "group": "multi_turn_2B",
+      "kind": "multi_turn",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "n_predict": 64,
+      "context": 4096,
+      "port": 18595,
+      "deadline_s": 900,
+      "chatml_nothink": true,
+      "expected_cpu_sha256": "484f9187ef0d6fb07128337e9be5a7794df27f5697e63507cc3ee689fd343653",
+      "env_extra": {
+        "SPINE_K1_FUSE_V2": "1",
+        "SPINE_K1_SYNC_ELIDE": "1",
+        "SPINE_K1_FA_GQA_V2": "1",
+        "SPINE_K1_NATIVE_POOL": "1"
+      }
+    },
+    {
+      "cell_id": "04-2B-multiturn-base_r1_f16",
+      "group": "multi_turn_2B",
+      "kind": "multi_turn",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "n_predict": 64,
+      "context": 4096,
+      "port": 18595,
+      "deadline_s": 900,
+      "chatml_nothink": true,
+      "expected_cpu_sha256": "484f9187ef0d6fb07128337e9be5a7794df27f5697e63507cc3ee689fd343653",
+      "env_extra": {}
+    }
+  ]
+}

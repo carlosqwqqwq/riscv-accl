@@ -193,10 +193,18 @@ p32768 上组合臂把预填充耗时从 2488.8 s 降到 1927.2 s（省 561.6 s�
 4. 长上下文增益随长度扩大：p=16384 时组合臂为 1.2174／1.1075，p=32768 时为 1.2914／1.2116。
 5. 采用建议：合并 P1–P5 的 `combined-finals-r1` 作为下一版生产默认值，保持 `SPINE_K1_GEMM_ROUTE=3`（默认）。`route_1` 只在 4 线程、关闭原生池的旧配置上对解码有 14.5%～15.9% 的增益；在 8 线程组合臂上解码变为 0.71～0.89，因此不与组合臂同开；4B 4 线程基线的解码增益为 4.1%。2 样本臂观察到的解码退化（`batch-r2` 2B p2048 的 0.9738、`batch-r3-4b` 4B p512 的 0.9796）在 6 样本 `batch-r5-confirm` 中分别为 1.0293 与 0.9979，以 6 样本值为准。
 
+## 板端实测：多轮会话质量（batch-r13-multi-turn）
+
+板端批次 `batch-r13-multi-turn` 在 2B、`F16` KV、`context 4096` 上做 3 轮会话：第 1 轮给出访问码 `739261`，第 2 轮要求写 `sum_cubes(a, b)` Python 函数，第 3 轮追问访问码。两臂各 2 个样本，4 阵全过，`gate_passed = true`，`summary.json` SHA-256 为 `2b98e5d2c3ab29f2008a2d3695e190e042a93312eb6c1119fa2be8dc6cfec117`。
+
+| 臂 | 样本 | 第 2 轮代码检查 | 第 3 轮访问码召回 |
+| --- | --- | --- | --- |
+| `base_r1_f16` | 2 | 通过 | 通过（4 阵答案均为 `739261`） |
+| `combo_f16_8c` | 2 | 通过 | 通过（4 阵答案均为 `739261`） |
+
 ## 适用范围
 
 配置：MUSE-Pi-Pro（SpacemiT K1，内核 `6.6.63 #2.2.9.2`，内存 15 GB）、GCC 14.2.0 生产构建的 `combined-finals-r1.patch`、`llama-server -ngl 0 -np 1 -fa on -b 64 -ub 32 -tb 4 -c 12288`、模型 `Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf` 与 `Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf`；辅以 x86_64 宿主机、`riscv64-unknown-linux-gnu-g++` 16.1.0 与 `qemu-riscv64` 11.1.1（`rv64,v=true,vlen=256,elen=64,zfh=true,zvfh=true`）。
-样本：`batch-r2` 44 阵（32 过、12 败）、`batch-r3-4b` 14 阵、`batch-r5-confirm` 36 阵、`batch-r6-long-2b` 16 阵、`batch-r7-long-4b` 8 阵、`batch-r9-tcm` 12 阵、`batch-r10-tcm-combo` 12 阵、`batch-r8-ddr` 3 阵、`batch-r11-tcm-4b` 4 阵、`batch-r12-long-16k-32k` 4 阵；每阵 64 个生成词元，提示长度 512 至 32768；另有 6 份补丁清单校验、95 项 `test-attention` 回归、1 组混合融合子图、16+1 次流复用图调用、28 项 `F16` 解码 V2 用例、21 项 `Q8_0` 预填充用例、20 项 `Q8_0` 解码用例、1 项异构八核池用例与 5 项负向故障注入。
+样本：`batch-r2` 44 阵（32 过、12 败）、`batch-r3-4b` 14 阵、`batch-r5-confirm` 36 阵、`batch-r6-long-2b` 16 阵、`batch-r7-long-4b` 8 阵、`batch-r9-tcm` 12 阵、`batch-r10-tcm-combo` 12 阵、`batch-r8-ddr` 3 阵、`batch-r11-tcm-4b` 4 阵、`batch-r12-long-16k-32k` 4 阵、`batch-r13-multi-turn` 4 阵；每阵 64 个生成词元，提示长度 512 至 32768；另有 6 份补丁清单校验、95 项 `test-attention` 回归、1 组混合融合子图、16+1 次流复用图调用、28 项 `F16` 解码 V2 用例、21 项 `Q8_0` 预填充用例、20 项 `Q8_0` 解码用例、1 项异构八核池用例与 5 项负向故障注入。
 
-- 待验证：多轮对话质量与答案稳定性。阻塞：本轮各批均为单轮 64 个词元的会话。解除条件：在板端跑多轮会话质量集并按同一召回口径核对。
 - 待验证：GPU、V2D 与 DMA 卸载路径的收益。阻塞：GPU 为 1 CU 且共享 DDR；`/dev/udma` 在 4 MiB 以上触发内核 oops，且 `USE_DMA_MALLOC` 使 cache 同步被编译掉。解除条件：改用 `/dev/dma_heap/*` 零拷贝缓冲与 V2D 作业库后重测。

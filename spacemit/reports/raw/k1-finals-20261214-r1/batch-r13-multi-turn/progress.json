@@ -1,0 +1,101 @@
+{
+  "planned": 4,
+  "completed": 4,
+  "counts": {
+    "passed": 4,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "records": [
+    {
+      "cell_id": "01-2B-multiturn-base_r1_f16",
+      "group": "multi_turn_2B",
+      "kind": "multi_turn",
+      "model": "2B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2469996
+      },
+      "quality": {
+        "recall_ok": true,
+        "code_ok": true,
+        "code_detail": "ok",
+        "answer_prefix": "739261"
+      }
+    },
+    {
+      "cell_id": "02-2B-multiturn-combo_f16_8c",
+      "group": "multi_turn_2B",
+      "kind": "multi_turn",
+      "model": "2B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2470020
+      },
+      "quality": {
+        "recall_ok": true,
+        "code_ok": true,
+        "code_detail": "ok",
+        "answer_prefix": "739261"
+      }
+    },
+    {
+      "cell_id": "03-2B-multiturn-combo_f16_8c",
+      "group": "multi_turn_2B",
+      "kind": "multi_turn",
+      "model": "2B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2469736
+      },
+      "quality": {
+        "recall_ok": true,
+        "code_ok": true,
+        "code_detail": "ok",
+        "answer_prefix": "739261"
+      }
+    },
+    {
+      "cell_id": "04-2B-multiturn-base_r1_f16",
+      "group": "multi_turn_2B",
+      "kind": "multi_turn",
+      "model": "2B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2470340
+      },
+      "quality": {
+        "recall_ok": true,
+        "code_ok": true,
+        "code_detail": "ok",
+        "answer_prefix": "739261"
+      }
+    }
+  ]
+}
