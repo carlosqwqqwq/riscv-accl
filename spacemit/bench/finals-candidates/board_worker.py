@@ -397,6 +397,41 @@ def run_cell(cell: dict, build_bin: Path, spert_lib: Path, tcm_dir: Path, attemp
             result['status'] = 'passed'
             return result
 
+        if kind == 'multi_turn':
+            msgs = [{'role': 'user', 'content': CODE_SENTENCE.strip()}]
+            turn1 = post_json(url + '/v1/chat/completions', {
+                'model': 'local', 'messages': list(msgs), 'temperature': 0.0, 'seed': 42,
+                'max_tokens': 64, 'chat_template_kwargs': {'enable_thinking': False}}, req_timeout)
+            msgs.append({'role': 'assistant', 'content': turn1['choices'][0]['message']['content']})
+            msgs.append({'role': 'user', 'content': 'Write a Python function sum_cubes(a, b) that returns a**3 + b**3. Reply with Python code only.'})
+            turn2 = post_json(url + '/v1/chat/completions', {
+                'model': 'local', 'messages': list(msgs), 'temperature': 0.0, 'seed': 42,
+                'max_tokens': 128, 'chat_template_kwargs': {'enable_thinking': False}}, req_timeout)
+            code_text = turn2['choices'][0]['message']['content']
+            code_ok, code_detail = check_python_sum_cubes(code_text)
+            msgs.append({'role': 'assistant', 'content': code_text})
+            msgs.append({'role': 'user', 'content': 'What is the access code for this session? Answer with the six digits only.'})
+            turn3 = post_json(url + '/v1/chat/completions', {
+                'model': 'local', 'messages': list(msgs), 'temperature': 0.0, 'seed': 42,
+                'max_tokens': 32, 'chat_template_kwargs': {'enable_thinking': False}}, req_timeout)
+            answer = turn3['choices'][0]['message']['content']
+            recall_ok = ACCESS_CODE in re.sub(r'[^0-9]', '', answer[:96])
+            _, hwm_now = proc_rss_and_hwm_kib(proc.pid)
+            if hwm_now is not None:
+                hwm_peak = max(hwm_peak, hwm_now)
+            result['metrics'] = {'peak_vmhwm_kib': hwm_peak}
+            result['quality'] = {
+                'recall_ok': recall_ok,
+                'code_ok': code_ok,
+                'code_detail': code_detail,
+                'answer_prefix': answer[:80],
+            }
+            if not (recall_ok and code_ok):
+                result['failure_reason'] = f'multi_turn_failure:recall={recall_ok},code={code_detail}'
+                return result
+            result['status'] = 'passed'
+            return result
+
         raise ValueError(f'unknown cell kind: {kind}')
     except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, socket.timeout, OSError,
             json.JSONDecodeError) as exc:
