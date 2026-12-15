@@ -1,0 +1,125 @@
+{
+  "planned": 4,
+  "completed": 4,
+  "counts": {
+    "passed": 4,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "records": [
+    {
+      "cell_id": "01-2B-long_p16384-base_r1_f16",
+      "group": "long_p16384",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 16384,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 16384,
+        "predicted_n": 64,
+        "prompt_ms": 909864.757,
+        "prompt_per_second": 18.00707179165969,
+        "predicted_ms": 22747.416,
+        "predicted_per_second": 2.813506378043115,
+        "client_ttft_ms": 909891.6763519956,
+        "client_total_ms": 932647.6421239931,
+        "peak_vmhwm_kib": 2630844
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261. Remember it exactly. 739261."
+      }
+    },
+    {
+      "cell_id": "02-2B-long_p16384-combo_f16_8c",
+      "group": "long_p16384",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 16384,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 16384,
+        "predicted_n": 64,
+        "prompt_ms": 747402.197,
+        "prompt_per_second": 21.92126282979069,
+        "predicted_ms": 20539.136,
+        "predicted_per_second": 3.116002542658075,
+        "client_ttft_ms": 747429.5647920007,
+        "client_total_ms": 767977.0964300041,
+        "peak_vmhwm_kib": 2629868
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261. Remember it exactly. 739261."
+      }
+    },
+    {
+      "cell_id": "03-2B-long_p32768-base_r1_f16",
+      "group": "long_p32768",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base_r1_f16",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 32768,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 32768,
+        "predicted_n": 64,
+        "prompt_ms": 2488782.898,
+        "prompt_per_second": 13.166274979763221,
+        "predicted_ms": 30856.156,
+        "predicted_per_second": 2.0741404081571275,
+        "client_ttft_ms": 2488833.652359004,
+        "client_total_ms": 2519706.759476001,
+        "peak_vmhwm_kib": 2832964
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\nThe archive holds reports a"
+      }
+    },
+    {
+      "cell_id": "04-2B-long_p32768-combo_f16_8c",
+      "group": "long_p32768",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "combo_f16_8c",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 32768,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_n": 32768,
+        "predicted_n": 64,
+        "prompt_ms": 1927151.871,
+        "prompt_per_second": 17.00333040332554,
+        "predicted_ms": 25467.048,
+        "predicted_per_second": 2.5130513752516586,
+        "client_ttft_ms": 1927203.0024220003,
+        "client_total_ms": 1952686.589138997,
+        "peak_vmhwm_kib": 2831200
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply_prefix": "739261\n\nThe access code for this session is 739261.\n\nThe archive holds reports a"
+      }
+    }
+  ]
+}
