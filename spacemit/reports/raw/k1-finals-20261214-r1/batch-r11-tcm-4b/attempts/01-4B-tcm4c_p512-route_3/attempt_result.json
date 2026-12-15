@@ -1,0 +1,25 @@
+{
+  "cell_id": "01-4B-tcm4c_p512-route_3",
+  "status": "passed",
+  "failure_reason": null,
+  "metrics": {
+    "prompt_n": 512,
+    "predicted_n": 64,
+    "prompt_ms": 49038.479,
+    "prompt_per_second": 10.440780595988713,
+    "predicted_ms": 29682.047,
+    "predicted_per_second": 2.1561855218408623,
+    "client_ttft_ms": 49042.68212200259,
+    "client_total_ms": 78726.64734799764,
+    "peak_vmhwm_kib": 5467720
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply_prefix": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</thi"
+  },
+  "lib_verification": {
+    "ok": true,
+    "detail": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-finals-20261214-r1/build/bin/libggml-cpu.so.0.16.0"
+  },
+  "server_exit_code": 0
+}
