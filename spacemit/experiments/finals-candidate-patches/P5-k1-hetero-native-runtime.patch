@@ -96,7 +96,7 @@
      }
 --- a/ggml/src/ggml-cpu/spacemit/spacemit_spert_adapter.cpp
 +++ b/ggml/src/ggml-cpu/spacemit/spacemit_spert_adapter.cpp
-@@ -15,17 +15,256 @@
+@@ -15,17 +15,341 @@
  #include "spert_abi.h"
  #include "spert_engine.hpp"
  
@@ -105,11 +105,14 @@
 +#include <condition_variable>
  #include <cstdio>
 +#include <cstdlib>
++#include <cstring>
 +#include <mutex>
 +#include <pthread.h>
 +#include <sched.h>
 +#include <thread>
  #include <vector>
++
++#include "spine_tcm.h"
  
  // Thread-local tile handle for the AI core currently running the graph kernel.
  // Set before calling the graph callback, cleared after. The C ABI passes the
@@ -149,6 +152,23 @@
 +    return v && v[0] == '1' && v[1] == '\0';
 +}
 +
++bool k1_maps_has_dev_tcm() {
++    std::FILE * fp = std::fopen("/proc/self/maps", "r");
++    if (!fp) {
++        return false;
++    }
++    char line[512];
++    bool found = false;
++    while (std::fgets(line, sizeof(line), fp) != nullptr) {
++        if (std::strstr(line, "/dev/tcm") != nullptr) {
++            found = true;
++            break;
++        }
++    }
++    std::fclose(fp);
++    return found;
++}
++
 +void k1_pin_current_thread(int core_id) {
 +    if (k1_env_flag_enabled("SPINE_K1_NO_PIN") || core_id < 0) {
 +        return;
@@ -165,18 +185,21 @@
 +    std::condition_variable cv;
 +    std::vector<int>        ordered_cores;
 +    std::vector<void *>     scratch_buffers;
++    std::vector<void *>     tcm_buffers;
 +    std::vector<std::thread> workers;
 +    int                     n_ime_cores = 0;
++    long                    tcm_buf_size = 0;
 +    uint64_t                job_gen     = 0;
 +    bool                    stop        = false;
 +    bool                    initialized = false;
++    bool                    tcm_attempted = false;
 +
 +    void (*active_fn)(int ith, int nth, void * ud) = nullptr;
 +    void *            active_ud    = nullptr;
 +    int               active_tiles = 0;
 +    k1_fast_barrier_t barrier_all;
 +    k1_fast_barrier_t barrier_ime;
-+    k1_fast_barrier_t done_barrier;
++    std::atomic<uint32_t> done_remaining { 0 };
 +
 +    static constexpr long kScratchBytes = 131072;
 +
@@ -205,12 +228,10 @@
 +        }
 +    }
 +
-+    void ensure_started() {
-+        ensure_topology();
-+        if (initialized) {
++    void ensure_scratch_buffers(size_t n) {
++        if (!scratch_buffers.empty()) {
 +            return;
 +        }
-+        const size_t n = ordered_cores.size();
 +        scratch_buffers.assign(n, nullptr);
 +        for (size_t i = 0; i < n; ++i) {
 +            void * ptr = nullptr;
@@ -218,6 +239,50 @@
 +                scratch_buffers[i] = ptr;
 +            }
 +        }
++    }
++
++    void ensure_tcm_initialized(size_t n) {
++        if (tcm_attempted) {
++            return;
++        }
++        tcm_attempted = true;
++        tcm_buffers.assign(n, nullptr);
++        if (spine_tcm_open_handle(nullptr) != 0 || spine_tcm_is_available() != 1) {
++            return;
++        }
++        spine_tcm_mem_info_t info {};
++        if (spine_tcm_mem_info(&info) != 0 || info.is_fake_tcm || info.blk_size == 0 || info.blk_num == 0) {
++            return;
++        }
++        const size_t need_slots = std::min<size_t>(n, static_cast<size_t>(std::max(1, n_ime_cores)));
++        if (need_slots > 4 || info.blk_num < need_slots) {
++            return;
++        }
++        bool all_ok = true;
++        for (size_t i = 0; i < need_slots; ++i) {
++            tcm_buffers[i] = spine_tcm_mem_get(static_cast<int>(i));
++            if (!tcm_buffers[i]) {
++                all_ok = false;
++            }
++        }
++        if (!all_ok || !k1_maps_has_dev_tcm()) {
++            for (size_t i = 0; i < need_slots; ++i) {
++                if (tcm_buffers[i]) {
++                    (void) spine_tcm_mem_free(static_cast<int>(i));
++                    tcm_buffers[i] = nullptr;
++                }
++            }
++            return;
++        }
++        tcm_buf_size = static_cast<long>(info.blk_size);
++    }
++
++    void ensure_started() {
++        ensure_topology();
++        if (initialized) {
++            return;
++        }
++        const size_t n = ordered_cores.size();
 +        for (size_t i = 1; i < n; ++i) {
 +            workers.emplace_back([this, slot = static_cast<int>(i)]() {
 +                k1_pin_current_thread(ordered_cores[static_cast<size_t>(slot)]);
@@ -233,7 +298,7 @@
 +                    }
 +                    if (slot < active_tiles) {
 +                        run_slot(slot);
-+                        k1_fast_barrier_wait(&done_barrier);
++                        done_remaining.fetch_sub(1, std::memory_order_acq_rel);
 +                    }
 +                }
 +            });
@@ -254,6 +319,11 @@
 +                }
 +            }
 +        }
++        for (size_t i = 0; i < tcm_buffers.size() && i < 4; ++i) {
++            if (tcm_buffers[i]) {
++                (void) spine_tcm_mem_free(static_cast<int>(i));
++            }
++        }
 +        for (void * ptr : scratch_buffers) {
 +            std::free(ptr);
 +        }
@@ -269,6 +339,11 @@
 +                    n_tiles, ordered_cores.size());
 +            return -1;
 +        }
++        if (k1_env_flag_enabled("SPINE_K1_NATIVE_TCM")) {
++            ensure_tcm_initialized(ordered_cores.size());
++        } else {
++            ensure_scratch_buffers(ordered_cores.size());
++        }
 +
 +        cpu_set_t prev_set;
 +        const bool restore_aff = !k1_env_flag_enabled("SPINE_K1_NO_PIN") &&
@@ -277,7 +352,7 @@
 +
 +        k1_fast_barrier_init(&barrier_all, static_cast<uint32_t>(n_tiles));
 +        k1_fast_barrier_init(&barrier_ime, static_cast<uint32_t>(std::min(n_tiles, n_ime_cores)));
-+        k1_fast_barrier_init(&done_barrier, static_cast<uint32_t>(n_tiles));
++        done_remaining.store(static_cast<uint32_t>(n_tiles), std::memory_order_release);
 +        {
 +            std::lock_guard<std::mutex> lk(wake_mu);
 +            active_fn    = fn;
@@ -288,7 +363,11 @@
 +        cv.notify_all();
 +
 +        run_slot(0);
-+        k1_fast_barrier_wait(&done_barrier);
++        if (done_remaining.fetch_sub(1, std::memory_order_acq_rel) > 1) {
++            while (done_remaining.load(std::memory_order_acquire) != 0) {
++                __asm__ volatile("pause" ::: "memory");
++            }
++        }
 +
 +        if (restore_aff) {
 +            (void) pthread_setaffinity_np(pthread_self(), sizeof(prev_set), &prev_set);
@@ -313,9 +392,15 @@
 +static thread_local bool                t_native_active   = false;
 +
 +void NativeHeteroPool::run_slot(int slot) {
++    const bool use_tcm = k1_env_flag_enabled("SPINE_K1_NATIVE_TCM");
 +    t_native_active   = true;
-+    t_native_buf      = scratch_buffers[static_cast<size_t>(slot)];
-+    t_native_buf_size = t_native_buf ? kScratchBytes : 0;
++    if (use_tcm) {
++        t_native_buf      = (static_cast<size_t>(slot) < tcm_buffers.size()) ? tcm_buffers[static_cast<size_t>(slot)] : nullptr;
++        t_native_buf_size = t_native_buf ? tcm_buf_size : 0;
++    } else {
++        t_native_buf      = (static_cast<size_t>(slot) < scratch_buffers.size()) ? scratch_buffers[static_cast<size_t>(slot)] : nullptr;
++        t_native_buf_size = t_native_buf ? kScratchBytes : 0;
++    }
 +    t_barrier_all     = &barrier_all;
 +    t_barrier_ime     = &barrier_ime;
 +    t_fast_barrier    = t_barrier_all;
@@ -354,7 +439,7 @@
      if (t_ctx) {
          // Whole-grid barrier: synchronize all tiles of this launch via the
          // spine-runtime C ABI.
-@@ -34,6 +273,12 @@
+@@ -34,6 +358,12 @@
  }
  
  void * spacemit_spert_shared_buffer(long * out_size) {
@@ -367,7 +452,7 @@
      if (t_ctx) {
          spert::SharedBufferView v = spert::detail::ctx_shared_buffer();
          if (out_size) {
-@@ -49,22 +294,32 @@
+@@ -49,22 +379,32 @@
  
  struct graph_kernel_ctx {
      void (*fn)(int ith, int nth, void * ud);
@@ -402,7 +487,7 @@
      // Acquire a fresh stream (checks out n_tiles AI cores from the SHM arbiter) per graph
      // compute and release it on return. Keeping a stream alive across calls would pin those
      // cores forever and starve other backends (e.g. the ONNX runtime used for multimodal
-@@ -92,9 +347,13 @@
+@@ -92,9 +432,13 @@
      }
  
      graph_kernel_ctx gk;

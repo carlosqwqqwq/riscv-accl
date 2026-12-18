@@ -14,6 +14,17 @@ SPERT_LIB=${K1_SPERT_LIB:-$HOME/Projects/spacemit-llama/spert/spine-runtime.risc
 TCM_DIR=${K1_TCM_DIR:-$HOME/Projects/llm-bench/.toolchain/spine-tcm}
 PORT=${K1_BENCH_PORT:-18595}
 
+PATCH_FILE=${K1_PATCH_FILE:-}
+if [[ -z "$PATCH_FILE" ]]; then
+    if [[ -f "$WORK/combined-finals-r1.patch" ]]; then
+        PATCH_FILE="$WORK/combined-finals-r1.patch"
+    elif [[ -f "$WORK/merged-finals-r1.patch" ]]; then
+        PATCH_FILE="$WORK/merged-finals-r1.patch"
+    else
+        PATCH_FILE="$WORK/combined-finals-r1.patch"
+    fi
+fi
+
 PATCHED="$WORK/patched-src"
 OBJ="$WORK/obj"
 BIN="$WORK/build/bin"
@@ -24,9 +35,10 @@ if [[ ! -f "$WORK/build-receipt.json" || ! -f "$WORK/regression-tests.json" ]]; 
 rm -rf "$PATCHED" "$OBJ" "$WORK/build"
 mkdir -p "$PATCHED" "$OBJ" "$BIN"
 
-python3 - "$BASE_PKG/source" "$PATCHED" "$WORK/combined-finals-r1.patch" <<'PY'
+python3 - "$BASE_PKG/source" "$PATCHED" "$PATCH_FILE" <<'PY'
 import pathlib, shutil, subprocess, sys
 src, dst, patch_file = map(pathlib.Path, sys.argv[1:])
+shutil.copytree(src / 'ggml/include', dst / 'ggml/include', dirs_exist_ok=True)
 shutil.copytree(src / 'ggml/src/ggml-cpu', dst / 'ggml/src/ggml-cpu', dirs_exist_ok=True)
 subprocess.run(['patch', '-p1', '--batch', '--forward'], input=patch_file.read_text(), text=True, cwd=dst, check=True)
 PY
@@ -50,19 +62,75 @@ cmds = []
 link_matches = [l for l in lines if '-soname,libggml-cpu.so.0 ' in l]
 assert len(link_matches) == 1
 link_cmd = link_matches[0].replace('-o bin/libggml-cpu.so.0.16.0', '-o ' + shlex.quote(str(out_bin / 'libggml-cpu.so.0.16.0')))
+link_cmd = link_cmd.replace(' -o ' + str(out_bin / 'libggml-cpu.so.0.16.0'), ' -o ' + str(out_bin / 'libggml-cpu.so.0.16.0'))
+if 'libspert.so' in link_cmd and ' -ldl' not in link_cmd:
+    link_cmd = link_cmd.replace('libspert.so', 'libspert.so -ldl', 1)
 
 old_cpu_dir = str(src_root / 'ggml/src/ggml-cpu')
 new_cpu_dir = str(patched / 'ggml/src/ggml-cpu')
+old_inc_dir = str(src_root / 'ggml/src/../include')
+new_inc_dir = str(patched / 'ggml/include')
+old_src_inc = f'-I{src_root / "ggml/src/.."}'
 
 for rel_src, rel_obj, obj_name in units:
     full_src = str(src_root / rel_src)
     matches = [l for l in lines if l.endswith(full_src) and ' -c ' in l]
     assert len(matches) == 1, f'missing compile cmd for {rel_src}'
-    cmd = matches[0].replace(rel_obj, str(obj / obj_name)).replace(old_cpu_dir, new_cpu_dir)
+    cmd = matches[0].replace(rel_obj, str(obj / obj_name)).replace(old_cpu_dir, new_cpu_dir).replace(old_inc_dir, new_inc_dir)
+    if old_src_inc in cmd:
+        cmd = cmd.replace(old_src_inc, f'-I{new_inc_dir} {old_src_inc}', 1)
     cmds.append(cmd)
     link_cmd = link_cmd.replace(rel_obj, str(obj / obj_name))
 
 cmds.append(link_cmd)
+
+defaults_changed = (patched / 'ggml/include/spine-k1-defaults.h').read_bytes() != (src_root / 'ggml/include/spine-k1-defaults.h').read_bytes()
+if defaults_changed:
+    srv_lines = subprocess.check_output(['ninja', '-C', str(bld_root), '-t', 'commands', 'bin/llama-server'], text=True).splitlines()
+    srv_units = [
+        ('common/arg.cpp', 'common/CMakeFiles/llama-common.dir/arg.cpp.o', 'arg.cpp.o'),
+        ('common/common.cpp', 'common/CMakeFiles/llama-common.dir/common.cpp.o', 'common.cpp.o'),
+        ('common/preset.cpp', 'common/CMakeFiles/llama-common.dir/preset.cpp.o', 'preset.cpp.o'),
+        ('tools/server/server-context.cpp', 'tools/server/CMakeFiles/server-context.dir/server-context.cpp.o', 'server-context.cpp.o'),
+        ('tools/server/server.cpp', 'tools/server/CMakeFiles/llama-server-impl.dir/server.cpp.o', 'server.cpp.o'),
+        ('tools/server/server-models.cpp', 'tools/server/CMakeFiles/llama-server-impl.dir/server-models.cpp.o', 'server-models.cpp.o'),
+        ('tools/server/main.cpp', 'tools/server/CMakeFiles/llama-server.dir/main.cpp.o', 'main.cpp.o'),
+    ]
+    obj_map = {}
+    for rel_src, rel_obj, obj_name in srv_units:
+        full_src = str(src_root / rel_src)
+        matches = [l for l in srv_lines if l.endswith(full_src) and ' -c ' in l]
+        assert len(matches) == 1, f'missing server compile cmd for {rel_src}'
+        cmd = matches[0].replace(rel_obj, str(obj / obj_name)).replace(old_inc_dir, new_inc_dir)
+        cmds.append(cmd)
+        obj_map[rel_obj] = str(obj / obj_name)
+
+    def patch_link(line: str) -> str:
+        for k, v in obj_map.items():
+            line = line.replace(k, v)
+        line = line.replace('bin/libggml-cpu.so.0.16.0', str(out_bin / 'libggml-cpu.so.0.16.0'))
+        line = line.replace('bin/libllama-common.so.0.0.0', str(out_bin / 'libllama-common.so.0.0.0'))
+        line = line.replace('bin/libllama-server-impl.so', str(out_bin / 'libllama-server-impl.so'))
+        line = line.replace('bin/llama-server ', str(out_bin / 'llama-server') + ' ')
+        line = line.replace('tools/server/libserver-context.a', str(obj / 'libserver-context.a'))
+        return line
+
+    ar_matches = [l for l in srv_lines if 'tools/server/libserver-context.a' in l and 'ar qc' in l]
+    assert len(ar_matches) == 1
+    cmds.append(patch_link(ar_matches[0]))
+
+    common_matches = [l for l in srv_lines if '-o bin/libllama-common.so.0.0.0 ' in l]
+    assert len(common_matches) == 1
+    cmds.append(patch_link(common_matches[0]))
+
+    impl_matches = [l for l in srv_lines if '-o bin/libllama-server-impl.so ' in l]
+    assert len(impl_matches) == 1
+    cmds.append(patch_link(impl_matches[0]))
+
+    bin_matches = [l for l in srv_lines if '-o bin/llama-server ' in l]
+    assert len(bin_matches) == 1
+    cmds.append(patch_link(bin_matches[0]))
+
 build_sh = obj.parent / 'compile-cpu.sh'
 build_sh.write_text('#!/usr/bin/env bash\nset -euo pipefail\ncd ' + shlex.quote(str(bld_root)) + '\n' + '\n'.join(cmds) + '\n', encoding='utf-8')
 PY
@@ -70,18 +138,22 @@ PY
 bash "$WORK/compile-cpu.sh"
 ln -sf libggml-cpu.so.0.16.0 "$BIN/libggml-cpu.so.0"
 ln -sf libggml-cpu.so.0 "$BIN/libggml-cpu.so"
+if [[ -f "$BIN/libllama-common.so.0.0.0" ]]; then
+    ln -sf libllama-common.so.0.0.0 "$BIN/libllama-common.so.0"
+    ln -sf libllama-common.so.0 "$BIN/libllama-common.so"
+fi
 
 for f in "$BASE_PKG/build/bin"/*; do
     name=$(basename "$f")
-    if [[ "$name" == libggml-cpu.so* ]]; then
+    if [[ "$name" == libggml-cpu.so* || -e "$BIN/$name" || -L "$BIN/$name" ]]; then
         continue
     fi
     ln -sf "$f" "$BIN/$name"
 done
 
-python3 - "$WORK" "$BIN" "$SPERT_LIB" "$TCM_DIR" <<'PY'
+python3 - "$WORK" "$BIN" "$SPERT_LIB" "$TCM_DIR" "$PATCH_FILE" <<'PY'
 import hashlib, json, pathlib, sys
-work, bin_dir, spert_lib, tcm_dir = map(pathlib.Path, sys.argv[1:])
+work, bin_dir, spert_lib, tcm_dir, patch_file = map(pathlib.Path, sys.argv[1:])
 def sha(p):
     h = hashlib.sha256()
     with p.open('rb') as f:
@@ -89,12 +161,16 @@ def sha(p):
             h.update(ch)
     return h.hexdigest()
 receipt = {
-    'patch_sha256': sha(work / 'combined-finals-r1.patch'),
+    'patch_sha256': sha(patch_file),
     'libggml_cpu_sha256': sha(bin_dir / 'libggml-cpu.so.0.16.0'),
     'llama_server_sha256': sha((bin_dir / 'llama-server').resolve()),
     'libspert_sha256': sha((spert_lib / 'libspert.so.0.6.2').resolve()),
     'libspine_tcm_sha256': sha((tcm_dir / 'libspine_tcm.so.3.0.1').resolve()),
 }
+if (bin_dir / 'libllama-common.so.0.0.0').is_file():
+    receipt['libllama_common_sha256'] = sha(bin_dir / 'libllama-common.so.0.0.0')
+if (bin_dir / 'libllama-server-impl.so').is_file():
+    receipt['libllama_server_impl_sha256'] = sha(bin_dir / 'libllama-server-impl.so')
 (work / 'build-receipt.json').write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
 print(json.dumps(receipt, indent=2))
 PY
@@ -105,7 +181,18 @@ import hashlib, json, os, pathlib, subprocess, sys
 bin_dir, base_bin, spert_lib, tcm_dir, out_path, dump_dir = map(pathlib.Path, sys.argv[1:])
 dump_dir.mkdir(parents=True, exist_ok=True)
 base_env = {k: v for k, v in os.environ.items() if not k.startswith(('SPINE_', 'SPACEMIT_', 'GGML_', 'LLAMA_', 'OMP_', 'GOMP_', 'KMP_'))}
-cand_env = dict(base_env, LD_LIBRARY_PATH=f'{bin_dir}:{tcm_dir}:{spert_lib}')
+cand_env = dict(
+    base_env,
+    LD_LIBRARY_PATH=f'{bin_dir}:{tcm_dir}:{spert_lib}',
+    SPINE_K1_FUSE_V2='0',
+    SPINE_K1_SYNC_ELIDE='0',
+    SPINE_K1_FA_GQA_V2='0',
+    SPINE_K1_NATIVE_POOL='0',
+    SPINE_K1_NATIVE_TCM='0',
+    SPINE_K1_GEMM_ROUTE='3',
+    SPINE_K1_TCM_FAST_BARRIER='0',
+    SPINE_K1_TCM_TILE_MULT='1',
+)
 ref_env = dict(base_env, LD_LIBRARY_PATH=f'{base_bin}:{tcm_dir}:{spert_lib}')
 
 tests = [

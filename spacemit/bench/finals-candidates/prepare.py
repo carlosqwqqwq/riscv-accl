@@ -15,6 +15,7 @@ DEFAULT_SOURCE = REPO / 'final-release/runtime/source'
 DEFAULT_OUT = REPO / 'spacemit/experiments/finals-candidate-patches'
 
 BASE_FILES = {
+    'ggml/include/spine-k1-defaults.h': '12613aa25ef5fbfefac21f050f22f9a83b19b435d2e56b030a6f8abf760440ec',
     'ggml/src/ggml-cpu/ggml-cpu.c': '2315688b8acd076764dede76fce3a80299d654fab4911bb2ef64885a6186c572',
     'ggml/src/ggml-cpu/ops.h': 'df47df0d864dec502a2bb8886c6644a65ad901703583773510b1a17af6eededd',
     'ggml/src/ggml-cpu/ops.cpp': 'c92c3eacf9a455265fae04de5dc44834ee578acbfdc07d3157189f43d665799d',
@@ -1698,11 +1699,14 @@ def apply_p5(files: dict[str, str]) -> dict[str, str]:
 #include <condition_variable>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <mutex>
 #include <pthread.h>
 #include <sched.h>
 #include <thread>
-#include <vector>''',
+#include <vector>
+
+#include "spine_tcm.h"''',
             'P5 adapter includes after P2',
         )
     else:
@@ -1715,11 +1719,14 @@ def apply_p5(files: dict[str, str]) -> dict[str, str]:
 #include <condition_variable>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <mutex>
 #include <pthread.h>
 #include <sched.h>
 #include <thread>
-#include <vector>''',
+#include <vector>
+
+#include "spine_tcm.h"''',
             'P5 adapter includes standalone',
         )
 
@@ -1799,6 +1806,23 @@ bool k1_env_flag_enabled(const char * name) {
     return v && v[0] == '1' && v[1] == '\\0';
 }
 
+bool k1_maps_has_dev_tcm() {
+    std::FILE * fp = std::fopen("/proc/self/maps", "r");
+    if (!fp) {
+        return false;
+    }
+    char line[512];
+    bool found = false;
+    while (std::fgets(line, sizeof(line), fp) != nullptr) {
+        if (std::strstr(line, "/dev/tcm") != nullptr) {
+            found = true;
+            break;
+        }
+    }
+    std::fclose(fp);
+    return found;
+}
+
 void k1_pin_current_thread(int core_id) {
     if (k1_env_flag_enabled("SPINE_K1_NO_PIN") || core_id < 0) {
         return;
@@ -1815,18 +1839,21 @@ struct NativeHeteroPool {
     std::condition_variable cv;
     std::vector<int>        ordered_cores;
     std::vector<void *>     scratch_buffers;
+    std::vector<void *>     tcm_buffers;
     std::vector<std::thread> workers;
     int                     n_ime_cores = 0;
+    long                    tcm_buf_size = 0;
     uint64_t                job_gen     = 0;
     bool                    stop        = false;
     bool                    initialized = false;
+    bool                    tcm_attempted = false;
 
     void (*active_fn)(int ith, int nth, void * ud) = nullptr;
     void *            active_ud    = nullptr;
     int               active_tiles = 0;
     k1_fast_barrier_t barrier_all;
     k1_fast_barrier_t barrier_ime;
-    k1_fast_barrier_t done_barrier;
+    std::atomic<uint32_t> done_remaining { 0 };
 
     static constexpr long kScratchBytes = 131072;
 
@@ -1855,12 +1882,10 @@ struct NativeHeteroPool {
         }
     }
 
-    void ensure_started() {
-        ensure_topology();
-        if (initialized) {
+    void ensure_scratch_buffers(size_t n) {
+        if (!scratch_buffers.empty()) {
             return;
         }
-        const size_t n = ordered_cores.size();
         scratch_buffers.assign(n, nullptr);
         for (size_t i = 0; i < n; ++i) {
             void * ptr = nullptr;
@@ -1868,6 +1893,50 @@ struct NativeHeteroPool {
                 scratch_buffers[i] = ptr;
             }
         }
+    }
+
+    void ensure_tcm_initialized(size_t n) {
+        if (tcm_attempted) {
+            return;
+        }
+        tcm_attempted = true;
+        tcm_buffers.assign(n, nullptr);
+        if (spine_tcm_open_handle(nullptr) != 0 || spine_tcm_is_available() != 1) {
+            return;
+        }
+        spine_tcm_mem_info_t info {};
+        if (spine_tcm_mem_info(&info) != 0 || info.is_fake_tcm || info.blk_size == 0 || info.blk_num == 0) {
+            return;
+        }
+        const size_t need_slots = std::min<size_t>(n, static_cast<size_t>(std::max(1, n_ime_cores)));
+        if (need_slots > 4 || info.blk_num < need_slots) {
+            return;
+        }
+        bool all_ok = true;
+        for (size_t i = 0; i < need_slots; ++i) {
+            tcm_buffers[i] = spine_tcm_mem_get(static_cast<int>(i));
+            if (!tcm_buffers[i]) {
+                all_ok = false;
+            }
+        }
+        if (!all_ok || !k1_maps_has_dev_tcm()) {
+            for (size_t i = 0; i < need_slots; ++i) {
+                if (tcm_buffers[i]) {
+                    (void) spine_tcm_mem_free(static_cast<int>(i));
+                    tcm_buffers[i] = nullptr;
+                }
+            }
+            return;
+        }
+        tcm_buf_size = static_cast<long>(info.blk_size);
+    }
+
+    void ensure_started() {
+        ensure_topology();
+        if (initialized) {
+            return;
+        }
+        const size_t n = ordered_cores.size();
         for (size_t i = 1; i < n; ++i) {
             workers.emplace_back([this, slot = static_cast<int>(i)]() {
                 k1_pin_current_thread(ordered_cores[static_cast<size_t>(slot)]);
@@ -1883,7 +1952,7 @@ struct NativeHeteroPool {
                     }
                     if (slot < active_tiles) {
                         run_slot(slot);
-                        k1_fast_barrier_wait(&done_barrier);
+                        done_remaining.fetch_sub(1, std::memory_order_acq_rel);
                     }
                 }
             });
@@ -1904,6 +1973,11 @@ struct NativeHeteroPool {
                 }
             }
         }
+        for (size_t i = 0; i < tcm_buffers.size() && i < 4; ++i) {
+            if (tcm_buffers[i]) {
+                (void) spine_tcm_mem_free(static_cast<int>(i));
+            }
+        }
         for (void * ptr : scratch_buffers) {
             std::free(ptr);
         }
@@ -1919,6 +1993,11 @@ struct NativeHeteroPool {
                     n_tiles, ordered_cores.size());
             return -1;
         }
+        if (k1_env_flag_enabled("SPINE_K1_NATIVE_TCM")) {
+            ensure_tcm_initialized(ordered_cores.size());
+        } else {
+            ensure_scratch_buffers(ordered_cores.size());
+        }
 
         cpu_set_t prev_set;
         const bool restore_aff = !k1_env_flag_enabled("SPINE_K1_NO_PIN") &&
@@ -1927,7 +2006,7 @@ struct NativeHeteroPool {
 
         k1_fast_barrier_init(&barrier_all, static_cast<uint32_t>(n_tiles));
         k1_fast_barrier_init(&barrier_ime, static_cast<uint32_t>(std::min(n_tiles, n_ime_cores)));
-        k1_fast_barrier_init(&done_barrier, static_cast<uint32_t>(n_tiles));
+        done_remaining.store(static_cast<uint32_t>(n_tiles), std::memory_order_release);
         {
             std::lock_guard<std::mutex> lk(wake_mu);
             active_fn    = fn;
@@ -1938,7 +2017,11 @@ struct NativeHeteroPool {
         cv.notify_all();
 
         run_slot(0);
-        k1_fast_barrier_wait(&done_barrier);
+        if (done_remaining.fetch_sub(1, std::memory_order_acq_rel) > 1) {
+            while (done_remaining.load(std::memory_order_acquire) != 0) {
+                __asm__ volatile("pause" ::: "memory");
+            }
+        }
 
         if (restore_aff) {
             (void) pthread_setaffinity_np(pthread_self(), sizeof(prev_set), &prev_set);
@@ -1963,9 +2046,15 @@ static thread_local long                t_native_buf_size = 0;
 static thread_local bool                t_native_active   = false;
 
 void NativeHeteroPool::run_slot(int slot) {
+    const bool use_tcm = k1_env_flag_enabled("SPINE_K1_NATIVE_TCM");
     t_native_active   = true;
-    t_native_buf      = scratch_buffers[static_cast<size_t>(slot)];
-    t_native_buf_size = t_native_buf ? kScratchBytes : 0;
+    if (use_tcm) {
+        t_native_buf      = (static_cast<size_t>(slot) < tcm_buffers.size()) ? tcm_buffers[static_cast<size_t>(slot)] : nullptr;
+        t_native_buf_size = t_native_buf ? tcm_buf_size : 0;
+    } else {
+        t_native_buf      = (static_cast<size_t>(slot) < scratch_buffers.size()) ? scratch_buffers[static_cast<size_t>(slot)] : nullptr;
+        t_native_buf_size = t_native_buf ? kScratchBytes : 0;
+    }
     t_barrier_all     = &barrier_all;
     t_barrier_ime     = &barrier_ime;
     t_fast_barrier    = t_barrier_all;
@@ -2340,13 +2429,396 @@ static void graph_kernel_wrapper(int64_t ctx, void * function_args) {
     return out
 
 
+def apply_p6(files: dict[str, str]) -> dict[str, str]:
+    out = dict(files)
+    ime_cpp = out['ggml/src/ggml-cpu/spacemit/ime.cpp']
+    ime_cpp = replace_once(
+        ime_cpp,
+        'thread_local TLSContext tls_context;',
+        '''thread_local TLSContext tls_context;
+
+struct alignas(64) k1_tcm_pair_barrier_t {
+    alignas(64) std::atomic<uint32_t> arrived { 0 };
+    alignas(64) std::atomic<uint32_t> phase { 0 };
+};
+
+static k1_tcm_pair_barrier_t g_k1_tcm_pair_barriers[8];
+
+static inline void k1_tcm_pair_wait(int pair_idx) {
+    k1_tcm_pair_barrier_t & b = g_k1_tcm_pair_barriers[pair_idx & 7];
+    const uint32_t p = b.phase.load(std::memory_order_relaxed);
+    if (b.arrived.fetch_add(1, std::memory_order_acq_rel) + 1 == 2) {
+        b.arrived.store(0, std::memory_order_relaxed);
+        b.phase.store(p + 1, std::memory_order_release);
+    } else {
+        while (b.phase.load(std::memory_order_acquire) == p) {
+            __asm__ volatile("pause" ::: "memory");
+        }
+    }
+}''',
+        'P6 ime.cpp pair barrier',
+    )
+
+    ime_cpp = replace_once(
+        ime_cpp,
+        '''            const bool has_pair = ((ith & 1) != 0) || (ith + 1 < nth);
+
+            const int64_t ni0     = (int64_t) ith * NB_COLS;
+            const bool    active0 = ni0 < gemm_n;
+            const int64_t nb0     = active0 ? std::min(gemm_n - ni0, (int64_t) NB_COLS) : 0;
+
+            if (ith % 2 == 0 && active0) {
+                spacemit_kernels::rvv::memcpy1d(b_col, reinterpret_cast<uint8_t *>(w_data) + ni0 * row_stride_b,
+                                                nb0 * row_stride_b);
+                if (a_row != quant_a_buffer) {
+                    spacemit_kernels::rvv::memcpy1d(a_row, quant_a_buffer, gemm_workspace_size);
+                }
+            }
+
+            if (has_pair) {
+                spine_barrier_wait(cur_barrier);
+            }
+
+            if (ith % 2 != 0 && active0) {
+                if (a_row != quant_a_buffer) {
+                    spacemit_kernels::rvv::memcpy1d(a_row, quant_a_buffer, gemm_workspace_size);
+                }
+                spacemit_kernels::rvv::memcpy1d(b_col, reinterpret_cast<uint8_t *>(w_data) + ni0 * row_stride_b,
+                                                nb0 * row_stride_b);
+            }
+
+            const int64_t base_start = (int64_t) (ith & ~1) * NB_COLS;
+            const int64_t lane_off   = (int64_t) (ith & 1) * NB_COLS;
+            for (int64_t base = base_start; base < gemm_n; base += NB_COLS * nth) {
+                const int64_t ni      = base + lane_off;
+                const bool    active  = ni < gemm_n;
+                const int64_t nb_real = active ? std::min(gemm_n - ni, (int64_t) NB_COLS) : 0;
+
+                if (has_pair && ith % 2 != 0) {
+                    spine_barrier_wait(cur_barrier);
+                }
+
+                if (active) {
+                    int64_t rows_remaining = gemm_m;
+                    float * c_blk          = output + ni;
+                    auto *  a_row_cur      = a_row;
+
+                    while (rows_remaining > 0) {
+                        auto rows_handled = gemm_kernel(b_blk_len, a_row_cur, b_col, b_col_zp, c_blk, rows_remaining,
+                                                        nb_real, b_k_blks, gemm_n);
+
+                        c_blk += rows_handled * gemm_n;
+                        a_row_cur += rows_handled * row_stride_a;
+
+                        rows_remaining -= rows_handled;
+                    }
+                }
+
+                if (has_pair && ith % 2 == 0) {
+                    spine_barrier_wait(cur_barrier);
+                }
+
+                const int64_t next_ni = ni + NB_COLS * nth;
+                if (next_ni < gemm_n) {
+                    const int64_t next_nb = std::min(gemm_n - next_ni, (int64_t) NB_COLS);
+                    spacemit_kernels::rvv::memcpy1d(b_col, reinterpret_cast<uint8_t *>(w_data) + next_ni * row_stride_b,
+                                                    next_nb * row_stride_b);
+                }
+            }''',
+        '''            static const int tcm_tile_mult = [] {
+                const char * value = std::getenv("SPINE_K1_TCM_TILE_MULT");
+                if (value && (value[0] == '1' || value[0] == '2' || value[0] == '4') && value[1] == '\\0') {
+                    return value[0] - '0';
+                }
+                return 1;
+            }();
+            static const bool tcm_fast_barrier = [] {
+                const char * value = std::getenv("SPINE_K1_TCM_FAST_BARRIER");
+                return value && value[0] == '1' && value[1] == '\\0';
+            }();
+
+            int64_t tcm_tile_cols = NB_COLS;
+            if (tcm_tile_mult > 1) {
+                const int64_t cand_wsize = per_nb_cols_wsize * tcm_tile_mult;
+                if ((gemm_workspace_size + cand_wsize) <= tcm_buffer_size) {
+                    tcm_tile_cols = (int64_t) NB_COLS * tcm_tile_mult;
+                } else if (cand_wsize <= tcm_buffer_size) {
+                    a_row         = quant_a_buffer;
+                    b_col         = reinterpret_cast<uint8_t *>(tcm_buffer);
+                    b_col_zp      = block_type_has_zp<BLOC_TYPE>() ? b_col : nullptr;
+                    tcm_tile_cols = (int64_t) NB_COLS * tcm_tile_mult;
+                }
+            }
+
+            const bool has_pair = ((ith & 1) != 0) || (ith + 1 < nth);
+
+            const int64_t ni0     = (int64_t) ith * tcm_tile_cols;
+            const bool    active0 = ni0 < gemm_n;
+            const int64_t nb0     = active0 ? std::min(gemm_n - ni0, tcm_tile_cols) : 0;
+
+            if (ith % 2 == 0 && active0) {
+                spacemit_kernels::rvv::memcpy1d(b_col, reinterpret_cast<uint8_t *>(w_data) + ni0 * row_stride_b,
+                                                nb0 * row_stride_b);
+                if (a_row != quant_a_buffer) {
+                    spacemit_kernels::rvv::memcpy1d(a_row, quant_a_buffer, gemm_workspace_size);
+                }
+            }
+
+            if (has_pair) {
+                if (tcm_fast_barrier) {
+                    k1_tcm_pair_wait(ith >> 1);
+                } else {
+                    spine_barrier_wait(cur_barrier);
+                }
+            }
+
+            if (ith % 2 != 0 && active0) {
+                if (a_row != quant_a_buffer) {
+                    spacemit_kernels::rvv::memcpy1d(a_row, quant_a_buffer, gemm_workspace_size);
+                }
+                spacemit_kernels::rvv::memcpy1d(b_col, reinterpret_cast<uint8_t *>(w_data) + ni0 * row_stride_b,
+                                                nb0 * row_stride_b);
+            }
+
+            const int64_t base_start = (int64_t) (ith & ~1) * tcm_tile_cols;
+            const int64_t lane_off   = (int64_t) (ith & 1) * tcm_tile_cols;
+            for (int64_t base = base_start; base < gemm_n; base += tcm_tile_cols * nth) {
+                const int64_t ni      = base + lane_off;
+                const bool    active  = ni < gemm_n;
+                const int64_t nb_real = active ? std::min(gemm_n - ni, tcm_tile_cols) : 0;
+
+                if (has_pair && ith % 2 != 0) {
+                    if (tcm_fast_barrier) {
+                        k1_tcm_pair_wait(ith >> 1);
+                    } else {
+                        spine_barrier_wait(cur_barrier);
+                    }
+                }
+
+                if (active) {
+                    int64_t rows_remaining = gemm_m;
+                    float * c_blk          = output + ni;
+                    auto *  a_row_cur      = a_row;
+
+                    while (rows_remaining > 0) {
+                        auto rows_handled = gemm_kernel(b_blk_len, a_row_cur, b_col, b_col_zp, c_blk, rows_remaining,
+                                                        nb_real, b_k_blks, gemm_n);
+
+                        c_blk += rows_handled * gemm_n;
+                        a_row_cur += rows_handled * row_stride_a;
+
+                        rows_remaining -= rows_handled;
+                    }
+                }
+
+                if (has_pair && ith % 2 == 0) {
+                    if (tcm_fast_barrier) {
+                        k1_tcm_pair_wait(ith >> 1);
+                    } else {
+                        spine_barrier_wait(cur_barrier);
+                    }
+                }
+
+                const int64_t next_ni = ni + tcm_tile_cols * nth;
+                if (next_ni < gemm_n) {
+                    const int64_t next_nb = std::min(gemm_n - next_ni, tcm_tile_cols);
+                    spacemit_kernels::rvv::memcpy1d(b_col, reinterpret_cast<uint8_t *>(w_data) + next_ni * row_stride_b,
+                                                    next_nb * row_stride_b);
+                }
+            }''',
+        'P6 ime.cpp tcm staging',
+    )
+    out['ggml/src/ggml-cpu/spacemit/ime.cpp'] = ime_cpp
+    return out
+
+
 CANDIDATES = (
     ('P1-rvv-fused-norms-and-sync-elision', apply_p1),
     ('P2-spert-persistent-stream', apply_p2),
     ('P3-b1r2-rvv-decode-gqa-v2', apply_p3),
     ('P4-wide-rvv-q8-kv-attention', apply_p4),
     ('P5-k1-hetero-native-runtime', apply_p5),
+    ('P6-k1-tcm-gemm-staging', apply_p6),
 )
+
+
+def apply_merged_defaults(files: dict[str, str]) -> dict[str, str]:
+    out = dict(files)
+
+    defaults_h = out['ggml/include/spine-k1-defaults.h']
+    defaults_h = replace_once(
+        defaults_h,
+        '''#pragma once
+// Fixed K1 defaults from the measured selection.
+#define SPINE_K1_DEFAULT_MASK 3
+#define SPINE_K1_DEFAULT_C1 3
+#define SPINE_K1_DEFAULT_C2 0
+#define SPINE_K1_DEFAULT_B1 1
+#define SPINE_K1_DEFAULT_THREADS 4
+#define SPINE_K1_DEFAULT_BATCH 32
+#define SPINE_K1_DEFAULT_CONTEXT 12288
+''',
+        '''#pragma once
+// Fixed K1 defaults from the measured selection.
+#define SPINE_K1_DEFAULT_MASK 3
+#define SPINE_K1_DEFAULT_C1 3
+#define SPINE_K1_DEFAULT_C2 0
+#define SPINE_K1_DEFAULT_B1 1
+#define SPINE_K1_DEFAULT_THREADS 8
+#define SPINE_K1_DEFAULT_BATCH 32
+#define SPINE_K1_DEFAULT_CONTEXT 12288
+#define SPINE_K1_DEFAULT_FUSE_V2 1
+#define SPINE_K1_DEFAULT_SYNC_ELIDE 1
+#define SPINE_K1_DEFAULT_FA_GQA_V2 1
+#define SPINE_K1_DEFAULT_NATIVE_POOL 1
+#define SPINE_K1_DEFAULT_NATIVE_TCM 1
+#define SPINE_K1_DEFAULT_GEMM_ROUTE 1
+#define SPINE_K1_DEFAULT_TCM_FAST_BARRIER 1
+#define SPINE_K1_DEFAULT_TCM_TILE_MULT 2
+''',
+        'merged defaults header',
+    )
+    out['ggml/include/spine-k1-defaults.h'] = defaults_h
+
+    attention_h = out['ggml/src/ggml-cpu/spine-k1-local-attention.h']
+    attention_h = replace_once(
+        attention_h,
+        '''static bool spine_k1_flag(const char * name) {
+    const char * value = getenv(name);
+    if (value) return strcmp(value, "1") == 0;
+    if (strcmp(name, "SPINE_K1_FA_GQA") == 0) return SPINE_K1_DEFAULT_B1;
+    if (strcmp(name, "SPINE_GDN_PREFILL") == 0) return SPINE_K1_DEFAULT_C2;
+    if (strcmp(name, "SPINE_K1_GDN_REVISION") == 0) return SPINE_K1_DEFAULT_C2;
+    return false;
+}''',
+        '''static bool spine_k1_flag(const char * name) {
+    const char * value = getenv(name);
+    if (value) return strcmp(value, "1") == 0;
+    if (strcmp(name, "SPINE_K1_FA_GQA") == 0) return SPINE_K1_DEFAULT_B1;
+    if (strcmp(name, "SPINE_GDN_PREFILL") == 0) return SPINE_K1_DEFAULT_C2;
+    if (strcmp(name, "SPINE_K1_GDN_REVISION") == 0) return SPINE_K1_DEFAULT_C2;
+    if (strcmp(name, "SPINE_K1_FUSE_V2") == 0) return SPINE_K1_DEFAULT_FUSE_V2;
+    if (strcmp(name, "SPINE_K1_FA_GQA_V2") == 0) return SPINE_K1_DEFAULT_FA_GQA_V2;
+    if (strcmp(name, "SPINE_K1_NATIVE_POOL") == 0) return SPINE_K1_DEFAULT_NATIVE_POOL;
+    return false;
+}''',
+        'merged spine_k1_flag defaults',
+    )
+    out['ggml/src/ggml-cpu/spine-k1-local-attention.h'] = attention_h
+
+    cpu_c = out['ggml/src/ggml-cpu/ggml-cpu.c']
+    cpu_c = replace_once(
+        cpu_c,
+        '''#include "ggml.h"
+#include "common.h"''',
+        '''#include "ggml.h"
+#include "common.h"
+#include "spine-k1-defaults.h"''',
+        'merged ggml-cpu.c defaults include',
+    )
+    cpu_c = replace_once(
+        cpu_c,
+        '''static inline int spine_k1_c_flag(const char * name) {
+    const char * v = getenv(name);
+    return v && v[0] == '1' && v[1] == '\\0';
+}''',
+        '''static inline int spine_k1_c_flag(const char * name) {
+    const char * v = getenv(name);
+    if (v) return v[0] == '1' && v[1] == '\\0';
+    if (strcmp(name, "SPINE_K1_FUSE_V2") == 0) return SPINE_K1_DEFAULT_FUSE_V2;
+    if (strcmp(name, "SPINE_K1_SYNC_ELIDE") == 0) return SPINE_K1_DEFAULT_SYNC_ELIDE;
+    return 0;
+}''',
+        'merged spine_k1_c_flag defaults',
+    )
+    out['ggml/src/ggml-cpu/ggml-cpu.c'] = cpu_c
+
+    adapter = out['ggml/src/ggml-cpu/spacemit/spacemit_spert_adapter.cpp']
+    adapter = replace_once(
+        adapter,
+        '''#include "spert_abi.h"
+#include "spert_engine.hpp"''',
+        '''#include "spert_abi.h"
+#include "spert_engine.hpp"
+#include "spine-k1-defaults.h"''',
+        'merged adapter includes',
+    )
+    adapter = replace_once(
+        adapter,
+        '''bool k1_env_flag_enabled(const char * name) {
+    const char * v = std::getenv(name);
+    return v && v[0] == '1' && v[1] == '\\0';
+}''',
+        '''bool k1_env_flag_enabled(const char * name) {
+    const char * v = std::getenv(name);
+    if (v) return v[0] == '1' && v[1] == '\\0';
+    if (std::strcmp(name, "SPINE_K1_NATIVE_POOL") == 0) return SPINE_K1_DEFAULT_NATIVE_POOL;
+    if (std::strcmp(name, "SPINE_K1_NATIVE_TCM") == 0) return SPINE_K1_DEFAULT_NATIVE_TCM;
+    return false;
+}''',
+        'merged k1_env_flag_enabled defaults',
+    )
+    out['ggml/src/ggml-cpu/spacemit/spacemit_spert_adapter.cpp'] = adapter
+
+    ime_cpp = out['ggml/src/ggml-cpu/spacemit/ime.cpp']
+    ime_cpp = replace_once(
+        ime_cpp,
+        '#include "ime.h"',
+        '#include "ime.h"\n#include "spine-k1-defaults.h"',
+        'merged ime.cpp defaults include',
+    )
+    ime_cpp = replace_once(
+        ime_cpp,
+        '''        static const int k1_route = [] {
+            const char * value = std::getenv("SPINE_K1_GEMM_ROUTE");
+            return value && value[0] >= '0' && value[0] <= '3' && value[1] == '\\0'
+                       ? value[0] - '0' : 3;
+        }();''',
+        '''        static const int k1_route = [] {
+            const char * value = std::getenv("SPINE_K1_GEMM_ROUTE");
+            if (value && value[0] >= '0' && value[0] <= '3' && value[1] == '\\0') {
+                return value[0] - '0';
+            }
+            const char * native_pool = std::getenv("SPINE_K1_NATIVE_POOL");
+            const bool   native_on   = native_pool ? (native_pool[0] == '1' && native_pool[1] == '\\0')
+                                                   : (SPINE_K1_DEFAULT_NATIVE_POOL != 0);
+            return native_on ? SPINE_K1_DEFAULT_GEMM_ROUTE : 3;
+        }();''',
+        'merged ime.cpp k1_route default',
+    )
+    ime_cpp = replace_once(
+        ime_cpp,
+        '''            static const int tcm_tile_mult = [] {
+                const char * value = std::getenv("SPINE_K1_TCM_TILE_MULT");
+                if (value && (value[0] == '1' || value[0] == '2' || value[0] == '4') && value[1] == '\\0') {
+                    return value[0] - '0';
+                }
+                return 1;
+            }();
+            static const bool tcm_fast_barrier = [] {
+                const char * value = std::getenv("SPINE_K1_TCM_FAST_BARRIER");
+                return value && value[0] == '1' && value[1] == '\\0';
+            }();''',
+        '''            static const int tcm_tile_mult = [] {
+                const char * value = std::getenv("SPINE_K1_TCM_TILE_MULT");
+                if (value && (value[0] == '1' || value[0] == '2' || value[0] == '4') && value[1] == '\\0') {
+                    return value[0] - '0';
+                }
+                return SPINE_K1_DEFAULT_TCM_TILE_MULT;
+            }();
+            static const bool tcm_fast_barrier = [] {
+                const char * value = std::getenv("SPINE_K1_TCM_FAST_BARRIER");
+                if (value) {
+                    return value[0] == '1' && value[1] == '\\0';
+                }
+                return SPINE_K1_DEFAULT_TCM_FAST_BARRIER != 0;
+            }();''',
+        'merged ime.cpp tcm staging defaults',
+    )
+    out['ggml/src/ggml-cpu/spacemit/ime.cpp'] = ime_cpp
+    return out
+
+    return out
 
 
 def make_unified_diff(base: dict[str, str], patched: dict[str, str]) -> str:
@@ -2460,6 +2932,30 @@ def generate(source: Path, dest: Path) -> dict:
         json.dumps(combined_manifest, indent=2) + '\n', encoding='utf-8'
     )
     index['patches'][combined_name] = combined_manifest
+
+    merged = apply_merged_defaults(combined)
+    merged_name = 'merged-finals-r1'
+    merged_patch = make_unified_diff(base, merged)
+    verify_patch_applies(base, merged_patch, merged, merged_name)
+    merged_path = dest / f'{merged_name}.patch'
+    merged_path.write_text(merged_patch, encoding='utf-8')
+    merged_manifest = {
+        'name': merged_name,
+        'patch_file': merged_path.name,
+        'patch_sha256': sha256_bytes(merged_patch.encode('utf-8')),
+        'files': {
+            rel: {
+                'before_sha256': BASE_FILES[rel],
+                'after_sha256': sha256_bytes(merged[rel].encode('utf-8')),
+            }
+            for rel in sorted(base)
+            if base[rel] != merged[rel]
+        },
+    }
+    (dest / f'{merged_name}.manifest.json').write_text(
+        json.dumps(merged_manifest, indent=2) + '\n', encoding='utf-8'
+    )
+    index['patches'][merged_name] = merged_manifest
     (dest / 'index.json').write_text(json.dumps(index, indent=2) + '\n', encoding='utf-8')
     return index
 

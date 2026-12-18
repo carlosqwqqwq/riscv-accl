@@ -14,6 +14,7 @@ the base and the patch-order instructions of each experiment.
 
 | Experiment | Present interpretation |
 | --- | --- |
+| [Finals merge defaults](2026-12-18-finals-merge.md) | Verified: `merged-finals-r1.patch` bakes 8-thread, `NativeHeteroPool` + `/dev/tcm`, and `P6` TCM GEMM staging defaults. Full zero-flag `llama-server` rebuild, 4 bitwise regression tests, QEMU P6 gates, K1 unprivileged `0600` + `sudo -n` ABBA (+13.16% 2B, +1.94% 4B) & 3-arm breakdown ([raw receipts](../reports/raw/k1-finals-merged-20261218-r1/board-verify.json)) pass; PowerVR GPU+CPU evaluated as No-Go. |
 | [BERT gain head](2026-11-07-bert-gain.md), [r2](2026-11-07-bert-gain-r2.md), [r3](2026-11-07-bert-gain-r3.md) | [Completed](../reports/2026-11-07-bert-gain-results.md): 130 requests pass, 56 fail, and 6 are incomplete. Test replay saves 0.287%; fixed MTP saves 5.194%. The gate rejects adoption. |
 | [Per-path ablation](2026-11-06-ablation.md) | [Completed](../reports/2026-11-07-ablation-results.md): all 10 arms pass. Wide RVV is the largest contributor; B1-r2 mainly helps decode. |
 | [Official artifact load](2026-11-06-official-load.md) | [Completed](../reports/2026-11-06-official-load-results.md): both official artifacts load and answer Paris. |

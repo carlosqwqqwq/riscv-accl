@@ -25,7 +25,7 @@ class FinalsPrepareTest(unittest.TestCase):
         self.assertTrue(index_path.is_file())
         index = json.loads(index_path.read_text(encoding='utf-8'))
         self.assertEqual(index['base_source_commit'], 'k1-final-20261128-r1')
-        self.assertEqual(len(index['patches']), 6)
+        self.assertEqual(len(index['patches']), 8)
         for name, entry in index['patches'].items():
             patch_path = PATCH_DIR / entry['patch_file']
             manifest_path = PATCH_DIR / f'{name}.manifest.json'
@@ -35,6 +35,79 @@ class FinalsPrepareTest(unittest.TestCase):
             manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
             self.assertEqual(manifest['patch_sha256'], entry['patch_sha256'])
             self.assertGreater(len(manifest['files']), 0)
+
+    def test_merged_patch_bakes_defaults(self):
+        mod = load_prepare()
+        index = json.loads((PATCH_DIR / 'index.json').read_text(encoding='utf-8'))
+        merged = index['patches']['merged-finals-r1']
+        self.assertIn('ggml/include/spine-k1-defaults.h', merged['files'])
+        self.assertIn('ggml/src/ggml-cpu/spacemit/spacemit_spert_adapter.cpp', merged['files'])
+        combined = index['patches']['combined-finals-r1']
+        changed = set(merged['files']) - set(combined['files'])
+        self.assertEqual(changed, {'ggml/include/spine-k1-defaults.h'})
+        patch_text = (PATCH_DIR / merged['patch_file']).read_text(encoding='utf-8')
+        for line in (
+            '+#define SPINE_K1_DEFAULT_THREADS 8',
+            '+#define SPINE_K1_DEFAULT_FUSE_V2 1',
+            '+#define SPINE_K1_DEFAULT_SYNC_ELIDE 1',
+            '+#define SPINE_K1_DEFAULT_FA_GQA_V2 1',
+            '+#define SPINE_K1_DEFAULT_NATIVE_POOL 1',
+            '+#define SPINE_K1_DEFAULT_NATIVE_TCM 1',
+            '+#define SPINE_K1_DEFAULT_GEMM_ROUTE 1',
+            '+#define SPINE_K1_DEFAULT_TCM_FAST_BARRIER 1',
+            '+#define SPINE_K1_DEFAULT_TCM_TILE_MULT 2',
+            '+    if (strcmp(name, "SPINE_K1_FUSE_V2") == 0) return SPINE_K1_DEFAULT_FUSE_V2;',
+            '+    if (std::strcmp(name, "SPINE_K1_NATIVE_POOL") == 0) return SPINE_K1_DEFAULT_NATIVE_POOL;',
+            '+    if (std::strcmp(name, "SPINE_K1_NATIVE_TCM") == 0) return SPINE_K1_DEFAULT_NATIVE_TCM;',
+            '+            return native_on ? SPINE_K1_DEFAULT_GEMM_ROUTE : 3;',
+            '+                return SPINE_K1_DEFAULT_TCM_TILE_MULT;',
+            '+                return SPINE_K1_DEFAULT_TCM_FAST_BARRIER != 0;',
+        ):
+            self.assertIn(line, patch_text)
+        self.assertNotIn('+#define SPINE_K1_DEFAULT_THREADS 4', patch_text)
+
+    def test_merged_gate_rejects_bad_metrics_and_header(self):
+        import sys
+        sys.path.insert(0, str(HERE))
+        try:
+            import verify_local
+        finally:
+            sys.path.pop(0)
+        good = {
+            'p5_tcm_null_ok': True,
+            'p6_pair_barrier_ok': True,
+            'p6_tiling_ok': True,
+            'merged_defaults_ok': True,
+            'merged_defaults_base_syncs': 1,
+            'merged_defaults_syncs': 0,
+            'merged_defaults_elide_base_syncs': 1,
+            'merged_defaults_elide_syncs': 0,
+            'merged_defaults_native_reqs': 0,
+            'merged_defaults_mask': 15,
+            'merged_defaults_max_abs_diff': 2.38418579e-07,
+        }
+        verify_local.validate_merged_metrics(good)
+        for key, value in (
+            ('p5_tcm_null_ok', False),
+            ('p6_pair_barrier_ok', False),
+            ('p6_tiling_ok', False),
+            ('merged_defaults_ok', False),
+            ('merged_defaults_syncs', 1),
+            ('merged_defaults_elide_syncs', 1),
+            ('merged_defaults_native_reqs', 1),
+            ('merged_defaults_mask', 7),
+            ('merged_defaults_max_abs_diff', verify_local.MERGED_DEFAULTS_MAX_ABS_DIFF),
+        ):
+            bad = dict(good)
+            bad[key] = value
+            with self.assertRaises(RuntimeError):
+                verify_local.validate_merged_metrics(bad)
+        header = '\n'.join(verify_local.MERGED_DEFAULT_DEFINES)
+        verify_local.validate_defaults_header(header)
+        for missing in verify_local.MERGED_DEFAULT_DEFINES:
+            broken = '\n'.join(item for item in verify_local.MERGED_DEFAULT_DEFINES if item != missing)
+            with self.assertRaises(RuntimeError):
+                verify_local.validate_defaults_header(broken)
 
     def test_tampered_base_file_is_rejected(self):
         mod = load_prepare()

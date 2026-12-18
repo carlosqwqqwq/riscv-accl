@@ -1,0 +1,22 @@
+{
+  "test-route": {
+    "returncode": 0,
+    "dump_sha256": "e31997719879fb9a858f9e970af7e11ceb68124657d41c53bd3b3f82c4dbd4dc",
+    "matches_r1": true
+  },
+  "test-attention": {
+    "returncode": 0,
+    "dump_sha256": "61a2487e550c7e334b3a3dbd854901d6098481512ea746f50ea33a4323ed8c21",
+    "matches_r1": true
+  },
+  "test-ssm": {
+    "returncode": 0,
+    "dump_sha256": "7e154f0a52c2475581a62a64f549a17c7d342d46c55dae7adf05d09c05001c69",
+    "matches_r1": true
+  },
+  "test-gdn": {
+    "returncode": 0,
+    "dump_sha256": "9b0a78abc67a76aa2461a07a72a839b4a87c55f55c12b9724af45b7a75b07b86",
+    "matches_r1": true
+  }
+}

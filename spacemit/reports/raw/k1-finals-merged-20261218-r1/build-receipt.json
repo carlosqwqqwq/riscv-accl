@@ -1,0 +1,10 @@
+{
+  "patch_sha256": "0ea67a541d0714a8b265ceda6adf6f25eb5f3f2f0d4ed0204c7ac4d1c99d780a",
+  "libggml_cpu_sha256": "193ccd46519f9d67d8ddd7f4bb7f8bc83750cc0d8d353ee917834dadb7118776",
+  "libllama_common_sha256": "8bbe7cb7475b3c9ab1ec3d3f62c0c4eb8cbf45f931ec9657021113bc4c01e58e",
+  "libllama_server_impl_sha256": "9cbe45ff0e4dd81614b884fc5157880072618f6d36274fe63e0363476438f081",
+  "llama_server_sha256": "f254f174919c0a97ef34366f116705f6d22574cab4c2bfc39928c0d315b5bfbd",
+  "libspert_sha256": "0db8febc30aa49d6915c174a8f65b076dbbc7f61a4a3a6e18319eb0aa289b7fe",
+  "libspine_tcm_sha256": "cafb7ae99e0490e3df2f5b29c44c41e87dc07413a85bf19e7f4e68c0e99c4e2b",
+  "note": "full zero-flag llama-server rebuild with SPINE_K1_DEFAULT_THREADS=8"
+}

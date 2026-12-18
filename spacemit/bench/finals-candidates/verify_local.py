@@ -23,6 +23,46 @@ if not QEMU.exists():
 DEFAULT_SOURCE = prepare.DEFAULT_SOURCE
 DEFAULT_PATCH = REPO / 'spacemit/experiments/finals-candidate-patches/combined-finals-r1.patch'
 ATTN_TEST = REPO / 'final-release/runtime/package/tests/test-attention.cpp'
+MERGED_DEFAULTS_MAX_ABS_DIFF = 1e-4
+MERGED_DEFAULT_DEFINES = (
+    '#define SPINE_K1_DEFAULT_THREADS 8',
+    '#define SPINE_K1_DEFAULT_FUSE_V2 1',
+    '#define SPINE_K1_DEFAULT_SYNC_ELIDE 1',
+    '#define SPINE_K1_DEFAULT_FA_GQA_V2 1',
+    '#define SPINE_K1_DEFAULT_NATIVE_POOL 1',
+    '#define SPINE_K1_DEFAULT_NATIVE_TCM 1',
+    '#define SPINE_K1_DEFAULT_GEMM_ROUTE 1',
+    '#define SPINE_K1_DEFAULT_TCM_FAST_BARRIER 1',
+    '#define SPINE_K1_DEFAULT_TCM_TILE_MULT 2',
+)
+
+
+def validate_defaults_header(text: str) -> None:
+    lines = set(text.splitlines())
+    missing = [item for item in MERGED_DEFAULT_DEFINES if item not in lines]
+    if missing:
+        raise RuntimeError('defaults header missing: ' + ', '.join(missing))
+
+
+def validate_merged_metrics(metrics: dict) -> None:
+    if not metrics.get('p5_tcm_null_ok'):
+        raise RuntimeError('p5 native tcm null-guard gate failed')
+    if not metrics.get('p6_pair_barrier_ok'):
+        raise RuntimeError('p6 pair barrier gate failed')
+    if not metrics.get('p6_tiling_ok'):
+        raise RuntimeError('p6 tiling gate failed')
+    if not metrics.get('merged_defaults_ok'):
+        raise RuntimeError('merged defaults flag gate failed')
+    if not metrics.get('merged_defaults_syncs', 1) < metrics.get('merged_defaults_base_syncs', 0):
+        raise RuntimeError('merged defaults fusion gate failed')
+    if not metrics.get('merged_defaults_elide_syncs', 1) < metrics.get('merged_defaults_elide_base_syncs', 0):
+        raise RuntimeError('merged defaults sync-elision gate failed')
+    if metrics.get('merged_defaults_native_reqs') != 0:
+        raise RuntimeError('merged defaults native-pool gate failed')
+    if metrics.get('merged_defaults_mask') != 15:
+        raise RuntimeError('merged defaults IME mask gate failed')
+    if not metrics.get('merged_defaults_max_abs_diff', 1.0) < MERGED_DEFAULTS_MAX_ABS_DIFF:
+        raise RuntimeError('merged defaults numerical gate failed')
 
 
 def run(argv, log_path: Path, env=None, cwd=None) -> str:
@@ -60,7 +100,7 @@ def compile_recipe_object(recipe_cmd: str, src: Path, obj: Path, extra_flags: li
     run(argv, log_path, cwd=cwd)
 
 
-def verify(source: Path, patch_path: Path, dest: Path) -> dict:
+def verify(source: Path, patch_path: Path, dest: Path, merged_defaults: bool = False) -> dict:
     if dest.exists():
         raise ValueError(f'destination already exists: {dest}')
     if not source.is_dir():
@@ -175,10 +215,12 @@ def verify(source: Path, patch_path: Path, dest: Path) -> dict:
     )
 
     test_bin = dest / 'test_finals_ops'
+    test_defines = ['-DSPINE_K1_TEST_MERGED_DEFAULTS=1'] if merged_defaults else []
     run(
         [
             CXX, '-O3', '-std=c++17', '-ffp-contract=off',
             '-march=rv64gcv_zfh_zvfh_zba_zicbop', '-mabi=lp64d',
+            *test_defines,
             HERE / 'test_finals_ops.cpp',
             spert_c_obj, adapter_obj, rvv_obj, mock_obj,
             f'-I{src_copy / "ggml/include"}',
@@ -186,7 +228,7 @@ def verify(source: Path, patch_path: Path, dest: Path) -> dict:
             f'-I{src_copy / "ggml/src/ggml-cpu"}',
             f'-I{mock_inc}',
             f'-L{build / "bin"}',
-            '-lggml-cpu', '-lggml-base', '-pthread',
+            '-lggml-cpu', '-lggml-base', '-pthread', '-ldl',
             '-o', test_bin,
         ],
         dest / 'test-finals-build.log',
@@ -217,28 +259,50 @@ def verify(source: Path, patch_path: Path, dest: Path) -> dict:
             ATTN_TEST,
             f'-I{src_copy / "ggml/include"}',
             f'-L{build / "bin"}',
-            '-lggml-cpu', '-lggml-base', '-pthread',
+            '-lggml-cpu', '-lggml-base', '-pthread', '-ldl',
             '-o', attn_bin,
         ],
         dest / 'test-attention-build.log',
     )
-    attn_out = run([*qemu_prefix, attn_bin], dest / 'test-attention-qemu.log', env=env)
+    # Keep the 95-case regression on the candidate-off paths, as recorded before defaults.
+    attn_env = dict(env)
+    attn_env.update({
+        'SPINE_K1_FUSE_V2': '0',
+        'SPINE_K1_SYNC_ELIDE': '0',
+        'SPINE_K1_FA_GQA_V2': '0',
+        'SPINE_K1_NATIVE_POOL': '0',
+        'SPINE_K1_NATIVE_TCM': '0',
+        'SPINE_K1_FAST_BARRIER': '0',
+        'SPINE_K1_PERSIST_STREAM': '0',
+        'SPINE_K1_FA_Q8_KV': '0',
+    })
+    attn_out = run([*qemu_prefix, attn_bin], dest / 'test-attention-qemu.log', env=attn_env)
     if 'PASS: 95 ' not in attn_out:
         raise RuntimeError('test-attention 95-case check did not pass')
 
     # Verify P3 2B medium-history (nk=128) trace dispatches to B1 and all negative checks fail as expected
     if 'K1_FA path=B1 heads=8 kv_heads=2 history=128 chunk=0:32' not in test_out:
         raise RuntimeError('P3 2B split-KV trace at nk=128 missing from test-finals-qemu.log')
+    if not metrics.get('p6_pair_barrier_ok'):
+        raise RuntimeError('p6 pair barrier gate failed')
+    if not metrics.get('p6_tiling_ok'):
+        raise RuntimeError('p6 tiling gate failed')
     if not metrics.get('all_neg_injections_rejected'):
         raise RuntimeError('negative fault-injection gate failed')
+    if merged_defaults:
+        validate_defaults_header(
+            (src_copy / 'ggml/include/spine-k1-defaults.h').read_text(encoding='utf-8'))
+        validate_merged_metrics(metrics)
 
     receipt = {
         'patch': str(patch_path),
         'compiler': str(CXX),
         'qemu': str(QEMU),
         'ime1_syntax_ok': True,
-        'attention_95_default_pass': True,
+        'attention_95_candidate_off_pass': True,
         'p3_2b_nk128_split_kv_trace': True,
+        'defaults_header_checked': merged_defaults,
+        'merged_defaults_checked': merged_defaults,
         'metrics': metrics,
     }
     (dest / 'verification.json').write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
@@ -250,8 +314,11 @@ def main() -> int:
     parser.add_argument('destination', type=Path, help='输出验证目录（不得预先存在）')
     parser.add_argument('--source', type=Path, default=DEFAULT_SOURCE)
     parser.add_argument('--patch', type=Path, default=DEFAULT_PATCH)
+    parser.add_argument('--merged-defaults', action='store_true',
+                        help='核验固化默认开关的合并补丁')
     args = parser.parse_args()
-    receipt = verify(args.source.resolve(), args.patch.resolve(), args.destination.resolve())
+    receipt = verify(args.source.resolve(), args.patch.resolve(), args.destination.resolve(),
+                     args.merged_defaults)
     print(json.dumps(receipt, indent=2))
     return 0
 

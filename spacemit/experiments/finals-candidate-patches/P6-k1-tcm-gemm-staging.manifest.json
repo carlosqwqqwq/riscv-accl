@@ -1,0 +1,11 @@
+{
+  "name": "P6-k1-tcm-gemm-staging",
+  "patch_file": "P6-k1-tcm-gemm-staging.patch",
+  "patch_sha256": "079e2e23cdf6b070b98e6998af4d89399eb95dd84f17b366979990b8817141b8",
+  "files": {
+    "ggml/src/ggml-cpu/spacemit/ime.cpp": {
+      "before_sha256": "cc754497f456a8388590b83ac982e0f826749c28a730982132a79eb901277405",
+      "after_sha256": "939deada5a6445c9654608fb19cae01811baf2c77c2f448a73baddda8d17095b"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Optional udev rule on SpacemiT K1 so members of the `tcm` group can open /dev/tcm
+# without running llama-server under sudo.
+#
+# Install on board:
+#   sudo groupadd -f tcm
+#   sudo usermod -aG tcm "$USER"
+#   sudo cp 99-spacemit-tcm.rules.example /etc/udev/rules.d/99-spacemit-tcm.rules
+#   sudo udevadm control --reload-rules && sudo udevadm trigger /dev/tcm
+KERNEL=="tcm", GROUP="tcm", MODE="0660"

@@ -1,6 +1,7 @@
 {
   "base_source_commit": "k1-final-20261128-r1",
   "base_files_sha256": {
+    "ggml/include/spine-k1-defaults.h": "12613aa25ef5fbfefac21f050f22f9a83b19b435d2e56b030a6f8abf760440ec",
     "ggml/src/ggml-cpu/ggml-cpu.c": "2315688b8acd076764dede76fce3a80299d654fab4911bb2ef64885a6186c572",
     "ggml/src/ggml-cpu/ops.h": "df47df0d864dec502a2bb8886c6644a65ad901703583773510b1a17af6eededd",
     "ggml/src/ggml-cpu/ops.cpp": "c92c3eacf9a455265fae04de5dc44834ee578acbfdc07d3157189f43d665799d",
@@ -82,7 +83,7 @@
     "P5-k1-hetero-native-runtime": {
       "name": "P5-k1-hetero-native-runtime",
       "patch_file": "P5-k1-hetero-native-runtime.patch",
-      "patch_sha256": "f9c95b25086eac1574ab7170709e1f1090d0491caf2d7a12df17ed622886e260",
+      "patch_sha256": "f93cc63c1cae4cbd43f6e04f637f48d40fbafe40884999dd9ef671edba2ce529",
       "files": {
         "ggml/src/ggml-cpu/ggml-cpu.c": {
           "before_sha256": "2315688b8acd076764dede76fce3a80299d654fab4911bb2ef64885a6186c572",
@@ -98,7 +99,7 @@
         },
         "ggml/src/ggml-cpu/spacemit/spacemit_spert_adapter.cpp": {
           "before_sha256": "0a101c364aab377cd9f6510421f5540c784de0ed8d8de87ed2f2506dd7bb7294",
-          "after_sha256": "2921044707ad72e8a85d426c762dbf56c01b1e85f6369a06cc26e3bc11c30dfc"
+          "after_sha256": "3c6857cd1e2641da55faf2f9b718ea46d07654d4685116e04ea04c445e874498"
         },
         "ggml/src/ggml-cpu/spacemit/spacemit_spert_adapter.h": {
           "before_sha256": "36de3f1dca984fdda413d1d05e5a0bae4c0138fd0dd5e010190d23045a8d2517",
@@ -110,10 +111,21 @@
         }
       }
     },
+    "P6-k1-tcm-gemm-staging": {
+      "name": "P6-k1-tcm-gemm-staging",
+      "patch_file": "P6-k1-tcm-gemm-staging.patch",
+      "patch_sha256": "079e2e23cdf6b070b98e6998af4d89399eb95dd84f17b366979990b8817141b8",
+      "files": {
+        "ggml/src/ggml-cpu/spacemit/ime.cpp": {
+          "before_sha256": "cc754497f456a8388590b83ac982e0f826749c28a730982132a79eb901277405",
+          "after_sha256": "939deada5a6445c9654608fb19cae01811baf2c77c2f448a73baddda8d17095b"
+        }
+      }
+    },
     "combined-finals-r1": {
       "name": "combined-finals-r1",
       "patch_file": "combined-finals-r1.patch",
-      "patch_sha256": "5abaf71e3d94317a1ed3f606ed9db9005db2c9aed4023750a017aa472303ac3c",
+      "patch_sha256": "ff319c523f84cb44be51bb625e8f9e3a4fc1ecd4cc0c57e2cfcddd254711ea7a",
       "files": {
         "ggml/src/ggml-cpu/ggml-cpu.c": {
           "before_sha256": "2315688b8acd076764dede76fce3a80299d654fab4911bb2ef64885a6186c572",
@@ -129,7 +141,7 @@
         },
         "ggml/src/ggml-cpu/spacemit/ime.cpp": {
           "before_sha256": "cc754497f456a8388590b83ac982e0f826749c28a730982132a79eb901277405",
-          "after_sha256": "712a003debd23c8dda25dd966e428ed4ad3f246847cd4189406aae80aa7d0506"
+          "after_sha256": "6ea2216305d5beab0d70b7b64136859d036cef4ee41723cbcc9062442e29a4b9"
         },
         "ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp": {
           "before_sha256": "dd9ec2d5596abde791281d7fa9eef75c997011d36624ae76d8fe5648c1cbbeba",
@@ -137,7 +149,7 @@
         },
         "ggml/src/ggml-cpu/spacemit/spacemit_spert_adapter.cpp": {
           "before_sha256": "0a101c364aab377cd9f6510421f5540c784de0ed8d8de87ed2f2506dd7bb7294",
-          "after_sha256": "3b3f369235bfcbc54d9e3d197bffd189232c1f83fe06324d50e780b73edfe49c"
+          "after_sha256": "e1c4589662a260d80f0a72a516987335fbba8d3d9afd165d78771bd5d76407f5"
         },
         "ggml/src/ggml-cpu/spacemit/spacemit_spert_adapter.h": {
           "before_sha256": "36de3f1dca984fdda413d1d05e5a0bae4c0138fd0dd5e010190d23045a8d2517",
@@ -146,6 +158,49 @@
         "ggml/src/ggml-cpu/spine-k1-local-attention.h": {
           "before_sha256": "5aea657e6bdb81b752a032d3939d45066f30084a841271d579827bb8f4231663",
           "after_sha256": "a1b927183df2c2d9a8f7a57b3775a17aa478e940281f59d8bcab814a8af8deed"
+        }
+      }
+    },
+    "merged-finals-r1": {
+      "name": "merged-finals-r1",
+      "patch_file": "merged-finals-r1.patch",
+      "patch_sha256": "0ea67a541d0714a8b265ceda6adf6f25eb5f3f2f0d4ed0204c7ac4d1c99d780a",
+      "files": {
+        "ggml/include/spine-k1-defaults.h": {
+          "before_sha256": "12613aa25ef5fbfefac21f050f22f9a83b19b435d2e56b030a6f8abf760440ec",
+          "after_sha256": "a0e2a2d18dcc96a73b9a30af455dfd8bbd1eafa975511c31f6f336ecbcbb80f6"
+        },
+        "ggml/src/ggml-cpu/ggml-cpu.c": {
+          "before_sha256": "2315688b8acd076764dede76fce3a80299d654fab4911bb2ef64885a6186c572",
+          "after_sha256": "cf2c0c70d9c28de3d19aa88c106b913a6c42fda9b9964d77baf38c95ac14d417"
+        },
+        "ggml/src/ggml-cpu/ops.cpp": {
+          "before_sha256": "c92c3eacf9a455265fae04de5dc44834ee578acbfdc07d3157189f43d665799d",
+          "after_sha256": "039b052c9edf1528522d1b1afb9c1eb5a69e40747946893f24bc4febd0f54b60"
+        },
+        "ggml/src/ggml-cpu/ops.h": {
+          "before_sha256": "df47df0d864dec502a2bb8886c6644a65ad901703583773510b1a17af6eededd",
+          "after_sha256": "cea165e7cdef782b2fb8767244e3b4c96e69a899e3fd92d61e71eea6cc4c3b49"
+        },
+        "ggml/src/ggml-cpu/spacemit/ime.cpp": {
+          "before_sha256": "cc754497f456a8388590b83ac982e0f826749c28a730982132a79eb901277405",
+          "after_sha256": "81cbbd25a16eba03e28b597ee13262306d56325db9f5e985fa992c57dc89f0aa"
+        },
+        "ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp": {
+          "before_sha256": "dd9ec2d5596abde791281d7fa9eef75c997011d36624ae76d8fe5648c1cbbeba",
+          "after_sha256": "c473bd57476c189828223d60d54a0563051e0908ff38c369118f57b9bd38387b"
+        },
+        "ggml/src/ggml-cpu/spacemit/spacemit_spert_adapter.cpp": {
+          "before_sha256": "0a101c364aab377cd9f6510421f5540c784de0ed8d8de87ed2f2506dd7bb7294",
+          "after_sha256": "ecf0ba8bdd1e51a12ce8eaf0dda4df2d7b7138f834108d51c443412141dd70d3"
+        },
+        "ggml/src/ggml-cpu/spacemit/spacemit_spert_adapter.h": {
+          "before_sha256": "36de3f1dca984fdda413d1d05e5a0bae4c0138fd0dd5e010190d23045a8d2517",
+          "after_sha256": "063f4b7710fb50305876d1a1c4bf7318c7b77f03e8a447a508d70d91e14f5bf3"
+        },
+        "ggml/src/ggml-cpu/spine-k1-local-attention.h": {
+          "before_sha256": "5aea657e6bdb81b752a032d3939d45066f30084a841271d579827bb8f4231663",
+          "after_sha256": "c644138adebd374c24ee6513fd0cd0a50e98c54675767460ede63c6e9092eb8d"
         }
       }
     }

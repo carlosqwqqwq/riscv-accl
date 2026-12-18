@@ -1,9 +1,11 @@
 #include "ggml.h"
+#include "ggml-impl.h"
 #define GGML_COMMON_DECL_CPP
 #include "ggml-common.h"
 #include "ggml-backend-impl.h"
 #include "ggml-cpu.h"
 #include "ggml-cpu-impl.h"
+#include "vec.h"
 #include "traits.h"
 #include "spacemit/spacemit_spert_adapter.h"
 #include "spert_mock.h"
@@ -442,7 +444,8 @@ static double test_p5_hetero_native_runtime(
         uint32_t & ime_mask_out,
         int64_t & fast_barrier_spert_syncs,
         int64_t & native_spert_reqs,
-        bool & neg_rejected) {
+        bool & neg_rejected,
+        bool & tcm_null_ok_out) {
 
     // 1. Test SPINE_K1_FAST_BARRIER=1 (with SPERT stream, zero spine_ctx_sync calls)
     {
@@ -637,6 +640,41 @@ static double test_p5_hetero_native_runtime(
         ggml_free(pctx);
     }
 
+    // 5. Test SPINE_K1_NATIVE_TCM=1 null-guard (no /dev/tcm under QEMU -> all 8 slots nullptr, size=0)
+    //    and 200-launch done_remaining stress test.
+    {
+        struct TcmStressCtx {
+            std::atomic<uint32_t> mask { 0 };
+            std::atomic<int>      nonnull_count { 0 };
+            std::atomic<int>      nonzero_size_count { 0 };
+        } stress_ctx;
+        auto stress_fn = +[](int ith, int nth, void * ud) {
+            (void) nth;
+            auto * c = static_cast<TcmStressCtx *>(ud);
+            long sz = -1;
+            void * buf = spacemit_spert_shared_buffer(&sz);
+            if (buf != nullptr) {
+                c->nonnull_count.fetch_add(1, std::memory_order_relaxed);
+            }
+            if (sz != 0) {
+                c->nonzero_size_count.fetch_add(1, std::memory_order_relaxed);
+            }
+            c->mask.fetch_or(1u << static_cast<unsigned>(ith), std::memory_order_relaxed);
+        };
+        setenv("SPINE_K1_NATIVE_POOL", "1", 1);
+        setenv("SPINE_K1_NATIVE_TCM", "1", 1);
+        setenv("SPINE_K1_NO_PIN", "1", 1);
+        for (int iter = 0; iter < 200; ++iter) {
+            stress_ctx.mask.store(0, std::memory_order_relaxed);
+            require(spacemit_spert_launch_graph_kernel(stress_fn, &stress_ctx, 8) == 0, "p5 tcm stress launch");
+            require(stress_ctx.mask.load(std::memory_order_relaxed) == 0xffu, "p5 tcm stress 8-tile mask");
+        }
+        tcm_null_ok_out = (stress_ctx.nonnull_count.load(std::memory_order_relaxed) == 0) &&
+                          (stress_ctx.nonzero_size_count.load(std::memory_order_relaxed) == 0);
+        require(tcm_null_ok_out, "p5 native tcm null-guard without /dev/tcm");
+        setenv("SPINE_K1_NATIVE_TCM", "0", 1);
+    }
+
     setenv("SPINE_K1_NATIVE_POOL", "0", 1);
     setenv("SPINE_K1_FAST_BARRIER", "0", 1);
     setenv("SPINE_K1_FA_Q8_KV", "0", 1);
@@ -646,7 +684,340 @@ static double test_p5_hetero_native_runtime(
     return max_diff;
 }
 
+#if defined(SPINE_K1_TEST_MERGED_DEFAULTS) && SPINE_K1_TEST_MERGED_DEFAULTS
+#include "spine-k1-local-attention.h"
+
+static double test_merged_defaults(
+        bool & flags_ok,
+        int64_t & base_syncs_out,
+        int64_t & syncs_out,
+        int64_t & elide_base_syncs_out,
+        int64_t & elide_syncs_out,
+        int64_t & native_reqs_out,
+        uint32_t & mask_out) {
+    for (const char * name : {
+            "SPINE_K1_FUSE_V2", "SPINE_K1_SYNC_ELIDE", "SPINE_K1_FA_GQA", "SPINE_K1_FA_GQA_V2",
+            "SPINE_K1_NATIVE_POOL", "SPINE_K1_NATIVE_TCM", "SPINE_K1_GEMM_ROUTE",
+            "SPINE_K1_TCM_FAST_BARRIER", "SPINE_K1_TCM_TILE_MULT",
+            "SPINE_K1_FAST_BARRIER", "SPINE_K1_PERSIST_STREAM",
+            "SPINE_K1_FA_Q8_KV", "SPINE_K1_NO_PIN", "SPINE_K1_TRACE", "SPINE_FA_WIDE_GQA"}) {
+        unsetenv(name);
+    }
+    const bool tcm_macros_ok = (SPINE_K1_DEFAULT_NATIVE_TCM == 1) &&
+                               (SPINE_K1_DEFAULT_GEMM_ROUTE == 1) &&
+                               (SPINE_K1_DEFAULT_TCM_FAST_BARRIER == 1) &&
+                               (SPINE_K1_DEFAULT_TCM_TILE_MULT == 2);
+    const bool reader_ok = tcm_macros_ok && spine_k1_flag("SPINE_K1_FUSE_V2") &&
+                           spine_k1_flag("SPINE_K1_FA_GQA_V2") &&
+                           spine_k1_flag("SPINE_K1_NATIVE_POOL") && spine_k1_flag("SPINE_K1_FA_GQA");
+    setenv("SPINE_K1_FUSE_V2", "0", 1);
+    const bool env_off_ok = !spine_k1_flag("SPINE_K1_FUSE_V2");
+    unsetenv("SPINE_K1_FUSE_V2");
+    flags_ok = reader_ok && env_off_ok;
+
+    // With SPERT stream forced, compiled FUSE_V2 and SYNC_ELIDE defaults keep one RAW sync.
+    setenv("SPINE_K1_NATIVE_POOL", "0", 1);
+    ggml_init_params ip1 { 16 * 1024 * 1024, nullptr, false };
+    ggml_context * ctx1 = ggml_init(ip1);
+    auto * x0 = ggml_new_tensor_2d(ctx1, GGML_TYPE_F32, 2048, 8);
+    auto * x1 = ggml_new_tensor_2d(ctx1, GGML_TYPE_F32, 2048, 8);
+    auto * w  = ggml_new_tensor_1d(ctx1, GGML_TYPE_F32, 2048);
+    fill_deterministic(static_cast<float *>(x0->data), ggml_nelements(x0), 301);
+    fill_deterministic(static_cast<float *>(x1->data), ggml_nelements(x1), 302);
+    fill_deterministic(static_cast<float *>(w->data), ggml_nelements(w), 303);
+    auto * add_n  = ggml_add(ctx1, x0, x1);
+    auto * norm_n = ggml_rms_norm(ctx1, add_n, 1e-6f);
+    auto * mul_n  = ggml_mul(ctx1, norm_n, w);
+    auto * gf1 = ggml_new_graph(ctx1);
+    ggml_build_forward_expand(gf1, mul_n);
+    auto plan1 = ggml_graph_plan(gf1, 4, nullptr);
+    std::vector<unsigned char> work1(plan1.work_size + 64, 0);
+    plan1.work_data = work1.data();
+    plan1.use_ref = true;
+    require(ggml_graph_compute(gf1, &plan1) == GGML_STATUS_SUCCESS, "merged defaults ref");
+    std::vector<float> ref1(static_cast<float *>(mul_n->data), static_cast<float *>(mul_n->data) + ggml_nelements(mul_n));
+    setenv("SPINE_K1_FUSE_V2", "0", 1);
+    setenv("SPINE_K1_SYNC_ELIDE", "0", 1);
+    plan1.use_ref = false;
+    spert_mock_reset_counts();
+    require(ggml_graph_compute(gf1, &plan1) == GGML_STATUS_SUCCESS, "merged defaults baseline");
+    base_syncs_out = spert_mock_sync_count();
+    std::vector<float> base1(static_cast<float *>(mul_n->data), static_cast<float *>(mul_n->data) + ggml_nelements(mul_n));
+    double max_diff = static_cast<double>(max_abs_diff(ref1, base1));
+    unsetenv("SPINE_K1_FUSE_V2");
+    unsetenv("SPINE_K1_SYNC_ELIDE");
+    std::fill(static_cast<float *>(mul_n->data), static_cast<float *>(mul_n->data) + ggml_nelements(mul_n), 0.0f);
+    spert_mock_reset_counts();
+    require(ggml_graph_compute(gf1, &plan1) == GGML_STATUS_SUCCESS, "merged defaults spert");
+    syncs_out = spert_mock_sync_count();
+    std::vector<float> cand1(static_cast<float *>(mul_n->data), static_cast<float *>(mul_n->data) + ggml_nelements(mul_n));
+    max_diff = std::max(max_diff, static_cast<double>(max_abs_diff(ref1, cand1)));
+
+    // Two independent stateless nodes isolate the SYNC_ELIDE default from FUSE_V2.
+    auto * e0 = ggml_new_tensor_2d(ctx1, GGML_TYPE_F32, 256, 4);
+    auto * e1 = ggml_new_tensor_2d(ctx1, GGML_TYPE_F32, 256, 4);
+    auto * e2 = ggml_new_tensor_2d(ctx1, GGML_TYPE_F32, 256, 4);
+    auto * e3 = ggml_new_tensor_2d(ctx1, GGML_TYPE_F32, 256, 4);
+    fill_deterministic(static_cast<float *>(e0->data), ggml_nelements(e0), 304);
+    fill_deterministic(static_cast<float *>(e1->data), ggml_nelements(e1), 305);
+    fill_deterministic(static_cast<float *>(e2->data), ggml_nelements(e2), 306);
+    fill_deterministic(static_cast<float *>(e3->data), ggml_nelements(e3), 307);
+    auto * ea = ggml_add(ctx1, e0, e1);
+    auto * eb = ggml_add(ctx1, e2, e3);
+    auto * gfe = ggml_new_graph(ctx1);
+    ggml_build_forward_expand(gfe, ea);
+    ggml_build_forward_expand(gfe, eb);
+    auto plane = ggml_graph_plan(gfe, 4, nullptr);
+    std::vector<unsigned char> worke(plane.work_size + 64, 0);
+    plane.work_data = worke.data();
+    setenv("SPINE_K1_FUSE_V2", "0", 1);
+    setenv("SPINE_K1_SYNC_ELIDE", "0", 1);
+    spert_mock_reset_counts();
+    require(ggml_graph_compute(gfe, &plane) == GGML_STATUS_SUCCESS, "merged defaults elide baseline");
+    elide_base_syncs_out = spert_mock_sync_count();
+    std::vector<float> ea_base(static_cast<float *>(ea->data), static_cast<float *>(ea->data) + ggml_nelements(ea));
+    unsetenv("SPINE_K1_FUSE_V2");
+    unsetenv("SPINE_K1_SYNC_ELIDE");
+    spert_mock_reset_counts();
+    require(ggml_graph_compute(gfe, &plane) == GGML_STATUS_SUCCESS, "merged defaults elide");
+    elide_syncs_out = spert_mock_sync_count();
+    std::vector<float> ea_cand(static_cast<float *>(ea->data), static_cast<float *>(ea->data) + ggml_nelements(ea));
+    max_diff = std::max(max_diff, static_cast<double>(max_abs_diff(ea_base, ea_cand)));
+    unsetenv("SPINE_K1_NATIVE_POOL");
+    ggml_free(ctx1);
+
+    // With all candidate env vars unset, 8 threads use the native hetero pool by default.
+    static MockImeExtraBufferType mock_extra_buft;
+    auto * spacemit_buft = ggml_backend_cpu_riscv64_spacemit_buffer_type();
+    spacemit_buft->context = &mock_extra_buft;
+    auto & extra_bufts = ggml_backend_cpu_get_extra_buffer_types();
+    if (std::find(extra_bufts.begin(), extra_bufts.end(), spacemit_buft) == extra_bufts.end()) {
+        extra_bufts.push_back(spacemit_buft);
+    }
+    ggml_init_params ip2 { 64 * 1024 * 1024, nullptr, false };
+    ggml_context * ctx2 = ggml_init(ip2);
+    auto * a0 = ggml_new_tensor_2d(ctx2, GGML_TYPE_F32, 256, 8);
+    auto * a1 = ggml_new_tensor_2d(ctx2, GGML_TYPE_F32, 256, 8);
+    auto * wn = ggml_new_tensor_1d(ctx2, GGML_TYPE_F32, 256);
+    auto * wm = ggml_new_tensor_2d(ctx2, GGML_TYPE_F32, 256, 32);
+    fill_deterministic(static_cast<float *>(a0->data), ggml_nelements(a0), 311);
+    fill_deterministic(static_cast<float *>(a1->data), ggml_nelements(a1), 312);
+    fill_deterministic(static_cast<float *>(wn->data), ggml_nelements(wn), 313);
+    fill_deterministic(static_cast<float *>(wm->data), ggml_nelements(wm), 314);
+    MockImeState ime_state;
+    MockImeTraits ime_traits(&ime_state);
+    ggml_backend_buffer mock_buf {};
+    mock_buf.buft = spacemit_buft;
+    wm->buffer = &mock_buf;
+    wm->extra = &ime_traits;
+    auto * n2 = ggml_add(ctx2, a0, a1);
+    auto * r2 = ggml_rms_norm(ctx2, n2, 1e-6f);
+    auto * m2 = ggml_mul(ctx2, r2, wn);
+    auto * q2 = ggml_mul_mat(ctx2, wm, m2);
+    auto * o2 = ggml_l2_norm(ctx2, q2, 1e-6f);
+    auto * gf2 = ggml_new_graph(ctx2);
+    ggml_build_forward_expand(gf2, o2);
+    wm->buffer = nullptr;
+    wm->extra = nullptr;
+    auto plan_ref2 = ggml_graph_plan(gf2, 8, nullptr);
+    std::vector<unsigned char> work_ref2(plan_ref2.work_size + 64, 0);
+    plan_ref2.work_data = work_ref2.data();
+    plan_ref2.use_ref = true;
+    require(ggml_graph_compute(gf2, &plan_ref2) == GGML_STATUS_SUCCESS, "merged defaults native ref");
+    std::vector<float> ref2(static_cast<float *>(o2->data), static_cast<float *>(o2->data) + ggml_nelements(o2));
+    wm->buffer = &mock_buf;
+    wm->extra = &ime_traits;
+    std::fill(static_cast<float *>(o2->data), static_cast<float *>(o2->data) + ggml_nelements(o2), 0.0f);
+    auto plan_opt2 = ggml_graph_plan(gf2, 8, nullptr);
+    std::vector<unsigned char> work_opt2(plan_opt2.work_size + 64, 0);
+    plan_opt2.work_data = work_opt2.data();
+    spert_mock_reset_counts();
+    require(ggml_graph_compute(gf2, &plan_opt2) == GGML_STATUS_SUCCESS, "merged defaults native");
+    native_reqs_out = spert_mock_require_stream_count();
+    mask_out = ime_state.mask.load(std::memory_order_relaxed);
+    std::vector<float> cand2(static_cast<float *>(o2->data), static_cast<float *>(o2->data) + ggml_nelements(o2));
+    max_diff = std::max(max_diff, static_cast<double>(max_abs_diff(ref2, cand2)));
+    ggml_free(ctx2);
+    return max_diff;
+}
+#endif
+
+static void test_p6_tcm_gemm_staging(bool & pair_barrier_ok, bool & tiling_ok) {
+    struct alignas(64) PairBarrier {
+        alignas(64) std::atomic<uint32_t> arrived { 0 };
+        alignas(64) std::atomic<uint32_t> phase { 0 };
+    };
+    struct PairCtx {
+        PairBarrier barriers[8];
+        std::atomic<int> shared[2][200];
+        std::atomic<int> mismatches { 0 };
+        std::atomic<int> odd_tail_waits { 0 };
+    };
+    PairCtx ctx;
+    for (int p = 0; p < 2; ++p) {
+        for (int it = 0; it < 200; ++it) {
+            ctx.shared[p][it].store(0, std::memory_order_relaxed);
+        }
+    }
+    auto pair_wait = [](PairCtx & c, int pair_idx) {
+        PairBarrier & b = c.barriers[pair_idx & 7];
+        const uint32_t p = b.phase.load(std::memory_order_relaxed);
+        if (b.arrived.fetch_add(1, std::memory_order_acq_rel) + 1 == 2) {
+            b.arrived.store(0, std::memory_order_relaxed);
+            b.phase.store(p + 1, std::memory_order_release);
+        } else {
+            while (b.phase.load(std::memory_order_acquire) == p) {
+                __asm__ volatile("" ::: "memory");
+            }
+        }
+    };
+    struct WorkerArg {
+        PairCtx * ctx;
+        int ith;
+        int nth;
+    };
+    auto worker_fn = +[](void * raw) -> void * {
+        auto * a = static_cast<WorkerArg *>(raw);
+        auto * c = a->ctx;
+        const int ith = a->ith;
+        const int nth = a->nth;
+        const int pair_idx = ith >> 1;
+        const bool has_pair = ((ith & 1) != 0) || (ith + 1 < nth);
+        auto wait_fn = [&](int p) {
+            PairBarrier & b = c->barriers[p & 7];
+            const uint32_t ph = b.phase.load(std::memory_order_relaxed);
+            if (b.arrived.fetch_add(1, std::memory_order_acq_rel) + 1 == 2) {
+                b.arrived.store(0, std::memory_order_relaxed);
+                b.phase.store(ph + 1, std::memory_order_release);
+            } else {
+                while (b.phase.load(std::memory_order_acquire) == ph) {
+                    __asm__ volatile("" ::: "memory");
+                }
+            }
+        };
+        if (nth == 3) {
+            if (has_pair) {
+                wait_fn(pair_idx);
+                if (ith == 2) {
+                    c->odd_tail_waits.fetch_add(1, std::memory_order_relaxed);
+                }
+            }
+            return nullptr;
+        }
+        for (int it = 0; it < 200; ++it) {
+            if (ith % 2 == 0) {
+                c->shared[pair_idx][it].store(it + 1, std::memory_order_relaxed);
+            }
+            if (has_pair) {
+                wait_fn(pair_idx);
+            }
+            if (ith % 2 != 0) {
+                if (c->shared[pair_idx][it].load(std::memory_order_relaxed) != it + 1) {
+                    c->mismatches.fetch_add(1, std::memory_order_relaxed);
+                }
+                c->shared[pair_idx][it].store(it + 1001, std::memory_order_relaxed);
+            }
+            if (has_pair) {
+                wait_fn(pair_idx);
+            }
+            if (ith % 2 == 0) {
+                if (c->shared[pair_idx][it].load(std::memory_order_relaxed) != it + 1001) {
+                    c->mismatches.fetch_add(1, std::memory_order_relaxed);
+                }
+            }
+        }
+        return nullptr;
+    };
+    (void) pair_wait;
+    pthread_t th4[4];
+    WorkerArg args4[4];
+    for (int i = 0; i < 4; ++i) {
+        args4[i] = { &ctx, i, 4 };
+    }
+    for (int i = 1; i < 4; ++i) {
+        pthread_create(&th4[i], nullptr, worker_fn, &args4[i]);
+    }
+    worker_fn(&args4[0]);
+    for (int i = 1; i < 4; ++i) {
+        pthread_join(th4[i], nullptr);
+    }
+
+    // Odd thread count nth=3: pair (0,1) syncs, tail ith=2 has has_pair=false and skips without deadlock.
+    pthread_t th3[3];
+    WorkerArg args3[3];
+    for (int i = 0; i < 3; ++i) {
+        args3[i] = { &ctx, i, 3 };
+    }
+    for (int i = 1; i < 3; ++i) {
+        pthread_create(&th3[i], nullptr, worker_fn, &args3[i]);
+    }
+    worker_fn(&args3[0]);
+    for (int i = 1; i < 3; ++i) {
+        pthread_join(th3[i], nullptr);
+    }
+    pair_barrier_ok = (ctx.mismatches.load(std::memory_order_relaxed) == 0) &&
+                      (ctx.odd_tail_waits.load(std::memory_order_relaxed) == 0);
+    require(pair_barrier_ok, "p6 pair barrier stress and odd-tail");
+
+    // Verify P6 column-tiling schedule covers [0, gemm_n) exactly once and capacity fallback logic.
+    bool cov_ok = true;
+    constexpr int64_t NB_COLS = 16;
+    for (int mult : { 1, 2, 4 }) {
+        const int64_t tcm_tile_cols = NB_COLS * mult;
+        for (int nth : { 1, 3, 4 }) {
+            for (int64_t gemm_n : { 16, 48, 80, 100, 256 }) {
+                std::vector<int> hits(static_cast<size_t>(gemm_n), 0);
+                for (int ith = 0; ith < nth; ++ith) {
+                    const int64_t base_start = static_cast<int64_t>(ith & ~1) * tcm_tile_cols;
+                    const int64_t lane_off   = static_cast<int64_t>(ith & 1) * tcm_tile_cols;
+                    for (int64_t base = base_start; base < gemm_n; base += tcm_tile_cols * nth) {
+                        const int64_t ni = base + lane_off;
+                        if (ni < gemm_n) {
+                            const int64_t nb_real = std::min(gemm_n - ni, tcm_tile_cols);
+                            for (int64_t c = 0; c < nb_real; ++c) {
+                                hits[static_cast<size_t>(ni + c)] += 1;
+                            }
+                        }
+                    }
+                }
+                for (int h : hits) {
+                    if (h != 1) {
+                        cov_ok = false;
+                    }
+                }
+            }
+        }
+    }
+    auto sim_tile = [](int64_t gemm_ws, int64_t per_nb_wsize, int64_t tcm_sz, int mult, bool & a_in_tcm) -> int64_t {
+        a_in_tcm = (gemm_ws + per_nb_wsize) <= tcm_sz;
+        int64_t tcm_tile_cols = NB_COLS;
+        if (mult > 1) {
+            const int64_t cand_wsize = per_nb_wsize * mult;
+            if ((gemm_ws + cand_wsize) <= tcm_sz) {
+                tcm_tile_cols = NB_COLS * mult;
+            } else if (cand_wsize <= tcm_sz) {
+                a_in_tcm = false;
+                tcm_tile_cols = NB_COLS * mult;
+            }
+        }
+        return tcm_tile_cols;
+    };
+    bool a1 = false, a2 = false, a3 = false;
+    const bool cap_ok =
+        (sim_tile(4096, 40000, 131072, 2, a1) == 32 && a1) &&
+        (sim_tile(8000, 64000, 131072, 2, a2) == 32 && !a2) &&
+        (sim_tile(4096, 80000, 131072, 2, a3) == 16 && a3);
+    tiling_ok = cov_ok && cap_ok;
+    require(tiling_ok, "p6 tiling coverage and capacity fallback");
+}
+
 int main() {
+    for (const char * name : {
+            "SPINE_K1_FUSE_V2", "SPINE_K1_SYNC_ELIDE", "SPINE_K1_FA_GQA_V2",
+            "SPINE_K1_NATIVE_POOL", "SPINE_K1_FAST_BARRIER", "SPINE_K1_PERSIST_STREAM",
+            "SPINE_K1_FA_Q8_KV"}) {
+        setenv(name, "0", 1);
+    }
     int64_t p1_base_syncs = 0, p1_opt_syncs = 0;
     bool p1_neg_rejected = false;
     const double p1_max_diff = test_p1_fusion_and_sync_elision(p1_base_syncs, p1_opt_syncs, p1_neg_rejected);
@@ -700,8 +1071,28 @@ int main() {
     int64_t  p5_fb_syncs = -1;
     int64_t  p5_nat_reqs = -1;
     bool     p5_neg_rejected = false;
+    bool     p5_tcm_null_ok = false;
     const double p5_max_diff = test_p5_hetero_native_runtime(
-        p5_ime_mask, p5_fb_syncs, p5_nat_reqs, p5_neg_rejected);
+        p5_ime_mask, p5_fb_syncs, p5_nat_reqs, p5_neg_rejected, p5_tcm_null_ok);
+
+    bool p6_pair_barrier_ok = false;
+    bool p6_tiling_ok = false;
+    test_p6_tcm_gemm_staging(p6_pair_barrier_ok, p6_tiling_ok);
+
+    bool merged_defaults_ok = false;
+    int64_t merged_defaults_base_syncs = -1;
+    int64_t merged_defaults_syncs = -1;
+    int64_t merged_defaults_elide_base_syncs = -1;
+    int64_t merged_defaults_elide_syncs = -1;
+    int64_t merged_defaults_native_reqs = -1;
+    uint32_t merged_defaults_mask = 0;
+    double merged_defaults_diff = 0.0;
+#if defined(SPINE_K1_TEST_MERGED_DEFAULTS) && SPINE_K1_TEST_MERGED_DEFAULTS
+    merged_defaults_diff = test_merged_defaults(
+        merged_defaults_ok, merged_defaults_base_syncs, merged_defaults_syncs,
+        merged_defaults_elide_base_syncs, merged_defaults_elide_syncs,
+        merged_defaults_native_reqs, merged_defaults_mask);
+#endif
 
     const bool all_neg = p1_neg_rejected && p2_neg_rejected && p3_neg_rejected && p4_neg_rejected && p5_neg_rejected;
     printf(
@@ -711,7 +1102,11 @@ int main() {
         "\"p3_cases\":%d,\"p3_max_abs_diff\":%.9g,"
         "\"p4_decode_cases\":%d,\"p4_decode_max_abs_diff\":%.9g,"
         "\"p4_prefill_cases\":%d,\"p4_prefill_max_abs_diff\":%.9g,"
-        "\"p5_ime_mask\":%u,\"p5_fast_barrier_spert_syncs\":%lld,\"p5_native_spert_reqs\":%lld,\"p5_max_abs_diff\":%.9g,"
+        "\"p5_ime_mask\":%u,\"p5_fast_barrier_spert_syncs\":%lld,\"p5_native_spert_reqs\":%lld,\"p5_tcm_null_ok\":%s,\"p5_max_abs_diff\":%.9g,"
+        "\"p6_pair_barrier_ok\":%s,\"p6_tiling_ok\":%s,"
+        "\"merged_defaults_ok\":%s,\"merged_defaults_base_syncs\":%lld,\"merged_defaults_syncs\":%lld,"
+        "\"merged_defaults_elide_base_syncs\":%lld,\"merged_defaults_elide_syncs\":%lld,\"merged_defaults_native_reqs\":%lld,"
+        "\"merged_defaults_mask\":%u,\"merged_defaults_max_abs_diff\":%.9g,"
         "\"all_neg_injections_rejected\":%s}\n",
         (long long) p1_base_syncs, (long long) p1_opt_syncs, p1_max_diff, p1_neg_rejected ? "true" : "false",
         (long long) p2_base_req, (long long) p2_base_rel, (long long) p2_opt_req, (long long) p2_opt_rel,
@@ -719,7 +1114,12 @@ int main() {
         p3_cases, p3_max_diff,
         p4_decode_cases, p4_decode_max_diff,
         p4_prefill_cases, p4_prefill_max_diff,
-        p5_ime_mask, (long long) p5_fb_syncs, (long long) p5_nat_reqs, p5_max_diff,
+        p5_ime_mask, (long long) p5_fb_syncs, (long long) p5_nat_reqs, p5_tcm_null_ok ? "true" : "false", p5_max_diff,
+        p6_pair_barrier_ok ? "true" : "false", p6_tiling_ok ? "true" : "false",
+        merged_defaults_ok ? "true" : "false", (long long) merged_defaults_base_syncs,
+        (long long) merged_defaults_syncs, (long long) merged_defaults_elide_base_syncs,
+        (long long) merged_defaults_elide_syncs,
+        (long long) merged_defaults_native_reqs, merged_defaults_mask, merged_defaults_diff,
         all_neg ? "true" : "false");
     return 0;
 }
