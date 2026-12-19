@@ -61,6 +61,45 @@ PowerVR B-Series BXE-2-32 MC1 的 Vulkan 驱动将 8 位整数点积加速标志
 第 0 次预热耗时 19.5971 ms，随后 6 次计时依次为 19.6697、19.7605、19.6977、19.7125、19.7515、19.7325 ms，6 次计时中位数为 19.7225 ms，全部 7 次共 11,010,048 个输出与标量参考相比误差均为 0。
 该实现保留为独立实验。
 
+## 热点采样（r2 双簇分列）
+
+**已采样。** 2026-12-19 在 `192.168.1.212` 用[采样命令](../reports/raw/k1-profile-20261219-r2/profile-command.sh)对 r2 构建做 4 个单元：2B 与 4B 的基线和分列。
+每个单元输入 256 个词元，输出 48 个词元，8 线程，F16 键值缓存，端口 18599，采样前确认端口空闲。
+采样用 `perf record -N --clockid mono -T --sample-cpu -F 199 -e cpu-clock:u`，同时用 `ddrbw_probe` 每 100 ms 记录带宽。
+共记录 197,909 个 `llama-server` 用户态样本，预填充与解码窗口各去掉首尾 1 s。
+[热点汇总](../reports/raw/k1-profile-20261219-r2/profile/hotspots.json)给出每个阶段、每个簇的符号计数；[带宽记录](../reports/raw/k1-profile-20261219-r2/profile/ddr.csv)与[边界时间](../reports/raw/k1-profile-20261219-r2/profile/stamps.txt)保存原始输入。
+
+### 解码阶段热点
+
+下表给出解码窗口内各簇的样本占比。`memcpy1d` 是 `spacemit_kernels::rvv::memcpy1d`，样本只出现在 CPU 0–3，对应 `ime.cpp` 的逐块暂存权重拷贝；IME M1 是 `gemm_kernel_i8i4` 的 M1 循环（`LOOP_INNER360` 与 `LOOP_K360` 合计）。
+
+| 模型 | 臂 | 集群0 同步等待 | 集群0 `memcpy1d` | 集群0 IME M1 | 集群1 同步等待 | 集群1 分列 RVV | DDR 均值，MiB/s |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2B | 基线 | 4.7% | 39.4% | 40.0% | 92.4% | — | 5579 |
+| 2B | 分列 | 11.0% | 39.6% | 32.3% | 41.9% | 48.3% | 5963 |
+| 4B | 基线 | 4.2% | 40.3% | 39.5% | 91.0% | — | 5632 |
+| 4B | 分列 | 6.6% | 43.6% | 31.5% | 44.8% | 44.9% | 6284 |
+
+分列后，集群1 的同步等待从 92.4% 与 91.0% 降到 41.9% 与 44.8%，其余时间主要在分列 RVV 计算。
+集群0 的同步等待只升到 11.0% 与 6.6%，仍有约 90% 的时间在工作。
+集群0 中 `memcpy1d` 与 IME M1 合计占 72%–76% 的样本；集群1 仍有 41.9%–44.8% 的时间在同步等待。
+解码耗时由 198.7 降到 187.5 ms/词元（2B），由 440.3 降到 400.1 ms/词元（4B）。
+解码的 DDR 均值从 5579 升到 5963 MiB/s（2B），从 5632 升到 6284 MiB/s（4B）。
+当前解码的主要限制在集群0：权重暂存拷贝与 IME M1 矩阵乘。
+
+### 预填充阶段热点
+
+| 模型 | 臂 | 集群0 IME M4 | 集群0 同步等待 | 集群1 同步等待 | DDR 均值，MiB/s |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 2B | 基线 | 73.8% | 5.3% | 84.5% | 2615 |
+| 2B | 分列 | 74.2% | 5.0% | 84.3% | 2643 |
+| 4B | 基线 | 75.7% | 5.0% | 84.4% | 2652 |
+| 4B | 分列 | 75.2% | 5.2% | 84.5% | 2664 |
+
+IME M4 是 `gemm_kernel_i8i4` 的 M4 循环（`BLOCK_INNER_LOOP435`、`BLOCK_COUNTK_LOOP435` 与 `RESULT_SAVE435` 合计）。
+分列不改变预填充路径；集群0 约 74%–76% 的样本在 IME M4 循环，集群1 约 84%–85% 的样本在网格同步等待。
+预填充的主要限制在集群0 的 IME M4 计算，集群1 基本空闲；预填充 DDR 均值约 2600 MiB/s。
+
 ## 复现
 
 板端试验目录为 `~/Projects/riscv-accl-bench-2026-09-27/k1-split-20261219-r2/main`。
@@ -81,6 +120,6 @@ flock -w 500 ../document-quality-suite.lock timeout 200 bash gpu/run.sh
 
 - 硬件与系统：SpacemiT K1（MUSE-Pi-Pro，`192.168.1.212`），内核 `6.6.63 #2.2.9.2`，物理内存 `16282584 kB`，关闭 `display-manager` 与 HDMI 输出。编译器信息与构建身份见[构建记录](../reports/raw/k1-split-20261219-r2/main/build-receipt.json)与[编译脚本](../bench/k1-split/compile.sh)。
 - 模型与服务配置：`Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf` 与 `Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf`。服务参数为 `-ngl 0 -np 1 -fa on -b 64 -ub 32 -t 8 -tb 8 -c 12288 -ctk f16 -ctv f16`，禁用提示缓存复用，温度 `0.0`，种子 `42`。控制组限制为 `MemoryMax=7000000000`、`MemorySwapMax=0`。
-- 样本数量：正式批次共 12 项（[计划](../reports/raw/k1-split-20261219-r2/main/run/plan.json)），全部通过（12/12，重试 0）；故障注入预检共 5 项（[预检结果](../reports/raw/k1-split-20261219-r2/main/injection/summary.json)），4 项注入全部失败且健康样本通过；初版对照批次共 8 项（[初版结果](../reports/raw/k1-split-20261219-r1/initial/run/summary.json)），全部通过；纹理采样试验共 1 次预热与 6 次计时（[日志](../reports/raw/k1-split-20261219-r2/texture/gpu/trial.log)），退出码 `0`。
+- 样本数量：正式批次共 12 项（[计划](../reports/raw/k1-split-20261219-r2/main/run/plan.json)），全部通过（12/12，重试 0）；故障注入预检共 5 项（[预检结果](../reports/raw/k1-split-20261219-r2/main/injection/summary.json)），4 项注入全部失败且健康样本通过；初版对照批次共 8 项（[初版结果](../reports/raw/k1-split-20261219-r1/initial/run/summary.json)），全部通过；纹理采样试验共 1 次预热与 6 次计时（[日志](../reports/raw/k1-split-20261219-r2/texture/gpu/trial.log)），退出码 `0`；热点采样共 4 项（[计划](../reports/raw/k1-profile-20261219-r2/plan.json)，[汇总](../reports/raw/k1-profile-20261219-r2/profile/measure/summary.json)），输入 256 词元、输出 48 词元，共 197,909 个用户态样本。
 - 开放事项（纹理采样接入推理主路径）：该实现省略了块量化比例乘法与跨块求和，单批耗时高于 CPU 全矩阵乘（约 0.92 ms）。阻塞：需补齐量化比例乘法与跨块求和后再评估收益。解除条件：补齐后复测纹理点积耗时，并与 CPU 全矩阵乘对照。
 - 开放事项（全量长上下文与正式提交库合入）：本轮整模复核覆盖 `p=128, n=32` 与 2 轮短问答，未在 `8 GB` 限制下测完 `p=2048/16384/32768` 长上下文及合入正式提交库。阻塞：分列补丁只落在实验目录与 `spacemit/` 记录，未合入正式构建并重跑全量决赛矩阵。解除条件：将分列补丁合入正式构建，在 8 GB 控制组预算下补测长上下文与完整多轮矩阵。

@@ -1,0 +1,1390 @@
+{
+ "2B-base": {
+  "metrics": {
+   "prompt_n": 256,
+   "predicted_n": 48,
+   "prompt_ms": 9031.138,
+   "prompt_per_second": 28.34637229549587,
+   "predicted_ms": 9535.708,
+   "predicted_per_second": 5.033711183270293,
+   "client_ttft_ms": 9034.951876994455,
+   "client_total_ms": 18572.40945099329,
+   "peak_vmhwm_kib": 2528124
+  },
+  "phases": {
+   "prefill": {
+    "samples": 11027,
+    "ddr_mean_mib_s": 2614.8,
+    "ddr_median_mib_s": 2638.0,
+    "ddr_samples": 70,
+    "top_all": [
+     [
+      "spacemit_spert_grid_sync",
+      4953
+     ],
+     [
+      "BLOCK_INNER_LOOP435",
+      3033
+     ],
+     [
+      "BLOCK_COUNTK_LOOP435",
+      711
+     ],
+     [
+      "ggml_compute_forward_gated_delta_net",
+      509
+     ],
+     [
+      "ggml_vec_dot_f32",
+      447
+     ],
+     [
+      "RESULT_SAVE435",
+      323
+     ],
+     [
+      "spine_k1_ssm_conv_cpu(ggml_compute_params const*, ggml_tensor*)",
+      117
+     ],
+     [
+      "ggml_vec_swiglu_f32",
+      95
+     ],
+     [
+      "LOOP26",
+      81
+     ],
+     [
+      "memcpy_main_loop153",
+      80
+     ],
+     [
+      "ggml_compute_forward_dup_bytes(ggml_compute_params const*, ggml_tensor*)",
+      69
+     ],
+     [
+      "$xrv64i2p1_m2p0_a2p1_f2p2_d2p2_c2p0_v1p0_zicbop1p0_zicsr2p0_zifencei2p0_zihintpause2p0_zmmul1p0_zfh1p0_zfhmin1p0_zba1p0_zve32f1p0_zve32x1p0_zve64d1p0_zve64f1p0_zve64x1p0_zvfh1p0_zvfhmin1p0_zvl128b1p0_zvl32b1p0_zvl64b1p0",
+      55
+     ]
+    ],
+    "clusters": {
+     "0": {
+      "samples": 5510,
+      "top": [
+       [
+        "BLOCK_INNER_LOOP435",
+        3033
+       ],
+       [
+        "BLOCK_COUNTK_LOOP435",
+        711
+       ],
+       [
+        "RESULT_SAVE435",
+        323
+       ],
+       [
+        "spacemit_spert_grid_sync",
+        292
+       ],
+       [
+        "ggml_compute_forward_gated_delta_net",
+        249
+       ],
+       [
+        "ggml_vec_dot_f32",
+        226
+       ],
+       [
+        "LOOP26",
+        81
+       ],
+       [
+        "spine_k1_ssm_conv_cpu(ggml_compute_params const*, ggml_tensor*)",
+        61
+       ],
+       [
+        "$xrv64i2p1_m2p0_a2p1_f2p2_d2p2_c2p0_v1p0_zicbop1p0_zicsr2p0_zifencei2p0_zihintpause2p0_zmmul1p0_zfh1p0_zfhmin1p0_zba1p0_zve32f1p0_zve32x1p0_zve64d1p0_zve64f1p0_zve64x1p0_zvfh1p0_zvfhmin1p0_zvl128b1p0_zvl32b1p0_zvl64b1p0",
+        55
+       ],
+       [
+        "ggml_vec_swiglu_f32",
+        49
+       ],
+       [
+        "ggml_compute_forward_dup_bytes(ggml_compute_params const*, ggml_tensor*)",
+        44
+       ],
+       [
+        "memcpy_main_loop153",
+        43
+       ]
+      ],
+      "sync_share": 5.3
+     },
+     "1": {
+      "samples": 5517,
+      "top": [
+       [
+        "spacemit_spert_grid_sync",
+        4661
+       ],
+       [
+        "ggml_compute_forward_gated_delta_net",
+        260
+       ],
+       [
+        "ggml_vec_dot_f32",
+        221
+       ],
+       [
+        "spine_k1_ssm_conv_cpu(ggml_compute_params const*, ggml_tensor*)",
+        56
+       ],
+       [
+        "ggml_vec_swiglu_f32",
+        46
+       ],
+       [
+        "memcpy_main_loop153",
+        37
+       ],
+       [
+        "ggml_compute_forward_dup_bytes(ggml_compute_params const*, ggml_tensor*)",
+        25
+       ],
+       [
+        "getenv",
+        24
+       ],
+       [
+        "ggml_vec_silu_f32",
+        23
+       ],
+       [
+        "expf@@GLIBC_2.27",
+        18
+       ],
+       [
+        "ggml_compute_forward_add_rms_norm_mul_fused",
+        18
+       ],
+       [
+        "ggml_compute_forward_l2_norm",
+        16
+       ]
+      ],
+      "sync_share": 84.48
+     }
+    }
+   },
+   "decode": {
+    "samples": 10293,
+    "ddr_mean_mib_s": 5579.1,
+    "ddr_median_mib_s": 5626,
+    "ddr_samples": 75,
+    "top_all": [
+     [
+      "spacemit_spert_grid_sync",
+      4401
+     ],
+     [
+      "memcpy_main_loop153",
+      2305
+     ],
+     [
+      "LOOP_INNER360",
+      1794
+     ],
+     [
+      "LOOP_K360",
+      534
+     ],
+     [
+      "$xrv64i2p1_m2p0_a2p1_f2p2_d2p2_c2p0_v1p0_zicbop1p0_zicsr2p0_zifencei2p0_zihintpause2p0_zmmul1p0_zfh1p0_zfhmin1p0_zba1p0_zve32f1p0_zve32x1p0_zve64d1p0_zve64f1p0_zve64x1p0_zvfh1p0_zvfhmin1p0_zvl128b1p0_zvl32b1p0_zvl64b1p0",
+      347
+     ],
+     [
+      "ggml_gdn_decode_step_rvv(float*, float const*, float const*, float const*, float, float, float, long, float*)",
+      215
+     ],
+     [
+      "spine_k1_gqa_chunk_v2(ggml_compute_params const*, ggml_tensor*, long, long, long, float*, long)",
+      132
+     ],
+     [
+      "void spacemit_kernels::rvv::forward_concat<int>(ggml_compute_params*, ggml_tensor*)",
+      71
+     ],
+     [
+      "getenv",
+      52
+     ],
+     [
+      "ggml_graph_compute_spert_kernel",
+      40
+     ],
+     [
+      "ggml_compute_forward_dup_bytes(ggml_compute_params const*, ggml_tensor*)",
+      27
+     ],
+     [
+      "ggml_compute_forward_ssm_conv",
+      24
+     ]
+    ],
+    "clusters": {
+     "0": {
+      "samples": 5830,
+      "top": [
+       [
+        "memcpy_main_loop153",
+        2296
+       ],
+       [
+        "LOOP_INNER360",
+        1794
+       ],
+       [
+        "LOOP_K360",
+        534
+       ],
+       [
+        "$xrv64i2p1_m2p0_a2p1_f2p2_d2p2_c2p0_v1p0_zicbop1p0_zicsr2p0_zifencei2p0_zihintpause2p0_zmmul1p0_zfh1p0_zfhmin1p0_zba1p0_zve32f1p0_zve32x1p0_zve64d1p0_zve64f1p0_zve64x1p0_zvfh1p0_zvfhmin1p0_zvl128b1p0_zvl32b1p0_zvl64b1p0",
+        347
+       ],
+       [
+        "spacemit_spert_grid_sync",
+        275
+       ],
+       [
+        "ggml_gdn_decode_step_rvv(float*, float const*, float const*, float const*, float, float, float, long, float*)",
+        109
+       ],
+       [
+        "spine_k1_gqa_chunk_v2(ggml_compute_params const*, ggml_tensor*, long, long, long, float*, long)",
+        92
+       ],
+       [
+        "getenv",
+        38
+       ],
+       [
+        "void spacemit_kernels::rvv::forward_concat<int>(ggml_compute_params*, ggml_tensor*)",
+        32
+       ],
+       [
+        "spacemit_kernels::rvv::memcpy1d(void*, void const*, long)",
+        23
+       ],
+       [
+        "ggml_graph_compute_spert_kernel",
+        23
+       ],
+       [
+        "spacemit_kernels::ime1::quantize_a_row_i8(unsigned long, float const*, unsigned long, unsigned char*)",
+        18
+       ]
+      ],
+      "sync_share": 4.72
+     },
+     "1": {
+      "samples": 4463,
+      "top": [
+       [
+        "spacemit_spert_grid_sync",
+        4126
+       ],
+       [
+        "ggml_gdn_decode_step_rvv(float*, float const*, float const*, float const*, float, float, float, long, float*)",
+        106
+       ],
+       [
+        "spine_k1_gqa_chunk_v2(ggml_compute_params const*, ggml_tensor*, long, long, long, float*, long)",
+        40
+       ],
+       [
+        "void spacemit_kernels::rvv::forward_concat<int>(ggml_compute_params*, ggml_tensor*)",
+        39
+       ],
+       [
+        "ggml_graph_compute_spert_kernel",
+        17
+       ],
+       [
+        "ggml_compute_forward_dup_bytes(ggml_compute_params const*, ggml_tensor*)",
+        15
+       ],
+       [
+        "getenv",
+        14
+       ],
+       [
+        "ggml_compute_forward_ssm_conv",
+        10
+       ],
+       [
+        "memcpy_main_loop153",
+        9
+       ],
+       [
+        "ggml_cpu_fuse_kind",
+        8
+       ],
+       [
+        "ggml_compute_forward_rms_norm_mul_fused",
+        6
+       ],
+       [
+        "ggml_can_fuse_subgraph_ext",
+        6
+       ]
+      ],
+      "sync_share": 92.45
+     }
+    }
+   }
+  }
+ },
+ "2B-split": {
+  "metrics": {
+   "prompt_n": 256,
+   "predicted_n": 48,
+   "prompt_ms": 9019.695,
+   "prompt_per_second": 28.382334435920505,
+   "predicted_ms": 9000.638,
+   "predicted_per_second": 5.33295528605861,
+   "client_ttft_ms": 9023.7217899994,
+   "client_total_ms": 18025.84789399407,
+   "peak_vmhwm_kib": 2778276
+  },
+  "phases": {
+   "prefill": {
+    "samples": 11018,
+    "ddr_mean_mib_s": 2643.0,
+    "ddr_median_mib_s": 2653.5,
+    "ddr_samples": 70,
+    "top_all": [
+     [
+      "spacemit_spert_grid_sync",
+      4921
+     ],
+     [
+      "BLOCK_INNER_LOOP435",
+      2959
+     ],
+     [
+      "BLOCK_COUNTK_LOOP435",
+      773
+     ],
+     [
+      "ggml_compute_forward_gated_delta_net",
+      528
+     ],
+     [
+      "ggml_vec_dot_f32",
+      434
+     ],
+     [
+      "RESULT_SAVE435",
+      359
+     ],
+     [
+      "spine_k1_ssm_conv_cpu(ggml_compute_params const*, ggml_tensor*)",
+      110
+     ],
+     [
+      "ggml_vec_swiglu_f32",
+      89
+     ],
+     [
+      "memcpy_main_loop153",
+      71
+     ],
+     [
+      "LOOP26",
+      68
+     ],
+     [
+      "ggml_compute_forward_dup_bytes(ggml_compute_params const*, ggml_tensor*)",
+      65
+     ],
+     [
+      "END9182",
+      58
+     ]
+    ],
+    "clusters": {
+     "0": {
+      "samples": 5507,
+      "top": [
+       [
+        "BLOCK_INNER_LOOP435",
+        2959
+       ],
+       [
+        "BLOCK_COUNTK_LOOP435",
+        773
+       ],
+       [
+        "RESULT_SAVE435",
+        359
+       ],
+       [
+        "spacemit_spert_grid_sync",
+        276
+       ],
+       [
+        "ggml_compute_forward_gated_delta_net",
+        272
+       ],
+       [
+        "ggml_vec_dot_f32",
+        202
+       ],
+       [
+        "LOOP26",
+        68
+       ],
+       [
+        "spine_k1_ssm_conv_cpu(ggml_compute_params const*, ggml_tensor*)",
+        59
+       ],
+       [
+        "$xrv64i2p1_m2p0_a2p1_f2p2_d2p2_c2p0_v1p0_zicbop1p0_zicsr2p0_zifencei2p0_zihintpause2p0_zmmul1p0_zfh1p0_zfhmin1p0_zba1p0_zve32f1p0_zve32x1p0_zve64d1p0_zve64f1p0_zve64x1p0_zvfh1p0_zvfhmin1p0_zvl128b1p0_zvl32b1p0_zvl64b1p0",
+        55
+       ],
+       [
+        "ggml_vec_swiglu_f32",
+        46
+       ],
+       [
+        "END149",
+        36
+       ],
+       [
+        "memcpy_main_loop153",
+        36
+       ]
+      ],
+      "sync_share": 5.01
+     },
+     "1": {
+      "samples": 5511,
+      "top": [
+       [
+        "spacemit_spert_grid_sync",
+        4645
+       ],
+       [
+        "ggml_compute_forward_gated_delta_net",
+        256
+       ],
+       [
+        "ggml_vec_dot_f32",
+        232
+       ],
+       [
+        "spine_k1_ssm_conv_cpu(ggml_compute_params const*, ggml_tensor*)",
+        51
+       ],
+       [
+        "ggml_vec_swiglu_f32",
+        43
+       ],
+       [
+        "memcpy_main_loop153",
+        35
+       ],
+       [
+        "ggml_compute_forward_dup_bytes(ggml_compute_params const*, ggml_tensor*)",
+        29
+       ],
+       [
+        "END9182",
+        28
+       ],
+       [
+        "ggml_compute_forward_add_rms_norm_mul_fused",
+        22
+       ],
+       [
+        "getenv",
+        22
+       ],
+       [
+        "ggml_vec_silu_f32",
+        19
+       ],
+       [
+        "ggml_compute_forward_rms_norm_mul_fused",
+        19
+       ]
+      ],
+      "sync_share": 84.29
+     }
+    }
+   },
+   "decode": {
+    "samples": 9541,
+    "ddr_mean_mib_s": 5963.4,
+    "ddr_median_mib_s": 6007,
+    "ddr_samples": 69,
+    "top_all": [
+     [
+      "spacemit_spert_grid_sync",
+      2320
+     ],
+     [
+      "memcpy_main_loop153",
+      2160
+     ],
+     [
+      "spine_k1_split_ffn",
+      2001
+     ],
+     [
+      "LOOP_INNER360",
+      1323
+     ],
+     [
+      "LOOP_K360",
+      426
+     ],
+     [
+      "$xrv64i2p1_m2p0_a2p1_f2p2_d2p2_c2p0_v1p0_zicbop1p0_zicsr2p0_zifencei2p0_zihintpause2p0_zmmul1p0_zfh1p0_zfhmin1p0_zba1p0_zve32f1p0_zve32x1p0_zve64d1p0_zve64f1p0_zve64x1p0_zvfh1p0_zvfhmin1p0_zvl128b1p0_zvl32b1p0_zvl64b1p0",
+      375
+     ],
+     [
+      "ggml_gdn_decode_step_rvv(float*, float const*, float const*, float const*, float, float, float, long, float*)",
+      242
+     ],
+     [
+      "spine_k1_gqa_chunk_v2(ggml_compute_params const*, ggml_tensor*, long, long, long, float*, long)",
+      121
+     ],
+     [
+      "void spacemit_kernels::rvv::forward_concat<int>(ggml_compute_params*, ggml_tensor*)",
+      81
+     ],
+     [
+      "spacemit_kernels::ime1::quantize_a_row_i8(unsigned long, float const*, unsigned long, unsigned char*)",
+      37
+     ],
+     [
+      "getenv",
+      36
+     ],
+     [
+      "ggml_compute_forward_dup_bytes(ggml_compute_params const*, ggml_tensor*)",
+      35
+     ]
+    ],
+    "clusters": {
+     "0": {
+      "samples": 5421,
+      "top": [
+       [
+        "memcpy_main_loop153",
+        2148
+       ],
+       [
+        "LOOP_INNER360",
+        1323
+       ],
+       [
+        "spacemit_spert_grid_sync",
+        594
+       ],
+       [
+        "LOOP_K360",
+        426
+       ],
+       [
+        "$xrv64i2p1_m2p0_a2p1_f2p2_d2p2_c2p0_v1p0_zicbop1p0_zicsr2p0_zifencei2p0_zihintpause2p0_zmmul1p0_zfh1p0_zfhmin1p0_zba1p0_zve32f1p0_zve32x1p0_zve64d1p0_zve64f1p0_zve64x1p0_zvfh1p0_zvfhmin1p0_zvl128b1p0_zvl32b1p0_zvl64b1p0",
+        375
+       ],
+       [
+        "ggml_gdn_decode_step_rvv(float*, float const*, float const*, float const*, float, float, float, long, float*)",
+        106
+       ],
+       [
+        "spine_k1_gqa_chunk_v2(ggml_compute_params const*, ggml_tensor*, long, long, long, float*, long)",
+        80
+       ],
+       [
+        "void spacemit_kernels::rvv::forward_concat<int>(ggml_compute_params*, ggml_tensor*)",
+        44
+       ],
+       [
+        "getenv",
+        24
+       ],
+       [
+        "spacemit_kernels::rvv::memcpy1d(void*, void const*, long)",
+        22
+       ],
+       [
+        "ggml_compute_forward_dup_bytes(ggml_compute_params const*, ggml_tensor*)",
+        18
+       ],
+       [
+        "ggml_graph_compute_spert_kernel",
+        17
+       ]
+      ],
+      "sync_share": 10.96
+     },
+     "1": {
+      "samples": 4120,
+      "top": [
+       [
+        "spine_k1_split_ffn",
+        1992
+       ],
+       [
+        "spacemit_spert_grid_sync",
+        1726
+       ],
+       [
+        "ggml_gdn_decode_step_rvv(float*, float const*, float const*, float const*, float, float, float, long, float*)",
+        136
+       ],
+       [
+        "spine_k1_gqa_chunk_v2(ggml_compute_params const*, ggml_tensor*, long, long, long, float*, long)",
+        41
+       ],
+       [
+        "void spacemit_kernels::rvv::forward_concat<int>(ggml_compute_params*, ggml_tensor*)",
+        37
+       ],
+       [
+        "spacemit_kernels::ime1::quantize_a_row_i8(unsigned long, float const*, unsigned long, unsigned char*)",
+        21
+       ],
+       [
+        "ggml_compute_forward_dup_bytes(ggml_compute_params const*, ggml_tensor*)",
+        17
+       ],
+       [
+        "ggml_compute_forward_ssm_conv",
+        13
+       ],
+       [
+        "getenv",
+        12
+       ],
+       [
+        "memcpy_main_loop153",
+        12
+       ],
+       [
+        "ggml_graph_compute_spert_kernel",
+        9
+       ],
+       [
+        "__tls_get_addr",
+        7
+       ]
+      ],
+      "sync_share": 41.89
+     }
+    }
+   }
+  }
+ },
+ "4B-base": {
+  "metrics": {
+   "prompt_n": 256,
+   "predicted_n": 48,
+   "prompt_ms": 22675.82,
+   "prompt_per_second": 11.289558657636196,
+   "predicted_ms": 21133.387,
+   "predicted_per_second": 2.2712876076134885,
+   "client_ttft_ms": 22680.015728998114,
+   "client_total_ms": 43815.08101100917,
+   "peak_vmhwm_kib": 5469408
+  },
+  "phases": {
+   "prefill": {
+    "samples": 32554,
+    "ddr_mean_mib_s": 2651.7,
+    "ddr_median_mib_s": 2665.5,
+    "ddr_samples": 206,
+    "top_all": [
+     [
+      "spacemit_spert_grid_sync",
+      14575
+     ],
+     [
+      "BLOCK_INNER_LOOP435",
+      9294
+     ],
+     [
+      "BLOCK_COUNTK_LOOP435",
+      2132
+     ],
+     [
+      "ggml_compute_forward_gated_delta_net",
+      1552
+     ],
+     [
+      "ggml_vec_dot_f32",
+      1393
+     ],
+     [
+      "RESULT_SAVE435",
+      878
+     ],
+     [
+      "ggml_vec_swiglu_f32",
+      272
+     ],
+     [
+      "ggml_compute_forward_dup_bytes(ggml_compute_params const*, ggml_tensor*)",
+      248
+     ],
+     [
+      "spine_k1_ssm_conv_cpu(ggml_compute_params const*, ggml_tensor*)",
+      221
+     ],
+     [
+      "memcpy_main_loop153",
+      202
+     ],
+     [
+      "LOOP26",
+      196
+     ],
+     [
+      "END9182",
+      158
+     ]
+    ],
+    "clusters": {
+     "0": {
+      "samples": 16259,
+      "top": [
+       [
+        "BLOCK_INNER_LOOP435",
+        9294
+       ],
+       [
+        "BLOCK_COUNTK_LOOP435",
+        2132
+       ],
+       [
+        "RESULT_SAVE435",
+        878
+       ],
+       [
+        "spacemit_spert_grid_sync",
+        816
+       ],
+       [
+        "ggml_compute_forward_gated_delta_net",
+        767
+       ],
+       [
+        "ggml_vec_dot_f32",
+        699
+       ],
+       [
+        "LOOP26",
+        196
+       ],
+       [
+        "ggml_compute_forward_dup_bytes(ggml_compute_params const*, ggml_tensor*)",
+        141
+       ],
+       [
+        "ggml_vec_swiglu_f32",
+        133
+       ],
+       [
+        "END149",
+        131
+       ],
+       [
+        "spine_k1_ssm_conv_cpu(ggml_compute_params const*, ggml_tensor*)",
+        123
+       ],
+       [
+        "memcpy_main_loop153",
+        98
+       ]
+      ],
+      "sync_share": 5.02
+     },
+     "1": {
+      "samples": 16295,
+      "top": [
+       [
+        "spacemit_spert_grid_sync",
+        13759
+       ],
+       [
+        "ggml_compute_forward_gated_delta_net",
+        785
+       ],
+       [
+        "ggml_vec_dot_f32",
+        694
+       ],
+       [
+        "ggml_vec_swiglu_f32",
+        139
+       ],
+       [
+        "ggml_compute_forward_dup_bytes(ggml_compute_params const*, ggml_tensor*)",
+        107
+       ],
+       [
+        "memcpy_main_loop153",
+        104
+       ],
+       [
+        "spine_k1_ssm_conv_cpu(ggml_compute_params const*, ggml_tensor*)",
+        98
+       ],
+       [
+        "END9182",
+        74
+       ],
+       [
+        "expf@@GLIBC_2.27",
+        65
+       ],
+       [
+        "getenv",
+        60
+       ],
+       [
+        "ggml_vec_silu_f32",
+        56
+       ],
+       [
+        "ggml_compute_forward_rms_norm_mul_fused",
+        56
+       ]
+      ],
+      "sync_share": 84.44
+     }
+    }
+   },
+   "decode": {
+    "samples": 28069,
+    "ddr_mean_mib_s": 5632.5,
+    "ddr_median_mib_s": 5671.5,
+    "ddr_samples": 190,
+    "top_all": [
+     [
+      "spacemit_spert_grid_sync",
+      12534
+     ],
+     [
+      "memcpy_main_loop153",
+      6056
+     ],
+     [
+      "LOOP_INNER360",
+      4600
+     ],
+     [
+      "LOOP_K360",
+      1313
+     ],
+     [
+      "ggml_gdn_decode_step_rvv(float*, float const*, float const*, float const*, float, float, float, long, float*)",
+      965
+     ],
+     [
+      "$xrv64i2p1_m2p0_a2p1_f2p2_d2p2_c2p0_v1p0_zicbop1p0_zicsr2p0_zifencei2p0_zihintpause2p0_zmmul1p0_zfh1p0_zfhmin1p0_zba1p0_zve32f1p0_zve32x1p0_zve64d1p0_zve64f1p0_zve64x1p0_zvfh1p0_zvfhmin1p0_zvl128b1p0_zvl32b1p0_zvl64b1p0",
+      954
+     ],
+     [
+      "spine_k1_gqa_chunk_v2(ggml_compute_params const*, ggml_tensor*, long, long, long, float*, long)",
+      556
+     ],
+     [
+      "void spacemit_kernels::rvv::forward_concat<int>(ggml_compute_params*, ggml_tensor*)",
+      133
+     ],
+     [
+      "ggml_graph_compute_spert_kernel",
+      75
+     ],
+     [
+      "getenv",
+      75
+     ],
+     [
+      "ggml_compute_forward_dup_bytes(ggml_compute_params const*, ggml_tensor*)",
+      65
+     ],
+     [
+      "spacemit_kernels::rvv::memcpy1d(void*, void const*, long)",
+      51
+     ]
+    ],
+    "clusters": {
+     "0": {
+      "samples": 14982,
+      "top": [
+       [
+        "memcpy_main_loop153",
+        6035
+       ],
+       [
+        "LOOP_INNER360",
+        4600
+       ],
+       [
+        "LOOP_K360",
+        1313
+       ],
+       [
+        "$xrv64i2p1_m2p0_a2p1_f2p2_d2p2_c2p0_v1p0_zicbop1p0_zicsr2p0_zifencei2p0_zihintpause2p0_zmmul1p0_zfh1p0_zfhmin1p0_zba1p0_zve32f1p0_zve32x1p0_zve64d1p0_zve64f1p0_zve64x1p0_zvfh1p0_zvfhmin1p0_zvl128b1p0_zvl32b1p0_zvl64b1p0",
+        954
+       ],
+       [
+        "spacemit_spert_grid_sync",
+        632
+       ],
+       [
+        "ggml_gdn_decode_step_rvv(float*, float const*, float const*, float const*, float, float, float, long, float*)",
+        456
+       ],
+       [
+        "spine_k1_gqa_chunk_v2(ggml_compute_params const*, ggml_tensor*, long, long, long, float*, long)",
+        294
+       ],
+       [
+        "void spacemit_kernels::rvv::forward_concat<int>(ggml_compute_params*, ggml_tensor*)",
+        64
+       ],
+       [
+        "spacemit_kernels::rvv::memcpy1d(void*, void const*, long)",
+        51
+       ],
+       [
+        "getenv",
+        47
+       ],
+       [
+        "spacemit_kernels::ime1::quantize_a_row_i8(unsigned long, float const*, unsigned long, unsigned char*)",
+        39
+       ],
+       [
+        "ggml_graph_compute_spert_kernel",
+        35
+       ]
+      ],
+      "sync_share": 4.22
+     },
+     "1": {
+      "samples": 13087,
+      "top": [
+       [
+        "spacemit_spert_grid_sync",
+        11902
+       ],
+       [
+        "ggml_gdn_decode_step_rvv(float*, float const*, float const*, float const*, float, float, float, long, float*)",
+        509
+       ],
+       [
+        "spine_k1_gqa_chunk_v2(ggml_compute_params const*, ggml_tensor*, long, long, long, float*, long)",
+        262
+       ],
+       [
+        "void spacemit_kernels::rvv::forward_concat<int>(ggml_compute_params*, ggml_tensor*)",
+        69
+       ],
+       [
+        "ggml_graph_compute_spert_kernel",
+        40
+       ],
+       [
+        "ggml_compute_forward_dup_bytes(ggml_compute_params const*, ggml_tensor*)",
+        31
+       ],
+       [
+        "getenv",
+        28
+       ],
+       [
+        "ggml_compute_forward_ssm_conv",
+        24
+       ],
+       [
+        "memcpy_main_loop153",
+        21
+       ],
+       [
+        "ggml_compute_forward_rms_norm_mul_fused",
+        19
+       ],
+       [
+        "ggml_cpu_fuse_kind",
+        13
+       ],
+       [
+        "ggml_compute_forward_gated_delta_net",
+        13
+       ]
+      ],
+      "sync_share": 90.95
+     }
+    }
+   }
+  }
+ },
+ "4B-split": {
+  "metrics": {
+   "prompt_n": 256,
+   "predicted_n": 48,
+   "prompt_ms": 22914.018,
+   "prompt_per_second": 11.172200353512858,
+   "predicted_ms": 19205.485,
+   "predicted_per_second": 2.499286011261887,
+   "client_ttft_ms": 22917.86418099946,
+   "client_total_ms": 42125.28948200634,
+   "peak_vmhwm_kib": 6089924
+  },
+  "phases": {
+   "prefill": {
+    "samples": 32772,
+    "ddr_mean_mib_s": 2663.8,
+    "ddr_median_mib_s": 2675,
+    "ddr_samples": 207,
+    "top_all": [
+     [
+      "spacemit_spert_grid_sync",
+      14735
+     ],
+     [
+      "BLOCK_INNER_LOOP435",
+      9100
+     ],
+     [
+      "BLOCK_COUNTK_LOOP435",
+      2286
+     ],
+     [
+      "ggml_compute_forward_gated_delta_net",
+      1593
+     ],
+     [
+      "ggml_vec_dot_f32",
+      1401
+     ],
+     [
+      "RESULT_SAVE435",
+      922
+     ],
+     [
+      "ggml_vec_swiglu_f32",
+      247
+     ],
+     [
+      "ggml_compute_forward_dup_bytes(ggml_compute_params const*, ggml_tensor*)",
+      240
+     ],
+     [
+      "spine_k1_ssm_conv_cpu(ggml_compute_params const*, ggml_tensor*)",
+      226
+     ],
+     [
+      "memcpy_main_loop153",
+      218
+     ],
+     [
+      "LOOP26",
+      209
+     ],
+     [
+      "END9182",
+      189
+     ]
+    ],
+    "clusters": {
+     "0": {
+      "samples": 16355,
+      "top": [
+       [
+        "BLOCK_INNER_LOOP435",
+        9100
+       ],
+       [
+        "BLOCK_COUNTK_LOOP435",
+        2286
+       ],
+       [
+        "RESULT_SAVE435",
+        922
+       ],
+       [
+        "spacemit_spert_grid_sync",
+        858
+       ],
+       [
+        "ggml_compute_forward_gated_delta_net",
+        823
+       ],
+       [
+        "ggml_vec_dot_f32",
+        676
+       ],
+       [
+        "LOOP26",
+        209
+       ],
+       [
+        "ggml_vec_swiglu_f32",
+        141
+       ],
+       [
+        "END149",
+        132
+       ],
+       [
+        "ggml_compute_forward_dup_bytes(ggml_compute_params const*, ggml_tensor*)",
+        122
+       ],
+       [
+        "spine_k1_ssm_conv_cpu(ggml_compute_params const*, ggml_tensor*)",
+        119
+       ],
+       [
+        "memcpy_main_loop153",
+        114
+       ]
+      ],
+      "sync_share": 5.25
+     },
+     "1": {
+      "samples": 16417,
+      "top": [
+       [
+        "spacemit_spert_grid_sync",
+        13877
+       ],
+       [
+        "ggml_compute_forward_gated_delta_net",
+        770
+       ],
+       [
+        "ggml_vec_dot_f32",
+        725
+       ],
+       [
+        "ggml_compute_forward_dup_bytes(ggml_compute_params const*, ggml_tensor*)",
+        118
+       ],
+       [
+        "spine_k1_ssm_conv_cpu(ggml_compute_params const*, ggml_tensor*)",
+        107
+       ],
+       [
+        "ggml_vec_swiglu_f32",
+        106
+       ],
+       [
+        "memcpy_main_loop153",
+        104
+       ],
+       [
+        "END9182",
+        94
+       ],
+       [
+        "getenv",
+        74
+       ],
+       [
+        "ggml_vec_silu_f32",
+        52
+       ],
+       [
+        "expf@@GLIBC_2.27",
+        48
+       ],
+       [
+        "ggml_compute_forward_rms_norm_mul_fused",
+        42
+       ]
+      ],
+      "sync_share": 84.53
+     }
+    }
+   },
+   "decode": {
+    "samples": 24954,
+    "ddr_mean_mib_s": 6283.6,
+    "ddr_median_mib_s": 6385.5,
+    "ddr_samples": 170,
+    "top_all": [
+     [
+      "spacemit_spert_grid_sync",
+      6039
+     ],
+     [
+      "memcpy_main_loop153",
+      5879
+     ],
+     [
+      "spine_k1_split_ffn",
+      5178
+     ],
+     [
+      "LOOP_INNER360",
+      3263
+     ],
+     [
+      "LOOP_K360",
+      974
+     ],
+     [
+      "$xrv64i2p1_m2p0_a2p1_f2p2_d2p2_c2p0_v1p0_zicbop1p0_zicsr2p0_zifencei2p0_zihintpause2p0_zmmul1p0_zfh1p0_zfhmin1p0_zba1p0_zve32f1p0_zve32x1p0_zve64d1p0_zve64f1p0_zve64x1p0_zvfh1p0_zvfhmin1p0_zvl128b1p0_zvl32b1p0_zvl64b1p0",
+      974
+     ],
+     [
+      "ggml_gdn_decode_step_rvv(float*, float const*, float const*, float const*, float, float, float, long, float*)",
+      962
+     ],
+     [
+      "spine_k1_gqa_chunk_v2(ggml_compute_params const*, ggml_tensor*, long, long, long, float*, long)",
+      538
+     ],
+     [
+      "void spacemit_kernels::rvv::forward_concat<int>(ggml_compute_params*, ggml_tensor*)",
+      152
+     ],
+     [
+      "spacemit_kernels::ime1::quantize_a_row_i8(unsigned long, float const*, unsigned long, unsigned char*)",
+      94
+     ],
+     [
+      "getenv",
+      81
+     ],
+     [
+      "ggml_compute_forward_dup_bytes(ggml_compute_params const*, ggml_tensor*)",
+      72
+     ]
+    ],
+    "clusters": {
+     "0": {
+      "samples": 13437,
+      "top": [
+       [
+        "memcpy_main_loop153",
+        5864
+       ],
+       [
+        "LOOP_INNER360",
+        3263
+       ],
+       [
+        "LOOP_K360",
+        974
+       ],
+       [
+        "$xrv64i2p1_m2p0_a2p1_f2p2_d2p2_c2p0_v1p0_zicbop1p0_zicsr2p0_zifencei2p0_zihintpause2p0_zmmul1p0_zfh1p0_zfhmin1p0_zba1p0_zve32f1p0_zve32x1p0_zve64d1p0_zve64f1p0_zve64x1p0_zvfh1p0_zvfhmin1p0_zvl128b1p0_zvl32b1p0_zvl64b1p0",
+        974
+       ],
+       [
+        "spacemit_spert_grid_sync",
+        883
+       ],
+       [
+        "ggml_gdn_decode_step_rvv(float*, float const*, float const*, float const*, float, float, float, long, float*)",
+        470
+       ],
+       [
+        "spine_k1_gqa_chunk_v2(ggml_compute_params const*, ggml_tensor*, long, long, long, float*, long)",
+        290
+       ],
+       [
+        "void spacemit_kernels::rvv::forward_concat<int>(ggml_compute_params*, ggml_tensor*)",
+        71
+       ],
+       [
+        "getenv",
+        54
+       ],
+       [
+        "spacemit_kernels::ime1::quantize_a_row_i8(unsigned long, float const*, unsigned long, unsigned char*)",
+        44
+       ],
+       [
+        "spacemit_kernels::rvv::memcpy1d(void*, void const*, long)",
+        44
+       ],
+       [
+        "ggml_graph_compute_spert_kernel",
+        33
+       ]
+      ],
+      "sync_share": 6.57
+     },
+     "1": {
+      "samples": 11517,
+      "top": [
+       [
+        "spine_k1_split_ffn",
+        5170
+       ],
+       [
+        "spacemit_spert_grid_sync",
+        5156
+       ],
+       [
+        "ggml_gdn_decode_step_rvv(float*, float const*, float const*, float const*, float, float, float, long, float*)",
+        492
+       ],
+       [
+        "spine_k1_gqa_chunk_v2(ggml_compute_params const*, ggml_tensor*, long, long, long, float*, long)",
+        248
+       ],
+       [
+        "void spacemit_kernels::rvv::forward_concat<int>(ggml_compute_params*, ggml_tensor*)",
+        81
+       ],
+       [
+        "spacemit_kernels::ime1::quantize_a_row_i8(unsigned long, float const*, unsigned long, unsigned char*)",
+        50
+       ],
+       [
+        "ggml_compute_forward_dup_bytes(ggml_compute_params const*, ggml_tensor*)",
+        39
+       ],
+       [
+        "ggml_graph_compute_spert_kernel",
+        28
+       ],
+       [
+        "getenv",
+        27
+       ],
+       [
+        "ggml_compute_forward_ssm_conv",
+        21
+       ],
+       [
+        "ggml_compute_forward_rms_norm_mul_fused",
+        15
+       ],
+       [
+        "memcpy_main_loop153",
+        15
+       ]
+      ],
+      "sync_share": 44.77
+     }
+    }
+   }
+  }
+ }
+}
