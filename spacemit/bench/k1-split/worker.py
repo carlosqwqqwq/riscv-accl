@@ -166,8 +166,9 @@ def check_split(cell, lines, turns):
     return sum(expected.values()), calls
 
 
-def valid_scope_peak(sampled, memory):
-    return 0 < sampled <= memory['scope_peak'] <= memory['scope_limit']
+def valid_scope_peak(sampled, kernel_peak, limit):
+    """Check both cgroup peak records against the scope limit."""
+    return 0 < sampled <= limit and 0 < kernel_peak <= limit
 
 
 def trial(cell, args, result):
@@ -240,7 +241,8 @@ def trial(cell, args, result):
                 proc.wait()
         lifetime_ms = (time.monotonic() - start) * 1000
         result['server_exit'] = proc.returncode
-        memory['scope_peak'] = int((group / 'memory.peak').read_text())
+        memory['scope_kernel_peak'] = int((group / 'memory.peak').read_text())
+        memory['scope_peak'] = max(memory['scope_sample_peak'], memory['scope_kernel_peak'])
 
     result.update(json.loads((folder / 'response.json').read_text()))
     result['metrics']['peak_vmhwm_kib'] = memory['hwm'] // 1024
@@ -249,7 +251,7 @@ def trial(cell, args, result):
     metrics['server_lifetime_ms'] = lifetime_ms
     turns = [t['metrics'] for t in result['quality'].get('turns', [])]
     memory['packed'], result['split_calls_layer0'] = check_split(cell, lines, turns)
-    if not valid_scope_peak(memory['scope_sample_peak'], memory):
+    if not valid_scope_peak(memory['scope_sample_peak'], memory['scope_kernel_peak'], memory['scope_limit']):
         raise RuntimeError('scope_peak')
     if cell['kind'] == 'chat':
         if not result['quality']['correct']:

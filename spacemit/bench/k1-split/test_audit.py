@@ -400,5 +400,39 @@ class AuditTests(unittest.TestCase):
         self.assert_fault(mutate, 'patch_sha256')
 
 
+class ScopePeakTests(unittest.TestCase):
+    def record(self, **changes):
+        data = dict(scope_limit=6999998464, swap_limit=0, idle=650000000,
+                    scope_sample_peak=1898336256, scope_kernel_peak=1898078208,
+                    scope_peak=1898336256, used_peak=2540000000, hwm=2974920704)
+        data.update(changes)
+        return data
+
+    def rows(self, scope=1898336256):
+        return [dict(scope_B=str(1898078208), used_B='2540000000', hwm_KiB='2905195'),
+                dict(scope_B=str(scope), used_B='2540000000', hwm_KiB='2905196')]
+
+    def test_both_peaks_within_limit(self):
+        mod.check_memory(self.record(), self.rows())
+
+    def test_sampled_peak_over_limit(self):
+        record = self.record(scope_sample_peak=6999998465, scope_peak=6999998465)
+        with self.assertRaisesRegex(ValueError, 'scope_peak'):
+            mod.check_memory(record, self.rows(scope=6999998465))
+
+    def test_kernel_peak_over_limit(self):
+        record = self.record(scope_kernel_peak=6999998465, scope_peak=6999998465)
+        with self.assertRaisesRegex(ValueError, 'scope_peak'):
+            mod.check_memory(record, self.rows())
+
+    def test_sample_record_differs_from_csv(self):
+        with self.assertRaisesRegex(ValueError, 'scope_sample_peak'):
+            mod.check_memory(self.record(), self.rows(scope=1898336257))
+
+    def test_recorded_peak_not_larger_value(self):
+        with self.assertRaisesRegex(ValueError, 'scope_peak'):
+            mod.check_memory(self.record(scope_peak=1898078208), self.rows())
+
+
 if __name__ == '__main__':
     unittest.main()

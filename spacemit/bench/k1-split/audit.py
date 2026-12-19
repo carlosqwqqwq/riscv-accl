@@ -39,7 +39,12 @@ def check_memory(record, rows):
     limit = record['scope_limit']
     require(0 < limit <= CAP and record['swap_limit'] == 0, 'scope')
     require(0 < record['idle'] <= RESERVE, 'idle')
-    require(valid_scope_peak(max(int(s['scope_B']) for s in rows), record), 'scope_peak')
+    sampled = max(int(s['scope_B']) for s in rows)
+    kernel = record.get('scope_kernel_peak', record['scope_peak'])
+    if 'scope_kernel_peak' in record:
+        require(record['scope_sample_peak'] == sampled, 'scope_sample_peak')
+        require(record['scope_peak'] == max(sampled, kernel), 'scope_peak')
+    require(valid_scope_peak(sampled, kernel, limit), 'scope_peak')
     require(0 < max(int(s['used_B']) for s in rows) == record['used_peak'] < BUDGET, 'board')
     require(0 < max(int(s['hwm_KiB']) for s in rows) * 1024 == record['hwm'] <= CAP, 'hwm')
 

@@ -78,11 +78,17 @@ class SplitTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'split_run_counts'):
                 check_split(self.cell, bad, None)
 
-    def test_scope_disagreement(self):
+    def test_scope_peak_bounds(self):
         from worker import valid_scope_peak
-        sample = dict(scope_limit=6999998464, scope_peak=1898078208)
-        self.assertFalse(valid_scope_peak(1898336256, sample))
-        self.assertTrue(valid_scope_peak(1898078208, sample))
+        limit = 6999998464
+        kernel = 1898078208
+        sampled = 1898336256
+        self.assertTrue(valid_scope_peak(sampled, kernel, limit))
+        self.assertTrue(valid_scope_peak(kernel, sampled, limit))
+        self.assertFalse(valid_scope_peak(limit + 1, kernel, limit))
+        self.assertFalse(valid_scope_peak(sampled, limit + 1, limit))
+        self.assertFalse(valid_scope_peak(0, kernel, limit))
+        self.assertFalse(valid_scope_peak(sampled, 0, limit))
 
     def test_missing_width(self):
         logs = [s.replace('weight 32 1152', 'weight 32') for s in self.lines]
