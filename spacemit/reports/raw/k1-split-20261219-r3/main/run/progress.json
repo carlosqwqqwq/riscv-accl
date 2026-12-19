@@ -1,0 +1,371 @@
+{
+  "planned": 10,
+  "completed": 10,
+  "counts": {
+    "passed": 10,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "records": [
+    {
+      "cell_id": "01-2B-base",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 256,
+        "prompt_ms": 9263.416,
+        "prompt_per_token_ms": 36.18521875,
+        "prompt_per_second": 27.635593608232647,
+        "predicted_n": 48,
+        "predicted_ms": 9667.601,
+        "predicted_per_token_ms": 201.40835416666667,
+        "predicted_per_second": 4.965037344838704,
+        "client_ttft_ms": 9267.433800996514,
+        "client_total_ms": 18936.74970000575,
+        "peak_vmhwm_kib": 2528120
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of the phrase \"The archive holds reports about weather, shipping schedules and harbour maintenance\" in the prompt is"
+      }
+    },
+    {
+      "cell_id": "02-2B-split",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 256,
+        "prompt_ms": 10502.342,
+        "prompt_per_token_ms": 41.0247734375,
+        "prompt_per_second": 24.37551548026145,
+        "predicted_n": 48,
+        "predicted_ms": 9131.922,
+        "predicted_per_token_ms": 190.248375,
+        "predicted_per_second": 5.256286683131984,
+        "client_ttft_ms": 10507.183967987658,
+        "client_total_ms": 19640.829140000278,
+        "peak_vmhwm_kib": 2905312
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of the phrase \"The archive holds reports about weather, shipping schedules and harbour maintenance\" in the prompt is"
+      }
+    },
+    {
+      "cell_id": "03-2B-split",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 256,
+        "prompt_ms": 9224.315,
+        "prompt_per_token_ms": 36.03248046875,
+        "prompt_per_second": 27.752738279210973,
+        "predicted_n": 48,
+        "predicted_ms": 9124.934,
+        "predicted_per_token_ms": 190.10279166666666,
+        "predicted_per_second": 5.260312019791048,
+        "client_ttft_ms": 9228.81402799976,
+        "client_total_ms": 18355.610136990435,
+        "peak_vmhwm_kib": 2905044
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of the phrase \"The archive holds reports about weather, shipping schedules and harbour maintenance\" in the prompt is"
+      }
+    },
+    {
+      "cell_id": "04-2B-base",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 256,
+        "prompt_ms": 9198.491,
+        "prompt_per_token_ms": 35.93160546875,
+        "prompt_per_second": 27.83065178842921,
+        "predicted_n": 48,
+        "predicted_ms": 9560.23,
+        "predicted_per_token_ms": 199.17145833333333,
+        "predicted_per_second": 5.020799708793617,
+        "client_ttft_ms": 9202.466583010391,
+        "client_total_ms": 18764.567393998732,
+        "peak_vmhwm_kib": 2528192
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of the phrase \"The archive holds reports about weather, shipping schedules and harbour maintenance\" in the prompt is"
+      }
+    },
+    {
+      "cell_id": "05-2B-split-chat",
+      "group": "chat_2B",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2905412
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "42",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 40,
+              "prompt_ms": 1885.698,
+              "prompt_per_token_ms": 47.142450000000004,
+              "prompt_per_second": 21.212304409295655,
+              "predicted_n": 3,
+              "predicted_ms": 398.496,
+              "predicted_per_token_ms": 132.832,
+              "predicted_per_second": 7.5283064321850155
+            },
+            "client_ttft_ms": 1890.1071400032379,
+            "client_total_ms": 2290.0619440042647
+          },
+          {
+            "reply": "482917",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 69,
+              "prompt_ms": 2868.664,
+              "prompt_per_token_ms": 41.57484057971015,
+              "prompt_per_second": 24.053008647928092,
+              "predicted_n": 7,
+              "predicted_ms": 1163.342,
+              "predicted_per_token_ms": 166.1917142857143,
+              "predicted_per_second": 6.01714715019315
+            },
+            "client_ttft_ms": 2872.258289004094,
+            "client_total_ms": 4037.3642570048105
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "06-4B-base",
+      "group": "4B",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 256,
+        "prompt_ms": 23491.891,
+        "prompt_per_token_ms": 91.76519921875,
+        "prompt_per_second": 10.89737731202652,
+        "predicted_n": 48,
+        "predicted_ms": 21542.564,
+        "predicted_per_token_ms": 448.80341666666664,
+        "predicted_per_second": 2.228147030223515,
+        "client_ttft_ms": 23495.84640598914,
+        "client_total_ms": 45039.99778100115,
+        "peak_vmhwm_kib": 5469572
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739"
+      }
+    },
+    {
+      "cell_id": "07-4B-split",
+      "group": "4B",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 256,
+        "prompt_ms": 23409.556,
+        "prompt_per_token_ms": 91.443578125,
+        "prompt_per_second": 10.935705059933644,
+        "predicted_n": 48,
+        "predicted_ms": 18935.757,
+        "predicted_per_token_ms": 394.49493750000005,
+        "predicted_per_second": 2.5348867753214193,
+        "client_ttft_ms": 23413.99833500327,
+        "client_total_ms": 42351.46387100394,
+        "peak_vmhwm_kib": 6448436
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739"
+      }
+    },
+    {
+      "cell_id": "08-4B-split",
+      "group": "4B",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 256,
+        "prompt_ms": 23451.19,
+        "prompt_per_token_ms": 91.6062109375,
+        "prompt_per_second": 10.916290388675373,
+        "predicted_n": 48,
+        "predicted_ms": 18936.553,
+        "predicted_per_token_ms": 394.51152083333335,
+        "predicted_per_second": 2.5347802210888117,
+        "client_ttft_ms": 23455.63977799611,
+        "client_total_ms": 42393.928707999294,
+        "peak_vmhwm_kib": 6448644
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739"
+      }
+    },
+    {
+      "cell_id": "09-4B-base",
+      "group": "4B",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 256,
+        "prompt_ms": 24064.79,
+        "prompt_per_token_ms": 94.0030859375,
+        "prompt_per_second": 10.637948637823143,
+        "predicted_n": 48,
+        "predicted_ms": 22480.498,
+        "predicted_per_token_ms": 468.3437083333333,
+        "predicted_per_second": 2.135184015941284,
+        "client_ttft_ms": 24068.831242999295,
+        "client_total_ms": 46551.08022800414,
+        "peak_vmhwm_kib": 5469484
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739"
+      }
+    },
+    {
+      "cell_id": "10-4B-split-chat",
+      "group": "chat_4B",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6448816
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "42",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 40,
+              "prompt_ms": 4585.554,
+              "prompt_per_token_ms": 114.63885,
+              "prompt_per_second": 8.72304633202444,
+              "predicted_n": 3,
+              "predicted_ms": 802.136,
+              "predicted_per_token_ms": 267.3786666666667,
+              "predicted_per_second": 3.740014162186961
+            },
+            "client_ttft_ms": 4589.2957570031285,
+            "client_total_ms": 5392.590142000699
+          },
+          {
+            "reply": "482917",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 69,
+              "prompt_ms": 7162.731,
+              "prompt_per_token_ms": 103.8076956521739,
+              "prompt_per_second": 9.633197170185507,
+              "predicted_n": 7,
+              "predicted_ms": 2382.04,
+              "predicted_per_token_ms": 340.2914285714286,
+              "predicted_per_second": 2.9386576211986366
+            },
+            "client_ttft_ms": 7166.135622988804,
+            "client_total_ms": 9549.241924993112
+          }
+        ],
+        "correct": true
+      }
+    }
+  ]
+}

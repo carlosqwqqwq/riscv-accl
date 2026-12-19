@@ -156,8 +156,11 @@ def trial(cell, args, result):
     result['split_calls_layer0'] = len(runs)
     if cell['arm'] == 'split':
         minimum = cell['n_predict'] - 1 if cell['kind'] == 'timing_recall' else 1
-        for name in ('gate', 'down', 'up'):
-            if runs.count(f'split-run blk.0.ffn_{name}.weight') < minimum:
+        checks = [(name, f'split-run blk.0.ffn_{name}.weight') for name in ('gate', 'down', 'up')]
+        if cell.get('env_extra', {}).get('SPINE_K1_SPLIT_FFN') == '2':
+            checks += [(name, f'split-run blk.0.{name}.weight') for name in ('attn_qkv', 'attn_gate', 'ssm_out')]
+        for name, marker in checks:
+            if runs.count(marker) < minimum:
                 raise RuntimeError('missing_split_' + name)
     elif runs or memory['packed']:
         raise RuntimeError('unexpected_split')

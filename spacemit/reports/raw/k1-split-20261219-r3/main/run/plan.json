@@ -1,0 +1,225 @@
+{
+  "retry_count": 0,
+  "cells": [
+    {
+      "cell_id": "01-2B-base",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "n_predict": 48,
+      "context": 12288,
+      "port": 18599,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "b70250a15aaa66eec4f520e68f65db30052eb0b7869f25634e6fb2ded29eeb4b",
+      "env_extra": {
+        "SPINE_K1_SPLIT_FFN": "0"
+      },
+      "chatml_nothink": true
+    },
+    {
+      "cell_id": "02-2B-split",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "n_predict": 48,
+      "context": 12288,
+      "port": 18599,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "b70250a15aaa66eec4f520e68f65db30052eb0b7869f25634e6fb2ded29eeb4b",
+      "env_extra": {
+        "SPINE_K1_SPLIT_FFN": "2"
+      },
+      "chatml_nothink": true
+    },
+    {
+      "cell_id": "03-2B-split",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "n_predict": 48,
+      "context": 12288,
+      "port": 18599,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "b70250a15aaa66eec4f520e68f65db30052eb0b7869f25634e6fb2ded29eeb4b",
+      "env_extra": {
+        "SPINE_K1_SPLIT_FFN": "2"
+      },
+      "chatml_nothink": true
+    },
+    {
+      "cell_id": "04-2B-base",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "n_predict": 48,
+      "context": 12288,
+      "port": 18599,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "b70250a15aaa66eec4f520e68f65db30052eb0b7869f25634e6fb2ded29eeb4b",
+      "env_extra": {
+        "SPINE_K1_SPLIT_FFN": "0"
+      },
+      "chatml_nothink": true
+    },
+    {
+      "cell_id": "05-2B-split-chat",
+      "group": "chat_2B",
+      "kind": "chat",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 24,
+      "context": 12288,
+      "port": 18599,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "b70250a15aaa66eec4f520e68f65db30052eb0b7869f25634e6fb2ded29eeb4b",
+      "env_extra": {
+        "SPINE_K1_SPLIT_FFN": "2"
+      },
+      "chatml_nothink": true,
+      "turns": [
+        [
+          "My locker code is 482917. What is 17 + 25? Reply with only the number.",
+          "42"
+        ],
+        [
+          "What is my locker code? Reply with only the six digits.",
+          "482917"
+        ]
+      ]
+    },
+    {
+      "cell_id": "06-4B-base",
+      "group": "4B",
+      "kind": "timing_recall",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "n_predict": 48,
+      "context": 12288,
+      "port": 18599,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "b70250a15aaa66eec4f520e68f65db30052eb0b7869f25634e6fb2ded29eeb4b",
+      "env_extra": {
+        "SPINE_K1_SPLIT_FFN": "0"
+      },
+      "chatml_nothink": true
+    },
+    {
+      "cell_id": "07-4B-split",
+      "group": "4B",
+      "kind": "timing_recall",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "n_predict": 48,
+      "context": 12288,
+      "port": 18599,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "b70250a15aaa66eec4f520e68f65db30052eb0b7869f25634e6fb2ded29eeb4b",
+      "env_extra": {
+        "SPINE_K1_SPLIT_FFN": "2"
+      },
+      "chatml_nothink": true
+    },
+    {
+      "cell_id": "08-4B-split",
+      "group": "4B",
+      "kind": "timing_recall",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "n_predict": 48,
+      "context": 12288,
+      "port": 18599,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "b70250a15aaa66eec4f520e68f65db30052eb0b7869f25634e6fb2ded29eeb4b",
+      "env_extra": {
+        "SPINE_K1_SPLIT_FFN": "2"
+      },
+      "chatml_nothink": true
+    },
+    {
+      "cell_id": "09-4B-base",
+      "group": "4B",
+      "kind": "timing_recall",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "n_predict": 48,
+      "context": 12288,
+      "port": 18599,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "b70250a15aaa66eec4f520e68f65db30052eb0b7869f25634e6fb2ded29eeb4b",
+      "env_extra": {
+        "SPINE_K1_SPLIT_FFN": "0"
+      },
+      "chatml_nothink": true
+    },
+    {
+      "cell_id": "10-4B-split-chat",
+      "group": "chat_4B",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 24,
+      "context": 12288,
+      "port": 18599,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "b70250a15aaa66eec4f520e68f65db30052eb0b7869f25634e6fb2ded29eeb4b",
+      "env_extra": {
+        "SPINE_K1_SPLIT_FFN": "2"
+      },
+      "chatml_nothink": true,
+      "turns": [
+        [
+          "My locker code is 482917. What is 17 + 25? Reply with only the number.",
+          "42"
+        ],
+        [
+          "What is my locker code? Reply with only the six digits.",
+          "482917"
+        ]
+      ]
+    }
+  ]
+}

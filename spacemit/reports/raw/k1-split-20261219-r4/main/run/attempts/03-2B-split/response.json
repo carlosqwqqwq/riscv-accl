@@ -1,0 +1,20 @@
+{
+  "metrics": {
+    "cache_n": 0,
+    "prompt_n": 256,
+    "prompt_ms": 9246.247,
+    "prompt_per_token_ms": 36.11815234375,
+    "prompt_per_second": 27.68690907781287,
+    "predicted_n": 48,
+    "predicted_ms": 8998.612,
+    "predicted_per_token_ms": 187.47108333333333,
+    "predicted_per_second": 5.334155978722053,
+    "client_ttft_ms": 9250.348657995346,
+    "client_total_ms": 18251.50098800077
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of the phrase \"The archive holds reports about weather, shipping schedules and harbour maintenance\" in the prompt is"
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-split-20261219-r3/main/build/bin/libggml-cpu.so.0.16.0"
+}
