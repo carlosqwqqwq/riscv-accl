@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-prefill-20261219-r5/main/worker.py", line 308, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-prefill-20261219-r5/main/worker.py", line 298, in main
+    trial(cell, args, result)
+  File "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-prefill-20261219-r5/main/worker.py", line 253, in trial
+    raise RuntimeError('scope_peak')
+RuntimeError: scope_peak

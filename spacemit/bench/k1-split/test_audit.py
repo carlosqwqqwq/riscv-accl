@@ -333,11 +333,12 @@ class AuditTests(unittest.TestCase):
     def test_pair_order_mismatch(self) -> None:
         def mutate(run_dir: Path) -> None:
             p = run_dir / 'plan.json'
-            cells = json.loads(p.read_text())['cells']
+            plan = json.loads(p.read_text())
+            cells = plan['cells']
             first = next(i for i, c in enumerate(cells) if c['cell_id'] == '02-2B-split')
             second = next(i for i, c in enumerate(cells) if c['cell_id'] == '04-2B-base')
             cells[first], cells[second] = cells[second], cells[first]
-            p.write_text(json.dumps({'cells': cells}))
+            p.write_text(json.dumps(plan))
 
         self.assert_fault(mutate, 'pairs')
 

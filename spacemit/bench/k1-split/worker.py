@@ -1,5 +1,6 @@
 """Run one K1 trial in a separate memory control group."""
 import argparse
+from collections import Counter
 import json
 import os
 from pathlib import Path
@@ -14,6 +15,8 @@ BUDGET = 8_000_000_000
 RESERVE = 1_000_000_000
 CAP = BUDGET - RESERVE
 POLL = 0.05
+MICROBATCH = 32
+SHUTDOWN_S = 10
 
 
 def used():
@@ -78,6 +81,95 @@ def dialogue(cell, url, folder):
     return dict(turns=turns, correct=all(t['correct'] for t in turns))
 
 
+# GGUF dimensions: layers, hidden, FFN, QKV, gate, key.
+MODELS = {'2B': (24, 2048, 6144, 6144, 2048, 512), '4B': (32, 2560, 9216, 8192, 4096, 1024)}
+Q4_0_ELEMENTS = 32
+Q4_0_BYTES = 18
+TILE = 64
+
+
+def split_layout(cell):
+    """Return the expected pack records and layer 0 output widths."""
+    layers, hidden, intermediate, qkv, gate, key = MODELS[cell['model']]
+    ffn = dict(ffn_gate=(hidden, intermediate), ffn_down=(intermediate, hidden), ffn_up=(hidden, intermediate))
+    linear = dict(attn_qkv=(hidden, qkv), attn_gate=(hidden, gate), ssm_out=(gate, hidden))
+    attention = dict(attn_q=(hidden, 2 * gate), attn_k=(hidden, key),
+                     attn_v=(hidden, key), attn_output=(gate, hidden))
+    all_ops = cell['env_extra']['SPINE_K1_SPLIT_FFN'] == '2'
+    packs = {}
+    for layer in range(layers):
+        ops = ffn.copy()
+        if all_ops:
+            ops.update(attention if layer % 4 == 3 else linear)
+        for op, (k, n) in ops.items():
+            packs[f'blk.{layer}.{op}.weight'] = k * n // Q4_0_ELEMENTS * Q4_0_BYTES // 2
+    if all_ops:
+        ffn.update(linear)
+    return packs, {op: n for op, (_, n) in ffn.items()}
+
+
+def check_split(cell, lines, turns):
+    """Check the weights and the layer 0 calls for each phase."""
+    packs = Counter(line for line in lines if line.startswith('split-pack '))
+    parallel = Counter(line for line in lines if line.startswith('split-pack-threads '))
+    if cell['arm'] == 'base':
+        if packs or parallel or any(line.startswith(('split-prefill ', 'split-run ')) for line in lines):
+            raise RuntimeError('unexpected_split')
+        return 0, 0
+
+    expected, widths = split_layout(cell)
+    if packs != Counter(f'split-pack {name} {size}' for name, size in expected.items()):
+        raise RuntimeError('split_pack')
+    env = cell['env_extra']
+    if env.get('SPINE_K1_SPLIT_PACK') == '1':
+        if parallel != Counter(f"split-pack-threads blk.0.{op}.weight {cell['threads']}" for op in widths):
+            raise RuntimeError('parallel_pack')
+    elif parallel:
+        raise RuntimeError('unexpected_parallel_pack')
+
+    # A single prompt row uses the decode path.
+    if cell['kind'] == 'chat':
+        requests = [(t['prompt_n'], t['predicted_n']) for t in turns]
+    else:
+        requests = [(cell['prompt_tokens'], cell['n_predict'])]
+    starts = [i for i, line in enumerate(lines) if 'processing task,' in line]
+    if len(starts) != len(requests):
+        raise RuntimeError('split_requests')
+    share = int(env.get('SPINE_K1_SPLIT_PREFILL', 0))
+    columns = {f'blk.0.{op}.weight': n * share // (16 * TILE) * TILE for op, n in widths.items()}
+    calls = 0
+    for start, end, (prompt, generated) in zip(starts, starts[1:] + [len(lines)], requests):
+        totals = Counter()
+        runs = Counter()
+        for line in lines[start:end]:
+            if line.startswith('split-run '):
+                runs[line.removeprefix('split-run ')] += 1
+            elif line.startswith('split-prefill '):
+                try:
+                    _, weight, rows, cols = line.split()
+                    rows, cols = int(rows), int(cols)
+                except ValueError as error:
+                    raise RuntimeError('prefill_record') from error
+                if not share or columns.get(weight) != cols or not 1 < rows <= MICROBATCH:
+                    raise RuntimeError('prefill_shape')
+                totals[weight] += rows
+        for op in widths:
+            weight = f'blk.0.{op}.weight'
+            if runs[weight] < generated - 1:
+                raise RuntimeError('missing_split_' + op.removeprefix('ffn_'))
+            if share and (totals[weight] + runs[weight] != prompt + generated - 1 or
+                          (prompt > 1 and not totals[weight])):
+                raise RuntimeError('missing_prefill_' + op)
+        if runs.keys() - columns.keys() or len({runs[w] for w in columns}) != 1:
+            raise RuntimeError('split_run_counts')
+        calls += sum(runs.values())
+    return sum(expected.values()), calls
+
+
+def valid_scope_peak(sampled, memory):
+    return 0 < sampled <= memory['scope_peak'] <= memory['scope_limit']
+
+
 def trial(cell, args, result):
     folder = args.attempt_dir
     group = Path('/sys/fs/cgroup' + Path('/proc/self/cgroup').read_text().strip().split('::')[1])
@@ -98,11 +190,12 @@ def trial(cell, args, result):
     env = base.build_clean_env(binary, args.spert_lib, args.tcm_dir, cell['env_extra'])
     cmd = [str(server), '-m', cell['model_path'], '--alias', 'local', '--host', '127.0.0.1',
            '--port', port, '-c', str(cell['context']), '-ngl', '0', '-np', '1', '-fa', 'on',
-           '-b', '64', '-ub', '32', '-t', threads, '-tb', threads,
+           '-b', '64', '-ub', str(MICROBATCH), '-t', threads, '-tb', threads,
            '-ctk', cell['kv_type'], '-ctv', cell['kv_type']]
     base.save_json(folder / 'launch.json', dict(argv=cmd, libs=env['LD_LIBRARY_PATH'], extra=cell['env_extra']))
     log = folder / 'server.log'
     with log.open('xb') as stream:
+        start = time.monotonic()
         proc = subprocess.Popen(cmd, env=env, stdout=stream, stderr=subprocess.STDOUT)
     deadline = time.monotonic() + cell['deadline_s']
     try:
@@ -112,6 +205,7 @@ def trial(cell, args, result):
                 rss, hwm = base.proc_rss_and_hwm_kib(proc.pid)
                 board = used()
                 scope = int((group / 'memory.current').read_text())
+                memory['scope_sample_peak'] = max(memory.get('scope_sample_peak', 0), scope)
                 trace.write(f'{time.monotonic()},{board},{rss},{hwm},{scope}\n')
                 if hwm is None or proc.poll() is not None:
                     raise RuntimeError('server_exit')
@@ -140,10 +234,11 @@ def trial(cell, args, result):
         if proc.poll() is None:
             proc.terminate()
             try:
-                proc.wait(timeout=10)
+                proc.wait(timeout=SHUTDOWN_S)
             except subprocess.TimeoutExpired:
                 proc.kill()
                 proc.wait()
+        lifetime_ms = (time.monotonic() - start) * 1000
         result['server_exit'] = proc.returncode
         memory['scope_peak'] = int((group / 'memory.peak').read_text())
 
@@ -151,19 +246,11 @@ def trial(cell, args, result):
     result['metrics']['peak_vmhwm_kib'] = memory['hwm'] // 1024
     metrics = result['metrics']
     lines = log.read_text(errors='replace').splitlines()
-    runs = [line for line in lines if line.startswith('split-run ')]
-    memory['packed'] = sum(int(line.split()[-1]) for line in lines if line.startswith('split-pack '))
-    result['split_calls_layer0'] = len(runs)
-    if cell['arm'] == 'split':
-        minimum = cell['n_predict'] - 1 if cell['kind'] == 'timing_recall' else 1
-        checks = [(name, f'split-run blk.0.ffn_{name}.weight') for name in ('gate', 'down', 'up')]
-        if cell.get('env_extra', {}).get('SPINE_K1_SPLIT_FFN') == '2':
-            checks += [(name, f'split-run blk.0.{name}.weight') for name in ('attn_qkv', 'attn_gate', 'ssm_out')]
-        for name, marker in checks:
-            if runs.count(marker) < minimum:
-                raise RuntimeError('missing_split_' + name)
-    elif runs or memory['packed']:
-        raise RuntimeError('unexpected_split')
+    metrics['server_lifetime_ms'] = lifetime_ms
+    turns = [t['metrics'] for t in result['quality'].get('turns', [])]
+    memory['packed'], result['split_calls_layer0'] = check_split(cell, lines, turns)
+    if not valid_scope_peak(memory['scope_sample_peak'], memory):
+        raise RuntimeError('scope_peak')
     if cell['kind'] == 'chat':
         if not result['quality']['correct']:
             raise RuntimeError('quality_failure_chat')

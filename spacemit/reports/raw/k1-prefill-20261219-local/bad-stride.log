@@ -1,0 +1,7 @@
+repack: repack tensor blk.0.attn_output.weight with q4_0_16x32
+split-pack blk.0.attn_output.weight 147456
+K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072
+split-run blk.0.attn_output.weight
+K1_GEMM_ROUTE mode=1 phase=prefill eligible=1 bypass=1 buffer_size=131072
+split-prefill blk.0.attn_output.weight 2 1024
+rows=2 row=0 col=1024 actual=0.00622558594 expected=-1.15136719

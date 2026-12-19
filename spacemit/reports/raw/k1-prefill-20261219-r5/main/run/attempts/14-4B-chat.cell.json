@@ -1,0 +1,32 @@
+{
+  "cell_id": "14-4B-chat",
+  "group": "chat_4B",
+  "kind": "chat",
+  "model": "4B",
+  "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+  "arm": "split",
+  "threads": 8,
+  "kv_type": "f16",
+  "prompt_tokens": 0,
+  "n_predict": 24,
+  "context": 12288,
+  "port": 18599,
+  "deadline_s": 300,
+  "expected_cpu_sha256": "2fa8ca0a73bd8f4f932403b28c0fc20475befc085746193ccf1295f05cd1a5c9",
+  "env_extra": {
+    "SPINE_K1_SPLIT_FFN": "2",
+    "SPINE_K1_SPLIT_PACK": "1",
+    "SPINE_K1_SPLIT_PREFILL": "3"
+  },
+  "chatml_nothink": true,
+  "turns": [
+    [
+      "My locker code is 482917. What is 17 + 25? Reply with only the number.",
+      "42"
+    ],
+    [
+      "What is my locker code? Reply with only the six digits.",
+      "482917"
+    ]
+  ]
+}

@@ -1,4 +1,5 @@
 """Check the raw records before you use a pair."""
+import argparse
 import csv
 import hashlib
 import json
@@ -11,14 +12,11 @@ from statistics import mean
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / 'spacemit/bench/finals-candidates'))
 from board_worker import ACCESS_CODE
-from worker import BUDGET, CAP, RESERVE
+from worker import MICROBATCH, SHUTDOWN_S, BUDGET, CAP, RESERVE, MODELS, Q4_0_ELEMENTS, Q4_0_BYTES, check_split, valid_scope_peak
 
-# Expected geometry of the two test models from the GGUF metadata.
-# Keep this table as the independent audit reference. Do not read it from the patch.
-MODELS = {'2B': (24, 2048, 6144), '4B': (32, 2560, 9216)}
-Q4_0_ELEMENTS = 32
-Q4_0_BYTES = 18
 PATCH_FILE = HERE.parents[2] / 'spacemit/experiments/2026-12-19-dual-cluster-split.patch'
+PREFILL_PATCH = PATCH_FILE.with_name('2026-12-19-k1-prefill.patch')
+PREFILL_ARMS = ('base', 'decode', 'split')
 FAULT_REASONS = {
     'crash': lambda reason: isinstance(reason, str) and reason.startswith('worker_crash_exit_'),
     'timeout': lambda reason: reason == 'controller_timeout',
@@ -41,13 +39,13 @@ def check_memory(record, rows):
     limit = record['scope_limit']
     require(0 < limit <= CAP and record['swap_limit'] == 0, 'scope')
     require(0 < record['idle'] <= RESERVE, 'idle')
-    require(0 < max(int(s['scope_B']) for s in rows) <= record['scope_peak'] <= limit, 'scope_peak')
+    require(valid_scope_peak(max(int(s['scope_B']) for s in rows), record), 'scope_peak')
     require(0 < max(int(s['used_B']) for s in rows) == record['used_peak'] < BUDGET, 'board')
     require(0 < max(int(s['hwm_KiB']) for s in rows) * 1024 == record['hwm'] <= CAP, 'hwm')
 
 
 def check_weights(cell, lines, allocated):
-    layers, hidden, intermediate = MODELS[cell['model']]
+    layers, hidden, intermediate, *_ = MODELS[cell['model']]
     size = hidden * intermediate // Q4_0_ELEMENTS * Q4_0_BYTES // 2
     expected = Counter()
     if cell['arm'] == 'split':
@@ -103,14 +101,61 @@ def check_speed(last, cell, metrics, ids):
     require(0 < metrics['client_ttft_ms'] <= metrics['client_total_ms'] < math.inf, 'client')
 
 
-def audit(root):
-    plan = read(root / 'plan.json')['cells']
-    summary = read(root / 'summary.json')
-    require(summary['gate_passed'] and len(plan) == summary['planned'] == summary['counts']['passed'], 'batch')
+def check_prefill_plan(plan):
+    order = PREFILL_ARMS + PREFILL_ARMS[::-1] + ('chat',)
+    expected = [(model, arm) for model in MODELS for arm in order]
+    require([(c['model'], 'chat' if c['kind'] == 'chat' else c['arm']) for c in plan] == expected, 'matrix')
+    require(len({c['cell_id'] for c in plan}) == len(plan), 'cell_ids')
+    for cell in plan:
+        require(cell['threads'] == 8 and cell['kv_type'] == 'f16' and cell['context'] == 12288 and
+                cell['deadline_s'] == 300 and cell['model_path'].endswith(
+                    f"/Qwen3.5-{cell['model']}-MTP-Q4_0-embQ4_0-dv64k.gguf"), 'configuration')
+        arm = cell['arm']
+        env = dict(SPINE_K1_SPLIT_FFN='0' if arm == 'base' else '2')
+        if arm == 'split':
+            env.update(SPINE_K1_SPLIT_PACK='1', SPINE_K1_SPLIT_PREFILL='3')
+        require(cell['env_extra'] == env, 'split_settings')
+        if cell['kind'] == 'chat':
+            require(arm == 'split' and [t[1] for t in cell['turns']] == ['42', '482917'], 'answers')
+        else:
+            require((cell['prompt_tokens'], cell['n_predict']) == (256, 48), 'request_size')
+
+
+def check_launch(cell, launch):
+    argv = launch['argv']
+    require(launch['extra'] == cell['env_extra'] and argv[1:] == [
+        '-m', cell['model_path'], '--alias', 'local', '--host', '127.0.0.1', '--port', str(cell['port']),
+        '-c', str(cell['context']), '-ngl', '0', '-np', '1', '-fa', 'on', '-b', '64', '-ub', str(MICROBATCH),
+        '-t', str(cell['threads']), '-tb', str(cell['threads']), '-ctk', cell['kv_type'], '-ctv', cell['kv_type']
+    ], 'launch')
+
+
+def check_lifetime(metrics, rows, cell):
+    lifetime = metrics['server_lifetime_ms']
+    span = 1000 * (float(rows[-1]['time']) - float(rows[0]['time']))
+    require(0 < span <= lifetime <= (cell['deadline_s'] + SHUTDOWN_S) * 1000, 'lifetime')
+    if cell['kind'] != 'chat':
+        require(metrics['client_total_ms'] <= lifetime, 'end_to_end')
+
+
+def check_batch(batch, summary):
+    plan = batch['cells']
+    counts = dict(passed=len(plan), failed=0, incomplete=0, blocked=0, unattempted=0)
+    require(batch['retry_count'] == 0 and summary['gate_passed'] and
+            len(plan) == summary['planned'] and summary['counts'] == counts, 'batch')
+
+
+def audit(root, prefill=False):
+    batch = read(root / 'plan.json')
+    check_batch(batch, read(root / 'summary.json'))
+    plan = batch['cells']
     receipt_file = root.parent / 'build-receipt.json'
     require(receipt_file.exists(), 'receipt')
     receipt = read(receipt_file)
-    require(hashlib.sha256(PATCH_FILE.read_bytes()).hexdigest() == receipt['patch_sha256'], 'patch_sha256')
+    patch = PREFILL_PATCH if prefill else PATCH_FILE
+    require(hashlib.sha256(patch.read_bytes()).hexdigest() == receipt['patch_sha256'], 'patch_sha256')
+    if prefill:
+        check_prefill_plan(plan)
     injection_dir = root.parent / 'injection'
     require((injection_dir / 'summary.json').exists(), 'injection')
     check_injection(injection_dir)
@@ -125,30 +170,57 @@ def audit(root):
         require(receipt['libggml_cpu_sha256'] == cell['expected_cpu_sha256'], f'{name}_sha256')
         memory = result['memory']
         with (folder / 'memory.csv').open() as f:
-            check_memory(memory, list(csv.DictReader(f)))
+            rows = list(csv.DictReader(f))
+        check_memory(memory, rows)
         lines = (folder / 'server.log').read_text().splitlines()
-        check_weights(cell, lines, memory['packed'])
+        turns = []
+        if prefill:
+            check_launch(cell, read(folder / 'launch.json'))
+            check_lifetime(result['metrics'], rows, cell)
+        else:
+            check_weights(cell, lines, memory['packed'])
         for path, expected in ([(folder / str(i), turn[1]) for i, turn in enumerate(cell['turns'])]
                                if cell['kind'] == 'chat' else [(folder, None)]):
             request = read(path / 'request.json')
             check_request(cell, request, expected is None)
             events = [json.loads(s[5:]) for s in (path / 'output.sse').read_text().splitlines() if s.startswith('data:')]
             check_stream(events, expected)
+            ids = [token for e in events for token in e['tokens']]
+            timing = events[-1]['timings']
+            if prefill:
+                require(len(request['prompt']) == timing['prompt_n'] > 0 and
+                        len(ids) == timing['predicted_n'] > 0, 'stream_counts')
+                if expected is not None:
+                    turns.append(timing)
             if expected is None:
-                ids = [token for e in events for token in e['tokens']]
                 metrics = result['metrics']
                 check_speed(events[-1], cell, metrics, ids)
+                if prefill:
+                    require(metrics['client_ttft_ms'] >= timing['prompt_ms'] and
+                            metrics['client_total_ms'] >= timing['prompt_ms'] + timing['predicted_ms'], 'clock')
                 groups.setdefault(cell['model'], []).append((cell['arm'], request, ids, metrics))
+        if prefill:
+            require(turns == [t['metrics'] for t in result['quality'].get('turns', [])], 'turns')
+            packed, calls = check_split(cell, lines, turns)
+            require((packed, calls) == (memory['packed'], result['split_calls_layer0']), 'split_counts')
         print(name, memory['idle'] + memory['hwm'], memory['used_peak'], memory['scope_peak'])
+    arms = PREFILL_ARMS if prefill else ('base', 'split')
+    fields = ['prompt_per_second', 'client_ttft_ms', 'predicted_per_second', 'client_total_ms']
+    if prefill:
+        fields.append('server_lifetime_ms')
     for model, samples in groups.items():
-        require([s[0] for s in samples] == ['base', 'split', 'split', 'base'], 'pairs')
+        require(tuple(s[0] for s in samples) == arms + arms[::-1], 'pairs')
         require(all(s[1] == samples[0][1] for s in samples), 'requests')
         require(all(s[2] == samples[0][2] for s in samples), 'tokens')
         print(model, 'identical token lists', True)
-        for field in ['prompt_per_second', 'client_ttft_ms', 'predicted_per_second', 'client_total_ms']:
-            a, b = [mean(s[3][field] for s in samples if s[0] == arm) for arm in ('base', 'split')]
-            print(field, a, b, 100 * (b / a - 1))
+        for field in fields:
+            values = [mean(s[3][field] for s in samples if s[0] == arm) for arm in arms]
+            print(field, *values, 100 * (values[-1] / values[0] - 1))
 
 
 if __name__ == '__main__':
-    audit(Path(sys.argv[1]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('root', type=Path)
+    parser.add_argument('--prefill', action='store_true')
+    args = parser.parse_args()
+    audit(args.root, args.prefill)

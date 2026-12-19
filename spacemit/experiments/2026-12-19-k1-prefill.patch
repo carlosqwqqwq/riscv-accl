@@ -1,0 +1,265 @@
+--- a/ggml/src/ggml-cpu/spacemit/ime.cpp
++++ b/ggml/src/ggml-cpu/spacemit/ime.cpp
+@@ -283,6 +283,8 @@
+         const int64_t gemm_m = ne11 * ne12 * ne13;
+         const int64_t gemm_k = ne10;
+         const int64_t gemm_n = ne01;
++        // A split limits the weight columns. Each output row keeps its full stride.
++        const int64_t ldc = dst->ne[0];
+ 
+         spacemit_kernels::quantize_a_row_def       quantize_a_row_i8;
+         spacemit_kernels::quantize_a_row_def       quantize_a_4row_i8;
+@@ -487,15 +489,15 @@
+                     n_blk_real = std::min(gemm_n - ni, (int64_t) NB_COLS);
+ 
+                     uint8_t * a_row_ptr = (uint8_t *) tcm_buffer;
+-                    float *   c_blk     = output + m_start * gemm_n + ni;
++                    float *   c_blk     = output + m_start * ldc + ni;
+ 
+                     int32_t rows_remaining = m_row_real;
+ 
+                     while (rows_remaining > 0) {
+                         auto rows_handled = gemm_kernel(b_blk_len, a_row_ptr, b_col, b_col_zp, c_blk, rows_remaining,
+-                                                        n_blk_real, b_k_blks, gemm_n);
++                                                        n_blk_real, b_k_blks, ldc);
+ 
+-                        c_blk += rows_handled * gemm_n;
++                        c_blk += rows_handled * ldc;
+                         a_row_ptr += rows_handled * row_stride_a;
+ 
+                         rows_remaining -= rows_handled;
+@@ -527,7 +529,7 @@
+                         const int64_t nb_real  = std::min(gemm_n - ni, tile_cols);
+                         uint8_t *     b_row    = reinterpret_cast<uint8_t *>(w_data) + ni * row_stride_b;
+                         uint8_t *     b_row_zp = block_type_has_zp<BLOC_TYPE>() ? b_row : nullptr;
+-                        gemm_kernel(b_blk_len, a_row, b_row, b_row_zp, output + ni, 1, nb_real, b_k_blks, gemm_n);
++                        gemm_kernel(b_blk_len, a_row, b_row, b_row_zp, output + ni, 1, nb_real, b_k_blks, ldc);
+                     }
+                     return;
+                 }
+@@ -613,9 +615,9 @@
+ 
+                     while (rows_remaining > 0) {
+                         auto rows_handled = gemm_kernel(b_blk_len, a_row_cur, b_col, b_col_zp, c_blk, rows_remaining,
+-                                                        nb_real, b_k_blks, gemm_n);
++                                                        nb_real, b_k_blks, ldc);
+ 
+-                        c_blk += rows_handled * gemm_n;
++                        c_blk += rows_handled * ldc;
+                         a_row_cur += rows_handled * row_stride_a;
+ 
+                         rows_remaining -= rows_handled;
+@@ -666,7 +668,7 @@
+ 
+                     uint8_t * a_row = quant_a_buffer + m_start * row_stride_a;
+ 
+-                    float * c_blk = output + m_start * gemm_n + n_start + ni;
++                    float * c_blk = output + m_start * ldc + n_start + ni;
+ 
+                     int64_t rows_remaining = m_count;
+ 
+@@ -675,9 +677,9 @@
+ 
+                     while (rows_remaining > 0) {
+                         auto rows_handled = gemm_kernel(b_blk_len, a_row, b_col_cur, b_col_zp_cur, c_blk,
+-                                                        rows_remaining, n_blk_real, b_k_blks, gemm_n);
++                                                        rows_remaining, n_blk_real, b_k_blks, ldc);
+ 
+-                        c_blk += rows_handled * gemm_n;
++                        c_blk += rows_handled * ldc;
+                         a_row += rows_handled * row_stride_a;
+ 
+                         rows_remaining -= rows_handled;
+@@ -1656,6 +1658,7 @@
+ using IME = ggml::cpu::riscv64_spacemit::tensor_traits<block_q4_0, QK4_0, 16>;
+ static IME packed;
+ constexpr int cores = 4;
++constexpr int threads = 2 * cores;
+ constexpr int width = 64;
+ constexpr int block = QK4_0;
+ constexpr int half = block / 2;
+@@ -1686,9 +1689,6 @@
+     // The last layer of each test model belongs to the draft head.
+     struct Shape { int hidden, intermediate, layers; };
+     constexpr Shape models[] = {{2048, 6144, 24}, {2560, 9216, 32}};
+-    if (!w->name) {
+-        return false;
+-    }
+     int layer = -1, suffix = 0;
+     if (std::sscanf(w->name, "blk.%3d.%n", &layer, &suffix) != 1 || !suffix || layer < 0) {
+         return false;
+@@ -1703,7 +1703,7 @@
+     if (!ffn && (split < 2 || !extra)) {
+         return false;
+     }
+-    if ((w->ne[1] / 2) % (width * cores) != 0) {
++    if (w->ne[1] % (threads * width) != 0) {
+         return false;
+     }
+     for (const auto & m : models) {
+@@ -1728,25 +1728,74 @@
+ 
+ // Keep the full IME matrix for prefill. Append the RVV columns in the same allocation.
+ static void pack(ggml_tensor * w, const block_q4_0 * raw) {
++    static const bool parallel = [] {
++        const char * value = std::getenv("SPINE_K1_SPLIT_PACK");
++        if (!value || std::strcmp(value, "0") == 0) {
++            return false;
++        }
++        GGML_ASSERT(std::strcmp(value, "1") == 0 && spacemit_spert_native_pool_enabled());
++        return true;
++    }();
+     const int blocks = w->ne[0] / block;
+     const int first = w->ne[1] / 2;
+     auto * tiles = new (tail(w)) Tile[(first / width) * blocks];
+-    for (int i = 0; i < first / width; ++i) {
+-        for (int b = 0; b < blocks; ++b) {
+-            auto * tile = &tiles[i * blocks + b];
+-            for (int c = 0; c < width; ++c) {
+-                const auto & item = raw[(first + i * width + c) * blocks + b];
+-                std::memcpy(&tile->scale[c], &item.d, sizeof(item.d));
+-                for (int j = 0; j < half; ++j) {
+-                    tile->q[j][c] = int8_t(item.qs[j] ^ 0x88);
++    struct Work {
++        const ggml_tensor * w;
++        const block_q4_0 * raw;
++        Tile * tiles;
++        int first, blocks;
++    } work{w, raw, tiles, first, blocks};
++    auto fill = [](int rank, int nth, void * data) {
++        const auto & [w, raw, tiles, first, blocks] = *static_cast<Work *>(data);
++        // Each worker owns complete IME groups and complete RVV tiles.
++        ggml_tensor slice = *w;
++        slice.ne[1] /= nth;
++        const size_t offset = rank * slice.ne[1] * blocks;
++        slice.data = static_cast<uint8_t *>(w->data) + offset * sizeof(*raw);
++        auto * traits = static_cast<ggml::cpu::riscv64_spacemit::tensor_traits_base *>(w->extra);
++        GGML_ASSERT(traits->repack(&slice, raw + offset, ggml_nbytes(&slice)) == 0);
++
++        const int groups = first / width;
++        for (int i = rank * groups / nth; i < (rank + 1) * groups / nth; ++i) {
++            for (int b = 0; b < blocks; ++b) {
++                auto * tile = &tiles[i * blocks + b];
++                for (int c = 0; c < width; ++c) {
++                    const auto & item = raw[(first + i * width + c) * blocks + b];
++                    std::memcpy(&tile->scale[c], &item.d, sizeof(item.d));
++                    for (int j = 0; j < half; ++j) {
++                        tile->q[j][c] = int8_t(item.qs[j] ^ 0x88);
++                    }
+                 }
+             }
+         }
++    };
++    if (parallel) {
++        GGML_ASSERT(spacemit_spert_launch_graph_kernel(fill, &work, threads) == 0);
++    } else {
++        fill(0, 1, &work);
++    }
++    if (parallel && std::strncmp(w->name, "blk.0.", 6) == 0) {
++        std::fprintf(stderr, "split-pack-threads %s %d\n", w->name, threads);
+     }
+     std::fprintf(stderr, "split-pack %s %zu\n", w->name, ggml_nbytes(w) / 2);
+ }
+ 
+-static void vector_part(int rank, const ggml_tensor * w, const float * x, float * result) {
++// The RVV layout holds the last half of the columns.
++constexpr int parts = 8;
++static int prefill_share() {
++    static const int value = [] {
++        const char * s = std::getenv("SPINE_K1_SPLIT_PREFILL");
++        if (!s) {
++            return 0;
++        }
++        const int share = s[0] - '0';
++        GGML_ASSERT(share >= 0 && share <= parts && !s[1]);
++        return share;
++    }();
++    return value;
++}
++
++static void vector_part(int start, int count, const ggml_tensor * w, const float * x, float * result) {
+     const int k = w->ne[0], first = w->ne[1] / 2;
+     const int blocks = k / block;
+     const Tile * tiles = tail(w);
+@@ -1756,8 +1805,7 @@
+     }
+     A * local = storage.data();
+     spacemit_kernels::ime1::quantize_a_row_i8(block, x, k, reinterpret_cast<uint8_t *>(local));
+-    const int count = (first) / (width * cores);
+-    for (int i = rank * count; i < (rank + 1) * count; ++i) {
++    for (int i = start; i < start + count; ++i) {
+         auto y = __riscv_vfmv_v_f_f32m8(0.f, width);
+         for (int b = 0; b < blocks; ++b) {
+             const Tile &w = tiles[i * blocks + b];
+@@ -1782,17 +1830,24 @@
+     using namespace split_ffn;
+     const auto * w = node->src[0];
+     const auto * x = node->src[1];
+-    if (ime_nth != cores || params->nth != 2 * cores || params->use_ref ||
++    if (ime_nth != cores || params->nth != threads || params->use_ref ||
+         node->op != GGML_OP_MUL_MAT || w->extra != &packed ||
+-        x->type != GGML_TYPE_F32 || !ggml_is_vector(x) || !ggml_is_contiguous(x) ||
++        x->type != GGML_TYPE_F32 || !ggml_is_matrix(x) || !ggml_is_contiguous(x) ||
+         node->type != GGML_TYPE_F32 || !ggml_is_contiguous(node)) {
+         return false;
+     }
+ 
++    const int64_t rows = x->ne[1];
++    const int n = w->ne[1];
++    const int tiles = n / (2 * width);
++    const int count = rows == 1 ? tiles : tiles * prefill_share() / parts;
++    if (!count) {
++        return false;
++    }
++
+     if (params->ith < cores) {
+         ggml_tensor head = *w, out = *node;
+-        head.ne[1] /= 2;
+-        out.ne[0] = head.ne[1];
++        head.ne[1] = n - count * width;
+         out.src[0] = &head;
+         auto args = *params;
+         args.nth = cores;
+@@ -1800,10 +1855,23 @@
+         GGML_ASSERT(ggml_cpu_extra_compute_forward(&args, &out));
+         spacemit_spert_set_active_group(0);
+         if (params->ith == 0 && std::strncmp(w->name, "blk.0.", 6) == 0) {
+-            std::fprintf(stderr, "split-run %s\n", w->name);
++            if (rows == 1) {
++                std::fprintf(stderr, "split-run %s\n", w->name);
++            } else {
++                std::fprintf(stderr, "split-prefill %s %lld %d\n", w->name, (long long) rows, count * width);
++            }
+         }
+     } else {
+-        vector_part(params->ith - cores, w, static_cast<const float *>(x->data), static_cast<float *>(node->data));
++        const int rank = params->ith - cores;
++        const float * input = static_cast<const float *>(x->data);
++        float * output = static_cast<float *>(node->data);
++        if (rows == 1) {
++            vector_part(rank * (tiles / cores), tiles / cores, w, input, output);
++        } else {
++            for (int64_t r = rank; r < rows; r += cores) {
++                vector_part(tiles - count, count, w, input + r * x->ne[0], output + r * n);
++            }
++        }
+     }
+     return true;
+ }
+@@ -1823,14 +1891,14 @@
+ 
+     auto tensor_traits = (ggml::cpu::riscv64_spacemit::tensor_traits_base *) tensor->extra;
+     if (tensor_traits) {
+-        auto OK = tensor_traits->repack(tensor, data, size);
+-        GGML_ASSERT(OK == 0);
+ #if defined(RISCV64_SPACEMIT_IME1)
+         if (split_ffn::eligible(tensor)) {
+             split_ffn::pack(tensor, static_cast<const block_q4_0 *>(data));
+             tensor->extra = &split_ffn::packed;
++            return;
+         }
+ #endif
++        GGML_ASSERT(tensor_traits->repack(tensor, data, size) == 0);
+     }
+ 
+     GGML_UNUSED(buffer);

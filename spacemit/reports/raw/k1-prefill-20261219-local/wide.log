@@ -1,0 +1,26 @@
+repack: repack tensor blk.0.attn_output.weight with q4_0_16x32
+repack: repack tensor blk.0.attn_output.weight with q4_0_16x32
+repack: repack tensor blk.0.attn_output.weight with q4_0_16x32
+repack: repack tensor blk.0.attn_output.weight with q4_0_16x32
+repack: repack tensor blk.0.attn_output.weight with q4_0_16x32
+repack: repack tensor blk.0.attn_output.weight with q4_0_16x32
+repack: repack tensor blk.0.attn_output.weight with q4_0_16x32
+repack: repack tensor blk.0.attn_output.weight with q4_0_16x32
+split-pack-threads blk.0.attn_output.weight 8
+split-pack blk.0.attn_output.weight 184320
+K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072
+split-run blk.0.attn_output.weight
+K1_GEMM_ROUTE mode=1 phase=prefill eligible=1 bypass=1 buffer_size=131072
+split-prefill blk.0.attn_output.weight 2 448
+split-prefill blk.0.attn_output.weight 3 448
+split-prefill blk.0.attn_output.weight 4 448
+split-prefill blk.0.attn_output.weight 5 448
+split-prefill blk.0.attn_output.weight 7 448
+split-prefill blk.0.attn_output.weight 9 448
+split-prefill blk.0.attn_output.weight 15 448
+split-prefill blk.0.attn_output.weight 16 448
+split-prefill blk.0.attn_output.weight 17 448
+split-prefill blk.0.attn_output.weight 31 448
+split-prefill blk.0.attn_output.weight 32 448
+split-prefill blk.0.attn_output.weight 49 448
+K=256 N=2560 checked=488960 errors=0

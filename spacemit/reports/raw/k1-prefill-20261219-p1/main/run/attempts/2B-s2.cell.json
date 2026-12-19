@@ -1,0 +1,21 @@
+{
+  "cell_id": "2B-s2",
+  "group": "2B",
+  "kind": "timing_recall",
+  "model": "2B",
+  "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+  "arm": "split",
+  "threads": 8,
+  "kv_type": "f16",
+  "prompt_tokens": 128,
+  "n_predict": 12,
+  "context": 12288,
+  "port": 18599,
+  "deadline_s": 300,
+  "expected_cpu_sha256": "8dac10b4bf2b0539c6bc69a096d46779d37fad5feef1b2c2a54cc30b15b0da1c",
+  "env_extra": {
+    "SPINE_K1_SPLIT_FFN": "2",
+    "SPINE_K1_SPLIT_PREFILL": "2"
+  },
+  "chatml_nothink": true
+}

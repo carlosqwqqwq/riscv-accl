@@ -1,0 +1,187 @@
+--- a/ggml/src/ggml-cpu/spacemit/ime.cpp
++++ b/ggml/src/ggml-cpu/spacemit/ime.cpp
+@@ -283,6 +283,8 @@
+         const int64_t gemm_m = ne11 * ne12 * ne13;
+         const int64_t gemm_k = ne10;
+         const int64_t gemm_n = ne01;
++        // A split limits the weight columns. Each output row keeps its full stride.
++        const int64_t ldc = dst->ne[0];
+ 
+         spacemit_kernels::quantize_a_row_def       quantize_a_row_i8;
+         spacemit_kernels::quantize_a_row_def       quantize_a_4row_i8;
+@@ -487,15 +489,15 @@
+                     n_blk_real = std::min(gemm_n - ni, (int64_t) NB_COLS);
+ 
+                     uint8_t * a_row_ptr = (uint8_t *) tcm_buffer;
+-                    float *   c_blk     = output + m_start * gemm_n + ni;
++                    float *   c_blk     = output + m_start * ldc + ni;
+ 
+                     int32_t rows_remaining = m_row_real;
+ 
+                     while (rows_remaining > 0) {
+                         auto rows_handled = gemm_kernel(b_blk_len, a_row_ptr, b_col, b_col_zp, c_blk, rows_remaining,
+-                                                        n_blk_real, b_k_blks, gemm_n);
++                                                        n_blk_real, b_k_blks, ldc);
+ 
+-                        c_blk += rows_handled * gemm_n;
++                        c_blk += rows_handled * ldc;
+                         a_row_ptr += rows_handled * row_stride_a;
+ 
+                         rows_remaining -= rows_handled;
+@@ -527,7 +529,7 @@
+                         const int64_t nb_real  = std::min(gemm_n - ni, tile_cols);
+                         uint8_t *     b_row    = reinterpret_cast<uint8_t *>(w_data) + ni * row_stride_b;
+                         uint8_t *     b_row_zp = block_type_has_zp<BLOC_TYPE>() ? b_row : nullptr;
+-                        gemm_kernel(b_blk_len, a_row, b_row, b_row_zp, output + ni, 1, nb_real, b_k_blks, gemm_n);
++                        gemm_kernel(b_blk_len, a_row, b_row, b_row_zp, output + ni, 1, nb_real, b_k_blks, ldc);
+                     }
+                     return;
+                 }
+@@ -613,9 +615,9 @@
+ 
+                     while (rows_remaining > 0) {
+                         auto rows_handled = gemm_kernel(b_blk_len, a_row_cur, b_col, b_col_zp, c_blk, rows_remaining,
+-                                                        nb_real, b_k_blks, gemm_n);
++                                                        nb_real, b_k_blks, ldc);
+ 
+-                        c_blk += rows_handled * gemm_n;
++                        c_blk += rows_handled * ldc;
+                         a_row_cur += rows_handled * row_stride_a;
+ 
+                         rows_remaining -= rows_handled;
+@@ -666,7 +668,7 @@
+ 
+                     uint8_t * a_row = quant_a_buffer + m_start * row_stride_a;
+ 
+-                    float * c_blk = output + m_start * gemm_n + n_start + ni;
++                    float * c_blk = output + m_start * ldc + n_start + ni;
+ 
+                     int64_t rows_remaining = m_count;
+ 
+@@ -675,9 +677,9 @@
+ 
+                     while (rows_remaining > 0) {
+                         auto rows_handled = gemm_kernel(b_blk_len, a_row, b_col_cur, b_col_zp_cur, c_blk,
+-                                                        rows_remaining, n_blk_real, b_k_blks, gemm_n);
++                                                        rows_remaining, n_blk_real, b_k_blks, ldc);
+ 
+-                        c_blk += rows_handled * gemm_n;
++                        c_blk += rows_handled * ldc;
+                         a_row += rows_handled * row_stride_a;
+ 
+                         rows_remaining -= rows_handled;
+@@ -1731,22 +1733,44 @@
+     const int blocks = w->ne[0] / block;
+     const int first = w->ne[1] / 2;
+     auto * tiles = new (tail(w)) Tile[(first / width) * blocks];
+-    for (int i = 0; i < first / width; ++i) {
+-        for (int b = 0; b < blocks; ++b) {
+-            auto * tile = &tiles[i * blocks + b];
+-            for (int c = 0; c < width; ++c) {
+-                const auto & item = raw[(first + i * width + c) * blocks + b];
+-                std::memcpy(&tile->scale[c], &item.d, sizeof(item.d));
+-                for (int j = 0; j < half; ++j) {
+-                    tile->q[j][c] = int8_t(item.qs[j] ^ 0x88);
++    struct Work {
++        const block_q4_0 * raw;
++        Tile * tiles;
++        int first, blocks;
++    } work{raw, tiles, first, blocks};
++    auto fill = [](int rank, int nth, void * data) {
++        const auto & [raw, tiles, first, blocks] = *static_cast<Work *>(data);
++        const int groups = first / width;
++        for (int i = rank * groups / nth; i < (rank + 1) * groups / nth; ++i) {
++            for (int b = 0; b < blocks; ++b) {
++                auto * tile = &tiles[i * blocks + b];
++                for (int c = 0; c < width; ++c) {
++                    const auto & item = raw[(first + i * width + c) * blocks + b];
++                    std::memcpy(&tile->scale[c], &item.d, sizeof(item.d));
++                    for (int j = 0; j < half; ++j) {
++                        tile->q[j][c] = int8_t(item.qs[j] ^ 0x88);
++                    }
+                 }
+             }
+         }
++    };
++    if (spacemit_spert_native_pool_enabled()) {
++        GGML_ASSERT(spacemit_spert_launch_graph_kernel(fill, &work, 2 * cores) == 0);
++    } else {
++        fill(0, 1, &work);
+     }
+     std::fprintf(stderr, "split-pack %s %zu\n", w->name, ggml_nbytes(w) / 2);
+ }
+ 
+-static void vector_part(int rank, const ggml_tensor * w, const float * x, float * result) {
++static int prefill_share() {
++    static const int value = [] {
++        const char * s = std::getenv("SPINE_K1_SPLIT_PREFILL");
++        return s && s[0] >= '1' && s[0] <= '8' && !s[1] ? s[0] - '0' : 0;
++    }();
++    return value;
++}
++
++static void vector_part(int start, int count, const ggml_tensor * w, const float * x, float * result) {
+     const int k = w->ne[0], first = w->ne[1] / 2;
+     const int blocks = k / block;
+     const Tile * tiles = tail(w);
+@@ -1756,8 +1780,7 @@
+     }
+     A * local = storage.data();
+     spacemit_kernels::ime1::quantize_a_row_i8(block, x, k, reinterpret_cast<uint8_t *>(local));
+-    const int count = (first) / (width * cores);
+-    for (int i = rank * count; i < (rank + 1) * count; ++i) {
++    for (int i = start; i < start + count; ++i) {
+         auto y = __riscv_vfmv_v_f_f32m8(0.f, width);
+         for (int b = 0; b < blocks; ++b) {
+             const Tile &w = tiles[i * blocks + b];
+@@ -1784,15 +1807,21 @@
+     const auto * x = node->src[1];
+     if (ime_nth != cores || params->nth != 2 * cores || params->use_ref ||
+         node->op != GGML_OP_MUL_MAT || w->extra != &packed ||
+-        x->type != GGML_TYPE_F32 || !ggml_is_vector(x) || !ggml_is_contiguous(x) ||
++        x->type != GGML_TYPE_F32 || !ggml_is_matrix(x) || !ggml_is_contiguous(x) ||
+         node->type != GGML_TYPE_F32 || !ggml_is_contiguous(node)) {
+         return false;
+     }
+ 
++    const int rows = x->ne[1], n = w->ne[1];
++    const int tiles = n / (2 * width);
++    const int count = rows == 1 ? tiles : n * prefill_share() / (16 * width);
++    if (!count) {
++        return false;
++    }
++
+     if (params->ith < cores) {
+         ggml_tensor head = *w, out = *node;
+-        head.ne[1] /= 2;
+-        out.ne[0] = head.ne[1];
++        head.ne[1] = n - count * width;
+         out.src[0] = &head;
+         auto args = *params;
+         args.nth = cores;
+@@ -1800,10 +1829,23 @@
+         GGML_ASSERT(ggml_cpu_extra_compute_forward(&args, &out));
+         spacemit_spert_set_active_group(0);
+         if (params->ith == 0 && std::strncmp(w->name, "blk.0.", 6) == 0) {
+-            std::fprintf(stderr, "split-run %s\n", w->name);
++            if (rows == 1) {
++                std::fprintf(stderr, "split-run %s\n", w->name);
++            } else {
++                std::fprintf(stderr, "split-prefill %s %d %d\n", w->name, rows, count * width);
++            }
+         }
+     } else {
+-        vector_part(params->ith - cores, w, static_cast<const float *>(x->data), static_cast<float *>(node->data));
++        const int rank = params->ith - cores;
++        const float * input = static_cast<const float *>(x->data);
++        float * output = static_cast<float *>(node->data);
++        if (rows == 1) {
++            vector_part(rank * (tiles / cores), tiles / cores, w, input, output);
++        } else {
++            for (int r = rank; r < rows; r += cores) {
++                vector_part(tiles - count, count, w, input + r * x->ne[0], output + r * n);
++            }
++        }
+     }
+     return true;
+ }

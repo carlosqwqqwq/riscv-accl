@@ -1,0 +1,194 @@
+"""Check the split logs against the recorded model dimensions."""
+import json
+from pathlib import Path
+import sys
+import unittest
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / 'finals-candidates'))
+from worker import check_split
+
+RAW = HERE.parents[1] / 'reports/raw/k1-split-20261219-r4/main/run'
+
+
+class SplitTests(unittest.TestCase):
+    def setUp(self):
+        self.plan = json.loads((RAW / 'plan.json').read_text())['cells']
+        self.cell = self.plan[1]
+        self.cell['env_extra'].update(SPINE_K1_SPLIT_PACK='1', SPINE_K1_SPLIT_PREFILL='3')
+        self.lines = self.log(self.cell)
+        self.widths = dict(ffn_gate=1152, ffn_up=1152, ffn_down=384, attn_qkv=1152,
+                           attn_gate=384, ssm_out=384)
+        for op, cols in self.widths.items():
+            self.lines.insert(0, f'split-prefill blk.0.{op}.weight 2 {cols}')
+            self.lines.append(f'split-pack-threads blk.0.{op}.weight 8')
+            self.lines.extend([f'split-prefill blk.0.{op}.weight 32 {cols}'] * 8)
+
+    def log(self, cell):
+        return (RAW / 'attempts' / cell['cell_id'] / 'server.log').read_text().splitlines()
+
+    def test_counts_and_bytes(self):
+        self.assertEqual(check_split(self.cell, self.lines, None), (385744896, 282))
+        for idx, expected in [(0, (0, 0)), (5, (1002700800, 282))]:
+            cell = self.plan[idx]
+            self.assertEqual(check_split(cell, self.log(cell), None), expected)
+
+    def test_missing_decodes(self):
+        for op in self.widths:
+            with self.subTest(op=op):
+                logs = [s for s in self.lines if s != f'split-run blk.0.{op}.weight']
+                with self.assertRaisesRegex(RuntimeError, 'missing_split_' + op.removeprefix('ffn_')):
+                    check_split(self.cell, logs, None)
+
+    def test_pack(self):
+        for prefix, reason in [('split-pack ', 'split_pack'), ('split-pack-threads ', 'parallel_pack')]:
+            with self.subTest(prefix=prefix):
+                with self.assertRaisesRegex(RuntimeError, reason):
+                    check_split(self.cell, [s for s in self.lines if not s.startswith(prefix)], None)
+
+    def test_wrong_width(self):
+        logs = [s.replace('weight 32 1152', 'weight 32 0') for s in self.lines]
+        with self.assertRaisesRegex(RuntimeError, 'prefill_shape'):
+            check_split(self.cell, logs, None)
+
+    def test_warmup_cannot_replace_request_rows(self):
+        logs = self.lines.copy()
+        logs[logs.index('split-prefill blk.0.ffn_up.weight 32 1152')] = 'split-prefill blk.0.ffn_up.weight 30 1152'
+        with self.assertRaisesRegex(RuntimeError, 'missing_prefill_ffn_up'):
+            check_split(self.cell, logs, None)
+        self.cell.update(kind='chat', prompt_tokens=0)
+        with self.assertRaisesRegex(RuntimeError, 'missing_prefill_'):
+            check_split(self.cell, [s for s in self.lines if 'weight 32 ' not in s],
+                      [dict(prompt_n=256, predicted_n=48)])
+
+    def test_prefill_requires_matrix_rows(self):
+        logs = [s for s in self.lines if 'weight 32 ' not in s]
+        for op in self.widths:
+            logs.extend([f'split-run blk.0.{op}.weight'] * 256)
+        with self.assertRaisesRegex(RuntimeError, 'missing_prefill_'):
+            check_split(self.cell, logs, None)
+        with self.assertRaisesRegex(RuntimeError, 'prefill_shape'):
+            check_split(self.cell, self.lines + ['split-prefill blk.0.ffn_up.weight 256 1152'], None)
+
+    def test_inconsistent_runs(self):
+        logs = self.lines.copy()
+        logs.remove('split-prefill blk.0.ffn_up.weight 32 1152')
+        logs.extend(['split-run blk.0.ffn_up.weight'] * 32)
+        for bad in (logs, self.lines + ['split-run blk.0.unknown.weight']):
+            with self.assertRaisesRegex(RuntimeError, 'split_run_counts'):
+                check_split(self.cell, bad, None)
+
+    def test_scope_disagreement(self):
+        from worker import valid_scope_peak
+        sample = dict(scope_limit=6999998464, scope_peak=1898078208)
+        self.assertFalse(valid_scope_peak(1898336256, sample))
+        self.assertTrue(valid_scope_peak(1898078208, sample))
+
+    def test_missing_width(self):
+        logs = [s.replace('weight 32 1152', 'weight 32') for s in self.lines]
+        with self.assertRaisesRegex(RuntimeError, 'prefill_record'):
+            check_split(self.cell, logs, None)
+
+    def test_decode_before_request(self):
+        logs = sorted(self.lines, key=lambda s: not s.startswith('split-run '))
+        with self.assertRaisesRegex(RuntimeError, 'missing_split_gate'):
+            check_split(self.cell, logs, None)
+
+    def test_turns(self):
+        self.cell.update(kind='chat', prompt_tokens=0)
+        turns = [dict(prompt_n=256, predicted_n=48), dict(prompt_n=5, predicted_n=3)]
+        with self.assertRaisesRegex(RuntimeError, 'split_requests'):
+            check_split(self.cell, self.lines, turns)
+        logs = self.lines + ['processing task, is_child = 0']
+        with self.assertRaisesRegex(RuntimeError, 'missing_split_gate'):
+            check_split(self.cell, logs, turns)
+        for op, cols in self.widths.items():
+            logs.append(f'split-prefill blk.0.{op}.weight 4 {cols}')
+            logs.extend([f'split-run blk.0.{op}.weight'] * 3)
+        self.assertEqual(check_split(self.cell, logs, turns), (385744896, 300))
+
+    def test_unexpected_paths(self):
+        with self.assertRaisesRegex(RuntimeError, 'unexpected_split'):
+            check_split(self.plan[0], self.lines, None)
+        with self.assertRaisesRegex(RuntimeError, 'unexpected_parallel_pack'):
+            check_split(self.plan[2], self.lines, None)
+        self.cell['env_extra']['SPINE_K1_SPLIT_PREFILL'] = '0'
+        with self.assertRaisesRegex(RuntimeError, 'prefill_shape'):
+            check_split(self.cell, self.lines, None)
+
+
+class PlanTests(unittest.TestCase):
+    def setUp(self):
+        from confirm import make_plan
+        from audit import check_prefill_plan
+
+        self.check = check_prefill_plan
+        self.batch = make_plan(json.loads((RAW / 'plan.json').read_text())['cells'], 'test')
+        self.plan = self.batch['cells']
+
+    def test_plan(self):
+        self.check(self.plan)
+        self.assertEqual(self.batch['retry_count'], 0)
+        self.assertEqual(len(self.plan), 14)
+        self.assertEqual(sum(c['prompt_tokens'] for c in self.plan), 3072)
+        self.assertEqual(sum(c['n_predict'] for c in self.plan if c['kind'] != 'chat'), 576)
+
+    def test_matrix(self):
+        with self.assertRaisesRegex(ValueError, 'matrix'):
+            self.check(self.plan[:-1])
+
+    def test_duplicate_cells(self):
+        self.plan[3]['cell_id'] = self.plan[2]['cell_id']
+        with self.assertRaisesRegex(ValueError, 'cell_ids'):
+            self.check(self.plan)
+
+    def test_split_settings(self):
+        self.plan[2]['env_extra']['SPINE_K1_SPLIT_PREFILL'] = '0'
+        with self.assertRaisesRegex(ValueError, 'split_settings'):
+            self.check(self.plan)
+
+    def test_answers(self):
+        self.plan[-1]['turns'][0][1] = '41'
+        with self.assertRaisesRegex(ValueError, 'answers'):
+            self.check(self.plan)
+
+    def test_request_size(self):
+        self.plan[0]['prompt_tokens'] = 128
+        with self.assertRaisesRegex(ValueError, 'request_size'):
+            self.check(self.plan)
+
+    def test_batch_totals(self):
+        from audit import check_batch
+        counts = dict(passed=14, failed=0, incomplete=0, blocked=0, unattempted=0)
+        summary = dict(planned=14, gate_passed=True, counts=counts)
+        check_batch(self.batch, summary)
+        with self.assertRaisesRegex(ValueError, 'batch'):
+            check_batch(dict(self.batch, retry_count=1), summary)
+        counts['failed'] = 1
+        with self.assertRaisesRegex(ValueError, 'batch'):
+            check_batch(self.batch, summary)
+
+    def test_configuration(self):
+        self.plan[2]['threads'] = 4
+        with self.assertRaisesRegex(ValueError, 'configuration'):
+            self.check(self.plan)
+
+    def test_launch(self):
+        from audit import check_launch
+        launch = json.loads((RAW / 'attempts/01-2B-base/launch.json').read_text())
+        check_launch(self.plan[0], launch)
+        launch['argv'][2] = self.plan[-1]['model_path']
+        with self.assertRaisesRegex(ValueError, 'launch'):
+            check_launch(self.plan[0], launch)
+
+    def test_lifetime(self):
+        from audit import check_lifetime
+        rows = [dict(time=10), dict(time=36)]
+        metrics = dict(server_lifetime_ms=26200, client_total_ms=18000)
+        check_lifetime(metrics, rows, self.plan[0])
+        check_lifetime(dict(metrics, server_lifetime_ms=300500), [rows[0], dict(time=309.5)], self.plan[0])
+        for value in (25999, 7100000):
+            with self.assertRaisesRegex(ValueError, 'lifetime'):
+                check_lifetime(dict(metrics, server_lifetime_ms=value), rows, self.plan[0])
+        with self.assertRaisesRegex(ValueError, 'end_to_end'):
+            check_lifetime(dict(metrics, client_total_ms=27000), rows, self.plan[0])
