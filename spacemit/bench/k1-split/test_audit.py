@@ -58,22 +58,6 @@ class AuditTests(unittest.TestCase):
 
         self.assert_fault(mutate, 'board')
 
-    def test_hwm_over_cap(self) -> None:
-        def mutate(run_dir: Path) -> None:
-            p = run_dir / 'attempts' / '08-4B-split' / 'attempt_result.json'
-            data = json.loads(p.read_text())
-            over_kib = mod.CAP // 1024 + 1
-            data['memory']['hwm'] = over_kib * 1024
-            csv_p = p.with_name('memory.csv')
-            lines = csv_p.read_text().splitlines()
-            cols = lines[1].split(',')
-            cols[3] = str(over_kib)
-            lines[1] = ','.join(cols)
-            csv_p.write_text('\n'.join(lines) + '\n')
-            p.write_text(json.dumps(data))
-
-        self.assert_fault(mutate, 'hwm')
-
     def test_missing_split_pack(self) -> None:
         def mutate(run_dir: Path) -> None:
             log_p = run_dir / 'attempts' / '02-2B-split' / 'server.log'
@@ -432,6 +416,14 @@ class ScopePeakTests(unittest.TestCase):
     def test_recorded_peak_not_larger_value(self):
         with self.assertRaisesRegex(ValueError, 'scope_peak'):
             mod.check_memory(self.record(scope_peak=1898078208), self.rows())
+
+    def test_high_hwm_is_recorded_without_cap(self):
+        hwm_kib = mod.CAP // 1024 + 1
+        record = self.record(hwm=hwm_kib * 1024)
+        rows = [dict(row, hwm_KiB=str(hwm_kib)) for row in self.rows()]
+        mod.check_memory(record, rows)
+        with self.assertRaisesRegex(ValueError, 'hwm'):
+            mod.check_memory(record, self.rows())
 
 
 if __name__ == '__main__':

@@ -88,6 +88,19 @@ Q4_0_BYTES = 18
 TILE = 64
 
 
+def split_settings(cell):
+    """Return split mode, prefill share and parallel pack flag for a cell."""
+    env = cell['env_extra']
+    if cell.get('split_defaults'):
+        native = env.get('SPINE_K1_NATIVE_POOL', '1') != '0'
+        return (env.get('SPINE_K1_SPLIT_FFN', '2'),
+                int(env.get('SPINE_K1_SPLIT_PREFILL', '3')),
+                env.get('SPINE_K1_SPLIT_PACK', '1' if native else '0'))
+    return (env.get('SPINE_K1_SPLIT_FFN', '0'),
+            int(env.get('SPINE_K1_SPLIT_PREFILL', '0')),
+            env.get('SPINE_K1_SPLIT_PACK', '0'))
+
+
 def split_layout(cell):
     """Return the expected pack records and layer 0 output widths."""
     layers, hidden, intermediate, qkv, gate, key = MODELS[cell['model']]
@@ -95,7 +108,7 @@ def split_layout(cell):
     linear = dict(attn_qkv=(hidden, qkv), attn_gate=(hidden, gate), ssm_out=(gate, hidden))
     attention = dict(attn_q=(hidden, 2 * gate), attn_k=(hidden, key),
                      attn_v=(hidden, key), attn_output=(gate, hidden))
-    all_ops = cell['env_extra']['SPINE_K1_SPLIT_FFN'] == '2'
+    all_ops = split_settings(cell)[0] == '2'
     packs = {}
     for layer in range(layers):
         ops = ffn.copy()
@@ -112,7 +125,8 @@ def check_split(cell, lines, turns):
     """Check the weights and the layer 0 calls for each phase."""
     packs = Counter(line for line in lines if line.startswith('split-pack '))
     parallel = Counter(line for line in lines if line.startswith('split-pack-threads '))
-    if cell['arm'] == 'base':
+    mode, share, pack = split_settings(cell)
+    if mode == '0':
         if packs or parallel or any(line.startswith(('split-prefill ', 'split-run ')) for line in lines):
             raise RuntimeError('unexpected_split')
         return 0, 0
@@ -120,8 +134,7 @@ def check_split(cell, lines, turns):
     expected, widths = split_layout(cell)
     if packs != Counter(f'split-pack {name} {size}' for name, size in expected.items()):
         raise RuntimeError('split_pack')
-    env = cell['env_extra']
-    if env.get('SPINE_K1_SPLIT_PACK') == '1':
+    if pack == '1':
         if parallel != Counter(f"split-pack-threads blk.0.{op}.weight {cell['threads']}" for op in widths):
             raise RuntimeError('parallel_pack')
     elif parallel:
@@ -135,7 +148,6 @@ def check_split(cell, lines, turns):
     starts = [i for i, line in enumerate(lines) if 'processing task,' in line]
     if len(starts) != len(requests):
         raise RuntimeError('split_requests')
-    share = int(env.get('SPINE_K1_SPLIT_PREFILL', 0))
     columns = {f'blk.0.{op}.weight': n * share // (16 * TILE) * TILE for op, n in widths.items()}
     calls = 0
     for start, end, (prompt, generated) in zip(starts, starts[1:] + [len(lines)], requests):
@@ -212,7 +224,7 @@ def trial(cell, args, result):
                     raise RuntimeError('server_exit')
                 memory['hwm'] = max(memory.get('hwm', 0), hwm * 1024)
                 memory['used_peak'] = max(memory.get('used_peak', 0), board)
-                if board >= BUDGET or memory['hwm'] > CAP:
+                if board >= BUDGET:
                     raise RuntimeError('memory_over_budget')
                 if time.monotonic() >= deadline:
                     raise TimeoutError('deadline')

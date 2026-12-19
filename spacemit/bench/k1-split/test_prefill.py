@@ -1,4 +1,5 @@
 """Check the split logs against the recorded model dimensions."""
+import copy
 import json
 from pathlib import Path
 import sys
@@ -89,6 +90,22 @@ class SplitTests(unittest.TestCase):
         self.assertFalse(valid_scope_peak(sampled, limit + 1, limit))
         self.assertFalse(valid_scope_peak(0, kernel, limit))
         self.assertFalse(valid_scope_peak(sampled, 0, limit))
+
+    def test_split_settings(self):
+        from worker import split_settings
+        cell = dict(self.cell, split_defaults=True, env_extra={})
+        self.assertEqual(split_settings(cell), ('2', 3, '1'))
+        cell = dict(self.cell, split_defaults=True, env_extra={'SPINE_K1_SPLIT_FFN': '0'})
+        self.assertEqual(split_settings(cell), ('0', 3, '1'))
+        cell = dict(self.cell, split_defaults=True, env_extra={'SPINE_K1_NATIVE_POOL': '0'})
+        self.assertEqual(split_settings(cell), ('2', 3, '0'))
+        cell = dict(self.cell, split_defaults=True,
+                    env_extra={'SPINE_K1_SPLIT_FFN': '2', 'SPINE_K1_SPLIT_PREFILL': '0',
+                               'SPINE_K1_SPLIT_PACK': '0'})
+        self.assertEqual(split_settings(cell), ('2', 0, '0'))
+        self.assertEqual(split_settings(self.cell), ('2', 3, '1'))
+        self.assertEqual(split_settings(dict(self.cell, env_extra={'SPINE_K1_SPLIT_FFN': '2'})),
+                         ('2', 0, '0'))
 
     def test_missing_width(self):
         logs = [s.replace('weight 32 1152', 'weight 32') for s in self.lines]
@@ -198,3 +215,54 @@ class PlanTests(unittest.TestCase):
                 check_lifetime(dict(metrics, server_lifetime_ms=value), rows, self.plan[0])
         with self.assertRaisesRegex(ValueError, 'end_to_end'):
             check_lifetime(dict(metrics, client_total_ms=27000), rows, self.plan[0])
+
+
+class DefaultPlanTests(unittest.TestCase):
+    def setUp(self):
+        from confirm_defaults import make_long_plan, make_short_plan
+        from audit import check_default_long_plan, check_default_short_plan
+
+        templates = json.loads((RAW / 'plan.json').read_text())['cells']
+        self.short = make_short_plan(templates, 'test')
+        self.long = make_long_plan(templates, 'test')
+        self.check_short = check_default_short_plan
+        self.check_long = check_default_long_plan
+
+    def test_short_plan(self):
+        self.check_short(self.short['cells'])
+        self.assertEqual(len(self.short['cells']), 10)
+        self.assertEqual(self.short['retry_count'], 0)
+        self.assertEqual(self.short['cells'][0]['env_extra'], {'SPINE_K1_SPLIT_FFN': '0'})
+        self.assertEqual(self.short['cells'][1]['env_extra'], {})
+        self.assertEqual(self.short['cells'][4]['turns'][1][1], '482917')
+
+    def test_long_plan(self):
+        self.check_long(self.long['cells'])
+        self.assertEqual([(c['model'], c['prompt_tokens'], c['context']) for c in self.long['cells']],
+                         [('2B', 16384, 20480), ('4B', 16384, 20480),
+                          ('2B', 32768, 36864), ('4B', 32768, 36864)])
+        self.assertTrue(all(c['env_extra'] == {} for c in self.long['cells']))
+
+    def test_short_plan_faults(self):
+        plan = copy.deepcopy(self.short['cells'])
+        plan[1]['env_extra'] = {'SPINE_K1_SPLIT_FFN': '0'}
+        with self.assertRaisesRegex(ValueError, 'split_settings'):
+            self.check_short(plan)
+        plan = copy.deepcopy(self.short['cells'])
+        plan[2]['split_defaults'] = False
+        with self.assertRaisesRegex(ValueError, 'configuration'):
+            self.check_short(plan)
+        plan = copy.deepcopy(self.short['cells'])
+        plan[-1]['turns'][1][1] = '000000'
+        with self.assertRaisesRegex(ValueError, 'answers'):
+            self.check_short(plan)
+
+    def test_long_plan_faults(self):
+        plan = copy.deepcopy(self.long['cells'])
+        plan[3]['deadline_s'] = 3600
+        with self.assertRaisesRegex(ValueError, 'matrix'):
+            self.check_long(plan)
+        plan = copy.deepcopy(self.long['cells'])
+        plan[3]['env_extra'] = {'SPINE_K1_SPLIT_PREFILL': '3'}
+        with self.assertRaisesRegex(ValueError, 'configuration'):
+            self.check_long(plan)
