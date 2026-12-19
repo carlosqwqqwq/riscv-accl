@@ -1,0 +1,10 @@
+{
+  "controller": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-split-20261219-r1/board_controller.py",
+  "controller_sha256": "ceb77dc06cd60ae70584139f55c9f8e6b81d9484044c8c5c428d7d73fa14cdd2",
+  "worker": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-split-20261219-r1/worker.py",
+  "worker_sha256": "e57ab868b9ea2f62b90e50648720094bd9e36bd22bf9f609ec380edc3c91360b",
+  "plan_sha256": "d8c4c0862cbf8e486bfc0d2a5880ee2ab4d35ebc14773b1d15a138f405406386",
+  "build_bin": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-split-20261219-r1/build/bin",
+  "spert_lib": "/home/moyamryia/Projects/spacemit-llama/spert/spine-runtime.riscv64.0.6.2/lib",
+  "tcm_dir": "/home/moyamryia/Projects/llm-bench/.toolchain/spine-tcm"
+}

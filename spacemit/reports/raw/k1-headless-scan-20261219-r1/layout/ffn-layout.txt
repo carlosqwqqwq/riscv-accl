@@ -1,0 +1,2 @@
+Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf Counter({('up', 'q4_0', 7077888): 24, ('gate', 'q4_0', 7077888): 24, ('down', 'q4_0', 7077888): 24}) half_bytes 254803968
+Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf Counter({('up', 'q4_0', 13271040): 32, ('gate', 'q4_0', 13271040): 32, ('down', 'q4_0', 13271040): 32}) half_bytes 637009920

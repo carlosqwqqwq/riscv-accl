@@ -1,0 +1,302 @@
+{
+  "planned": 32,
+  "settled": 32,
+  "counts": {
+    "passed": 32,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "batch_success": true,
+  "attempts": [
+    {
+      "id": "01-shape0-share0",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/01-shape0-share0",
+      "stdout": "runs/attempts/01-shape0-share0/stdout.log",
+      "stderr": "runs/attempts/01-shape0-share0/stderr.log",
+      "exit_status": "runs/attempts/01-shape0-share0/exit-status.json"
+    },
+    {
+      "id": "02-shape0-share1",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/02-shape0-share1",
+      "stdout": "runs/attempts/02-shape0-share1/stdout.log",
+      "stderr": "runs/attempts/02-shape0-share1/stderr.log",
+      "exit_status": "runs/attempts/02-shape0-share1/exit-status.json"
+    },
+    {
+      "id": "03-shape0-share2",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/03-shape0-share2",
+      "stdout": "runs/attempts/03-shape0-share2/stdout.log",
+      "stderr": "runs/attempts/03-shape0-share2/stderr.log",
+      "exit_status": "runs/attempts/03-shape0-share2/exit-status.json"
+    },
+    {
+      "id": "04-shape0-share3",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/04-shape0-share3",
+      "stdout": "runs/attempts/04-shape0-share3/stdout.log",
+      "stderr": "runs/attempts/04-shape0-share3/stderr.log",
+      "exit_status": "runs/attempts/04-shape0-share3/exit-status.json"
+    },
+    {
+      "id": "05-shape0-share3",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/05-shape0-share3",
+      "stdout": "runs/attempts/05-shape0-share3/stdout.log",
+      "stderr": "runs/attempts/05-shape0-share3/stderr.log",
+      "exit_status": "runs/attempts/05-shape0-share3/exit-status.json"
+    },
+    {
+      "id": "06-shape0-share2",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/06-shape0-share2",
+      "stdout": "runs/attempts/06-shape0-share2/stdout.log",
+      "stderr": "runs/attempts/06-shape0-share2/stderr.log",
+      "exit_status": "runs/attempts/06-shape0-share2/exit-status.json"
+    },
+    {
+      "id": "07-shape0-share1",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/07-shape0-share1",
+      "stdout": "runs/attempts/07-shape0-share1/stdout.log",
+      "stderr": "runs/attempts/07-shape0-share1/stderr.log",
+      "exit_status": "runs/attempts/07-shape0-share1/exit-status.json"
+    },
+    {
+      "id": "08-shape0-share0",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/08-shape0-share0",
+      "stdout": "runs/attempts/08-shape0-share0/stdout.log",
+      "stderr": "runs/attempts/08-shape0-share0/stderr.log",
+      "exit_status": "runs/attempts/08-shape0-share0/exit-status.json"
+    },
+    {
+      "id": "09-shape1-share0",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/09-shape1-share0",
+      "stdout": "runs/attempts/09-shape1-share0/stdout.log",
+      "stderr": "runs/attempts/09-shape1-share0/stderr.log",
+      "exit_status": "runs/attempts/09-shape1-share0/exit-status.json"
+    },
+    {
+      "id": "10-shape1-share1",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/10-shape1-share1",
+      "stdout": "runs/attempts/10-shape1-share1/stdout.log",
+      "stderr": "runs/attempts/10-shape1-share1/stderr.log",
+      "exit_status": "runs/attempts/10-shape1-share1/exit-status.json"
+    },
+    {
+      "id": "11-shape1-share2",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/11-shape1-share2",
+      "stdout": "runs/attempts/11-shape1-share2/stdout.log",
+      "stderr": "runs/attempts/11-shape1-share2/stderr.log",
+      "exit_status": "runs/attempts/11-shape1-share2/exit-status.json"
+    },
+    {
+      "id": "12-shape1-share3",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/12-shape1-share3",
+      "stdout": "runs/attempts/12-shape1-share3/stdout.log",
+      "stderr": "runs/attempts/12-shape1-share3/stderr.log",
+      "exit_status": "runs/attempts/12-shape1-share3/exit-status.json"
+    },
+    {
+      "id": "13-shape1-share3",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/13-shape1-share3",
+      "stdout": "runs/attempts/13-shape1-share3/stdout.log",
+      "stderr": "runs/attempts/13-shape1-share3/stderr.log",
+      "exit_status": "runs/attempts/13-shape1-share3/exit-status.json"
+    },
+    {
+      "id": "14-shape1-share2",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/14-shape1-share2",
+      "stdout": "runs/attempts/14-shape1-share2/stdout.log",
+      "stderr": "runs/attempts/14-shape1-share2/stderr.log",
+      "exit_status": "runs/attempts/14-shape1-share2/exit-status.json"
+    },
+    {
+      "id": "15-shape1-share1",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/15-shape1-share1",
+      "stdout": "runs/attempts/15-shape1-share1/stdout.log",
+      "stderr": "runs/attempts/15-shape1-share1/stderr.log",
+      "exit_status": "runs/attempts/15-shape1-share1/exit-status.json"
+    },
+    {
+      "id": "16-shape1-share0",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/16-shape1-share0",
+      "stdout": "runs/attempts/16-shape1-share0/stdout.log",
+      "stderr": "runs/attempts/16-shape1-share0/stderr.log",
+      "exit_status": "runs/attempts/16-shape1-share0/exit-status.json"
+    },
+    {
+      "id": "17-shape2-share0",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/17-shape2-share0",
+      "stdout": "runs/attempts/17-shape2-share0/stdout.log",
+      "stderr": "runs/attempts/17-shape2-share0/stderr.log",
+      "exit_status": "runs/attempts/17-shape2-share0/exit-status.json"
+    },
+    {
+      "id": "18-shape2-share1",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/18-shape2-share1",
+      "stdout": "runs/attempts/18-shape2-share1/stdout.log",
+      "stderr": "runs/attempts/18-shape2-share1/stderr.log",
+      "exit_status": "runs/attempts/18-shape2-share1/exit-status.json"
+    },
+    {
+      "id": "19-shape2-share2",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/19-shape2-share2",
+      "stdout": "runs/attempts/19-shape2-share2/stdout.log",
+      "stderr": "runs/attempts/19-shape2-share2/stderr.log",
+      "exit_status": "runs/attempts/19-shape2-share2/exit-status.json"
+    },
+    {
+      "id": "20-shape2-share3",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/20-shape2-share3",
+      "stdout": "runs/attempts/20-shape2-share3/stdout.log",
+      "stderr": "runs/attempts/20-shape2-share3/stderr.log",
+      "exit_status": "runs/attempts/20-shape2-share3/exit-status.json"
+    },
+    {
+      "id": "21-shape2-share3",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/21-shape2-share3",
+      "stdout": "runs/attempts/21-shape2-share3/stdout.log",
+      "stderr": "runs/attempts/21-shape2-share3/stderr.log",
+      "exit_status": "runs/attempts/21-shape2-share3/exit-status.json"
+    },
+    {
+      "id": "22-shape2-share2",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/22-shape2-share2",
+      "stdout": "runs/attempts/22-shape2-share2/stdout.log",
+      "stderr": "runs/attempts/22-shape2-share2/stderr.log",
+      "exit_status": "runs/attempts/22-shape2-share2/exit-status.json"
+    },
+    {
+      "id": "23-shape2-share1",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/23-shape2-share1",
+      "stdout": "runs/attempts/23-shape2-share1/stdout.log",
+      "stderr": "runs/attempts/23-shape2-share1/stderr.log",
+      "exit_status": "runs/attempts/23-shape2-share1/exit-status.json"
+    },
+    {
+      "id": "24-shape2-share0",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/24-shape2-share0",
+      "stdout": "runs/attempts/24-shape2-share0/stdout.log",
+      "stderr": "runs/attempts/24-shape2-share0/stderr.log",
+      "exit_status": "runs/attempts/24-shape2-share0/exit-status.json"
+    },
+    {
+      "id": "25-shape3-share0",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/25-shape3-share0",
+      "stdout": "runs/attempts/25-shape3-share0/stdout.log",
+      "stderr": "runs/attempts/25-shape3-share0/stderr.log",
+      "exit_status": "runs/attempts/25-shape3-share0/exit-status.json"
+    },
+    {
+      "id": "26-shape3-share1",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/26-shape3-share1",
+      "stdout": "runs/attempts/26-shape3-share1/stdout.log",
+      "stderr": "runs/attempts/26-shape3-share1/stderr.log",
+      "exit_status": "runs/attempts/26-shape3-share1/exit-status.json"
+    },
+    {
+      "id": "27-shape3-share2",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/27-shape3-share2",
+      "stdout": "runs/attempts/27-shape3-share2/stdout.log",
+      "stderr": "runs/attempts/27-shape3-share2/stderr.log",
+      "exit_status": "runs/attempts/27-shape3-share2/exit-status.json"
+    },
+    {
+      "id": "28-shape3-share3",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/28-shape3-share3",
+      "stdout": "runs/attempts/28-shape3-share3/stdout.log",
+      "stderr": "runs/attempts/28-shape3-share3/stderr.log",
+      "exit_status": "runs/attempts/28-shape3-share3/exit-status.json"
+    },
+    {
+      "id": "29-shape3-share3",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/29-shape3-share3",
+      "stdout": "runs/attempts/29-shape3-share3/stdout.log",
+      "stderr": "runs/attempts/29-shape3-share3/stderr.log",
+      "exit_status": "runs/attempts/29-shape3-share3/exit-status.json"
+    },
+    {
+      "id": "30-shape3-share2",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/30-shape3-share2",
+      "stdout": "runs/attempts/30-shape3-share2/stdout.log",
+      "stderr": "runs/attempts/30-shape3-share2/stderr.log",
+      "exit_status": "runs/attempts/30-shape3-share2/exit-status.json"
+    },
+    {
+      "id": "31-shape3-share1",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/31-shape3-share1",
+      "stdout": "runs/attempts/31-shape3-share1/stdout.log",
+      "stderr": "runs/attempts/31-shape3-share1/stderr.log",
+      "exit_status": "runs/attempts/31-shape3-share1/exit-status.json"
+    },
+    {
+      "id": "32-shape3-share0",
+      "status": "passed",
+      "reason": "passed",
+      "attempt": "runs/attempts/32-shape3-share0",
+      "stdout": "runs/attempts/32-shape3-share0/stdout.log",
+      "stderr": "runs/attempts/32-shape3-share0/stderr.log",
+      "exit_status": "runs/attempts/32-shape3-share0/exit-status.json"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "planned": 5,
+  "completed": 5,
+  "counts": {
+    "passed": 1,
+    "failed": 4,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "records": [
+    {
+      "cell_id": "01-crash",
+      "group": "pf",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "a",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "failed",
+      "failure_reason": "worker_crash_exit_134",
+      "exit_status": 134,
+      "metrics": {},
+      "quality": {}
+    },
+    {
+      "cell_id": "02-timeout",
+      "group": "pf",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "a",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "failed",
+      "failure_reason": "controller_timeout",
+      "exit_status": -1,
+      "metrics": {},
+      "quality": {}
+    },
+    {
+      "cell_id": "03-trunc",
+      "group": "pf",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "a",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "failed",
+      "failure_reason": "output_truncated:512/12",
+      "exit_status": 2,
+      "metrics": {},
+      "quality": {}
+    },
+    {
+      "cell_id": "04-qual",
+      "group": "pf",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "a",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "failed",
+      "failure_reason": "quality_failure_recall",
+      "exit_status": 2,
+      "metrics": {},
+      "quality": {
+        "recall_ok": false
+      }
+    },
+    {
+      "cell_id": "05-healthy",
+      "group": "pf",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "a",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "prompt_per_second": 10.0,
+        "predicted_per_second": 4.0
+      },
+      "quality": {
+        "recall_ok": true
+      }
+    }
+  ]
+}

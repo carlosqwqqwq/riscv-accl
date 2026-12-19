@@ -1,0 +1,9 @@
+{
+  "id": "13-shape1-share0",
+  "status": "passed",
+  "reason": "passed",
+  "attempt": "runs/attempts/13-shape1-share0",
+  "stdout": "runs/attempts/13-shape1-share0/stdout.log",
+  "stderr": "runs/attempts/13-shape1-share0/stderr.log",
+  "exit_status": "runs/attempts/13-shape1-share0/exit-status.json"
+}

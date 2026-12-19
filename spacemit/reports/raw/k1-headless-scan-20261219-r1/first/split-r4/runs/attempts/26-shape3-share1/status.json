@@ -1,0 +1,9 @@
+{
+  "id": "26-shape3-share1",
+  "status": "passed",
+  "reason": "passed",
+  "attempt": "runs/attempts/26-shape3-share1",
+  "stdout": "runs/attempts/26-shape3-share1/stdout.log",
+  "stderr": "runs/attempts/26-shape3-share1/stderr.log",
+  "exit_status": "runs/attempts/26-shape3-share1/exit-status.json"
+}

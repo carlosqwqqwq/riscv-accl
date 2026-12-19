@@ -1,0 +1,20 @@
+{
+  "cell_id": "12-4B-tile2",
+  "group": "4B_p128",
+  "kind": "timing_recall",
+  "model": "4B",
+  "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+  "arm": "tile2",
+  "threads": 8,
+  "kv_type": "f16",
+  "prompt_tokens": 128,
+  "n_predict": 24,
+  "context": 12288,
+  "port": 18596,
+  "deadline_s": 300,
+  "expected_cpu_sha256": "193ccd46519f9d67d8ddd7f4bb7f8bc83750cc0d8d353ee917834dadb7118776",
+  "env_extra": {
+    "SPINE_K1_TCM_TILE_MULT": "2"
+  },
+  "chatml_nothink": true
+}

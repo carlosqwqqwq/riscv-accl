@@ -1,0 +1,770 @@
+[
+  {
+    "id": "01-shape0-share0",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "0",
+      "0",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/01-shape0-share0",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "02-shape0-share4",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "0",
+      "4",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/02-shape0-share4",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "03-shape0-share4",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "0",
+      "4",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/03-shape0-share4",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "04-shape0-share0",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "0",
+      "0",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/04-shape0-share0",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "05-shape0-share0",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "0",
+      "0",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/05-shape0-share0",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "06-shape0-share4",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "0",
+      "4",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/06-shape0-share4",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "07-shape0-share4",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "0",
+      "4",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/07-shape0-share4",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "08-shape0-share0",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "0",
+      "0",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/08-shape0-share0",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "09-shape0-share0",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "0",
+      "0",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/09-shape0-share0",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "10-shape0-share4",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "0",
+      "4",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/10-shape0-share4",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "11-shape0-share4",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "0",
+      "4",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/11-shape0-share4",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "12-shape0-share0",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "0",
+      "0",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/12-shape0-share0",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "13-shape1-share0",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "1",
+      "0",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/13-shape1-share0",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "14-shape1-share4",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "1",
+      "4",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/14-shape1-share4",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "15-shape1-share4",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "1",
+      "4",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/15-shape1-share4",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "16-shape1-share0",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "1",
+      "0",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/16-shape1-share0",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "17-shape1-share0",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "1",
+      "0",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/17-shape1-share0",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "18-shape1-share4",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "1",
+      "4",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/18-shape1-share4",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "19-shape1-share4",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "1",
+      "4",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/19-shape1-share4",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "20-shape1-share0",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "1",
+      "0",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/20-shape1-share0",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "21-shape1-share0",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "1",
+      "0",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/21-shape1-share0",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "22-shape1-share4",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "1",
+      "4",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/22-shape1-share4",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "23-shape1-share4",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "1",
+      "4",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/23-shape1-share4",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "24-shape1-share0",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "1",
+      "0",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/24-shape1-share0",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "25-shape2-share0",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "2",
+      "0",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/25-shape2-share0",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "26-shape2-share4",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "2",
+      "4",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/26-shape2-share4",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "27-shape2-share4",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "2",
+      "4",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/27-shape2-share4",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "28-shape2-share0",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "2",
+      "0",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/28-shape2-share0",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "29-shape2-share0",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "2",
+      "0",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/29-shape2-share0",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "30-shape2-share4",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "2",
+      "4",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/30-shape2-share4",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "31-shape2-share4",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "2",
+      "4",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/31-shape2-share4",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "32-shape2-share0",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "2",
+      "0",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/32-shape2-share0",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "33-shape2-share0",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "2",
+      "0",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/33-shape2-share0",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "34-shape2-share4",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "2",
+      "4",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/34-shape2-share4",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "35-shape2-share4",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "2",
+      "4",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/35-shape2-share4",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "36-shape2-share0",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "2",
+      "0",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/36-shape2-share0",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "37-shape3-share0",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "3",
+      "0",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/37-shape3-share0",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "38-shape3-share4",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "3",
+      "4",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/38-shape3-share4",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "39-shape3-share4",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "3",
+      "4",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/39-shape3-share4",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "40-shape3-share0",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "3",
+      "0",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/40-shape3-share0",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "41-shape3-share0",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "3",
+      "0",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/41-shape3-share0",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "42-shape3-share4",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "3",
+      "4",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/42-shape3-share4",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "43-shape3-share4",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "3",
+      "4",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/43-shape3-share4",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "44-shape3-share0",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "3",
+      "0",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/44-shape3-share0",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "45-shape3-share0",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "3",
+      "0",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/45-shape3-share0",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "46-shape3-share4",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "3",
+      "4",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/46-shape3-share4",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "47-shape3-share4",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "3",
+      "4",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/47-shape3-share4",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  },
+  {
+    "id": "48-shape3-share0",
+    "argv": [
+      "bash",
+      "-c",
+      "set -eu\nsudo -n env -i SPINE_K1_GEMM_ROUTE=1 \"$1\" \"$2\" \"$3\" \"$5\" 2> \"$4/kernel.log\"\ngrep -qx 'K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072' \"$4/kernel.log\" || { echo \"Incorrect TCM route\" >&2; exit 1; }\nprintf '%s\\n' '{\"status\":\"passed\"}' > \"$4/outcome.json\"",
+      "run",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/split-live/split",
+      "3",
+      "0",
+      "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-headless-scan-20261219-r1/confirm/runs/attempts/48-shape3-share0",
+      "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf"
+    ],
+    "timeout_s": 30,
+    "dependency": "K1"
+  }
+]

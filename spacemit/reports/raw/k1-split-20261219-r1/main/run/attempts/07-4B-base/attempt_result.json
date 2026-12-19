@@ -1,0 +1,37 @@
+{
+  "cell_id": "07-4B-base",
+  "status": "passed",
+  "failure_reason": null,
+  "memory": {
+    "scope_limit": 6999998464,
+    "swap_limit": 0,
+    "idle": 632352768,
+    "poll_s": 0.05,
+    "hwm": 5601001472,
+    "used_peak": 3848024064,
+    "scope_peak": 3232174080,
+    "packed": 0
+  },
+  "client_exit": 0,
+  "server_exit": 0,
+  "metrics": {
+    "cache_n": 0,
+    "prompt_n": 128,
+    "prompt_ms": 12355.314,
+    "prompt_per_token_ms": 96.525890625,
+    "prompt_per_second": 10.359914770276173,
+    "predicted_n": 32,
+    "predicted_ms": 13991.599,
+    "predicted_per_token_ms": 437.23746875,
+    "predicted_per_second": 2.2870867010982803,
+    "client_ttft_ms": 12359.837197989691,
+    "client_total_ms": 26353.152045994648,
+    "peak_vmhwm_kib": 5469728
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n73926"
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-split-20261219-r1/main/build/bin/libggml-cpu.so.0.16.0",
+  "split_calls_layer0": 0
+}

@@ -1,0 +1,211 @@
+2026-12-19T10:40:14,902304771+08:00
+192.168.1.212 10.100.1.5 fdc9:3ac5:e75e:0:5c19:3d47:2d2c:44e fdc9:3ac5:e75e:0:eba5:e8f8:e3b9:9b28 
+spacemit k1-x MUSE-Pi-Pro board 
+processor	: 0
+isa		: rv64imafdcv_zicbom_zicboz_zicntr_zicond_zicsr_zifencei_zihintpause_zihpm_zfh_zfhmin_zca_zcd_zba_zbb_zbc_zbs_zkt_zve32f_zve32x_zve64d_zve64f_zve64x_zvfh_zvfhmin_zvkt_sscofpmf_sstc_svinval_svnapot_svpbmt_ime
+processor	: 1
+isa		: rv64imafdcv_zicbom_zicboz_zicntr_zicond_zicsr_zifencei_zihintpause_zihpm_zfh_zfhmin_zca_zcd_zba_zbb_zbc_zbs_zkt_zve32f_zve32x_zve64d_zve64f_zve64x_zvfh_zvfhmin_zvkt_sscofpmf_sstc_svinval_svnapot_svpbmt_ime
+processor	: 2
+isa		: rv64imafdcv_zicbom_zicboz_zicntr_zicond_zicsr_zifencei_zihintpause_zihpm_zfh_zfhmin_zca_zcd_zba_zbb_zbc_zbs_zkt_zve32f_zve32x_zve64d_zve64f_zve64x_zvfh_zvfhmin_zvkt_sscofpmf_sstc_svinval_svnapot_svpbmt_ime
+processor	: 3
+isa		: rv64imafdcv_zicbom_zicboz_zicntr_zicond_zicsr_zifencei_zihintpause_zihpm_zfh_zfhmin_zca_zcd_zba_zbb_zbc_zbs_zkt_zve32f_zve32x_zve64d_zve64f_zve64x_zvfh_zvfhmin_zvkt_sscofpmf_sstc_svinval_svnapot_svpbmt_ime
+processor	: 4
+isa		: rv64imafdcv_zicbom_zicboz_zicntr_zicond_zicsr_zifencei_zihintpause_zihpm_zfh_zfhmin_zca_zcd_zba_zbb_zbc_zbs_zkt_zve32f_zve32x_zve64d_zve64f_zve64x_zvfh_zvfhmin_zvkt_sscofpmf_sstc_svinval_svnapot_svpbmt
+processor	: 5
+isa		: rv64imafdcv_zicbom_zicboz_zicntr_zicond_zicsr_zifencei_zihintpause_zihpm_zfh_zfhmin_zca_zcd_zba_zbb_zbc_zbs_zkt_zve32f_zve32x_zve64d_zve64f_zve64x_zvfh_zvfhmin_zvkt_sscofpmf_sstc_svinval_svnapot_svpbmt
+processor	: 6
+isa		: rv64imafdcv_zicbom_zicboz_zicntr_zicond_zicsr_zifencei_zihintpause_zihpm_zfh_zfhmin_zca_zcd_zba_zbb_zbc_zbs_zkt_zve32f_zve32x_zve64d_zve64f_zve64x_zvfh_zvfhmin_zvkt_sscofpmf_sstc_svinval_svnapot_svpbmt
+processor	: 7
+isa		: rv64imafdcv_zicbom_zicboz_zicntr_zicond_zicsr_zifencei_zihintpause_zihpm_zfh_zfhmin_zca_zcd_zba_zbb_zbc_zbs_zkt_zve32f_zve32x_zve64d_zve64f_zve64x_zvfh_zvfhmin_zvkt_sscofpmf_sstc_svinval_svnapot_svpbmt
+cpu_dma_latency
+ddr_bw
+dma_heap
+dri
+fb0
+input
+jpu0
+jpu_exp
+mars11isp-pipe0
+mars11isp-pipe1
+media0
+tcm
+udma
+udmabuf
+uinput
+v2d_dev
+video-dec0
+video0
+video1
+video10
+video11
+video12
+video13
+video14
+video15
+video16
+video17
+video18
+video19
+video2
+video3
+video4
+video5
+video50
+video51
+video6
+video7
+video8
+video9
+crw------- 1 root root 243,   0 Jan 17  2025 /dev/ddr_bw
+crw------- 1 root root 244,   0 Jan 17  2025 /dev/jpu0
+crw------- 1 root root  10, 124 Jan 17  2025 /dev/jpu_exp
+crw------- 1 root root  10, 122 Jan 17  2025 /dev/tcm
+crw------- 1 root root 245,   0 Jan 17  2025 /dev/udma
+crw------- 1 root root  10, 123 Jan 17  2025 /dev/v2d_dev
+
+/dev/dma_heap:
+total 0
+crw-rw-rw- 1 root root 252, 1 Jan 17  2025 linux,cma
+crw-rw-rw- 1 root root 252, 0 Jan 17  2025 system
+
+/dev/dri:
+total 0
+drwxr-xr-x  2 root root        100 Jan 17  2025 by-path
+crw-rw----+ 1 root video  226,   0 Jan 17  2025 card0
+crw-rw----+ 1 root video  226,   1 Dec 19 10:37 card1
+crw-rw----+ 1 root render 226, 128 Jan 17  2025 renderD128
+/sys/class/remoteproc/remoteproc0/name:rcpu_rproc
+/sys/class/remoteproc/remoteproc0/state:running
+/sys/class/remoteproc/remoteproc0/firmware:esos.elf
+/sys/class/video4linux/video0/name:mvx
+/sys/class/video4linux/video1/name:CCIC0
+/sys/class/video4linux/video10/name:aout4
+/sys/class/video4linux/video11/name:aout5
+/sys/class/video4linux/video12/name:aout6
+/sys/class/video4linux/video13/name:aout7
+/sys/class/video4linux/video14/name:aout8
+/sys/class/video4linux/video15/name:aout9
+/sys/class/video4linux/video16/name:aout10
+/sys/class/video4linux/video17/name:aout11
+/sys/class/video4linux/video18/name:aout12
+/sys/class/video4linux/video19/name:aout13
+/sys/class/video4linux/video2/name:CCIC1
+/sys/class/video4linux/video3/name:CCIC2
+/sys/class/video4linux/video4/name:ain0
+/sys/class/video4linux/video5/name:ain1
+/sys/class/video4linux/video50/name:svivi-vid-cap-00
+/sys/class/video4linux/video51/name:svivi-vid-cap-01
+/sys/class/video4linux/video6/name:aout0
+/sys/class/video4linux/video7/name:aout1
+/sys/class/video4linux/video8/name:aout2
+/sys/class/video4linux/video9/name:aout3
+/sys/class/drm/card1-HDMI-A-1/dpms:Off
+/sys/devices/system/cpu/cpu0/cache/index0/size:32K
+/sys/devices/system/cpu/cpu0/cache/index1/size:32K
+/sys/devices/system/cpu/cpu0/cache/index2/size:512K
+/sys/devices/system/cpu/cpu0/cache/index0/type:Instruction
+/sys/devices/system/cpu/cpu0/cache/index1/type:Data
+/sys/devices/system/cpu/cpu0/cache/index2/type:Unified
+/sys/devices/system/cpu/cpu0/cache/index0/shared_cpu_list:0
+/sys/devices/system/cpu/cpu0/cache/index1/shared_cpu_list:0
+/sys/devices/system/cpu/cpu0/cache/index2/shared_cpu_list:0-3
+/sys/devices/system/cpu/cpu4/cache/index0/size:32K
+/sys/devices/system/cpu/cpu4/cache/index1/size:32K
+/sys/devices/system/cpu/cpu4/cache/index2/size:512K
+/sys/devices/system/cpu/cpu4/cache/index0/type:Instruction
+/sys/devices/system/cpu/cpu4/cache/index1/type:Data
+/sys/devices/system/cpu/cpu4/cache/index2/type:Unified
+/sys/devices/system/cpu/cpu4/cache/index0/shared_cpu_list:4
+/sys/devices/system/cpu/cpu4/cache/index1/shared_cpu_list:4
+/sys/devices/system/cpu/cpu4/cache/index2/shared_cpu_list:4-7
+total 0
+lrwxrwxrwx 1 root root 0 Jan  1  2000 virtio0.adma-service.-1.1029 -> ../../../devices/platform/soc/c088c000.rcpu_rproc/remoteproc/remoteproc0/rproc-virtio.2.auto/virtio0/virtio0.adma-service.-1.1029
+lrwxrwxrwx 1 root root 0 Jan  1  2000 virtio0.i2c-service.-1.1025 -> ../../../devices/platform/soc/c088c000.rcpu_rproc/remoteproc/remoteproc0/rproc-virtio.2.auto/virtio0/virtio0.i2c-service.-1.1025
+lrwxrwxrwx 1 root root 0 Jan  1  2000 virtio0.rcpu-pwr-management-service.-1.1024 -> ../../../devices/platform/soc/c088c000.rcpu_rproc/remoteproc/remoteproc0/rproc-virtio.2.auto/virtio0/virtio0.rcpu-pwr-management-service.-1.1024
+lrwxrwxrwx 1 root root 0 Jan  1  2000 virtio0.rir-service.-1.1026 -> ../../../devices/platform/soc/c088c000.rcpu_rproc/remoteproc/remoteproc0/rproc-virtio.2.auto/virtio0/virtio0.rir-service.-1.1026
+lrwxrwxrwx 1 root root 0 Jan  1  2000 virtio0.rpmsg_ctrl.0.0 -> ../../../devices/platform/soc/c088c000.rcpu_rproc/remoteproc/remoteproc0/rproc-virtio.2.auto/virtio0/virtio0.rpmsg_ctrl.0.0
+lrwxrwxrwx 1 root root 0 Jan  1  2000 virtio0.rpmsg_ns.53.53 -> ../../../devices/platform/soc/c088c000.rcpu_rproc/remoteproc/remoteproc0/rproc-virtio.2.auto/virtio0/virtio0.rpmsg_ns.53.53
+lrwxrwxrwx 1 root root 0 Jan  1  2000 virtio0.ruart-service0.-1.1027 -> ../../../devices/platform/soc/c088c000.rcpu_rproc/remoteproc/remoteproc0/rproc-virtio.2.auto/virtio0/virtio0.ruart-service0.-1.1027
+lrwxrwxrwx 1 root root 0 Jan  1  2000 virtio0.ruart-service1.-1.1028 -> ../../../devices/platform/soc/c088c000.rcpu_rproc/remoteproc/remoteproc0/rproc-virtio.2.auto/virtio0/virtio0.ruart-service1.-1.1028
+total 0
+lrwxrwxrwx 1 root root 0 Jan  1  2000 dma0chan0 -> ../../devices/platform/soc/d4000000.pdma/dma/dma0chan0
+lrwxrwxrwx 1 root root 0 Jan  1  2000 dma0chan1 -> ../../devices/platform/soc/d4000000.pdma/dma/dma0chan1
+lrwxrwxrwx 1 root root 0 Jan  1  2000 dma0chan10 -> ../../devices/platform/soc/d4000000.pdma/dma/dma0chan10
+lrwxrwxrwx 1 root root 0 Jan  1  2000 dma0chan11 -> ../../devices/platform/soc/d4000000.pdma/dma/dma0chan11
+lrwxrwxrwx 1 root root 0 Jan  1  2000 dma0chan12 -> ../../devices/platform/soc/d4000000.pdma/dma/dma0chan12
+lrwxrwxrwx 1 root root 0 Jan  1  2000 dma0chan13 -> ../../devices/platform/soc/d4000000.pdma/dma/dma0chan13
+lrwxrwxrwx 1 root root 0 Jan  1  2000 dma0chan14 -> ../../devices/platform/soc/d4000000.pdma/dma/dma0chan14
+lrwxrwxrwx 1 root root 0 Jan  1  2000 dma0chan15 -> ../../devices/platform/soc/d4000000.pdma/dma/dma0chan15
+lrwxrwxrwx 1 root root 0 Jan  1  2000 dma0chan2 -> ../../devices/platform/soc/d4000000.pdma/dma/dma0chan2
+lrwxrwxrwx 1 root root 0 Jan  1  2000 dma0chan3 -> ../../devices/platform/soc/d4000000.pdma/dma/dma0chan3
+lrwxrwxrwx 1 root root 0 Jan  1  2000 dma0chan4 -> ../../devices/platform/soc/d4000000.pdma/dma/dma0chan4
+c0100000.v2d
+c0230000.isp
+c02f8000.jpu
+c0340000.display-subsystem-dsi
+c0440000.display-subsystem-hdmi
+c0883800.adma
+c088c000.rcpu_rproc
+c08d0400.spacemit_snd_dma_hdmi
+cac00000.imggpu
+d4000000.pdma
+d8000000.tcm
+dummy_codec
+rf-pwrseq
+rf-pwrseq:bt-pwrseq
+rf-pwrseq:wlan-pwrseq
+rproc-virtio.2.auto
+spacemit-pwrkey@spm8821
+spacemit-snd-dma0
+spacemit-snd-dma1
+spacemit-snd-dma3
+ 14:       2836          0          0          0          0          0          0          0  SiFive PLIC  72 Edge      pdma
+ 70:          0          0          0          0          0          0          0          0  SiFive PLIC  87 Edge      JPU
+ 72:          0          0          0          0          0          0          0          0  SiFive PLIC  86 Edge      v2d-irq
+ 75:     492333          0          0          0          0          0          0          0  SiFive PLIC  75 Edge      pvrsrvkm
+ 89:          0          0          0          0          0          0          0          0  SiFive PLIC  79 Edge      feisp
+ 99:    5296679          0          0          0          0          0          0          0  SiFive PLIC 139 Edge      DPU_ONLINE
+100:          0          0          0          0          0          0          0          0  SiFive PLIC 138 Edge      DPU_OFFLINE
+Module                  Size  Used by
+tcp_diag               36864  0
+inet_diag             147456  1 tcp_diag
+wireguard             835584  0
+libchacha20poly1305    65536  1 wireguard
+libcurve25519_generic   581632  1 wireguard
+libchacha              12288  1 libchacha20poly1305
+libpoly1305            28672  1 libchacha20poly1305
+ip6_udp_tunnel         28672  1 wireguard
+udp_tunnel            126976  1 wireguard
+algif_hash             57344  1
+algif_skcipher         40960  1
+af_alg                155648  6 algif_hash,algif_skcipher
+8852bs              11628544  0
+binfmt_misc           102400  1
+sch_fq_codel          139264  6
+ip_tables             122880  0
+autofs4               319488  2
+	libv2d_plugin.so (libc6,double-float) => /lib/libv2d_plugin.so
+	libvulkan.so.1 (libc6,double-float) => /lib/riscv64-linux-gnu/libvulkan.so.1
+	libvulkan.so.1 (libc6,double-float) => /lib/libvulkan.so.1
+	libvulkan.so (libc6,double-float) => /lib/riscv64-linux-gnu/libvulkan.so
+	libvulkan.so (libc6,double-float) => /lib/libvulkan.so
+	libspacemit_mpp.so.0 (libc6,double-float) => /lib/libspacemit_mpp.so.0
+	libspacemit_mpp.so (libc6,double-float) => /lib/libspacemit_mpp.so
+	libpvr_mesa_wsi.so (libc6,double-float) => /usr/local/lib/libpvr_mesa_wsi.so
+	libpvr_mesa_wsi.so (libc6,double-float) => /lib/riscv64-linux-gnu/libpvr_mesa_wsi.so
+	libpvr_dri_support.so (libc6,double-float) => /lib/libpvr_dri_support.so
+	libjpu_plugin.so (libc6,double-float) => /lib/libjpu_plugin.so
+	libgstvulkan-1.0.so.0 (libc6,double-float) => /lib/riscv64-linux-gnu/libgstvulkan-1.0.so.0
+	libdrm_radeon.so.1 (libc6,double-float) => /lib/riscv64-linux-gnu/libdrm_radeon.so.1
+	libdrm_nouveau.so.2 (libc6,double-float) => /lib/riscv64-linux-gnu/libdrm_nouveau.so.2
+	libdrm_amdgpu.so.1 (libc6,double-float) => /lib/riscv64-linux-gnu/libdrm_amdgpu.so.1
+	libdrm.so.2 (libc6,double-float) => /lib/riscv64-linux-gnu/libdrm.so.2
+	libblas.so.3 (libc6,double-float) => /lib/riscv64-linux-gnu/libblas.so.3
+	libPVRScopeServices.so (libc6,double-float) => /lib/libPVRScopeServices.so
+	libPVROCL.so.1 (libc6,double-float) => /lib/libPVROCL.so.1
+	libOpenCL.so.1 (libc6,double-float) => /lib/riscv64-linux-gnu/libOpenCL.so.1
+	libGLESv2_PVR_MESA.so (libc6,double-float) => /lib/libGLESv2_PVR_MESA.so
+	libGLESv1_CM_PVR_MESA.so (libc6,double-float) => /lib/libGLESv1_CM_PVR_MESA.so
+/usr/bin/vulkaninfo
+30000
+30000

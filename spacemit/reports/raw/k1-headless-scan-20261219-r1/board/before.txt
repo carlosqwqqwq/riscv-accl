@@ -1,0 +1,12 @@
+2026-12-19T10:39:49,087539194+08:00
+Linux moyamryia-spacemitk1xmusepiproboard 6.6.63 #2.2.9.2 SMP PREEMPT Tue Jan 27 21:48:13 UTC 2026 riscv64 riscv64 riscv64 GNU/Linux
+MemTotal:       16282584 kB
+MemAvailable:   15671968 kB
+/sys/class/drm/card1-HDMI-A-1/dpms:Off
+/sys/class/thermal/thermal_zone0/temp:26000
+/sys/class/thermal/thermal_zone1/temp:25000
+/sys/devices/system/cpu/cpufreq/policy0/scaling_governor:performance
+/sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq:1600000
+crw------- 1 root root 10, 122 Jan 17  2025 /dev/tcm
+1181126112 2026-09-20 20:50:06.100760513 +0800 /home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf
+2542264480 2026-09-23 14:25:38.148260035 +0800 /home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf

@@ -1,0 +1,37 @@
+{
+  "cell_id": "03-2B-split",
+  "status": "passed",
+  "failure_reason": null,
+  "memory": {
+    "scope_limit": 6999998464,
+    "swap_limit": 0,
+    "idle": 636321792,
+    "poll_s": 0.05,
+    "hwm": 2845057024,
+    "used_peak": 2387156992,
+    "scope_peak": 1766973440,
+    "packed": 254803968
+  },
+  "client_exit": 0,
+  "server_exit": 0,
+  "metrics": {
+    "cache_n": 0,
+    "prompt_n": 128,
+    "prompt_ms": 4805.613,
+    "prompt_per_token_ms": 37.5438515625,
+    "prompt_per_second": 26.63551975575228,
+    "predicted_n": 32,
+    "predicted_ms": 5995.521,
+    "predicted_per_token_ms": 187.36003125,
+    "predicted_per_second": 5.337317640952304,
+    "client_ttft_ms": 4811.126482003601,
+    "client_total_ms": 10807.784371005255,
+    "peak_vmhwm_kib": 2778376
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of the phrase \"The"
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-split-20261219-r1/main/build/bin/libggml-cpu.so.0.16.0",
+  "split_calls_layer0": 93
+}

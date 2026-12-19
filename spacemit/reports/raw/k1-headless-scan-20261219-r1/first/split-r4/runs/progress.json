@@ -1,0 +1,12 @@
+{
+  "settled": 32,
+  "planned": 32,
+  "counts": {
+    "passed": 32,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "last_id": "32-shape3-share0"
+}

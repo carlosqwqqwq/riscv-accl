@@ -1,0 +1,2 @@
+K=6144 N=2048 rvv=768 calls=1 ms_per_call=4.09965500 checked=2048
+K=6144 N=2048 rvv=768 calls=96 ms_per_call=1.00735389 checked=196608
