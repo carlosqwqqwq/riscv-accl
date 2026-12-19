@@ -1,15 +1,17 @@
 #version 450
-layout(local_size_x = 64) in;
+layout(local_size_x_id = 0) in;
+layout(constant_id = 1) const uint block = 0u;
 layout(binding = 0) uniform sampler2D corners;
 layout(binding = 1, std430) readonly buffer Weights { uvec4 q[]; };
 layout(binding = 2, std430) writeonly buffer Output { vec4 result[]; };
 void main() {
     uint i = gl_GlobalInvocationID.x;
+    if (i >= q.length()) return;
     uvec4 data = q[i];
     vec2 texel = 1.0 / vec2(textureSize(corners, 0));
-    uint base = (i % (textureSize(corners, 0).y / 32u)) * 32;
+    uint base = (i % (textureSize(corners, 0).y / block)) * block;
     vec4 sum = vec4(0);
-    for (uint j = 0; j < 16; ++j) {
+    for (uint j = 0; j < block / 2; ++j) {
         uint byte = (data[j / 4] >> (8 * (j % 4))) & 255;
         vec2 offset = vec2(byte & 15, byte >> 4) / 16.0;
         vec2 uv = (vec2(0.5, base + 2 * j + 0.5) + offset) * texel;

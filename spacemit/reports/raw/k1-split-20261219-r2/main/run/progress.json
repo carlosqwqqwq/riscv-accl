@@ -1,0 +1,481 @@
+{
+  "planned": 12,
+  "completed": 12,
+  "counts": {
+    "passed": 12,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "records": [
+    {
+      "cell_id": "01-2B-base",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 128,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 128,
+        "prompt_ms": 4855.699,
+        "prompt_per_token_ms": 37.9351484375,
+        "prompt_per_second": 26.360777305183046,
+        "predicted_n": 32,
+        "predicted_ms": 6289.442,
+        "predicted_per_token_ms": 196.5450625,
+        "predicted_per_second": 5.087891739839559,
+        "client_ttft_ms": 4860.22637100541,
+        "client_total_ms": 11151.803777000168,
+        "peak_vmhwm_kib": 2528348
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of the phrase \"The"
+      }
+    },
+    {
+      "cell_id": "02-2B-split",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 128,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 128,
+        "prompt_ms": 4764.469,
+        "prompt_per_token_ms": 37.2224140625,
+        "prompt_per_second": 26.86553317903842,
+        "predicted_n": 32,
+        "predicted_ms": 6023.188,
+        "predicted_per_token_ms": 188.224625,
+        "predicted_per_second": 5.312801127907679,
+        "client_ttft_ms": 4768.429714007652,
+        "client_total_ms": 10793.322548997821,
+        "peak_vmhwm_kib": 2778372
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of the phrase \"The"
+      }
+    },
+    {
+      "cell_id": "03-2B-split",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 128,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 128,
+        "prompt_ms": 4773.852,
+        "prompt_per_token_ms": 37.29571875,
+        "prompt_per_second": 26.812729007937406,
+        "predicted_n": 32,
+        "predicted_ms": 6038.817,
+        "predicted_per_token_ms": 188.71303125,
+        "predicted_per_second": 5.2990511220989145,
+        "client_ttft_ms": 4778.218504987308,
+        "client_total_ms": 10818.408943989198,
+        "peak_vmhwm_kib": 2778232
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of the phrase \"The"
+      }
+    },
+    {
+      "cell_id": "04-2B-base",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 128,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 128,
+        "prompt_ms": 4773.339,
+        "prompt_per_token_ms": 37.2917109375,
+        "prompt_per_second": 26.815610623925934,
+        "predicted_n": 32,
+        "predicted_ms": 6253.937,
+        "predicted_per_token_ms": 195.43553125,
+        "predicted_per_second": 5.11677683993299,
+        "client_ttft_ms": 4777.220460993703,
+        "client_total_ms": 11032.869855000172,
+        "peak_vmhwm_kib": 2528236
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of the phrase \"The"
+      }
+    },
+    {
+      "cell_id": "05-2B-base-chat",
+      "group": "chat_2B",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2528528
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "42",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 40,
+              "prompt_ms": 1889.381,
+              "prompt_per_token_ms": 47.234525000000005,
+              "prompt_per_second": 21.170954931800413,
+              "predicted_n": 3,
+              "predicted_ms": 425.827,
+              "predicted_per_token_ms": 141.94233333333332,
+              "predicted_per_second": 7.045114565304689
+            },
+            "client_ttft_ms": 1893.6688319954555,
+            "client_total_ms": 2320.507547003217
+          },
+          {
+            "reply": "482917",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 69,
+              "prompt_ms": 2783.749,
+              "prompt_per_token_ms": 40.3441884057971,
+              "prompt_per_second": 24.786717480634927,
+              "predicted_n": 7,
+              "predicted_ms": 1212.582,
+              "predicted_per_token_ms": 173.22600000000003,
+              "predicted_per_second": 5.772805468001339
+            },
+            "client_ttft_ms": 2787.1773509978084,
+            "client_total_ms": 4001.4643509930465
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "06-2B-split-chat",
+      "group": "chat_2B",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2778032
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "42",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 40,
+              "prompt_ms": 1883.761,
+              "prompt_per_token_ms": 47.094025,
+              "prompt_per_second": 21.23411621750318,
+              "predicted_n": 3,
+              "predicted_ms": 393.334,
+              "predicted_per_token_ms": 131.11133333333333,
+              "predicted_per_second": 7.627105716769972
+            },
+            "client_ttft_ms": 1887.6922049967106,
+            "client_total_ms": 2281.774064991623
+          },
+          {
+            "reply": "482917",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 69,
+              "prompt_ms": 2810.065,
+              "prompt_per_token_ms": 40.72557971014493,
+              "prompt_per_second": 24.554592153562282,
+              "predicted_n": 7,
+              "predicted_ms": 1155.975,
+              "predicted_per_token_ms": 165.1392857142857,
+              "predicted_per_second": 6.055494279720583
+            },
+            "client_ttft_ms": 2813.5495650058147,
+            "client_total_ms": 3970.4369510000106
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "07-4B-base",
+      "group": "4B",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 128,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 128,
+        "prompt_ms": 12437.782,
+        "prompt_per_token_ms": 97.170171875,
+        "prompt_per_second": 10.291223949736377,
+        "predicted_n": 32,
+        "predicted_ms": 14186.33,
+        "predicted_per_token_ms": 443.3228125,
+        "predicted_per_second": 2.2556926280440397,
+        "client_ttft_ms": 12441.628806001972,
+        "client_total_ms": 26629.699930999777,
+        "peak_vmhwm_kib": 5469324
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n73926"
+      }
+    },
+    {
+      "cell_id": "08-4B-split",
+      "group": "4B",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 128,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 128,
+        "prompt_ms": 12227.909,
+        "prompt_per_token_ms": 95.5305390625,
+        "prompt_per_second": 10.467856769297187,
+        "predicted_n": 32,
+        "predicted_ms": 12841.326,
+        "predicted_per_token_ms": 401.2914375,
+        "predicted_per_second": 2.4919544913040914,
+        "client_ttft_ms": 12231.991959008155,
+        "client_total_ms": 25075.08794601017,
+        "peak_vmhwm_kib": 6090296
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n73926"
+      }
+    },
+    {
+      "cell_id": "09-4B-split",
+      "group": "4B",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 128,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 128,
+        "prompt_ms": 12216.033,
+        "prompt_per_token_ms": 95.4377578125,
+        "prompt_per_second": 10.478033253512004,
+        "predicted_n": 32,
+        "predicted_ms": 12747.782,
+        "predicted_per_token_ms": 398.3681875,
+        "predicted_per_second": 2.5102406049930885,
+        "client_ttft_ms": 12220.340006999322,
+        "client_total_ms": 24969.93527500308,
+        "peak_vmhwm_kib": 6090148
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n73926"
+      }
+    },
+    {
+      "cell_id": "10-4B-base",
+      "group": "4B",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 128,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 128,
+        "prompt_ms": 12486.852,
+        "prompt_per_token_ms": 97.55353125,
+        "prompt_per_second": 10.250782182731083,
+        "predicted_n": 32,
+        "predicted_ms": 14202.348,
+        "predicted_per_token_ms": 443.823375,
+        "predicted_per_second": 2.253148563885352,
+        "client_ttft_ms": 12490.679615992121,
+        "client_total_ms": 26694.383337991894,
+        "peak_vmhwm_kib": 5469460
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n73926"
+      }
+    },
+    {
+      "cell_id": "11-4B-base-chat",
+      "group": "chat_4B",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 5469744
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "42",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 40,
+              "prompt_ms": 4813.954,
+              "prompt_per_token_ms": 120.34885,
+              "prompt_per_second": 8.309177860860324,
+              "predicted_n": 3,
+              "predicted_ms": 911.781,
+              "predicted_per_token_ms": 303.92699999999996,
+              "predicted_per_second": 3.2902637804472787
+            },
+            "client_ttft_ms": 4818.325155007187,
+            "client_total_ms": 5731.803734001005
+          },
+          {
+            "reply": "482917",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 69,
+              "prompt_ms": 7185.835,
+              "prompt_per_token_ms": 104.14253623188407,
+              "prompt_per_second": 9.602224376151137,
+              "predicted_n": 7,
+              "predicted_ms": 3199.002,
+              "predicted_per_token_ms": 457.0002857142857,
+              "predicted_per_second": 2.1881824393982874
+            },
+            "client_ttft_ms": 7189.955301000737,
+            "client_total_ms": 10390.463127012481
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "12-4B-split-chat",
+      "group": "chat_4B",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6090264
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "42",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 40,
+              "prompt_ms": 4855.686,
+              "prompt_per_token_ms": 121.39214999999999,
+              "prompt_per_second": 8.237764962561418,
+              "predicted_n": 3,
+              "predicted_ms": 825.843,
+              "predicted_per_token_ms": 275.281,
+              "predicted_per_second": 3.632651726780999
+            },
+            "client_ttft_ms": 4860.12846500671,
+            "client_total_ms": 5687.292314003571
+          },
+          {
+            "reply": "482917",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 69,
+              "prompt_ms": 8192.612,
+              "prompt_per_token_ms": 118.7335072463768,
+              "prompt_per_second": 8.422222363270714,
+              "predicted_n": 7,
+              "predicted_ms": 2831.77,
+              "predicted_per_token_ms": 404.5385714285714,
+              "predicted_per_second": 2.4719521712568464
+            },
+            "client_ttft_ms": 8196.005343997967,
+            "client_total_ms": 11028.892210000777
+          }
+        ],
+        "correct": true
+      }
+    }
+  ]
+}

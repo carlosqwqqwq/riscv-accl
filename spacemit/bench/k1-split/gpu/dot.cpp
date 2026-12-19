@@ -10,27 +10,32 @@
 #include <vector>
 
 using namespace vk;
-constexpr int k = 2048, n = 6144, lanes = 4, blocks = k / 32, count = n * blocks;
+constexpr int lanes = 4;
+constexpr int block_elems = 32;
+constexpr int block_bytes = block_elems / 2;
+constexpr uint32_t workgroup = 64;
 constexpr auto format = Format::eR16G16B16A16Sfloat;
-struct Q4 { uint16_t scale; uint8_t bytes[16]; };
-static_assert(sizeof(Q4) == 18);
+struct Q4 { uint16_t scale; uint8_t bytes[block_bytes]; };
+static_assert(sizeof(Q4) == sizeof(uint16_t) + block_bytes);
 
 void require(bool ok, const char * message) {
     if (!ok) throw std::runtime_error(message);
 }
 
-std::vector<Q4> weights(const char * path) {
+std::vector<Q4> weights(const char * path, int & k, int & n) {
     ggml_context * ctx = nullptr;
     auto * file = gguf_init_from_file(path, {true, &ctx});
     require(file && ctx, "Cannot read GGUF");
     const char * name = "blk.0.ffn_up.weight";
     auto * tensor = ggml_get_tensor(ctx, name);
     const auto id = gguf_find_tensor(file, name);
-    require(id >= 0 && tensor && tensor->type == GGML_TYPE_Q4_0 && tensor->ne[0] == k &&
-            tensor->ne[1] == n && ggml_is_matrix(tensor), "Wrong tensor");
+    require(id >= 0 && tensor && tensor->type == GGML_TYPE_Q4_0 && ggml_is_matrix(tensor) &&
+            tensor->ne[0] % block_elems == 0, "Wrong tensor");
+    k = tensor->ne[0];
+    n = tensor->ne[1];
     std::ifstream input(path, std::ios::binary);
     input.seekg(gguf_get_data_offset(file) + gguf_get_tensor_offset(file, id));
-    std::vector<Q4> raw(count);
+    std::vector<Q4> raw(size_t(n) * (k / block_elems));
     input.read(reinterpret_cast<char *>(raw.data()), raw.size() * sizeof(Q4));
     require(input.good(), "Short tensor");
     gguf_free(file);
@@ -45,8 +50,10 @@ struct HostBuffer {
 };
 
 int main(int argc, char ** argv) {
-    require(argc == 2, "Supply the 2B model");
-    auto raw = weights(argv[1]);
+    require(argc == 2, "Supply the model path");
+    int k = 0, n = 0;
+    auto raw = weights(argv[1], k, n);
+    const int blocks = k / block_elems, count = n * blocks;
     auto instance = createInstanceUnique(InstanceCreateInfo());
     PhysicalDevice chip;
     for (auto device : instance->enumeratePhysicalDevices()) {
@@ -88,7 +95,7 @@ int main(int argc, char ** argv) {
     auto table = host(2 * k * lanes * sizeof(ggml_fp16_t), BufferUsageFlagBits::eTransferSrc);
     auto data = host(count * sizeof(Q4::bytes), BufferUsageFlagBits::eStorageBuffer);
     auto result = host(count * lanes * sizeof(float), BufferUsageFlagBits::eStorageBuffer);
-    int x[lanes][k];
+    std::vector<std::vector<int>> x(lanes, std::vector<int>(k));
     uint32_t state = 42;
     for (auto & row : x) for (int & v : row) {
         state = state * 1664525u + 1013904223u;
@@ -96,10 +103,10 @@ int main(int argc, char ** argv) {
     }
     // Each 2 by 2 square contains one affine function per channel.
     auto * pixels = static_cast<ggml_fp16_t *>(table.ptr);
-    for (int b = 0; b < blocks; ++b) for (int j = 0; j < 16; ++j)
+    for (int b = 0; b < blocks; ++b) for (int j = 0; j < block_bytes; ++j)
         for (int v : {-8, 8}) for (int u : {-8, 8}) for (const auto & row : x) {
-            int s = b * 32 + j;
-            *pixels++ = ggml_fp32_to_fp16(float(u * row[s] + v * row[s + 16]));
+            int s = b * block_elems + j;
+            *pixels++ = ggml_fp32_to_fp16(float(u * row[s] + v * row[s + block_bytes]));
         }
     std::vector<int> expected(count * lanes);
     for (int i = 0; i < count; ++i) {
@@ -107,9 +114,9 @@ int main(int argc, char ** argv) {
         std::memcpy(static_cast<uint8_t *>(data.ptr) + i * sizeof(Q4::bytes), bytes, sizeof(Q4::bytes));
         for (int c = 0; c < lanes; ++c) {
             int sum = 0;
-            for (int j = 0; j < 32; ++j) {
-                int q = (bytes[j % 16] >> (4 * (j / 16))) & 15;
-                sum += (q - 8) * x[c][(i % blocks) * 32 + j];
+            for (int j = 0; j < block_elems; ++j) {
+                int q = (bytes[j % block_bytes] >> (4 * (j / block_bytes))) & 15;
+                sum += (q - 8) * x[c][(i % blocks) * block_elems + j];
             }
             expected[i * lanes + c] = sum;
         }
@@ -147,7 +154,11 @@ int main(int argc, char ** argv) {
     file.read(reinterpret_cast<char *>(code.data()), bytes);
     require(file.good(), "Short SPIR-V");
     auto shader = device->createShaderModuleUnique({{}, code});
-    auto pipeline = device->createComputePipelineUnique({}, {{}, {{}, stage, *shader, "main"}, *layout}).value;
+    std::array<uint32_t,2> constants{workgroup, block_elems};
+    std::array<SpecializationMapEntry,2> entries{SpecializationMapEntry(0, 0, sizeof(uint32_t)),
+                                                 SpecializationMapEntry(1, sizeof(uint32_t), sizeof(uint32_t))};
+    SpecializationInfo spec(entries.size(), entries.data(), sizeof(constants), constants.data());
+    auto pipeline = device->createComputePipelineUnique({}, {{}, {{}, stage, *shader, "main", &spec}, *layout}).value;
     auto commands = device->createCommandPoolUnique({{}, family});
     auto buffers = device->allocateCommandBuffers({*commands, CommandBufferLevel::ePrimary, 2});
     auto upload = buffers[0], run = buffers[1];
@@ -174,7 +185,7 @@ int main(int argc, char ** argv) {
     run.begin(CommandBufferBeginInfo{});
     run.bindPipeline(PipelineBindPoint::eCompute, *pipeline);
     run.bindDescriptorSets(PipelineBindPoint::eCompute, *layout, 0, set, {});
-    run.dispatch(count / 64, 1, 1);
+    run.dispatch((uint32_t(count) + workgroup - 1) / workgroup, 1, 1);
     const MemoryBarrier read(A::eShaderWrite, A::eHostRead);
     run.pipelineBarrier(S::eComputeShader, S::eHost, {}, read, {}, {});
     run.end();

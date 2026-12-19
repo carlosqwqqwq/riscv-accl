@@ -126,7 +126,7 @@
 +    const auto * w = node->src[0];
 +    const auto * x = node->src[1];
 +    if (ime_nth != cores || params->nth != 2 * cores || params->use_ref ||
-+        node->op != GGML_OP_MUL_MAT || w->extra != &packed || w->view_src ||
++        node->op != GGML_OP_MUL_MAT || w->extra != &packed ||
 +        x->type != GGML_TYPE_F32 || !ggml_is_vector(x) || !ggml_is_contiguous(x) ||
 +        node->type != GGML_TYPE_F32 || !ggml_is_contiguous(node)) {
 +        return false;

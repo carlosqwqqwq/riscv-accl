@@ -1,0 +1,11 @@
++ glslc -O dot.comp -o dot.spv
++ g++ -std=c++17 -O1 -I../../k1-final-20261128-r1/source/ggml/include dot.cpp -L/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-split-20261219-r2/build/bin -lggml-base -lvulkan -o dot
++ timeout 90 ./dot /home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf
+PowerVR B-Series BXE-2-32 MC1
+pass 0 ms 19.5971 checked 1572864 errors 0
+pass 1 ms 19.6697 checked 1572864 errors 0
+pass 2 ms 19.7605 checked 1572864 errors 0
+pass 3 ms 19.6977 checked 1572864 errors 0
+pass 4 ms 19.7125 checked 1572864 errors 0
+pass 5 ms 19.7515 checked 1572864 errors 0
+pass 6 ms 19.7325 checked 1572864 errors 0
