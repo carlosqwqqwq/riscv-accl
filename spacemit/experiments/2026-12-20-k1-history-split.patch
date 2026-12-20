@@ -1,0 +1,207 @@
+--- a/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp
++++ b/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp
+@@ -204,6 +204,19 @@
+     }
+ }
+ 
++static inline void rvv_add_scaled_f32(float * dst, const float * src, float scale, int64_t n) {
++    while (n > 0) {
++        const size_t vl = __riscv_vsetvl_e32m4(n);
++        vfloat32m4_t vd = __riscv_vle32_v_f32m4(dst, vl);
++        vfloat32m4_t vs = __riscv_vle32_v_f32m4(src, vl);
++        vd              = __riscv_vfadd_vv_f32m4(vd, __riscv_vfmul_vf_f32m4(vs, scale, vl), vl);
++        __riscv_vse32_v_f32m4(dst, vd, vl);
++        dst += vl;
++        src += vl;
++        n -= vl;
++    }
++}
++
+ static inline void rvv_add_inplace_f32(float *       dst,
+                                        int64_t       dst_stride,
+                                        const float * src,
+@@ -1734,6 +1747,37 @@
+     }
+ }
+ 
++// Each head group can take one part of the history when the groups do not fill
++// the threads. One part holds at least two key tiles.
++static inline int64_t flash_attn_history_parts(bool enabled, int64_t rk2, int64_t neq2, int64_t neq3,
++                                               int64_t nek1, int nth) {
++    if (!enabled || rk2 % 4 != 0) {
++        return 1;
++    }
++    const int64_t groups = (neq2 / 4) * neq3;
++    if (groups <= 0 || nth % groups != 0) {
++        return 1;
++    }
++    const int64_t parts = nth / groups;
++    if (parts < 2 || nek1 < 2 * (int64_t) ggml_fa_tile_config::KV * parts) {
++        return 1;
++    }
++    return parts;
++}
++
++static inline int64_t flash_attn_group(int64_t rk2, int64_t neq2, int64_t neq3, int nth) {
++    if (rk2 % 4 == 0 && (neq2 / 4) * neq3 >= nth) {
++        return 4;
++    }
++    if (rk2 % 2 == 0 && (neq2 / 2) * neq3 >= nth) {
++        return 2;
++    }
++    if (neq2 * neq3 >= nth) {
++        return 1;
++    }
++    return 0;
++}
++
+ bool forward_flash_attn_ext_f16_tiled_wide_gqa(const ggml_compute_params * params, ggml_tensor * dst) {
+     static const bool enable_wide_gqa = [] {
+         const char * env = std::getenv("SPINE_FA_WIDE_GQA");
+@@ -1743,6 +1787,10 @@
+         const char * env = std::getenv("SPINE_K1_FA_Q8_KV");
+         return env && env[0] == '1' && env[1] == '\0';
+     }();
++    static const bool enable_split_history = [] {
++        const char * env = std::getenv("SPINE_K1_FA_SPLIT_HISTORY");
++        return env && env[0] == '1' && env[1] == '\0';
++    }();
+     if (!enable_wide_gqa || params->use_ref || __riscv_vlenb() != 32) {
+         return false;
+     }
+@@ -1808,14 +1856,9 @@
+     const int ith = params->ith;
+     const int nth = params->nth;
+ 
+-    int64_t G = 0;
+-    if (rk2 % 4 == 0 && (neq2 / 4) * neq3 >= nth) {
+-        G = 4;
+-    } else if (rk2 % 2 == 0 && (neq2 / 2) * neq3 >= nth) {
+-        G = 2;
+-    } else if (neq2 * neq3 >= nth) {
+-        G = 1;
+-    } else {
++    const int64_t parts = flash_attn_history_parts(enable_split_history, rk2, neq2, neq3, nek1, nth);
++    const int64_t G     = parts > 1 ? 4 : flash_attn_group(rk2, neq2, neq3, nth);
++    if (G == 0) {
+         return false;
+     }
+ 
+@@ -1823,14 +1866,22 @@
+     if (logged_g.load(std::memory_order_relaxed) != G && logged_g.exchange(G) != G) {
+         fprintf(stderr, "SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled (G=%lld)\n", (long long) G);
+     }
++    static std::atomic<int64_t> logged_parts { 1 };
++    if (parts > 1 && logged_parts.load(std::memory_order_relaxed) != parts &&
++        logged_parts.exchange(parts) != parts) {
++        fprintf(stderr, "SPINE_FA_WIDE_GQA: history split across %lld parts (G=%lld)\n", (long long) parts,
++                (long long) G);
++    }
+ 
+     const size_t per_thread_bytes = sizeof(float) *
+                                     (GGML_FA_TILE_Q * DK + 2 * GGML_FA_TILE_Q * GGML_FA_TILE_KV + GGML_FA_TILE_Q * DV +
+                                      GGML_FA_TILE_KV * DV + GGML_FA_TILE_KV * DK + CACHE_LINE_SIZE_F32);
++    const size_t pm_offset = sizeof(float) * (MAX_G * Q_GROUP_TILE * DV + MAX_G * Q_GROUP_TILE * KV_TILE_SZ +
++                                              Q_GROUP_TILE * KV_TILE_SZ) +
++                             sizeof(_Float16) * (MAX_G * Q_GROUP_TILE * DK + KV_TILE_SZ * DK);
++    const size_t ps_offset = pm_offset + sizeof(float) * MAX_G * Q_GROUP_TILE;
+     GGML_ASSERT(params->wsize >= (size_t) (ith + 1) * per_thread_bytes);
+-    GGML_ASSERT(sizeof(float) * (MAX_G * Q_GROUP_TILE * DV + MAX_G * Q_GROUP_TILE * KV_TILE_SZ + Q_GROUP_TILE * KV_TILE_SZ) +
+-                    sizeof(_Float16) * (MAX_G * Q_GROUP_TILE * DK + KV_TILE_SZ * DK) <=
+-                per_thread_bytes);
++    GGML_ASSERT(ps_offset + sizeof(float) * MAX_G * Q_GROUP_TILE <= per_thread_bytes);
+ 
+     char *     base   = (char *) params->wdata + ith * per_thread_bytes;
+     float *    VKQ32  = (float *) base;
+@@ -1838,12 +1889,17 @@
+     float *    mask32 = KQ + MAX_G * Q_GROUP_TILE * KV_TILE_SZ;
+     _Float16 * Q_f16  = (_Float16 *) (mask32 + Q_GROUP_TILE * KV_TILE_SZ);
+     _Float16 * KV_f16 = Q_f16 + MAX_G * Q_GROUP_TILE * DK;
++    float *    PM     = (float *) (base + pm_offset);
++    float *    PS     = (float *) (base + ps_offset);
+ 
+     const int64_t head_groups = neq2 / G;
+     const int64_t n_groups    = head_groups * neq3;
+     const int64_t dg          = (n_groups + nth - 1) / nth;
+-    const int64_t ig0         = dg * ith;
+-    const int64_t ig1         = std::min(ig0 + dg, n_groups);
++    const int64_t ig0         = parts > 1 ? ith / parts : dg * ith;
++    const int64_t ig1         = parts > 1 ? ig0 + 1 : std::min(ig0 + dg, n_groups);
++    const int64_t part        = parts > 1 ? ith % parts : 0;
++    const int64_t range_begin = nek1 * part / parts;
++    const int64_t range_end   = nek1 * (part + 1) / parts;
+ 
+     float S[MAX_G][Q_GROUP_TILE];
+     float M[MAX_G][Q_GROUP_TILE];
+@@ -1880,8 +1936,8 @@
+                                               (iq3 % mask->ne[3]) * mask->nb[3])
+                      : nullptr;
+ 
+-            for (int64_t ic = 0; ic < nek1; ic += KV_TILE_SZ) {
+-                const int kv_tile = (int) std::min(KV_TILE_SZ, nek1 - ic);
++            for (int64_t ic = range_begin; ic < range_end; ic += KV_TILE_SZ) {
++                const int kv_tile = (int) std::min<int64_t>(KV_TILE_SZ, range_end - ic);
+ 
+                 if (mp_row) {
+                     bool can_skip = true;
+@@ -1998,6 +2054,60 @@
+                 }
+             }
+ 
++            if (parts > 1) {
++                for (int64_t g = 0; g < G; ++g) {
++                    for (int tq = 0; tq < tile_rows; ++tq) {
++                        PM[g * Q_GROUP_TILE + tq] = M[g][tq];
++                        PS[g * Q_GROUP_TILE + tq] = S[g][tq];
++                    }
++                }
++                ggml_barrier(params->threadpool);
++                float * row = KQ;
++                for (int64_t i = part; i < G * tile_rows; i += parts) {
++                    const int64_t g     = i / tile_rows;
++                    const int     tq    = (int) (i % tile_rows);
++                    const int64_t first = ig * parts;
++                    float         top   = -INFINITY;
++                    for (int64_t q = 0; q < parts; ++q) {
++                        const char * peer = (const char *) params->wdata + (size_t) (first + q) * per_thread_bytes;
++                        const float  m    = ((const float *) (peer + pm_offset))[g * Q_GROUP_TILE + tq];
++                        top               = m > top ? m : top;
++                    }
++                    float * out = (float *) ((char *) dst->data +
++                                             (iq3 * ne2 * ne1 + (iq2_base + g) + (iq1 + tq) * ne1) * nb1);
++                    if (top == -INFINITY) {
++                        rvv_zero_f32(out, DV);
++                        continue;
++                    }
++                    rvv_zero_f32(row, DV);
++                    float total = 0.0f;
++                    for (int64_t q = 0; q < parts; ++q) {
++                        const char * peer = (const char *) params->wdata + (size_t) (first + q) * per_thread_bytes;
++                        const float  m    = ((const float *) (peer + pm_offset))[g * Q_GROUP_TILE + tq];
++                        if (m == -INFINITY) {
++                            continue;
++                        }
++                        const float weight = expf(m - top);
++                        total += weight * ((const float *) (peer + ps_offset))[g * Q_GROUP_TILE + tq];
++                        rvv_add_scaled_f32(row, (const float *) peer + (g * Q_GROUP_TILE + tq) * DV, weight, DV);
++                    }
++                    if (sinks) {
++                        const float s = ((const float *) ((char *) sinks->data))[iq2_base + g];
++                        if (s > top) {
++                            const float ms = expf(top - s);
++                            rvv_scale_f32(row, ms, DV);
++                            total = total * ms + 1.0f;
++                        } else {
++                            total += expf(s - top);
++                        }
++                    }
++                    rvv_scale_f32(row, total == 0.0f ? 0.0f : 1.0f / total, DV);
++                    memcpy(out, row, DV * sizeof(float));
++                }
++                ggml_barrier(params->threadpool);
++                continue;
++            }
++
+             for (int64_t g = 0; g < G; ++g) {
+                 const uint32_t h  = (uint32_t) (iq2_base + g);
+                 float *        vg = VKQ32 + g * Q_GROUP_TILE * DV;

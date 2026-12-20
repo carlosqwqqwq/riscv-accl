@@ -17,6 +17,10 @@
 | `gpu/run.sh` | 板端纹理点积试验启动脚本 |
 | [`attention/run.sh`](attention/run.sh) | 在板端测量长历史预填充和单词元解码的注意力算子 |
 | [`attention/probe_result.py`](attention/probe_result.py) | 核对计划、输出值数量、误差、计时和内核执行路径 |
+| [`attention/history.cpp`](attention/history.cpp) | 核对历史分块宽分组查询注意力内核与双精度参考 |
+| [`attention/history_result.py`](attention/history_result.py) | 核对历史分块用例的计划、输出值、误差和分块日志 |
+| [`attention/check_history.py`](attention/check_history.py) | 重新核对一个历史分块数值批次的原始记录 |
+| [`attention/run-history.sh`](attention/run-history.sh) | 在板端运行历史分块算子数值核对批次 |
 
 ## 运行方式
 
@@ -24,6 +28,7 @@
 python3 -B spacemit/bench/k1-split/audit.py spacemit/reports/raw/k1-split-20261219-r2/main/run
 python3 -B -m unittest spacemit/bench/k1-split/test_audit.py
 python3 -B -m unittest discover -s spacemit/bench/k1-split -p test_attention.py
+python3 -B -m unittest discover -s spacemit/bench/k1-split -p test_history.py
 ```
 
 ### 注意力算子
@@ -38,5 +43,12 @@ python3 -B -m unittest discover -s spacemit/bench/k1-split -p test_attention.py
 
 脚本将测试计划写入 `plan.json`，并将各项记录写入 `measure/attempts/`。
 结果和计时口径见[板端测试报告](../../experiments/2026-12-20-k1-probe.md)。
+
+### 历史分块注意力
+
+`run-history.sh` 需要一个构建目录参数。
+例如在默认开启的 `k1-history-20261221-r21` 构建上，运行 `bash run-history.sh k1-history-20261221-r21/main`。
+脚本核对标准输出、数值误差与分块日志，并把 66 项记录写入 `measure/attempts/`。
+历史分块的补丁、默认值和结果见[历史分块测试报告](../../experiments/2026-12-20-k1-history-split.md)。
 
 板端实测收据保存在 [reports/raw/k1-split-20261219-r2](../../reports/raw/k1-split-20261219-r2) 与 [reports/raw/k1-headless-scan-20261219-r1](../../reports/raw/k1-headless-scan-20261219-r1)，数字与结论见 [2026-12-19-dual-cluster-split.md](../../experiments/2026-12-19-k1-dual-cluster-split.md) 与 [2026-12-19-k1-headless-scan.md](../../experiments/2026-12-19-k1-headless-scan.md)。

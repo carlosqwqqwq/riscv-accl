@@ -1,0 +1,21 @@
+{
+  "heads": 16,
+  "queries": 33,
+  "prompt_tokens": 1000,
+  "mask": "part",
+  "sink": 0,
+  "kv_type": "f16",
+  "values": 135168,
+  "tolerance": 9.99999975e-05,
+  "base_group": 2,
+  "split_group": 4,
+  "parts": 2,
+  "threads": 8,
+  "kv_heads": 4,
+  "group": "4B",
+  "kind": "operator",
+  "model": "4B",
+  "arm": "base",
+  "deadline_s": 300,
+  "cell_id": "65-16h-33q-1000-part-0-f16-base"
+}
