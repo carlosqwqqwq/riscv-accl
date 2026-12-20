@@ -1,0 +1,62 @@
+[
+  {
+    "id": "01-2B-p384",
+    "phase": "prefill",
+    "lo": 123475.689390767,
+    "hi": 123487.162854767,
+    "clock_offset_s": 1797571627.2265244,
+    "samples": 114,
+    "ms": 11464,
+    "reported_mib_s": 3797.9912280701756,
+    "cpu_read_bytes": 41329836352,
+    "cpu_write_bytes": 4057158304,
+    "split_tensors": 150,
+    "split_half_bytes": 385744896,
+    "tokens_per_s": 28.500465804487995
+  },
+  {
+    "id": "01-2B-p384",
+    "phase": "decode",
+    "lo": 123489.162854767,
+    "hi": 123493.17635576699,
+    "clock_offset_s": 1797571627.2265244,
+    "samples": 40,
+    "ms": 4024,
+    "reported_mib_s": 5978.05,
+    "cpu_read_bytes": 24286684080,
+    "cpu_write_bytes": 935979296,
+    "split_tensors": 150,
+    "split_half_bytes": 385744896,
+    "tokens_per_s": 5.3213593878175125
+  },
+  {
+    "id": "02-4B-p384",
+    "phase": "prefill",
+    "lo": 123512.317677478,
+    "hi": 123543.874727478,
+    "clock_offset_s": 1797571627.2265244,
+    "samples": 314,
+    "ms": 31564,
+    "reported_mib_s": 4354.08280254777,
+    "cpu_read_bytes": 132894380992,
+    "cpu_write_bytes": 10585129680,
+    "split_tensors": 200,
+    "split_half_bytes": 1002700800,
+    "tokens_per_s": 11.443198970112093
+  },
+  {
+    "id": "02-4B-p384",
+    "phase": "decode",
+    "lo": 123545.874727478,
+    "hi": 123556.549069478,
+    "clock_offset_s": 1797571627.2265244,
+    "samples": 106,
+    "ms": 10676,
+    "reported_mib_s": 6362.018867924528,
+    "cpu_read_bytes": 68707949728,
+    "cpu_write_bytes": 2531083904,
+    "split_tensors": 200,
+    "split_half_bytes": 1002700800,
+    "tokens_per_s": 2.5247859021004797
+  }
+]

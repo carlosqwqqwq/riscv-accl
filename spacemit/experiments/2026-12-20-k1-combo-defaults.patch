@@ -1,0 +1,32 @@
+--- a/ggml/include/spine-k1-defaults.h
++++ b/ggml/include/spine-k1-defaults.h
+@@ -1,8 +1,9 @@
+ #pragma once
+ // Fixed K1 defaults from the measured selection.
+-#define SPINE_K1_DEFAULT_MASK 3
++#define SPINE_K1_DEFAULT_MASK 7
+ #define SPINE_K1_DEFAULT_C1 3
+-#define SPINE_K1_DEFAULT_C2 0
++#define SPINE_K1_DEFAULT_C2 ((SPINE_K1_DEFAULT_MASK & 4) != 0)
++#define SPINE_K1_DEFAULT_SPLIT_DUO 1
+ #define SPINE_K1_DEFAULT_B1 1
+ #define SPINE_K1_DEFAULT_THREADS 8
+ #define SPINE_K1_DEFAULT_BATCH 32
+--- a/ggml/src/ggml-cpu/spacemit/ime.cpp
++++ b/ggml/src/ggml-cpu/spacemit/ime.cpp
+@@ -1920,11 +1920,11 @@
+         } else {
+             static const bool duo = [] {
+                 const char * value = std::getenv("SPINE_K1_SPLIT_DUO");
+-                if (!value || std::strcmp(value, "0") == 0) {
+-                    return false;
++                if (!value) {
++                    return SPINE_K1_DEFAULT_SPLIT_DUO != 0;
+                 }
+-                GGML_ASSERT(std::strcmp(value, "1") == 0);
+-                return true;
++                GGML_ASSERT(std::strcmp(value, "0") == 0 || std::strcmp(value, "1") == 0);
++                return value[0] == '1';
+             }();
+             int64_t r = rank;
+             if (duo) {
