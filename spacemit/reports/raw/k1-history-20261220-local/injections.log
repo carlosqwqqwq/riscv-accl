@@ -1,0 +1,16 @@
+weight mode=merge args=[8 32 1000 tiles 0 f16] rc=1
+SPINE_FA_WIDE_GQA: history split across 4 parts (G=4)
+SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled (G=4)
+Mismatch at 0: -0.0826825947 vs -0.0806783512
+tail mode=range args=[8 32 1000 causal 0 f16] rc=1
+SPINE_FA_WIDE_GQA: history split across 4 parts (G=4)
+SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled (G=4)
+Mismatch at 0: -0.0759413168 vs -0.0787093416
+sinks mode=sink args=[8 32 1000 causal 1 f16] rc=1
+SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled (G=4)
+SPINE_FA_WIDE_GQA: history split across 4 parts (G=4)
+Mismatch at 256: -0.0906019285 vs -0.0904999897
+range mode=bounds args=[8 32 513 causal 0 f16] rc=1
+SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled (G=4)
+SPINE_FA_WIDE_GQA: history split across 4 parts (G=4)
+Mismatch at 63488: -0.103455946 vs -0.10287834

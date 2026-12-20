@@ -1,0 +1,20 @@
+{
+  "metrics": {
+    "cache_n": 0,
+    "prompt_n": 32768,
+    "prompt_ms": 4981291.486,
+    "prompt_per_token_ms": 152.01695208740233,
+    "prompt_per_second": 6.578213720697733,
+    "predicted_n": 16,
+    "predicted_ms": 16519.079,
+    "predicted_per_token_ms": 1032.4424375,
+    "predicted_per_second": 0.9685770011754287,
+    "client_ttft_ms": 4981343.125736003,
+    "client_total_ms": 4997878.0865170015
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply": "739261\nThe archive holds reports about weather, shipping schedules"
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-history-20261220-r18/main/build/bin/libggml-cpu.so.0.16.0"
+}

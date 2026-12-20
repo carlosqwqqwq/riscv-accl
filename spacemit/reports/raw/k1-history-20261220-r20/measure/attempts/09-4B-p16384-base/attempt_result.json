@@ -1,0 +1,40 @@
+{
+  "cell_id": "09-4B-p16384-base",
+  "status": "passed",
+  "failure_reason": null,
+  "memory": {
+    "scope_limit": 6999998464,
+    "swap_limit": 0,
+    "idle": 741965824,
+    "poll_s": 0.05,
+    "scope_sample_peak": 4512591872,
+    "hwm": 6873948160,
+    "used_peak": 5247250432,
+    "scope_kernel_peak": 4512595968,
+    "scope_peak": 4512595968,
+    "packed": 1002700800
+  },
+  "client_exit": 0,
+  "server_exit": 0,
+  "metrics": {
+    "cache_n": 0,
+    "prompt_n": 16384,
+    "prompt_ms": 1950443.418,
+    "prompt_per_token_ms": 119.04561877441407,
+    "prompt_per_second": 8.400141141648847,
+    "predicted_n": 16,
+    "predicted_ms": 11442.076,
+    "predicted_per_token_ms": 715.12975,
+    "predicted_per_second": 1.3983476425082302,
+    "client_ttft_ms": 1950470.6356499991,
+    "client_total_ms": 1961921.9809529968,
+    "peak_vmhwm_kib": 6712840,
+    "server_lifetime_ms": 1976032.557671002
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply": "739261\nThe archive holds reports about weather, shipping schedules"
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-history-20261220-r18/main/build/bin/libggml-cpu.so.0.16.0",
+  "split_calls_layer0": 90
+}

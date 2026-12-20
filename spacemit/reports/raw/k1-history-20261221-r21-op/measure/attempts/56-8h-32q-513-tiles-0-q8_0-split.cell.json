@@ -1,0 +1,21 @@
+{
+  "heads": 8,
+  "queries": 32,
+  "prompt_tokens": 513,
+  "mask": "tiles",
+  "sink": 0,
+  "kv_type": "q8_0",
+  "values": 65536,
+  "tolerance": 0.00200000009,
+  "base_group": 1,
+  "split_group": 4,
+  "parts": 4,
+  "threads": 8,
+  "kv_heads": 2,
+  "group": "2B",
+  "kind": "operator",
+  "model": "2B",
+  "arm": "split",
+  "deadline_s": 300,
+  "cell_id": "56-8h-32q-513-tiles-0-q8_0-split"
+}

@@ -1,0 +1,11 @@
+--- a/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp
++++ b/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp
+@@ -1789,7 +1789,7 @@
+     }();
+     static const bool enable_split_history = [] {
+         const char * env = std::getenv("SPINE_K1_FA_SPLIT_HISTORY");
+-        return env && env[0] == '1' && env[1] == '\0';
++        return !env || (env[0] == '1' && env[1] == '\0');
+     }();
+     if (!enable_wide_gqa || params->use_ref || __riscv_vlenb() != 32) {
+         return false;

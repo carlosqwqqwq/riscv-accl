@@ -1,0 +1,64 @@
+{
+  "cell_id": "10-4B-chat",
+  "status": "passed",
+  "failure_reason": null,
+  "memory": {
+    "scope_limit": 6999998464,
+    "swap_limit": 0,
+    "idle": 745742336,
+    "poll_s": 0.05,
+    "scope_sample_peak": 4238528512,
+    "hwm": 6603776000,
+    "used_peak": 4963000320,
+    "scope_kernel_peak": 4238528512,
+    "scope_peak": 4238528512,
+    "packed": 1002700800
+  },
+  "client_exit": 0,
+  "server_exit": 0,
+  "metrics": {
+    "peak_vmhwm_kib": 6449000,
+    "server_lifetime_ms": 29396.059643000626
+  },
+  "quality": {
+    "turns": [
+      {
+        "reply": "42",
+        "correct": true,
+        "metrics": {
+          "cache_n": 0,
+          "prompt_n": 40,
+          "prompt_ms": 4499.195,
+          "prompt_per_token_ms": 112.47987499999999,
+          "prompt_per_second": 8.890479296851993,
+          "predicted_n": 3,
+          "predicted_ms": 852.543,
+          "predicted_per_token_ms": 284.181,
+          "predicted_per_second": 3.5188840914769104
+        },
+        "client_ttft_ms": 4502.970866999931,
+        "client_total_ms": 5356.316448000143
+      },
+      {
+        "reply": "482917",
+        "correct": true,
+        "metrics": {
+          "cache_n": 0,
+          "prompt_n": 69,
+          "prompt_ms": 7390.756,
+          "prompt_per_token_ms": 107.11240579710146,
+          "prompt_per_second": 9.335986738027882,
+          "predicted_n": 7,
+          "predicted_ms": 2968.25,
+          "predicted_per_token_ms": 424.0357142857143,
+          "predicted_per_second": 2.358291922850164
+        },
+        "client_ttft_ms": 7394.64380499976,
+        "client_total_ms": 10363.918944000034
+      }
+    ],
+    "correct": true
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-history-20261220-r18/main/build/bin/libggml-cpu.so.0.16.0",
+  "split_calls_layer0": 54
+}

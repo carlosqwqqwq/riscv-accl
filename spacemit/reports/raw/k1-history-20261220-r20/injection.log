@@ -1,0 +1,11 @@
+{
+  "planned": 5,
+  "counts": {
+    "passed": 1,
+    "failed": 4,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "gate_passed": false
+}

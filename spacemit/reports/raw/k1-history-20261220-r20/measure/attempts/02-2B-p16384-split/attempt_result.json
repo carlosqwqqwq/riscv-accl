@@ -1,0 +1,40 @@
+{
+  "cell_id": "02-2B-p16384-split",
+  "status": "passed",
+  "failure_reason": null,
+  "memory": {
+    "scope_limit": 6999998464,
+    "swap_limit": 0,
+    "idle": 736768000,
+    "poll_s": 0.05,
+    "scope_sample_peak": 2005159936,
+    "hwm": 3078860800,
+    "used_peak": 2732912640,
+    "scope_kernel_peak": 2005159936,
+    "scope_peak": 2005159936,
+    "packed": 385744896
+  },
+  "client_exit": 0,
+  "server_exit": 0,
+  "metrics": {
+    "cache_n": 0,
+    "prompt_n": 16384,
+    "prompt_ms": 737095.354,
+    "prompt_per_token_ms": 44.988730102539066,
+    "prompt_per_second": 22.227788997839752,
+    "predicted_n": 16,
+    "predicted_ms": 4459.16,
+    "predicted_per_token_ms": 278.6975,
+    "predicted_per_second": 3.5881197355555754,
+    "client_ttft_ms": 737124.3316229993,
+    "client_total_ms": 741592.4945589995,
+    "peak_vmhwm_kib": 3006700,
+    "server_lifetime_ms": 750400.0503570006
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply": "739261\n\nThe access code for this session is 7"
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-history-20261220-r18/main/build/bin/libggml-cpu.so.0.16.0",
+  "split_calls_layer0": 90
+}
