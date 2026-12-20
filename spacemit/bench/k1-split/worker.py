@@ -86,6 +86,8 @@ MODELS = {'2B': (24, 2048, 6144, 6144, 2048, 512), '4B': (32, 2560, 9216, 8192, 
 Q4_0_ELEMENTS = 32
 Q4_0_BYTES = 18
 TILE = 64
+OUTPUT_HEAD = 'token_embd.weight'
+VOCAB = 248320
 
 
 def split_settings(cell):
@@ -101,7 +103,7 @@ def split_settings(cell):
             env.get('SPINE_K1_SPLIT_PACK', '0'))
 
 
-def split_shapes(cell):
+def split_shapes(cell, *, include_head=False):
     """Return the input and output widths of each split matrix."""
     layers, hidden, intermediate, qkv, gate, key = MODELS[cell['model']]
     ffn = dict(ffn_gate=(hidden, intermediate), ffn_down=(intermediate, hidden), ffn_up=(hidden, intermediate))
@@ -110,6 +112,8 @@ def split_shapes(cell):
                      attn_v=(hidden, key), attn_output=(gate, hidden))
     all_ops = split_settings(cell)[0] == '2'
     shapes = {}
+    if include_head and all_ops and cell['env_extra'].get('SPINE_K1_SPLIT_HEAD') == '1':
+        shapes[OUTPUT_HEAD] = (hidden, VOCAB)
     for layer in range(layers):
         ops = ffn.copy()
         if all_ops:
@@ -121,7 +125,7 @@ def split_shapes(cell):
 
 def split_layout(cell):
     """Return the expected pack records and layer 0 output widths."""
-    shapes = split_shapes(cell)
+    shapes = split_shapes(cell, include_head=True)
     packs = {name: k * n // Q4_0_ELEMENTS * Q4_0_BYTES // 2 for name, (k, n) in shapes.items()}
     return packs, {name.split('.')[2]: n for name, (_, n) in shapes.items() if name.startswith('blk.0.')}
 
@@ -133,15 +137,21 @@ def prefill_columns(n, share):
 
 def check_split(cell, lines, turns):
     """Check the weights and the layer 0 calls for each phase."""
+    if cell['env_extra'].get('SPINE_K1_SPLIT_HEAD', '0') not in ('0', '1'):
+        raise RuntimeError('head_setting')
     packs = Counter(line for line in lines if line.startswith('split-pack '))
     parallel = Counter(line for line in lines if line.startswith('split-pack-threads '))
     mode, share, pack = split_settings(cell)
+    head_calls = [i for i, line in enumerate(lines) if line.startswith('split-head')]
     if mode == '0':
-        if packs or parallel or any(line.startswith(('split-prefill ', 'split-run ', 'decode-width ')) for line in lines):
+        if packs or parallel or head_calls or any(line.startswith(('split-prefill ', 'split-run ', 'decode-width ')) for line in lines):
             raise RuntimeError('unexpected_split')
         return 0, 0
 
     expected, widths = split_layout(cell)
+    if head_calls and (OUTPUT_HEAD not in expected or
+                       any(lines[i] != f'split-head {OUTPUT_HEAD} {VOCAB // 2}' for i in head_calls)):
+        raise RuntimeError('output_head')
     if packs != Counter(f'split-pack {name} {size}' for name, size in expected.items()):
         raise RuntimeError('split_pack')
     if pack == '1':
@@ -182,6 +192,9 @@ def check_split(cell, lines, turns):
                 if not share or columns.get(weight) != cols or not 1 < rows <= MICROBATCH:
                     raise RuntimeError('prefill_shape')
                 totals[weight] += rows
+        # The last prompt row supplies the first output token.
+        if OUTPUT_HEAD in expected and sum(start <= i < end for i in head_calls) != generated:
+            raise RuntimeError('output_head')
         for op in widths:
             weight = f'blk.0.{op}.weight'
             if runs[weight] < generated - 1:

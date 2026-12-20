@@ -45,6 +45,30 @@ class TimingTests(unittest.TestCase):
         self.assertEqual(self.results(second), [(6144, 2048, 384, 1, 26, -3)])
         self.assertEqual(self.results(self.log + second), [(6144, 2048, 384, 2, 24.5, 2)])
 
+    def test_projection_count(self):
+        cell = dict(model='4B', split_defaults=True, env_extra={'SPINE_K1_SPLIT_HEAD': '1'})
+        name = 'token_embd.weight'
+        self.assertNotIn(name, expected_shapes(cell, MICROBATCH))
+        shapes = expected_shapes(cell, 1)
+        subset = {key: shapes[key] for key in (self.up, name)}
+        log = [f'split-run {self.up}']
+        for rank in range(8):
+            log.append(f'finish {rank} {self.up} 1 2560 9216 4608 1000 2000')
+        for start, stride in [(3, 2), (20, 1)]:
+            log.append(f'split-head {name} 124160')
+            for rank in range(8):
+                end = start + stride * (rank + 1)
+                log.append(f'finish {rank} {name} 1 2560 248320 124160 {start}000 {end}000')
+        full = ['processing task,'] + log
+        self.assertEqual(list(summarize(timed_blocks(full, 8, subset, 1))), [(2560, 248320, 124160, 2, 12, 6)])
+        # Check all timestamps. Exclude the first projection from the request.
+        warm = log[:18] + ['processing task,'] + log[18:]
+        self.assertEqual(list(summarize(timed_blocks(warm, 8, subset, 1))), [(2560, 248320, 124160, 1, 8, 4)])
+        with self.assertRaisesRegex(ValueError, 'matrix count'):
+            timed_blocks(full[:-8], 8, subset, 1)
+        with self.assertRaises(ValueError):
+            timed_blocks(full[:-1], 8, subset, 1)
+
     def test_partial_records(self):
         for log in [self.log[1:], self.log[:1], self.log[:-1]]:
             with self.subTest(log=log), self.assertRaises(ValueError):

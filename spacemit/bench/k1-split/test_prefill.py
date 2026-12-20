@@ -41,6 +41,30 @@ class SplitTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, 'missing_split_' + op.removeprefix('ffn_')):
                     check_split(self.cell, logs, None)
 
+    def test_output_head(self):
+        from worker import split_shapes
+        for idx, count, extra, total in [(1, 150, 143032320, 528777216), (6, 200, 178790400, 1181491200)]:
+            cell = self.plan[idx]
+            lines = self.lines if idx == 1 else self.log(cell)
+            head = 'split-head token_embd.weight 124160'
+            pack = f'split-pack token_embd.weight {extra}'
+            calls = [head] * 48
+            for bad in [lines + calls, [head] + lines, lines + ['split-head']]:
+                with self.assertRaisesRegex(RuntimeError, 'output_head'):
+                    check_split(cell, bad, None)
+            cell['env_extra']['SPINE_K1_SPLIT_HEAD'] = '11'
+            with self.assertRaisesRegex(RuntimeError, 'head_setting'):
+                check_split(cell, lines, None)
+            cell['env_extra']['SPINE_K1_SPLIT_HEAD'] = '1'
+            self.assertEqual(len(split_shapes(cell)), count)
+            self.assertEqual(check_split(cell, lines + [pack] + calls, None), (total, 282))
+            self.assertEqual(check_split(cell, [head] + lines + [pack] + calls, None), (total, 282))
+            with self.assertRaisesRegex(RuntimeError, 'split_pack'):
+                check_split(cell, lines + calls, None)
+            for bad in [calls[1:], calls + [head], calls + ['split-head'], calls[1:] + [head.replace('124160', '124096')]]:
+                with self.assertRaisesRegex(RuntimeError, 'output_head'):
+                    check_split(cell, lines + [pack] + bad, None)
+
     def test_pack(self):
         for prefix, reason in [('split-pack ', 'split_pack'), ('split-pack-threads ', 'parallel_pack')]:
             with self.subTest(prefix=prefix):

@@ -5,20 +5,24 @@ from pathlib import Path
 from statistics import median
 
 from audit import MICROBATCH, check_batch, read, require
-from worker import check_split, prefill_columns, split_settings, split_shapes
+from worker import OUTPUT_HEAD, check_split, prefill_columns, split_settings, split_shapes
 
 
 def expected_shapes(cell, rows):
     """Get the shape and the RVV width from the model and the plan."""
     share = split_settings(cell)[1]
     return {name: (k, n, n // 2 if rows == 1 else prefill_columns(n, share))
-            for name, (k, n) in split_shapes(cell).items()}
+            for name, (k, n) in split_shapes(cell, include_head=rows == 1).items()}
 
 
 def timed_blocks(lines, threads, shapes, rows):
     """Match all ranks for a full prefill block or a single decode row."""
     ranks = {i: [] for i in range(threads)}
     blocks = 0
+    warm_heads = 0
+    if OUTPUT_HEAD in shapes:
+        first_request = next(i for i, line in enumerate(lines) if 'processing task,' in line)
+        warm_heads = sum(line.startswith('split-head ') for line in lines[:first_request])
     marker = ('split-run blk.0.ffn_up.weight' if rows == 1 else
               f'split-prefill blk.0.ffn_up.weight {rows} ')
     for line in lines:
@@ -43,6 +47,8 @@ def timed_blocks(lines, threads, shapes, rows):
         require(all(previous_end <= start < end for _, start, end in records), 'clock')
         ends = [item[2] for item in records]
         previous_end = max(ends)
+        if name == OUTPUT_HEAD and seen[name] <= warm_heads:
+            continue
         # Rank 0 writes the layer 0 log before it reads the end time.
         if name.startswith('blk.0.'):
             continue
@@ -50,7 +56,11 @@ def timed_blocks(lines, threads, shapes, rows):
         ime = max(ends[:threads // 2])
         rvv = max(ends[threads // 2:])
         groups[shapes[name]].append((previous_end - start, rvv - ime))
-    require(seen == {name: blocks for name in shapes}, 'matrix count')
+    counts = {name: blocks for name in shapes}
+    if OUTPUT_HEAD in shapes:
+        # The output projection also runs on the last row of the prompt.
+        counts[OUTPUT_HEAD] = sum(line.startswith('split-head ') for line in lines)
+    require(seen == counts, 'matrix count')
     return groups
 
 
