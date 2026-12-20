@@ -1,0 +1,173 @@
+{
+  "cells": [
+    {
+      "cell_id": "01-2B-half",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "half",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "n_predict": 32,
+      "context": 12288,
+      "port": 18599,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "a17043421ff1d64027da627ca6a9b4d6063797b5e0caaf1c37eb224699ae65d5",
+      "env_extra": {
+        "SPINE_K1_TRIM_DECODE": "0"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true
+    },
+    {
+      "cell_id": "02-2B-trim",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "trim",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "n_predict": 32,
+      "context": 12288,
+      "port": 18599,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "a17043421ff1d64027da627ca6a9b4d6063797b5e0caaf1c37eb224699ae65d5",
+      "env_extra": {
+        "SPINE_K1_TRIM_DECODE": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true
+    },
+    {
+      "cell_id": "03-2B-trim",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "trim",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "n_predict": 32,
+      "context": 12288,
+      "port": 18599,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "a17043421ff1d64027da627ca6a9b4d6063797b5e0caaf1c37eb224699ae65d5",
+      "env_extra": {
+        "SPINE_K1_TRIM_DECODE": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true
+    },
+    {
+      "cell_id": "04-2B-half",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "half",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "n_predict": 32,
+      "context": 12288,
+      "port": 18599,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "a17043421ff1d64027da627ca6a9b4d6063797b5e0caaf1c37eb224699ae65d5",
+      "env_extra": {
+        "SPINE_K1_TRIM_DECODE": "0"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true
+    },
+    {
+      "cell_id": "05-4B-half",
+      "group": "4B",
+      "kind": "timing_recall",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "half",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "n_predict": 32,
+      "context": 12288,
+      "port": 18599,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "a17043421ff1d64027da627ca6a9b4d6063797b5e0caaf1c37eb224699ae65d5",
+      "env_extra": {
+        "SPINE_K1_TRIM_DECODE": "0"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true
+    },
+    {
+      "cell_id": "06-4B-trim",
+      "group": "4B",
+      "kind": "timing_recall",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "trim",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "n_predict": 32,
+      "context": 12288,
+      "port": 18599,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "a17043421ff1d64027da627ca6a9b4d6063797b5e0caaf1c37eb224699ae65d5",
+      "env_extra": {
+        "SPINE_K1_TRIM_DECODE": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true
+    },
+    {
+      "cell_id": "07-4B-trim",
+      "group": "4B",
+      "kind": "timing_recall",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "trim",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "n_predict": 32,
+      "context": 12288,
+      "port": 18599,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "a17043421ff1d64027da627ca6a9b4d6063797b5e0caaf1c37eb224699ae65d5",
+      "env_extra": {
+        "SPINE_K1_TRIM_DECODE": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true
+    },
+    {
+      "cell_id": "08-4B-half",
+      "group": "4B",
+      "kind": "timing_recall",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "half",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "n_predict": 32,
+      "context": 12288,
+      "port": 18599,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "a17043421ff1d64027da627ca6a9b4d6063797b5e0caaf1c37eb224699ae65d5",
+      "env_extra": {
+        "SPINE_K1_TRIM_DECODE": "0"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true
+    }
+  ],
+  "retry_count": 0
+}

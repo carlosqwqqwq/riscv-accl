@@ -1,0 +1,47 @@
+CPU_RISCV64_SPACEMIT: tcm is available, blk_size: 131072, blk_num: 4, is_fake_tcm: 0
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+split-pack blk.3.attn_q.weight 2359296
+K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+split-pack-threads blk.0.ffn_up.weight 8
+split-pack blk.0.ffn_up.weight 3538944
+decode-width blk.0.ffn_up.weight 2816
+split-run blk.0.ffn_up.weight
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+split-pack blk.3.attn_q.weight 5898240
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+split-pack-threads blk.0.ffn_up.weight 8
+split-pack blk.0.ffn_up.weight 6635520
+decode-width blk.0.ffn_up.weight 4352
+split-run blk.0.ffn_up.weight

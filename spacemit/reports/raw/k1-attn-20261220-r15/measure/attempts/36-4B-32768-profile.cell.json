@@ -1,0 +1,12 @@
+{
+  "cell_id": "36-4B-32768-profile",
+  "group": "4B",
+  "kind": "operator",
+  "model": "4B",
+  "heads": 16,
+  "prompt_tokens": 32768,
+  "threads": 8,
+  "kv_type": "f16",
+  "arm": "profile",
+  "deadline_s": 120
+}

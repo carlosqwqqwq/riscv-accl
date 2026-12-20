@@ -1,0 +1,12 @@
+{
+  "cell_id": "03-2B-8192-packed",
+  "group": "2B",
+  "kind": "operator",
+  "model": "2B",
+  "heads": 8,
+  "prompt_tokens": 8192,
+  "threads": 8,
+  "kv_type": "f16",
+  "arm": "packed",
+  "deadline_s": 120
+}

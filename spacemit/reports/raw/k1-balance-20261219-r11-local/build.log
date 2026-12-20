@@ -1,0 +1,48 @@
+patching file trim.cpp (read from ../../k1-balance-20261219-r10/src/ime.cpp)
+patching file one.cpp (read from ../../../spacemit/bench/k1-split/test-prefill.cpp)
+In file included from /home/moyamryia/Projects/riscv/riscv-accl/lab/k1-balance-20261219-r11/qemu-final/trim.cpp:14:
+/home/moyamryia/Projects/riscv/riscv-accl/lab/k1-prefill-20261219/../finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:10:30: warning: use of 'std::hardware_destructive_interference_size' [-Winterference-size]
+   10 | #define CACHE_LINE_SIZE std::hardware_destructive_interference_size
+      |                         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv/riscv-accl/lab/k1-prefill-20261219/../finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro 'CACHE_LINE_SIZE'
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv/riscv-accl/lab/k1-prefill-20261219/../finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:10:30: note: its value can vary between compiler versions or with different '-mtune' or '-mcpu' flags
+/home/moyamryia/Projects/riscv/riscv-accl/lab/k1-prefill-20261219/../finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro 'CACHE_LINE_SIZE'
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv/riscv-accl/lab/k1-prefill-20261219/../finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:10:30: note: if this use is part of a public ABI, change it to instead use a constant variable you define
+/home/moyamryia/Projects/riscv/riscv-accl/lab/k1-prefill-20261219/../finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro 'CACHE_LINE_SIZE'
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv/riscv-accl/lab/k1-prefill-20261219/../finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:10:30: note: the default value for the current CPU tuning is 32 bytes
+/home/moyamryia/Projects/riscv/riscv-accl/lab/k1-prefill-20261219/../finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro 'CACHE_LINE_SIZE'
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv/riscv-accl/lab/k1-prefill-20261219/../finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:10:30: note: you can stabilize this value with '--param hardware_destructive_interference_size=32', or disable this warning with '-Wno-interference-size'
+/home/moyamryia/Projects/riscv/riscv-accl/lab/k1-prefill-20261219/../finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro 'CACHE_LINE_SIZE'
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+In file included from /home/moyamryia/Projects/riscv/riscv-accl/lab/k1-balance-20261219-r11/qemu-final/missing.cpp:14:
+/home/moyamryia/Projects/riscv/riscv-accl/lab/k1-prefill-20261219/../finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:10:30: warning: use of 'std::hardware_destructive_interference_size' [-Winterference-size]
+   10 | #define CACHE_LINE_SIZE std::hardware_destructive_interference_size
+      |                         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv/riscv-accl/lab/k1-prefill-20261219/../finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro 'CACHE_LINE_SIZE'
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv/riscv-accl/lab/k1-prefill-20261219/../finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:10:30: note: its value can vary between compiler versions or with different '-mtune' or '-mcpu' flags
+/home/moyamryia/Projects/riscv/riscv-accl/lab/k1-prefill-20261219/../finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro 'CACHE_LINE_SIZE'
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv/riscv-accl/lab/k1-prefill-20261219/../finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:10:30: note: if this use is part of a public ABI, change it to instead use a constant variable you define
+/home/moyamryia/Projects/riscv/riscv-accl/lab/k1-prefill-20261219/../finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro 'CACHE_LINE_SIZE'
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv/riscv-accl/lab/k1-prefill-20261219/../finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:10:30: note: the default value for the current CPU tuning is 32 bytes
+/home/moyamryia/Projects/riscv/riscv-accl/lab/k1-prefill-20261219/../finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro 'CACHE_LINE_SIZE'
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv/riscv-accl/lab/k1-prefill-20261219/../finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:10:30: note: you can stabilize this value with '--param hardware_destructive_interference_size=32', or disable this warning with '-Wno-interference-size'
+/home/moyamryia/Projects/riscv/riscv-accl/lab/k1-prefill-20261219/../finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro 'CACHE_LINE_SIZE'
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~

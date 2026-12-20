@@ -1,0 +1,64 @@
+--- a/ggml/src/ggml-cpu/spacemit/ime.cpp
++++ b/ggml/src/ggml-cpu/spacemit/ime.cpp
+@@ -26,6 +26,7 @@
+ #include <algorithm>
+ #include <atomic>
+ #include <cassert>
++#include <chrono>
+ #include <cerrno>
+ #include <cmath>
+ #include <cstdio>  // for GGML_ASSERT
+@@ -1666,6 +1667,34 @@
+ struct A { float scale; int8_t q[block]; };
+ static_assert(sizeof(A) == block + sizeof(float) && sizeof(Tile) == width * sizeof(block_q4_0));
+ 
++// Each worker records times on one rank. Write the records after the last graph.
++using TraceClock = std::chrono::steady_clock;
++struct TraceItem {
++    int64_t start_ns, end_ns;
++    int64_t rows, k, n, columns;
++    char name[GGML_MAX_NAME];
++};
++struct alignas(64) TraceLog {
++    std::vector<TraceItem> items;
++};
++struct TraceSet {
++    TraceLog ranks[threads];
++    ~TraceSet() {
++        for (int i = 0; i < threads; ++i) {
++            for (const auto & v : ranks[i].items) {
++                std::fprintf(stderr, "finish %d %s %ld %ld %ld %ld %ld %ld\n",
++                             i, v.name, v.rows, v.k, v.n, v.columns, v.start_ns, v.end_ns);
++            }
++        }
++    }
++};
++static TraceSet trace;
++
++static int64_t trace_ns() {
++    return std::chrono::duration_cast<std::chrono::nanoseconds>(
++        TraceClock::now().time_since_epoch()).count();
++}
++
+ static int mode() {
+     static const int value = [] {
+         if (__riscv_vsetvlmax_e8m2() != width ||
+@@ -1852,6 +1881,7 @@
+         return false;
+     }
+ 
++    const int64_t start_ns = trace_ns();
+     if (params->ith < cores) {
+         ggml_tensor head = *w, out = *node;
+         head.ne[1] = n - count * width;
+@@ -1880,6 +1910,10 @@
+             }
+         }
+     }
++    const int64_t end_ns = trace_ns();
++    TraceItem v{start_ns, end_ns, rows, w->ne[0], n, count * width, {}};
++    std::memcpy(v.name, w->name, sizeof(v.name));
++    trace.ranks[params->ith].items.push_back(v);
+     return true;
+ }
+ #else

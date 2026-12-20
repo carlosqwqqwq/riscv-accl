@@ -1,0 +1,12 @@
+{
+  "cell_id": "15-2B-32768-profile",
+  "group": "2B",
+  "kind": "operator",
+  "model": "2B",
+  "heads": 8,
+  "prompt_tokens": 32768,
+  "threads": 8,
+  "kv_type": "f16",
+  "arm": "profile",
+  "deadline_s": 120
+}

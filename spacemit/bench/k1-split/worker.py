@@ -101,24 +101,34 @@ def split_settings(cell):
             env.get('SPINE_K1_SPLIT_PACK', '0'))
 
 
-def split_layout(cell):
-    """Return the expected pack records and layer 0 output widths."""
+def split_shapes(cell):
+    """Return the input and output widths of each split matrix."""
     layers, hidden, intermediate, qkv, gate, key = MODELS[cell['model']]
     ffn = dict(ffn_gate=(hidden, intermediate), ffn_down=(intermediate, hidden), ffn_up=(hidden, intermediate))
     linear = dict(attn_qkv=(hidden, qkv), attn_gate=(hidden, gate), ssm_out=(gate, hidden))
     attention = dict(attn_q=(hidden, 2 * gate), attn_k=(hidden, key),
                      attn_v=(hidden, key), attn_output=(gate, hidden))
     all_ops = split_settings(cell)[0] == '2'
-    packs = {}
+    shapes = {}
     for layer in range(layers):
         ops = ffn.copy()
         if all_ops:
             ops.update(attention if layer % 4 == 3 else linear)
-        for op, (k, n) in ops.items():
-            packs[f'blk.{layer}.{op}.weight'] = k * n // Q4_0_ELEMENTS * Q4_0_BYTES // 2
-    if all_ops:
-        ffn.update(linear)
-    return packs, {op: n for op, (_, n) in ffn.items()}
+        for op, shape in ops.items():
+            shapes[f'blk.{layer}.{op}.weight'] = shape
+    return shapes
+
+
+def split_layout(cell):
+    """Return the expected pack records and layer 0 output widths."""
+    shapes = split_shapes(cell)
+    packs = {name: k * n // Q4_0_ELEMENTS * Q4_0_BYTES // 2 for name, (k, n) in shapes.items()}
+    return packs, {name.split('.')[2]: n for name, (_, n) in shapes.items() if name.startswith('blk.0.')}
+
+
+def prefill_columns(n, share):
+    """Round the RVV column count down to a complete tile."""
+    return n * share // (16 * TILE) * TILE
 
 
 def check_split(cell, lines, turns):
@@ -127,7 +137,7 @@ def check_split(cell, lines, turns):
     parallel = Counter(line for line in lines if line.startswith('split-pack-threads '))
     mode, share, pack = split_settings(cell)
     if mode == '0':
-        if packs or parallel or any(line.startswith(('split-prefill ', 'split-run ')) for line in lines):
+        if packs or parallel or any(line.startswith(('split-prefill ', 'split-run ', 'decode-width ')) for line in lines):
             raise RuntimeError('unexpected_split')
         return 0, 0
 
@@ -148,14 +158,21 @@ def check_split(cell, lines, turns):
     starts = [i for i, line in enumerate(lines) if 'processing task,' in line]
     if len(starts) != len(requests):
         raise RuntimeError('split_requests')
-    columns = {f'blk.0.{op}.weight': n * share // (16 * TILE) * TILE for op, n in widths.items()}
+    columns = {f'blk.0.{op}.weight': prefill_columns(n, share) for op, n in widths.items()}
+    trim = cell['env_extra'].get('SPINE_K1_TRIM_DECODE')
+    if trim not in (None, '0', '1'):
+        raise RuntimeError('decode_setting')
+    reduction = TILE * (cell['threads'] // 2) if trim == '1' else 0
     calls = 0
     for start, end, (prompt, generated) in zip(starts, starts[1:] + [len(lines)], requests):
         totals = Counter()
         runs = Counter()
+        observed = Counter()
         for line in lines[start:end]:
             if line.startswith('split-run '):
                 runs[line.removeprefix('split-run ')] += 1
+            elif line.startswith('decode-width '):
+                observed[line] += 1
             elif line.startswith('split-prefill '):
                 try:
                     _, weight, rows, cols = line.split()
@@ -174,6 +191,14 @@ def check_split(cell, lines, turns):
                 raise RuntimeError('missing_prefill_' + op)
         if runs.keys() - columns.keys() or len({runs[w] for w in columns}) != 1:
             raise RuntimeError('split_run_counts')
+        if trim is not None or observed:
+            # Layer 0 has three wide projections in both models.
+            expected_widths = Counter({
+                f'decode-width blk.0.{op}.weight {n // 2 - reduction}': runs[f'blk.0.{op}.weight']
+                for op, n in widths.items() if op in ('ffn_up', 'ffn_gate', 'attn_qkv')
+            })
+            if observed != expected_widths:
+                raise RuntimeError('decode_width')
         calls += sum(runs.values())
     return sum(expected.values()), calls
 

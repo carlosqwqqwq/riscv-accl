@@ -1,0 +1,2 @@
+[ perf record: Woken up 1 times to write data ]
+[ perf record: Captured and wrote 1.500 MB /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-balance-20261219-r9/profile/attempts/01-2B-p384.data (32500 samples) ]

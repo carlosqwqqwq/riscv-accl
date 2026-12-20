@@ -1,0 +1,8 @@
+--- trim.expected	2026-12-19 23:53:35.311286367 +0800
++++ missing.width	2026-12-19 23:53:53.713095855 +0800
+@@ -1,4 +1,4 @@
+-ime-width blk.3.attn_q.weight 2304
++ime-width blk.3.attn_q.weight 2048
+ ime-width blk.0.ffn_up.weight 3328
+ ime-width blk.3.attn_q.weight 4352
+ ime-width blk.0.ffn_up.weight 4864

@@ -14,6 +14,7 @@ the base and the patch-order instructions of each experiment.
 
 | Experiment | Present interpretation |
 | --- | --- |
+| [K1 cluster balance](2026-12-19-k1-balance.md) | The 4B model completes prefill fastest at 3/16 in both passes. The 2B model gives mixed results at 4/16. The report also compares two decode splits for wide matrices. |
 | [Dual-cluster decode split](2026-12-19-k1-dual-cluster-split.md), [headless scan](2026-12-19-k1-headless-scan.md) | Verified: the FFN decode split raises decode throughput 5.41% on 2B and 9.89% on 4B. All tokens match the baseline. The PowerVR texture dot trial is exact and slower than the CPU path. ([raw receipts](../reports/raw/k1-split-20261219-r1/main/run/summary.json)) |
 | [K1 prefill and parallel packing](2026-12-19-k1-prefill.md) | Verified: the patch is now the default. The retest passes 10 short cells and 4 long cells (16k and 32k). Default raises 2B prefill 4.53% and cuts server lifetime 6.36%. 4B gains 3.31% prefill and 12.33% lifetime cut. Worst-case free memory stays above 8192 MiB. ([raw receipts](../reports/raw/k1-prefill-20261219-r7/main/run-short/summary.json)) |
 | [Split all decode matrices](2026-12-19-k1-split-all.md) | Verified: extending the decode split to attention and GDN projections raises decode throughput 5.83% on 2B and 13.45% on 4B. All 48 output tokens per request match the baseline. Peak memory stays below the 8 GB budget. ([raw receipts](../reports/raw/k1-split-20261219-r4/main/run/summary.json)) |

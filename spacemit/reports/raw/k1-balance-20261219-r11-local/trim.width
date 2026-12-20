@@ -1,0 +1,4 @@
+ime-width blk.3.attn_q.weight 2304
+ime-width blk.0.ffn_up.weight 3328
+ime-width blk.3.attn_q.weight 4352
+ime-width blk.0.ffn_up.weight 4864

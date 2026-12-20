@@ -52,6 +52,33 @@ class SplitTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'prefill_shape'):
             check_split(self.cell, logs, None)
 
+    def test_wide_decode_columns(self):
+        for flag, columns in [('0', 3072), ('1', 2816)]:
+            self.cell['env_extra']['SPINE_K1_TRIM_DECODE'] = flag
+            widths = [f'decode-width blk.0.{op}.weight {columns}'
+                      for op in ('ffn_up', 'ffn_gate', 'attn_qkv')] * 47
+            self.assertEqual(check_split(self.cell, self.lines + widths, None), (385744896, 282))
+            for records in ([], widths[1:], widths + widths[:1],
+                            [widths[0].replace(str(columns), '2048')] + widths[1:]):
+                with self.assertRaisesRegex(RuntimeError, 'decode_width'):
+                    check_split(self.cell, self.lines + records, None)
+        self.cell['env_extra']['SPINE_K1_TRIM_DECODE'] = '2'
+        with self.assertRaisesRegex(RuntimeError, 'decode_setting'):
+            check_split(self.cell, self.lines, None)
+
+    def test_distinct_4b_decode_columns(self):
+        cell = self.plan[6]
+        lines = self.log(cell)
+        for flag, qkv, ffn in [('0', 4096, 4608), ('1', 3840, 4352)]:
+            cell['env_extra']['SPINE_K1_TRIM_DECODE'] = flag
+            widths = [f'decode-width blk.0.attn_qkv.weight {qkv}',
+                      f'decode-width blk.0.ffn_gate.weight {ffn}',
+                      f'decode-width blk.0.ffn_up.weight {ffn}'] * 47
+            self.assertEqual(check_split(cell, lines + widths, None), (1002700800, 282))
+            wrong = [line.replace(str(qkv), str(ffn)) for line in widths]
+            with self.assertRaisesRegex(RuntimeError, 'decode_width'):
+                check_split(cell, lines + wrong, None)
+
     def test_warmup_cannot_replace_request_rows(self):
         logs = self.lines.copy()
         logs[logs.index('split-prefill blk.0.ffn_up.weight 32 1152')] = 'split-prefill blk.0.ffn_up.weight 30 1152'

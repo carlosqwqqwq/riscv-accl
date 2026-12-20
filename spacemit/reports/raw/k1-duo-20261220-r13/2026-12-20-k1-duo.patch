@@ -1,0 +1,82 @@
+--- a/ggml/src/ggml-cpu/spacemit/ime.cpp
++++ b/ggml/src/ggml-cpu/spacemit/ime.cpp
+@@ -1802,6 +1802,49 @@
+     return value;
+ }
+ 
++// Reuse each pair of 4-bit weights for two input rows.
++static void vector_pair(int start, int count, const ggml_tensor * w, const float * x, float * result) {
++    constexpr int lanes = width / 2;
++    const int k = w->ne[0], n = w->ne[1], blocks = k / block;
++    static thread_local std::vector<A> rows;
++    rows.resize(2 * blocks);
++    const Tile * tiles = tail(w);
++    for (int r = 0; r < 2; ++r) {
++        auto * dst = reinterpret_cast<uint8_t *>(rows.data() + r * blocks);
++        spacemit_kernels::ime1::quantize_a_row_i8(block, x + r * cores * k, k, dst);
++    }
++    for (int i = start; i < start + count; ++i) {
++        for (int off = 0; off < width; off += lanes) {
++            auto y0 = __riscv_vfmv_v_f_f32m4(0.f, lanes);
++            auto y1 = y0;
++            for (int b = 0; b < blocks; ++b) {
++                const Tile & tile = tiles[i * blocks + b];
++                const A & a0 = rows[b];
++                const A & a1 = rows[blocks + b];
++                auto d0 = __riscv_vmv_v_x_i16m2(0, lanes);
++                auto d1 = d0;
++                for (int j = 0; j < half; ++j) {
++                    const auto pair = __riscv_vle8_v_i8m1(tile.q[j] + off, lanes);
++                    const auto lo = __riscv_vsra_vx_i8m1(__riscv_vsll_vx_i8m1(pair, 4, lanes), 4, lanes);
++                    const auto hi = __riscv_vsra_vx_i8m1(pair, 4, lanes);
++                    d0 = __riscv_vwmacc_vx_i16m2(d0, a0.q[j], lo, lanes);
++                    d1 = __riscv_vwmacc_vx_i16m2(d1, a1.q[j], lo, lanes);
++                    d0 = __riscv_vwmacc_vx_i16m2(d0, a0.q[j + half], hi, lanes);
++                    d1 = __riscv_vwmacc_vx_i16m2(d1, a1.q[j + half], hi, lanes);
++                }
++                const auto scale = __riscv_vfwcvt_f_f_v_f32m4(__riscv_vle16_v_f16m2(tile.scale + off, lanes), lanes);
++                y0 = __riscv_vfmacc_vv_f32m4(y0, __riscv_vfwcvt_f_x_v_f32m4(d0, lanes),
++                                            __riscv_vfmul_vf_f32m4(scale, a0.scale, lanes), lanes);
++                y1 = __riscv_vfmacc_vv_f32m4(y1, __riscv_vfwcvt_f_x_v_f32m4(d1, lanes),
++                                            __riscv_vfmul_vf_f32m4(scale, a1.scale, lanes), lanes);
++            }
++            float * out = result + n / 2 + i * width + off;
++            __riscv_vse32_v_f32m4(out, y0, lanes);
++            __riscv_vse32_v_f32m4(out + cores * n, y1, lanes);
++        }
++    }
++}
++
+ static void vector_part(int start, int count, const ggml_tensor * w, const float * x, float * result) {
+     const int k = w->ne[0], first = w->ne[1] / 2;
+     const int blocks = k / block;
+@@ -1875,7 +1918,28 @@
+         if (rows == 1) {
+             vector_part(rank * (tiles / cores), tiles / cores, w, input, output);
+         } else {
+-            for (int64_t r = rank; r < rows; r += cores) {
++            static const bool duo = [] {
++                const char * value = std::getenv("SPINE_K1_SPLIT_DUO");
++                if (!value || std::strcmp(value, "0") == 0) {
++                    return false;
++                }
++                GGML_ASSERT(std::strcmp(value, "1") == 0);
++                return true;
++            }();
++            int64_t r = rank;
++            if (duo) {
++                if (rank == 0 && rows > cores) {
++                    static const bool logged = [] {
++                        std::fprintf(stderr, "split-duo active\n");
++                        return true;
++                    }();
++                    (void) logged;
++                }
++                for (; r + cores < rows; r += 2 * cores) {
++                    vector_pair(tiles - count, count, w, input + r * x->ne[0], output + r * n);
++                }
++            }
++            for (; r < rows; r += cores) {
+                 vector_part(tiles - count, count, w, input + r * x->ne[0], output + r * n);
+             }
+         }

@@ -1,0 +1,47 @@
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+split-pack blk.3.attn_q.weight 2359296
+ime-width blk.3.attn_q.weight 2048
+K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+split-pack-threads blk.0.ffn_up.weight 8
+split-pack blk.0.ffn_up.weight 3538944
+ime-width blk.0.ffn_up.weight 3072
+decode-width blk.0.ffn_up.weight 3072
+split-run blk.0.ffn_up.weight
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+repack: repack tensor blk.3.attn_q.weight with q4_0_16x32
+split-pack blk.3.attn_q.weight 5898240
+ime-width blk.3.attn_q.weight 4096
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+repack: repack tensor blk.0.ffn_up.weight with q4_0_16x32
+split-pack-threads blk.0.ffn_up.weight 8
+split-pack blk.0.ffn_up.weight 6635520
+ime-width blk.0.ffn_up.weight 4608
+decode-width blk.0.ffn_up.weight 4608
+split-run blk.0.ffn_up.weight

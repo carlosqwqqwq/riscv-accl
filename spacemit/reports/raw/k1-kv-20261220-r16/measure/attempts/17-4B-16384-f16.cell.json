@@ -1,0 +1,15 @@
+{
+  "cell_id": "17-4B-16384-f16",
+  "group": "4B",
+  "kind": "operator",
+  "model": "4B",
+  "heads": 16,
+  "prompt_tokens": 16384,
+  "threads": 8,
+  "kv_type": "f16",
+  "arm": "f16",
+  "deadline_s": 120,
+  "kv_heads": 4,
+  "values": 12288,
+  "tolerance": 0.00200000009
+}

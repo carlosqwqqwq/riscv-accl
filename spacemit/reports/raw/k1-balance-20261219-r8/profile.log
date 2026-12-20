@@ -1,0 +1,13 @@
+{
+  "planned": 2,
+  "counts": {
+    "passed": 2,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "gate_passed": true
+}
+[ perf record: Woken up 1 times to write data ]
+[ perf record: Captured and wrote 0.026 MB /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-balance-20261219-r8/perf.data (278 samples) ]

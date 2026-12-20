@@ -1,0 +1,34 @@
+--- a/ggml/src/ggml-cpu/spacemit/ime.cpp
++++ b/ggml/src/ggml-cpu/spacemit/ime.cpp
+@@ -1848,5 +1848,15 @@
+     const int n = w->ne[1];
+     const int tiles = n / (2 * width);
+-    const int count = rows == 1 ? tiles : tiles * prefill_share() / parts;
++    static const bool trim = [] {
++        const char * flag = std::getenv("SPINE_K1_TRIM_DECODE");
++        if (!flag || std::strcmp(flag, "0") == 0) {
++            return false;
++        }
++        GGML_ASSERT(std::strcmp(flag, "1") == 0);
++        return true;
++    }();
++    // Give one tile per vector core to the IME cluster for wide decode matrices.
++    const bool wide = rows == 1 && n >= 2 * w->ne[0];
++    const int count = rows == 1 ? tiles - (wide && trim ? cores : 0) : tiles * prefill_share() / parts;
+     if (!count) {
+         return false;
+@@ -1864,4 +1874,7 @@
+         if (params->ith == 0 && std::strncmp(w->name, "blk.0.", 6) == 0) {
+             if (rows == 1) {
++                if (wide) {
++                    std::fprintf(stderr, "decode-width %s %d\n", w->name, count * width);
++                }
+                 std::fprintf(stderr, "split-run %s\n", w->name);
+             } else {
+@@ -1874,5 +1887,5 @@
+         float * output = static_cast<float *>(node->data);
+         if (rows == 1) {
+-            vector_part(rank * (tiles / cores), tiles / cores, w, input, output);
++            vector_part(tiles - count + rank * (count / cores), count / cores, w, input, output);
+         } else {
+             for (int64_t r = rank; r < rows; r += cores) {

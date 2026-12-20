@@ -1,0 +1,77 @@
+{
+  "planned": 2,
+  "completed": 2,
+  "counts": {
+    "passed": 2,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "records": [
+    {
+      "cell_id": "02-2B-default",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "default",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 256,
+        "prompt_ms": 8842.688,
+        "prompt_per_token_ms": 34.54175,
+        "prompt_per_second": 28.950472978352284,
+        "predicted_n": 48,
+        "predicted_ms": 9384.383,
+        "predicted_per_token_ms": 195.50797916666667,
+        "predicted_per_second": 5.114880754547209,
+        "client_ttft_ms": 8846.865187995718,
+        "client_total_ms": 18232.80157899717,
+        "peak_vmhwm_kib": 2905068,
+        "server_lifetime_ms": 26636.228511997615
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of the phrase \"The archive holds reports about weather, shipping schedules and harbour maintenance\" in the prompt is"
+      }
+    },
+    {
+      "cell_id": "07-4B-default",
+      "group": "4B",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "default",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 256,
+        "prompt_ms": 22180.937,
+        "prompt_per_token_ms": 86.64428515625,
+        "prompt_per_second": 11.541442095074702,
+        "predicted_n": 48,
+        "predicted_ms": 19194.586,
+        "predicted_per_token_ms": 399.8872083333333,
+        "predicted_per_second": 2.5007051467533605,
+        "client_ttft_ms": 22184.8539319908,
+        "client_total_ms": 41381.24517200049,
+        "peak_vmhwm_kib": 6448248,
+        "server_lifetime_ms": 54750.548515003175
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739"
+      }
+    }
+  ]
+}

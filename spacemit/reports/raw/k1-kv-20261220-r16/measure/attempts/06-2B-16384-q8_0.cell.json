@@ -1,0 +1,15 @@
+{
+  "cell_id": "06-2B-16384-q8_0",
+  "group": "2B",
+  "kind": "operator",
+  "model": "2B",
+  "heads": 8,
+  "prompt_tokens": 16384,
+  "threads": 8,
+  "kv_type": "q8_0",
+  "arm": "q8_0",
+  "deadline_s": 120,
+  "kv_heads": 2,
+  "values": 6144,
+  "tolerance": 0.00200000009
+}

@@ -1,0 +1,12 @@
+{
+  "cell_id": "21-2B-32768-base",
+  "group": "2B",
+  "kind": "operator",
+  "model": "2B",
+  "heads": 8,
+  "prompt_tokens": 32768,
+  "threads": 8,
+  "kv_type": "f16",
+  "arm": "base",
+  "deadline_s": 120
+}

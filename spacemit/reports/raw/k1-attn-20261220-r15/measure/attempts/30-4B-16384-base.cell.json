@@ -1,0 +1,12 @@
+{
+  "cell_id": "30-4B-16384-base",
+  "group": "4B",
+  "kind": "operator",
+  "model": "4B",
+  "heads": 16,
+  "prompt_tokens": 16384,
+  "threads": 8,
+  "kv_type": "f16",
+  "arm": "base",
+  "deadline_s": 120
+}

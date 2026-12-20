@@ -1,0 +1,43 @@
+{
+  "metrics": {},
+  "quality": {
+    "turns": [
+      {
+        "reply": "42",
+        "correct": true,
+        "metrics": {
+          "cache_n": 0,
+          "prompt_n": 40,
+          "prompt_ms": 2120.666,
+          "prompt_per_token_ms": 53.016650000000006,
+          "prompt_per_second": 18.86199901351745,
+          "predicted_n": 3,
+          "predicted_ms": 510.623,
+          "predicted_per_token_ms": 170.20766666666665,
+          "predicted_per_second": 5.875176010481314
+        },
+        "client_ttft_ms": 2125.501119999626,
+        "client_total_ms": 2636.7018999999345
+      },
+      {
+        "reply": "482917",
+        "correct": true,
+        "metrics": {
+          "cache_n": 0,
+          "prompt_n": 69,
+          "prompt_ms": 3191.69,
+          "prompt_per_token_ms": 46.2563768115942,
+          "prompt_per_second": 21.618640908108244,
+          "predicted_n": 7,
+          "predicted_ms": 1534.251,
+          "predicted_per_token_ms": 219.17871428571428,
+          "predicted_per_second": 4.562486842113839
+        },
+        "client_ttft_ms": 3202.8637949997574,
+        "client_total_ms": 4738.021551999736
+      }
+    ],
+    "correct": true
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-prefill-20261219-r7/main/build/bin/libggml-cpu.so.0.16.0"
+}

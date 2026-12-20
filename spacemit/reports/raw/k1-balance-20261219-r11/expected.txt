@@ -1,0 +1,4 @@
+K=2048 N=4096 checked=4096 errors=0
+K=2048 N=6144 checked=6144 errors=0
+K=2560 N=8192 checked=8192 errors=0
+K=2560 N=9216 checked=9216 errors=0

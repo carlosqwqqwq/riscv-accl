@@ -1,0 +1,114 @@
+--- a/rvv_kernels.cpp
++++ b/rvv_kernels.cpp
+@@ -1734,7 +1734,9 @@
+     }
+ }
+ 
+-bool forward_flash_attn_ext_f16_tiled_wide_gqa(const ggml_compute_params * params, ggml_tensor * dst) {
++// This probe uses one 32-row query tile per group and complete history tiles.
++template<bool trace, bool split, bool packed>
++bool probe_attention(const ggml_compute_params * params, ggml_tensor * dst, Probe & probe) {
+     static const bool enable_wide_gqa = [] {
+         const char * env = std::getenv("SPINE_FA_WIDE_GQA");
+         return !env || (env[0] == '1' && env[1] == '\0');
+@@ -1809,7 +1811,9 @@
+     const int nth = params->nth;
+ 
+     int64_t G = 0;
+-    if (rk2 % 4 == 0 && (neq2 / 4) * neq3 >= nth) {
++    if (split) {
++        G = rk2;
++    } else if (rk2 % 4 == 0 && (neq2 / 4) * neq3 >= nth) {
+         G = 4;
+     } else if (rk2 % 2 == 0 && (neq2 / 2) * neq3 >= nth) {
+         G = 2;
+@@ -1842,7 +1846,10 @@
+     const int64_t head_groups = neq2 / G;
+     const int64_t n_groups    = head_groups * neq3;
+     const int64_t dg          = (n_groups + nth - 1) / nth;
+-    const int64_t ig0         = dg * ith;
++    const int64_t parts = split ? nth / n_groups : 1;
++    const int64_t ig0 = dg * (ith / parts);
++    const int64_t first = (ith % parts) * (nek1 / parts);
++    const int64_t end = first + nek1 / parts;
+     const int64_t ig1         = std::min(ig0 + dg, n_groups);
+ 
+     float S[MAX_G][Q_GROUP_TILE];
+@@ -1880,7 +1887,8 @@
+                                               (iq3 % mask->ne[3]) * mask->nb[3])
+                      : nullptr;
+ 
+-            for (int64_t ic = 0; ic < nek1; ic += KV_TILE_SZ) {
++            if constexpr (trace) probe.start();
++            for (int64_t ic = first; ic < end; ic += KV_TILE_SZ) {
+                 const int kv_tile = (int) std::min(KV_TILE_SZ, nek1 - ic);
+ 
+                 if (mp_row) {
+@@ -1902,7 +1910,11 @@
+                     }
+                 }
+ 
+-                if (kv_is_q8_0) {
++                if constexpr (trace) probe.mark(Mask);
++                const _Float16 * key = KV_f16;
++                if (packed && ic + KV_TILE_SZ < nek1) {
++                    key = probe.keys + (ik2 * nek1 + ic) * DK;
++                } else if (kv_is_q8_0) {
+                     rvv_unpack_q8_0_transposed_to_f16(KV_f16, KV_TILE_SZ * sizeof(_Float16),
+                                                       k_base_ptr + ic * nbk1, nbk1, kv_tile);
+                 } else {
+@@ -1910,6 +1922,7 @@
+                                                 (int8_t *) (k_base_ptr + ic * nbk1), nbk1, kv_tile, DK);
+                 }
+ 
++                if constexpr (trace) probe.mark(Transpose);
+                 bool any_active = false;
+                 for (int64_t g = 0; g < G; ++g) {
+                     _Float16 *       qg  = Q_f16 + g * Q_GROUP_TILE * DK;
+@@ -1920,12 +1933,13 @@
+                         rvv_qk_dot_tile_f16_x4(kqg + (tq + 0) * KV_TILE_SZ, kqg + (tq + 1) * KV_TILE_SZ,
+                                                kqg + (tq + 2) * KV_TILE_SZ, kqg + (tq + 3) * KV_TILE_SZ,
+                                                qg + (tq + 0) * DK, qg + (tq + 1) * DK, qg + (tq + 2) * DK,
+-                                               qg + (tq + 3) * DK, KV_f16, DK, kv_tile);
++                                               qg + (tq + 3) * DK, key, DK, kv_tile);
+                     }
+                     for (; tq < tile_rows; ++tq) {
+-                        rvv_qk_dot_tile_f16_x1(kqg + tq * KV_TILE_SZ, qg + tq * DK, KV_f16, DK, kv_tile);
++                        rvv_qk_dot_tile_f16_x1(kqg + tq * KV_TILE_SZ, qg + tq * DK, key, DK, kv_tile);
+                     }
+ 
++                    if constexpr (trace) probe.mark(Dot);
+                     if (kv_tile < KV_TILE_SZ) {
+                         for (int tq_pad = 0; tq_pad < tile_rows; ++tq_pad) {
+                             for (int tk = kv_tile; tk < KV_TILE_SZ; ++tk) {
+@@ -1959,6 +1973,7 @@
+                         M[g][tq_sm] = Mnew;
+                         S[g][tq_sm] += rvv_softmax_exp_inplace_f32(kq_row, KV_TILE_SZ, Mnew);
+                     }
++                    if constexpr (trace) probe.mark(Softmax);
+                 }
+ 
+                 if (!any_active) {
+@@ -1971,6 +1986,7 @@
+                     rvv_copy_512b_rows_f16(KV_f16, v_base_ptr + ic * nbv1, (int64_t) nbv1, kv_tile);
+                 }
+ 
++                if constexpr (trace) probe.mark(CopyV);
+                 for (int64_t g = 0; g < G; ++g) {
+                     const float * kqg = KQ + g * Q_GROUP_TILE * KV_TILE_SZ;
+                     float *       vg  = VKQ32 + g * Q_GROUP_TILE * DV;
+@@ -1996,6 +2012,14 @@
+                         }
+                     }
+                 }
++                if constexpr (trace) probe.mark(Product);
++            }
++
++            if constexpr (split) {
++                probe.values = VKQ32;
++                std::memcpy(probe.maxima, M, sizeof(M));
++                std::memcpy(probe.totals, S, sizeof(S));
++                return true;
+             }
+ 
+             for (int64_t g = 0; g < G; ++g) {

@@ -1,0 +1,40 @@
+{
+  "cell_id": "02-2B-default",
+  "status": "passed",
+  "failure_reason": null,
+  "memory": {
+    "scope_limit": 6999998464,
+    "swap_limit": 0,
+    "idle": 610332672,
+    "poll_s": 0.05,
+    "scope_sample_peak": 1898987520,
+    "hwm": 2974789632,
+    "used_peak": 2502406144,
+    "scope_kernel_peak": 1898725376,
+    "scope_peak": 1898987520,
+    "packed": 385744896
+  },
+  "client_exit": 0,
+  "server_exit": 0,
+  "metrics": {
+    "cache_n": 0,
+    "prompt_n": 256,
+    "prompt_ms": 8842.688,
+    "prompt_per_token_ms": 34.54175,
+    "prompt_per_second": 28.950472978352284,
+    "predicted_n": 48,
+    "predicted_ms": 9384.383,
+    "predicted_per_token_ms": 195.50797916666667,
+    "predicted_per_second": 5.114880754547209,
+    "client_ttft_ms": 8846.865187995718,
+    "client_total_ms": 18232.80157899717,
+    "peak_vmhwm_kib": 2905068,
+    "server_lifetime_ms": 26636.228511997615
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of the phrase \"The archive holds reports about weather, shipping schedules and harbour maintenance\" in the prompt is"
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-prefill-20261219-r7/main/build/bin/libggml-cpu.so.0.16.0",
+  "split_calls_layer0": 282
+}

@@ -1,0 +1,12 @@
+{
+  "cell_id": "11-2B-16384-split",
+  "group": "2B",
+  "kind": "operator",
+  "model": "2B",
+  "heads": 8,
+  "prompt_tokens": 16384,
+  "threads": 8,
+  "kv_type": "f16",
+  "arm": "split",
+  "deadline_s": 120
+}

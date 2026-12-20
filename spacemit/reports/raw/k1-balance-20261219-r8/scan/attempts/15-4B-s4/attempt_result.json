@@ -1,0 +1,40 @@
+{
+  "cell_id": "15-4B-s4",
+  "status": "passed",
+  "failure_reason": null,
+  "memory": {
+    "scope_limit": 6999998464,
+    "swap_limit": 0,
+    "idle": 586604544,
+    "poll_s": 0.05,
+    "scope_sample_peak": 4237484032,
+    "hwm": 6603268096,
+    "used_peak": 4812238848,
+    "scope_kernel_peak": 4237484032,
+    "scope_peak": 4237484032,
+    "packed": 1002700800
+  },
+  "client_exit": 0,
+  "server_exit": 0,
+  "metrics": {
+    "cache_n": 0,
+    "prompt_n": 256,
+    "prompt_ms": 23466.457,
+    "prompt_per_token_ms": 91.66584765625,
+    "prompt_per_second": 10.909188378970034,
+    "predicted_n": 16,
+    "predicted_ms": 6040.813,
+    "predicted_per_token_ms": 377.5508125,
+    "predicted_per_second": 2.648650107195836,
+    "client_ttft_ms": 23470.604961999925,
+    "client_total_ms": 29512.918207008624,
+    "peak_vmhwm_kib": 6448504,
+    "server_lifetime_ms": 42660.973525999
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply": "739261\n</think>\n\n739261\n"
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-prefill-20261219-r7/main/build/bin/libggml-cpu.so.0.16.0",
+  "split_calls_layer0": 90
+}

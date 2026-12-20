@@ -1,0 +1,141 @@
+In file included from instrumented.cpp:9,
+                 from probe.cpp:32:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-prefill-20261219-r7/main/patched-src/ggml/src/ggml-cpu/ops.h:10:30: warning: use of ‘std::hardware_destructive_interference_size’ [-Winterference-size]
+   10 | #define CACHE_LINE_SIZE std::hardware_destructive_interference_size
+      |                         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-prefill-20261219-r7/main/patched-src/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro ‘CACHE_LINE_SIZE’
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-prefill-20261219-r7/main/patched-src/ggml/src/ggml-cpu/ops.h:10:30: note: its value can vary between compiler versions or with different ‘-mtune’ or ‘-mcpu’ flags
+   10 | #define CACHE_LINE_SIZE std::hardware_destructive_interference_size
+      |                         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-prefill-20261219-r7/main/patched-src/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro ‘CACHE_LINE_SIZE’
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-prefill-20261219-r7/main/patched-src/ggml/src/ggml-cpu/ops.h:10:30: note: if this use is part of a public ABI, change it to instead use a constant variable you define
+   10 | #define CACHE_LINE_SIZE std::hardware_destructive_interference_size
+      |                         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-prefill-20261219-r7/main/patched-src/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro ‘CACHE_LINE_SIZE’
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-prefill-20261219-r7/main/patched-src/ggml/src/ggml-cpu/ops.h:10:30: note: the default value for the current CPU tuning is 32 bytes
+   10 | #define CACHE_LINE_SIZE std::hardware_destructive_interference_size
+      |                         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-prefill-20261219-r7/main/patched-src/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro ‘CACHE_LINE_SIZE’
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-prefill-20261219-r7/main/patched-src/ggml/src/ggml-cpu/ops.h:10:30: note: you can stabilize this value with ‘--param hardware_destructive_interference_size=32’, or disable this warning with ‘-Wno-interference-size’
+   10 | #define CACHE_LINE_SIZE std::hardware_destructive_interference_size
+      |                         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-prefill-20261219-r7/main/patched-src/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro ‘CACHE_LINE_SIZE’
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+instrumented.cpp: In function ‘void spacemit_kernels::rvv::{anonymous}::flash_attn_ext_f16_one_chunk_inner_vlen1024_vf16_m1(const float*, const char*, const char*, const ggml_fp16_t*, const float*, float*, float, float, float, int64_t, int64_t, int64_t, int64_t, int64_t)’:
+instrumented.cpp:947:51: warning: ISO C++ does not allow converting to ‘_Float16’ from ‘float’ with greater conversion rank [-Wnarrowing]
+  947 |     vfloat16m2_t VKQ16_v = __riscv_vfmv_v_f_f16m2(0.0f, DV);
+      |                                                   ^~~~
+In file included from /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-prefill-20261219-r7/main/patched-src/ggml/src/ggml-cpu/ggml-cpu-impl.h:349,
+                 from /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-prefill-20261219-r7/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.h:3,
+                 from instrumented.cpp:1:
+/home/moyamryia/Projects/llm-bench/.toolchain/gcc14/usr/lib/gcc/riscv64-linux-gnu/14/include/riscv_vector.h:40:25: note:   initializing argument 1 of ‘vfloat16m2_t __riscv_vfmv_v_f_f16m2(_Float16, long unsigned int)’
+   40 | #pragma riscv intrinsic "vector"
+      |                         ^~~~~~~~
+instrumented.cpp:987:55: warning: ISO C++ does not allow converting to ‘_Float16’ from ‘float’ with greater conversion rank [-Wnarrowing]
+  987 |             VKQ16_v = __riscv_vfmul_vf_f16m2(VKQ16_v, ms, DV);
+      |                                                       ^~
+/home/moyamryia/Projects/llm-bench/.toolchain/gcc14/usr/lib/gcc/riscv64-linux-gnu/14/include/riscv_vector.h:40:25: note:   initializing argument 2 of ‘vfloat16m2_t __riscv_vfmul_vf_f16m2(vfloat16m2_t, _Float16, long unsigned int)’
+   40 | #pragma riscv intrinsic "vector"
+      |                         ^~~~~~~~
+instrumented.cpp:993:52: warning: ISO C++ does not allow converting to ‘_Float16’ from ‘float’ with greater conversion rank [-Wnarrowing]
+  993 |         VKQ16_v = __riscv_vfmacc_vf_f16m2(VKQ16_v, vs, v_data_v, DV);
+      |                                                    ^~
+/home/moyamryia/Projects/llm-bench/.toolchain/gcc14/usr/lib/gcc/riscv64-linux-gnu/14/include/riscv_vector.h:40:25: note:   initializing argument 2 of ‘vfloat16m2_t __riscv_vfmacc_vf_f16m2(vfloat16m2_t, _Float16, vfloat16m2_t, long unsigned int)’
+   40 | #pragma riscv intrinsic "vector"
+      |                         ^~~~~~~~
+probe.cpp: In function ‘int main(int, char**)’:
+probe.cpp:118:29: warning: ISO C++ does not allow converting to ‘__gnu_cxx::__alloc_traits<std::allocator<_Float16>, _Float16>::value_type’ {aka ‘_Float16’} from ‘float’ with greater conversion rank [-Wnarrowing]
+  118 |         keys[i] = i < cycle ? draw() : keys[i % cycle];
+probe.cpp:119:31: warning: ISO C++ does not allow converting to ‘__gnu_cxx::__alloc_traits<std::allocator<_Float16>, _Float16>::value_type’ {aka ‘_Float16’} from ‘float’ with greater conversion rank [-Wnarrowing]
+  119 |         values[i] = i < cycle ? draw() : values[i % cycle];
+probe.cpp:122:78: warning: ISO C++ does not allow converting to ‘__gnu_cxx::__alloc_traits<std::allocator<_Float16>, _Float16>::value_type’ {aka ‘_Float16’} from ‘float’ with greater conversion rank [-Wnarrowing]
+  122 |         for (int i = n - queries + row + 1; i < n; ++i) masks[row * n + i] = -INFINITY;
+      |                                                                              ^
+instrumented.cpp: In instantiation of ‘void spacemit_kernels::rvv::{anonymous}::flash_attn_ext_f16_one_chunk_inner_vlen1024_vf16_mrow(float**, const char*, const char*, const ggml_fp16_t*, float**, float**, float, float, float, int64_t, int64_t, int64_t, int64_t, int64_t, void*, size_t) [with long unsigned int QLEN = 4; ggml_fp16_t = short unsigned int; int64_t = long int; size_t = long unsigned int]’:
+instrumented.cpp:1277:69:   required from here
+ 1277 |             flash_attn_ext_f16_one_chunk_inner_vlen1024_vf16_mrow<4>(  //
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+ 1278 |                 pq_buffer.data(),                                      //
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1279 |                 (const char *) k->data + (ik2 * nbk2 + ik3 * nbk3),    //
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1280 |                 (const char *) v->data + (iv2 * nbv2 + iv3 * nbv3),    //
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1281 |                 mp,                                                    //
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1282 |                 sinks_buffer.data(),                                   //
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1283 |                 dst_buffer.data(),                                     //
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1284 |                 scale, logit_softcap, slope, nek1, nbk1, nbv1, DV, DK, tcm_buffer, tcm_buffer_size);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+instrumented.cpp:692:55: warning: ISO C++ does not allow converting to ‘_Float16’ from ‘float’ with greater conversion rank [-Wnarrowing]
+  692 |         vfloat16m2_t VKQ16_v = __riscv_vfmv_v_f_f16m2(0.0f, DV);
+      |                                                       ^~~~
+/home/moyamryia/Projects/llm-bench/.toolchain/gcc14/usr/lib/gcc/riscv64-linux-gnu/14/include/riscv_vector.h:40:25: note:   initializing argument 1 of ‘vfloat16m2_t __riscv_vfmv_v_f_f16m2(_Float16, long unsigned int)’
+   40 | #pragma riscv intrinsic "vector"
+      |                         ^~~~~~~~
+instrumented.cpp:885:63: warning: ISO C++ does not allow converting to ‘_Float16’ from ‘float’ with greater conversion rank [-Wnarrowing]
+  885 |                     VKQ16_v = __riscv_vfmul_vf_f16m2(VKQ16_v, ms, DV);
+      |                                                               ^~
+/home/moyamryia/Projects/llm-bench/.toolchain/gcc14/usr/lib/gcc/riscv64-linux-gnu/14/include/riscv_vector.h:40:25: note:   initializing argument 2 of ‘vfloat16m2_t __riscv_vfmul_vf_f16m2(vfloat16m2_t, _Float16, long unsigned int)’
+   40 | #pragma riscv intrinsic "vector"
+      |                         ^~~~~~~~
+instrumented.cpp:890:60: warning: ISO C++ does not allow converting to ‘_Float16’ from ‘float’ with greater conversion rank [-Wnarrowing]
+  890 |                 VKQ16_v = __riscv_vfmacc_vf_f16m2(VKQ16_v, vs, v_data_v, DV);
+      |                                                            ^~
+/home/moyamryia/Projects/llm-bench/.toolchain/gcc14/usr/lib/gcc/riscv64-linux-gnu/14/include/riscv_vector.h:40:25: note:   initializing argument 2 of ‘vfloat16m2_t __riscv_vfmacc_vf_f16m2(vfloat16m2_t, _Float16, vfloat16m2_t, long unsigned int)’
+   40 | #pragma riscv intrinsic "vector"
+      |                         ^~~~~~~~
+instrumented.cpp: In instantiation of ‘void spacemit_kernels::rvv::{anonymous}::flash_attn_ext_f16_one_chunk_inner_vlen1024_vf16_mrow(float**, const char*, const char*, const ggml_fp16_t*, float**, float**, float, float, float, int64_t, int64_t, int64_t, int64_t, int64_t, void*, size_t) [with long unsigned int QLEN = 2; ggml_fp16_t = short unsigned int; int64_t = long int; size_t = long unsigned int]’:
+instrumented.cpp:1298:69:   required from here
+ 1298 |             flash_attn_ext_f16_one_chunk_inner_vlen1024_vf16_mrow<2>(  //
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+ 1299 |                 pq_buffer.data(),                                      //
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1300 |                 (const char *) k->data + (ik2 * nbk2 + ik3 * nbk3),    //
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1301 |                 (const char *) v->data + (iv2 * nbv2 + iv3 * nbv3),    //
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1302 |                 mp,                                                    //
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1303 |                 sinks_buffer.data(),                                   //
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1304 |                 dst_buffer.data(),                                     //
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1305 |                 scale, logit_softcap, slope, nek1, nbk1, nbv1, DV, DK, tcm_buffer, tcm_buffer_size);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+instrumented.cpp:692:55: warning: ISO C++ does not allow converting to ‘_Float16’ from ‘float’ with greater conversion rank [-Wnarrowing]
+  692 |         vfloat16m2_t VKQ16_v = __riscv_vfmv_v_f_f16m2(0.0f, DV);
+      |                                                       ^~~~
+/home/moyamryia/Projects/llm-bench/.toolchain/gcc14/usr/lib/gcc/riscv64-linux-gnu/14/include/riscv_vector.h:40:25: note:   initializing argument 1 of ‘vfloat16m2_t __riscv_vfmv_v_f_f16m2(_Float16, long unsigned int)’
+   40 | #pragma riscv intrinsic "vector"
+      |                         ^~~~~~~~
+instrumented.cpp:885:63: warning: ISO C++ does not allow converting to ‘_Float16’ from ‘float’ with greater conversion rank [-Wnarrowing]
+  885 |                     VKQ16_v = __riscv_vfmul_vf_f16m2(VKQ16_v, ms, DV);
+      |                                                               ^~
+/home/moyamryia/Projects/llm-bench/.toolchain/gcc14/usr/lib/gcc/riscv64-linux-gnu/14/include/riscv_vector.h:40:25: note:   initializing argument 2 of ‘vfloat16m2_t __riscv_vfmul_vf_f16m2(vfloat16m2_t, _Float16, long unsigned int)’
+   40 | #pragma riscv intrinsic "vector"
+      |                         ^~~~~~~~
+instrumented.cpp:890:60: warning: ISO C++ does not allow converting to ‘_Float16’ from ‘float’ with greater conversion rank [-Wnarrowing]
+  890 |                 VKQ16_v = __riscv_vfmacc_vf_f16m2(VKQ16_v, vs, v_data_v, DV);
+      |                                                            ^~
+/home/moyamryia/Projects/llm-bench/.toolchain/gcc14/usr/lib/gcc/riscv64-linux-gnu/14/include/riscv_vector.h:40:25: note:   initializing argument 2 of ‘vfloat16m2_t __riscv_vfmacc_vf_f16m2(vfloat16m2_t, _Float16, vfloat16m2_t, long unsigned int)’
+   40 | #pragma riscv intrinsic "vector"
+      |                         ^~~~~~~~
+instrumented.cpp: In instantiation of ‘void spacemit_kernels::rvv::forward_sum_rows(const ggml_compute_params*, ggml_tensor*) [with T = _Float16]’:
+instrumented.cpp:3789:94:   required from here
+ 3789 | template void forward_sum_rows<_Float16>(const ggml_compute_params * params, ggml_tensor * op);
+      |                                                                                              ^
+instrumented.cpp:3378:22: warning: ISO C++ does not allow converting to ‘_Float16’ from ‘float’ with greater conversion rank [-Wnarrowing]
+ 3378 |         dst_row[0] = row_sum;
+      |                      ^~~~~~~
