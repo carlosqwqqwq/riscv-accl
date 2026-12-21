@@ -103,17 +103,39 @@ def split_settings(cell):
             env.get('SPINE_K1_SPLIT_PACK', '0'))
 
 
-def split_shapes(cell, *, include_head=False):
+def compact_settings(cell, mode=None):
+    """Return output-head split, compact-head, and compact-layer settings."""
+    if mode is None:
+        mode = split_settings(cell)[0]
+    default_on = bool(cell.get('compact_defaults', False))
+    env = cell['env_extra']
+    head = env.get('SPINE_K1_SPLIT_HEAD', '1' if default_on and mode == '2' else '0')
+    compact_head = cell.get('compact_head', default_on and head == '1')
+    layer = env.get('SPINE_K1_COMPACT_LAYERS', '1' if default_on else '0')
+    if (head not in ('0', '1') or not isinstance(compact_head, bool) or
+            (compact_head and (mode != '2' or head != '1'))):
+        raise RuntimeError('head_setting')
+    if layer not in ('0', '1'):
+        raise RuntimeError('layer_setting')
+    return head, compact_head, layer
+
+
+def split_shapes(cell, *, include_head=False, mode=None, head=None):
     """Return the input and output widths of each split matrix."""
     layers, hidden, intermediate, qkv, gate, key = MODELS[cell['model']]
     ffn = dict(ffn_gate=(hidden, intermediate), ffn_down=(intermediate, hidden), ffn_up=(hidden, intermediate))
     linear = dict(attn_qkv=(hidden, qkv), attn_gate=(hidden, gate), ssm_out=(gate, hidden))
     attention = dict(attn_q=(hidden, 2 * gate), attn_k=(hidden, key),
                      attn_v=(hidden, key), attn_output=(gate, hidden))
-    all_ops = split_settings(cell)[0] == '2'
+    if mode is None:
+        mode = split_settings(cell)[0]
+    all_ops = mode == '2'
     shapes = {}
-    if include_head and all_ops and cell['env_extra'].get('SPINE_K1_SPLIT_HEAD') == '1':
-        shapes[OUTPUT_HEAD] = (hidden, VOCAB)
+    if include_head and all_ops:
+        if head is None:
+            head = compact_settings(cell, mode)[0]
+        if head == '1':
+            shapes[OUTPUT_HEAD] = (hidden, VOCAB)
     for layer in range(layers):
         ops = ffn.copy()
         if all_ops:
@@ -123,17 +145,22 @@ def split_shapes(cell, *, include_head=False):
     return shapes
 
 
-def split_layout(cell):
+def split_layout(cell, *, settings=None, compact=None):
     """Return the expected pack records and layer 0 output widths."""
-    shapes = split_shapes(cell, include_head=True)
-    share = split_settings(cell)[1] if cell['env_extra'].get('SPINE_K1_COMPACT_LAYERS') == '1' else 0
+    if settings is None:
+        settings = split_settings(cell)
+    if compact is None:
+        compact = compact_settings(cell, settings[0])
+    head, compact_head, compact_layers = compact
+    shapes = split_shapes(cell, include_head=True, mode=settings[0], head=head)
+    share = settings[1] if compact_layers == '1' else 0
     packs = {}
     for name, (k, n) in shapes.items():
         columns = n // 2
         if name != OUTPUT_HEAD:
             columns -= prefill_columns(n, share)
         packs[name] = k // Q4_0_ELEMENTS * Q4_0_BYTES * columns
-    if cell.get('compact_head', False):
+    if compact_head:
         packs[OUTPUT_HEAD] = 0
     return packs, {name.split('.')[2]: n for name, (_, n) in shapes.items() if name.startswith('blk.0.')}
 
@@ -145,14 +172,8 @@ def prefill_columns(n, share):
 
 def check_split(cell, lines, turns):
     """Check the weights and the layer 0 calls for each phase."""
-    mode, share, pack = split_settings(cell)
-    head = cell['env_extra'].get('SPINE_K1_SPLIT_HEAD', '0')
-    compact = cell.get('compact_head', False)
-    if (head not in ('0', '1') or not isinstance(compact, bool) or
-            (compact and (mode != '2' or head != '1'))):
-        raise RuntimeError('head_setting')
-    if cell['env_extra'].get('SPINE_K1_COMPACT_LAYERS', '0') not in ('0', '1'):
-        raise RuntimeError('layer_setting')
+    mode, share, pack = settings = split_settings(cell)
+    compact = compact_settings(cell, mode)
     packs = Counter(line for line in lines if line.startswith('split-pack '))
     parallel = Counter(line for line in lines if line.startswith('split-pack-threads '))
     head_calls = [i for i, line in enumerate(lines) if line.startswith('split-head')]
@@ -161,7 +182,7 @@ def check_split(cell, lines, turns):
             raise RuntimeError('unexpected_split')
         return 0, 0
 
-    expected, widths = split_layout(cell)
+    expected, widths = split_layout(cell, settings=settings, compact=compact)
     if head_calls and (OUTPUT_HEAD not in expected or
                        any(lines[i] != f'split-head {OUTPUT_HEAD} {VOCAB // 2}' for i in head_calls)):
         raise RuntimeError('output_head')

@@ -1,0 +1,23 @@
+{
+  "cell_id": "attention-prefill",
+  "group": "projection",
+  "model": "attention",
+  "kind": "operator",
+  "threads": 8,
+  "kv_type": "f16",
+  "arm": "attention-prefill",
+  "prompt_tokens": 0,
+  "deadline_s": 180,
+  "env": {},
+  "expect": "K=2560 N=2560 rows=2 split=1 extra=1198080 checked=5120 errors=0\n",
+  "must": [
+    "split-pack blk.0.attn_output.weight 1198080\n",
+    "split-prefill blk.0.attn_output.weight 2 448\n"
+  ],
+  "forbid": [],
+  "args": [
+    "attention",
+    "compact",
+    "2"
+  ]
+}

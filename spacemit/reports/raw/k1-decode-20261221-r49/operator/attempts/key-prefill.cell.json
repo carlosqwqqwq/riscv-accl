@@ -1,0 +1,23 @@
+{
+  "cell_id": "key-prefill",
+  "group": "projection",
+  "model": "key",
+  "kind": "operator",
+  "threads": 8,
+  "kv_type": "f16",
+  "arm": "key-prefill",
+  "prompt_tokens": 0,
+  "deadline_s": 180,
+  "env": {},
+  "expect": "K=2048 N=512 rows=2 split=1 extra=221184 checked=1024 errors=0\n",
+  "must": [
+    "split-pack blk.0.attn_k.weight 221184\n",
+    "split-prefill blk.0.attn_k.weight 2 64\n"
+  ],
+  "forbid": [],
+  "args": [
+    "key",
+    "compact",
+    "2"
+  ]
+}

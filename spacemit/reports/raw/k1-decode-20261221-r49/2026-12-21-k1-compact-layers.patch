@@ -1,0 +1,119 @@
+--- a/ggml/src/ggml-cpu/spacemit/ime.cpp
++++ b/ggml/src/ggml-cpu/spacemit/ime.cpp
+@@ -1656,5 +1656,6 @@
+ #if defined(RISCV64_SPACEMIT_IME1)
+ namespace split_ffn {
+-using IME = ggml::cpu::riscv64_spacemit::tensor_traits<block_q4_0, QK4_0, 16>;
++constexpr int ime_group = 16;
++using IME = ggml::cpu::riscv64_spacemit::tensor_traits<block_q4_0, QK4_0, ime_group>;
+ static IME packed;
+
+@@ -1663,4 +1664,5 @@
+ };
+ static Head projection;
++static Head partial;
+
+ static bool is_output_head(const ggml_tensor * w) {
+@@ -1753,10 +1755,42 @@
+ }
+
++static int prefill_share();
++constexpr int parts = 8;
++static int prefill_tiles(int tiles) {
++    return tiles * prefill_share() / parts;
++}
++
++static bool compact_layers() {
++    static const bool enabled = [] {
++        const char * value = std::getenv("SPINE_K1_COMPACT_LAYERS");
++        if (!value) {
++            return false;
++        }
++        GGML_ASSERT(std::strcmp(value, "0") == 0 || std::strcmp(value, "1") == 0);
++        return value[0] == '1';
++    }();
++    return enabled;
++}
++
++// Decode uses the first half of the matrix. Prefill can use more IME columns.
++static int ime_columns(int n, bool output) {
++    if (output) {
++        return n / 2;
++    }
++    return compact_layers() ? n - width * prefill_tiles(n / (2 * width)) : n;
++}
++
++static size_t overlap_bytes(const ggml_tensor * w, bool output) {
++    const int overlap = ime_columns(w->ne[1], output) - w->ne[1] / 2;
++    return overlap * ggml_row_size(w->type, w->ne[0]);
++}
++
+ static Tile * tail(const ggml_tensor * w) {
+-    const size_t offset = w->extra == &projection ? ggml_nbytes(w) / 2 : ggml_nbytes(w);
++    const int columns = ime_columns(w->ne[1], w->extra == &projection);
++    const size_t offset = columns * ggml_row_size(w->type, w->ne[0]);
+     return reinterpret_cast<Tile *>(static_cast<uint8_t *>(w->data) + offset);
+ }
+
+-// The head stores two disjoint halves. Layer matrices keep the full IME layout for prefill.
++// The RVV layout always contains the last half of the columns.
+ static void pack(ggml_tensor * w, const block_q4_0 * raw) {
+     static const bool parallel = [] {
+@@ -1785,6 +1819,8 @@
+         // Each worker owns complete IME groups and complete RVV tiles.
+         ggml_tensor slice = *w;
+-        slice.ne[1] = (w->extra == &projection ? first : w->ne[1]) / nth;
+-        const size_t offset = rank * slice.ne[1] * blocks;
++        const int groups_ime = ime_columns(w->ne[1], w->extra == &projection) / ime_group;
++        const int begin = rank * groups_ime / nth;
++        slice.ne[1] = ((rank + 1) * groups_ime / nth - begin) * ime_group;
++        const size_t offset = size_t(begin) * ime_group * blocks;
+         slice.data = static_cast<uint8_t *>(w->data) + offset * sizeof(*raw);
+         auto * traits = static_cast<ggml::cpu::riscv64_spacemit::tensor_traits_base *>(w->extra);
+@@ -1813,9 +1849,7 @@
+         std::fprintf(stderr, "split-pack-threads %s %d\n", w->name, threads);
+     }
+-    std::fprintf(stderr, "split-pack %s %zu\n", w->name, w->extra == &projection ? size_t(0) : ggml_nbytes(w) / 2);
+-}
+-
+-// The RVV layout holds the last half of the columns.
+-constexpr int parts = 8;
++    std::fprintf(stderr, "split-pack %s %zu\n", w->name, overlap_bytes(w, w->extra == &projection));
++}
++
+ static int prefill_share() {
+     static const int value = [] {
+@@ -1997,5 +2031,5 @@
+     const bool is_head = w->extra == &projection;
+     if (ime_nth != cores || params->nth != threads || params->use_ref ||
+-        (!is_head && w->extra != &packed) ||
++        (!is_head && w->extra != &packed && w->extra != &partial) ||
+         x->type != GGML_TYPE_F32 || !ggml_is_matrix(x) || !ggml_is_contiguous(x) ||
+         node->type != GGML_TYPE_F32 || !ggml_is_contiguous(node)) {
+@@ -2006,5 +2040,5 @@
+     const int n = w->ne[1];
+     const int tiles = n / (2 * width);
+-    const int count = (is_head || rows == 1) ? tiles : tiles * prefill_share() / parts;
++    const int count = (is_head || rows == 1) ? tiles : prefill_tiles(tiles);
+     if (!count) {
+         return false;
+@@ -2098,5 +2132,9 @@
+ #if defined(RISCV64_SPACEMIT_IME1)
+         if (split_ffn::eligible(tensor)) {
+-            tensor->extra = split_ffn::is_output_head(tensor) ? &split_ffn::projection : &split_ffn::packed;
++            if (split_ffn::is_output_head(tensor)) {
++                tensor->extra = &split_ffn::projection;
++            } else {
++                tensor->extra = split_ffn::ime_columns(tensor->ne[1], false) < tensor->ne[1] ? &split_ffn::partial : &split_ffn::packed;
++            }
+             split_ffn::pack(tensor, static_cast<const block_q4_0 *>(data));
+             return;
+@@ -2224,6 +2262,6 @@
+
+ #if defined(RISCV64_SPACEMIT_IME1)
+-    if (split_ffn::eligible(tensor) && !split_ffn::is_output_head(tensor)) {
+-        nbytes += nbytes / 2;
++    if (split_ffn::eligible(tensor)) {
++        nbytes += split_ffn::overlap_bytes(tensor, split_ffn::is_output_head(tensor));
+     }
+ #endif

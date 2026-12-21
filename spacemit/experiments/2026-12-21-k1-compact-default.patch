@@ -1,0 +1,31 @@
+--- a/ggml/include/spine-k1-defaults.h
++++ b/ggml/include/spine-k1-defaults.h
+@@ -5,6 +5,8 @@
+ #define SPINE_K1_DEFAULT_C2 ((SPINE_K1_DEFAULT_MASK & 4) != 0)
+ #define SPINE_K1_DEFAULT_SPLIT_DUO 1
+ #define SPINE_K1_DEFAULT_SPLIT_FOUR 1
++#define SPINE_K1_DEFAULT_SPLIT_HEAD 1
++#define SPINE_K1_DEFAULT_COMPACT_LAYERS 1
+ #define SPINE_K1_DEFAULT_B1 1
+ #define SPINE_K1_DEFAULT_THREADS 8
+ #define SPINE_K1_DEFAULT_BATCH 32
+--- a/ggml/src/ggml-cpu/spacemit/ime.cpp
++++ b/ggml/src/ggml-cpu/spacemit/ime.cpp
+@@ -1712,7 +1712,7 @@
+         static const bool head = [] {
+             const char * value = std::getenv("SPINE_K1_SPLIT_HEAD");
+             if (!value) {
+-                return false;
++                return SPINE_K1_DEFAULT_SPLIT_HEAD != 0;
+             }
+             GGML_ASSERT(std::strcmp(value, "0") == 0 || std::strcmp(value, "1") == 0);
+             return value[0] == '1';
+@@ -1764,7 +1764,7 @@
+     static const bool enabled = [] {
+         const char * value = std::getenv("SPINE_K1_COMPACT_LAYERS");
+         if (!value) {
+-            return false;
++            return SPINE_K1_DEFAULT_COMPACT_LAYERS != 0;
+         }
+         GGML_ASSERT(std::strcmp(value, "0") == 0 || std::strcmp(value, "1") == 0);
+         return value[0] == '1';

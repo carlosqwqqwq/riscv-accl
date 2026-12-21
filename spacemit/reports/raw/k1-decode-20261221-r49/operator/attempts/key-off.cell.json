@@ -1,0 +1,25 @@
+{
+  "cell_id": "key-off",
+  "group": "projection",
+  "model": "key",
+  "kind": "operator",
+  "threads": 8,
+  "kv_type": "f16",
+  "arm": "key-off",
+  "prompt_tokens": 0,
+  "deadline_s": 180,
+  "env": {
+    "SPINE_K1_COMPACT_LAYERS": "0"
+  },
+  "expect": "K=2048 N=512 rows=2 split=1 extra=294912 checked=1024 errors=0\n",
+  "must": [
+    "split-pack blk.0.attn_k.weight 294912\n",
+    "split-prefill blk.0.attn_k.weight 2 64\n"
+  ],
+  "forbid": [],
+  "args": [
+    "key",
+    "packed",
+    "2"
+  ]
+}

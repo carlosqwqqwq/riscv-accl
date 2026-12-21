@@ -123,6 +123,40 @@ class SplitTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'layer_setting'):
                 check_split(cell, base_lines, None)
 
+    def test_compact_defaults(self):
+        from worker import prefill_columns, split_layout
+        for idx, total, full_total in [(1, 241532928, 385744896), (6, 634355712, 1002700800)]:
+            cell = dict(self.plan[idx], split_defaults=True, compact_defaults=True, env_extra={})
+            packs, widths = split_layout(cell)
+            self.assertEqual(sum(packs.values()), total)
+            self.assertEqual(packs['token_embd.weight'], 0)
+            base_lines = self.lines if idx == 1 else self.log(cell)
+            if idx != 1:
+                base_lines = list(base_lines)
+                for op, n in widths.items():
+                    cols = prefill_columns(n, 3)
+                    base_lines.insert(0, f'split-prefill blk.0.{op}.weight 2 {cols}')
+                    base_lines.append(f'split-pack-threads blk.0.{op}.weight 8')
+                    base_lines.extend([f'split-prefill blk.0.{op}.weight 32 {cols}'] * 8)
+            default_log = [f'split-pack {name} {size}' for name, size in packs.items()] + [
+                s for s in base_lines if not s.startswith('split-pack ')
+            ] + ['split-head token_embd.weight 124160'] * 48
+            self.assertEqual(check_split(cell, default_log, None), (total, 282))
+
+            opt_out = dict(cell, env_extra={'SPINE_K1_SPLIT_HEAD': '0', 'SPINE_K1_COMPACT_LAYERS': '0'})
+            opt_packs, _ = split_layout(opt_out)
+            self.assertEqual(sum(opt_packs.values()), full_total)
+            self.assertNotIn('token_embd.weight', opt_packs)
+            opt_log = [f'split-pack {name} {size}' for name, size in opt_packs.items()] + [
+                s for s in base_lines if not s.startswith('split-pack ')
+            ]
+            self.assertEqual(check_split(opt_out, opt_log, None), (full_total, 282))
+
+            with self.assertRaisesRegex(RuntimeError, 'head_setting'):
+                check_split(dict(cell, env_extra={'SPINE_K1_SPLIT_HEAD': '2'}), default_log, None)
+            with self.assertRaisesRegex(RuntimeError, 'layer_setting'):
+                check_split(dict(cell, env_extra={'SPINE_K1_COMPACT_LAYERS': '2'}), default_log, None)
+
     def test_pack(self):
         for prefix, reason in [('split-pack ', 'split_pack'), ('split-pack-threads ', 'parallel_pack')]:
             with self.subTest(prefix=prefix):

@@ -1,0 +1,22 @@
+{
+  "cell_id": "08-4B-base",
+  "group": "4B",
+  "kind": "timing_recall",
+  "model": "4B",
+  "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+  "arm": "base",
+  "threads": 8,
+  "kv_type": "f16",
+  "prompt_tokens": 256,
+  "n_predict": 32,
+  "context": 12288,
+  "port": 18599,
+  "deadline_s": 300,
+  "env_extra": {
+    "SPINE_K1_SPLIT_HEAD": "0",
+    "SPINE_K1_COMPACT_LAYERS": "0"
+  },
+  "split_defaults": true,
+  "compact_defaults": true,
+  "expected_cpu_sha256": "8b933df00f4703953a4b5e0c60d9d6ee8e76b3604da76119bd77baf769f9a8d5"
+}

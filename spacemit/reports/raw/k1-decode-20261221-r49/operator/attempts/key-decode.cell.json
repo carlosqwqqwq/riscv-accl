@@ -1,0 +1,23 @@
+{
+  "cell_id": "key-decode",
+  "group": "projection",
+  "model": "key",
+  "kind": "operator",
+  "threads": 8,
+  "kv_type": "f16",
+  "arm": "key-decode",
+  "prompt_tokens": 0,
+  "deadline_s": 180,
+  "env": {},
+  "expect": "K=2048 N=512 rows=1 split=1 extra=221184 checked=512 errors=0\n",
+  "must": [
+    "split-pack blk.0.attn_k.weight 221184\n",
+    "split-run blk.0.attn_k.weight\n"
+  ],
+  "forbid": [],
+  "args": [
+    "key",
+    "compact",
+    "1"
+  ]
+}
