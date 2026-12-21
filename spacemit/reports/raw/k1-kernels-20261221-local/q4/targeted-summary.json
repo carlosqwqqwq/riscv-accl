@@ -1,0 +1,99 @@
+{
+  "planned": 5,
+  "counts": {
+    "passed": 4,
+    "failed": 1,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "gate_passed": false,
+  "arm_summaries": [],
+  "records": [
+    {
+      "cell_id": "old-tiny",
+      "group": "dot",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "old-tiny",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "failed",
+      "failure_reason": "exit_1",
+      "exit_status": 1,
+      "metrics": {
+        "output": ""
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "fixed-tiny",
+      "group": "dot",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "fixed-tiny",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=256 N=2048 checked=135168 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "stack-tiny",
+      "group": "dot",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "stack-tiny",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=256 N=2048 checked=135168 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "fixed-regular",
+      "group": "dot",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "fixed-regular",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=256 N=2048 checked=137216 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "stack-regular",
+      "group": "dot",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "stack-regular",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=256 N=2048 checked=137216 errors=0"
+      },
+      "quality": {}
+    }
+  ]
+}

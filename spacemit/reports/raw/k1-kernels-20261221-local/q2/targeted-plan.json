@@ -1,0 +1,325 @@
+{
+  "retry_count": 0,
+  "cells": [
+    {
+      "cell_id": "baseline-8-5-521-extra-1-f16",
+      "arm": "baseline-8-5-521-extra-1-f16",
+      "model": "2B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/dense/baseline/runner",
+      "env": {},
+      "expect": "history 8 5 521 extra 1 f16 10240 ",
+      "must": [
+        "SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled"
+      ],
+      "forbid": [],
+      "args": [
+        "8",
+        "5",
+        "521",
+        "extra",
+        "1",
+        "f16"
+      ]
+    },
+    {
+      "cell_id": "baseline-16-7-267-tiles-0-q8_0",
+      "arm": "baseline-16-7-267-tiles-0-q8_0",
+      "model": "4B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "q8_0",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/dense/baseline/runner",
+      "env": {
+        "SPINE_K1_FA_Q8_KV": "1"
+      },
+      "expect": "history 16 7 267 tiles 0 q8_0 28672 ",
+      "must": [
+        "SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled"
+      ],
+      "forbid": [],
+      "args": [
+        "16",
+        "7",
+        "267",
+        "tiles",
+        "0",
+        "q8_0"
+      ]
+    },
+    {
+      "cell_id": "baseline-8-9-527-tiles-1-f16",
+      "arm": "baseline-8-9-527-tiles-1-f16",
+      "model": "2B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/dense/baseline/runner",
+      "env": {},
+      "expect": "history 8 9 527 tiles 1 f16 18432 ",
+      "must": [
+        "SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled"
+      ],
+      "forbid": [],
+      "args": [
+        "8",
+        "9",
+        "527",
+        "tiles",
+        "1",
+        "f16"
+      ]
+    },
+    {
+      "cell_id": "baseline-8-3-519-visible-0-f16",
+      "arm": "baseline-8-3-519-visible-0-f16",
+      "model": "2B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/dense/baseline/runner",
+      "env": {},
+      "expect": "history 8 3 519 visible 0 f16 6144 ",
+      "must": [
+        "SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled"
+      ],
+      "forbid": [],
+      "args": [
+        "8",
+        "3",
+        "519",
+        "visible",
+        "0",
+        "f16"
+      ]
+    },
+    {
+      "cell_id": "baseline-16-5-267-rows-0-f16",
+      "arm": "baseline-16-5-267-rows-0-f16",
+      "model": "4B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/dense/baseline/runner",
+      "env": {},
+      "expect": "history 16 5 267 rows 0 f16 20480 ",
+      "must": [
+        "SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled"
+      ],
+      "forbid": [],
+      "args": [
+        "16",
+        "5",
+        "267",
+        "rows",
+        "0",
+        "f16"
+      ]
+    },
+    {
+      "cell_id": "baseline-8-6-519-extra-0-q8_0",
+      "arm": "baseline-8-6-519-extra-0-q8_0",
+      "model": "2B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "q8_0",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/dense/baseline/runner",
+      "env": {
+        "SPINE_K1_FA_Q8_KV": "1"
+      },
+      "expect": "history 8 6 519 extra 0 q8_0 12288 ",
+      "must": [
+        "SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled"
+      ],
+      "forbid": [],
+      "args": [
+        "8",
+        "6",
+        "519",
+        "extra",
+        "0",
+        "q8_0"
+      ]
+    },
+    {
+      "cell_id": "both-8-5-521-extra-1-f16",
+      "arm": "both-8-5-521-extra-1-f16",
+      "model": "2B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/dense/both/runner",
+      "env": {},
+      "expect": "history 8 5 521 extra 1 f16 10240 ",
+      "must": [
+        "SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled"
+      ],
+      "forbid": [],
+      "args": [
+        "8",
+        "5",
+        "521",
+        "extra",
+        "1",
+        "f16"
+      ]
+    },
+    {
+      "cell_id": "both-16-7-267-tiles-0-q8_0",
+      "arm": "both-16-7-267-tiles-0-q8_0",
+      "model": "4B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "q8_0",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/dense/both/runner",
+      "env": {
+        "SPINE_K1_FA_Q8_KV": "1"
+      },
+      "expect": "history 16 7 267 tiles 0 q8_0 28672 ",
+      "must": [
+        "SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled"
+      ],
+      "forbid": [],
+      "args": [
+        "16",
+        "7",
+        "267",
+        "tiles",
+        "0",
+        "q8_0"
+      ]
+    },
+    {
+      "cell_id": "both-8-9-527-tiles-1-f16",
+      "arm": "both-8-9-527-tiles-1-f16",
+      "model": "2B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/dense/both/runner",
+      "env": {},
+      "expect": "history 8 9 527 tiles 1 f16 18432 ",
+      "must": [
+        "SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled"
+      ],
+      "forbid": [],
+      "args": [
+        "8",
+        "9",
+        "527",
+        "tiles",
+        "1",
+        "f16"
+      ]
+    },
+    {
+      "cell_id": "both-8-3-519-visible-0-f16",
+      "arm": "both-8-3-519-visible-0-f16",
+      "model": "2B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/dense/both/runner",
+      "env": {},
+      "expect": "history 8 3 519 visible 0 f16 6144 ",
+      "must": [
+        "SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled"
+      ],
+      "forbid": [],
+      "args": [
+        "8",
+        "3",
+        "519",
+        "visible",
+        "0",
+        "f16"
+      ]
+    },
+    {
+      "cell_id": "both-16-5-267-rows-0-f16",
+      "arm": "both-16-5-267-rows-0-f16",
+      "model": "4B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/dense/both/runner",
+      "env": {},
+      "expect": "history 16 5 267 rows 0 f16 20480 ",
+      "must": [
+        "SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled"
+      ],
+      "forbid": [],
+      "args": [
+        "16",
+        "5",
+        "267",
+        "rows",
+        "0",
+        "f16"
+      ]
+    },
+    {
+      "cell_id": "both-8-6-519-extra-0-q8_0",
+      "arm": "both-8-6-519-extra-0-q8_0",
+      "model": "2B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "q8_0",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/dense/both/runner",
+      "env": {
+        "SPINE_K1_FA_Q8_KV": "1"
+      },
+      "expect": "history 8 6 519 extra 0 q8_0 12288 ",
+      "must": [
+        "SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled"
+      ],
+      "forbid": [],
+      "args": [
+        "8",
+        "6",
+        "519",
+        "extra",
+        "0",
+        "q8_0"
+      ]
+    }
+  ]
+}

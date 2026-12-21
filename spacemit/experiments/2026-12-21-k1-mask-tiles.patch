@@ -1,0 +1,55 @@
+--- a/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp
++++ b/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp
+@@ -1939,22 +1939,31 @@
+             for (int64_t ic = range_begin; ic < range_end; ic += KV_TILE_SZ) {
+                 const int kv_tile = (int) std::min<int64_t>(KV_TILE_SZ, range_end - ic);
+
++                bool add_mask = false;
+                 if (mp_row) {
+-                    bool can_skip = true;
+-                    rvv_pack_scaled_f16_as_f32(mask32, KV_TILE_SZ * sizeof(float), mp_row + ic, mask->nb[1],
+-                                               tile_rows, kv_tile, 1.0f);
++                    // One vector covers a mask row in this tile at VLEN 256.
++                    constexpr uint16_t neg_inf = 0xfc00;
++                    bool hidden = true;
+                     for (int tq = 0; tq < tile_rows; ++tq) {
+-                        for (int tk = 0; tk < kv_tile; ++tk) {
+-                            if (mask32[tq * KV_TILE_SZ + tk] != -INFINITY) {
+-                                can_skip = false;
+-                            }
++                        const auto * row = reinterpret_cast<const uint16_t *>(
++                            reinterpret_cast<const char *>(mp_row + ic) + tq * mask->nb[1]);
++                        const auto bits = __riscv_vle16_v_u16m4(row, kv_tile);
++                        if (!add_mask) {
++                            add_mask = __riscv_vcpop_m_b4(__riscv_vmsne_vx_u16m4_b4(bits, 0, kv_tile), kv_tile) != 0;
+                         }
+-                        for (int tk = kv_tile; tk < KV_TILE_SZ; ++tk) {
+-                            mask32[tq * KV_TILE_SZ + tk] = -INFINITY;
++                        if (hidden) {
++                            hidden = __riscv_vcpop_m_b4(__riscv_vmsne_vx_u16m4_b4(bits, neg_inf, kv_tile), kv_tile) == 0;
++                        }
++                        if (add_mask && !hidden) {
++                            break;
+                         }
+                     }
+-                    if (can_skip) {
++                    if (hidden) {
+                         continue;
++                    }
++                    if (add_mask) {
++                        rvv_pack_scaled_f16_as_f32(mask32, KV_TILE_SZ * sizeof(float), mp_row + ic, mask->nb[1],
++                                                   tile_rows, kv_tile, 1.0f);
+                     }
+                 }
+
+@@ -1992,8 +2001,8 @@
+                     if (logit_softcap != 0.0f) {
+                         rvv_softcap_tanh_inplace_f32(kqg, KV_TILE_SZ, tile_rows, kv_tile, logit_softcap);
+                     }
+-                    if (mp_row) {
+-                        rvv_add_inplace_f32(kqg, KV_TILE_SZ, mask32, KV_TILE_SZ, tile_rows, KV_TILE_SZ);
++                    if (add_mask) {
++                        rvv_add_inplace_f32(kqg, KV_TILE_SZ, mask32, KV_TILE_SZ, tile_rows, kv_tile);
+                     }
+
+                     for (int tq_sm = 0; tq_sm < tile_rows; ++tq_sm) {

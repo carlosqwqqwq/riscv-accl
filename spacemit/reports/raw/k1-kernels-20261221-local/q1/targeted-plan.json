@@ -1,0 +1,340 @@
+{
+  "retry_count": 0,
+  "cells": [
+    {
+      "cell_id": "direct-8-7-1000-causal-0-f16",
+      "arm": "direct-8-7-1000-causal-0-f16",
+      "model": "2B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/b1/direct/runner",
+      "env": {},
+      "expect": "history 8 7 1000 causal 0 f16 14336 ",
+      "must": [
+        "SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled"
+      ],
+      "forbid": [],
+      "args": [
+        "8",
+        "7",
+        "1000",
+        "causal",
+        "0",
+        "f16"
+      ]
+    },
+    {
+      "cell_id": "mask-8-7-1000-bias-0-f16",
+      "arm": "mask-8-7-1000-bias-0-f16",
+      "model": "2B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/b1/mask/runner",
+      "env": {},
+      "expect": "history 8 7 1000 bias 0 f16 14336 ",
+      "must": [
+        "SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled"
+      ],
+      "forbid": [],
+      "args": [
+        "8",
+        "7",
+        "1000",
+        "bias",
+        "0",
+        "f16"
+      ]
+    },
+    {
+      "cell_id": "both-8-2-1000-causal-0-f16",
+      "arm": "both-8-2-1000-causal-0-f16",
+      "model": "2B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/b1/both/runner",
+      "env": {},
+      "expect": "history 8 2 1000 causal 0 f16 4096 ",
+      "must": [
+        "SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled"
+      ],
+      "forbid": [],
+      "args": [
+        "8",
+        "2",
+        "1000",
+        "causal",
+        "0",
+        "f16"
+      ]
+    },
+    {
+      "cell_id": "both-16-32-255-causal-0-f16",
+      "arm": "both-16-32-255-causal-0-f16",
+      "model": "4B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/b1/both/runner",
+      "env": {},
+      "expect": "history 16 32 255 causal 0 f16 131072 ",
+      "must": [
+        "SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled"
+      ],
+      "forbid": [],
+      "args": [
+        "16",
+        "32",
+        "255",
+        "causal",
+        "0",
+        "f16"
+      ]
+    },
+    {
+      "cell_id": "both-8-32-513-tiles-0-q8_0",
+      "arm": "both-8-32-513-tiles-0-q8_0",
+      "model": "2B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "q8_0",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/b1/both/runner",
+      "env": {
+        "SPINE_K1_FA_Q8_KV": "1"
+      },
+      "expect": "history 8 32 513 tiles 0 q8_0 65536 ",
+      "must": [
+        "SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled"
+      ],
+      "forbid": [],
+      "args": [
+        "8",
+        "32",
+        "513",
+        "tiles",
+        "0",
+        "q8_0"
+      ]
+    },
+    {
+      "cell_id": "both-16-32-1000-rows-1-f16",
+      "arm": "both-16-32-1000-rows-1-f16",
+      "model": "4B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/b1/both/runner",
+      "env": {},
+      "expect": "history 16 32 1000 rows 1 f16 131072 ",
+      "must": [
+        "SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled"
+      ],
+      "forbid": [],
+      "args": [
+        "16",
+        "32",
+        "1000",
+        "rows",
+        "1",
+        "f16"
+      ]
+    },
+    {
+      "cell_id": "both-8-33-1000-tiles-0-f16",
+      "arm": "both-8-33-1000-tiles-0-f16",
+      "model": "2B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/b1/both/runner",
+      "env": {},
+      "expect": "history 8 33 1000 tiles 0 f16 67584 ",
+      "must": [
+        "SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled"
+      ],
+      "forbid": [],
+      "args": [
+        "8",
+        "33",
+        "1000",
+        "tiles",
+        "0",
+        "f16"
+      ]
+    },
+    {
+      "cell_id": "both-16-7-1000-causal-0-f16",
+      "arm": "both-16-7-1000-causal-0-f16",
+      "model": "4B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/b1/both/runner",
+      "env": {},
+      "expect": "history 16 7 1000 causal 0 f16 28672 ",
+      "must": [
+        "SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled"
+      ],
+      "forbid": [],
+      "args": [
+        "16",
+        "7",
+        "1000",
+        "causal",
+        "0",
+        "f16"
+      ]
+    },
+    {
+      "cell_id": "dot",
+      "arm": "dot",
+      "model": "2B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/b1/dot/test-prefill",
+      "env": {},
+      "expect": "K=1056 N=2048 checked=509952 errors=0\n",
+      "must": [
+        "split-duo active",
+        "split-four active"
+      ],
+      "forbid": [],
+      "args": []
+    },
+    {
+      "cell_id": "short",
+      "arm": "short",
+      "model": "2B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/b1/short/test-prefill",
+      "env": {},
+      "expect": "K=1056 N=2048 checked=509952 errors=0\n",
+      "must": [
+        "split-duo active",
+        "split-four active"
+      ],
+      "forbid": [],
+      "args": []
+    },
+    {
+      "cell_id": "panels",
+      "arm": "panels",
+      "model": "2B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/b1/panels/test-prefill",
+      "env": {},
+      "expect": "K=1056 N=2048 checked=509952 errors=0\n",
+      "must": [
+        "split-duo active",
+        "split-four active"
+      ],
+      "forbid": [],
+      "args": []
+    },
+    {
+      "cell_id": "full",
+      "arm": "full",
+      "model": "2B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/b1/full/test-prefill",
+      "env": {},
+      "expect": "K=1056 N=2048 checked=509952 errors=0\n",
+      "must": [
+        "split-duo active",
+        "split-four active"
+      ],
+      "forbid": [],
+      "args": []
+    },
+    {
+      "cell_id": "narrow",
+      "arm": "narrow",
+      "model": "2B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/b1/full/test-prefill",
+      "env": {
+        "SPINE_K1_SPLIT_PREFILL": "1"
+      },
+      "expect": "K=1056 N=2048 checked=509952 errors=0\n",
+      "must": [
+        "split-duo active",
+        "split-four active"
+      ],
+      "forbid": [],
+      "args": []
+    },
+    {
+      "cell_id": "duo",
+      "arm": "duo",
+      "model": "2B",
+      "group": "reads",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 180,
+      "program": "next/b1/full/test-prefill",
+      "env": {
+        "SPINE_K1_SPLIT_FOUR": "0"
+      },
+      "expect": "K=1056 N=2048 checked=509952 errors=0\n",
+      "must": [
+        "split-duo active"
+      ],
+      "forbid": [
+        "split-four active"
+      ],
+      "args": []
+    }
+  ]
+}

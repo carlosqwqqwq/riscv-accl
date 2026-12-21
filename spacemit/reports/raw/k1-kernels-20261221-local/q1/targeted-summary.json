@@ -1,0 +1,252 @@
+{
+  "planned": 14,
+  "counts": {
+    "passed": 12,
+    "failed": 2,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "gate_passed": false,
+  "arm_summaries": [],
+  "records": [
+    {
+      "cell_id": "direct-8-7-1000-causal-0-f16",
+      "group": "reads",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "direct-8-7-1000-causal-0-f16",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "history 8 7 1000 causal 0 f16 14336 1.04308128e-07"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "mask-8-7-1000-bias-0-f16",
+      "group": "reads",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "mask-8-7-1000-bias-0-f16",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "history 8 7 1000 bias 0 f16 14336 1.34110451e-07"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "both-8-2-1000-causal-0-f16",
+      "group": "reads",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "both-8-2-1000-causal-0-f16",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "history 8 2 1000 causal 0 f16 4096 7.4505806e-08"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "both-16-32-255-causal-0-f16",
+      "group": "reads",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "both-16-32-255-causal-0-f16",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "history 16 32 255 causal 0 f16 131072 1.63912773e-07"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "both-8-32-513-tiles-0-q8_0",
+      "group": "reads",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "both-8-32-513-tiles-0-q8_0",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 0,
+      "status": "failed",
+      "failure_reason": "exit_1",
+      "exit_status": 1,
+      "metrics": {
+        "output": ""
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "both-16-32-1000-rows-1-f16",
+      "group": "reads",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "both-16-32-1000-rows-1-f16",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "history 16 32 1000 rows 1 f16 131072 1.63912773e-07"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "both-8-33-1000-tiles-0-f16",
+      "group": "reads",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "both-8-33-1000-tiles-0-f16",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "failed",
+      "failure_reason": "exit_1",
+      "exit_status": 1,
+      "metrics": {
+        "output": ""
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "both-16-7-1000-causal-0-f16",
+      "group": "reads",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "both-16-7-1000-causal-0-f16",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "history 16 7 1000 causal 0 f16 28672 1.78813934e-07"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "dot",
+      "group": "reads",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "dot",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=1056 N=2048 checked=509952 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "short",
+      "group": "reads",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "short",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=1056 N=2048 checked=509952 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "panels",
+      "group": "reads",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "panels",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=1056 N=2048 checked=509952 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "full",
+      "group": "reads",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "full",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=1056 N=2048 checked=509952 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "narrow",
+      "group": "reads",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "narrow",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=1056 N=2048 checked=509952 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "duo",
+      "group": "reads",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "duo",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=1056 N=2048 checked=509952 errors=0"
+      },
+      "quality": {}
+    }
+  ]
+}

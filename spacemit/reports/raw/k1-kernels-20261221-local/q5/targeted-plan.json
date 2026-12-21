@@ -1,0 +1,45 @@
+{
+  "retry_count": 0,
+  "cells": [
+    {
+      "cell_id": "stack-tiny",
+      "arm": "stack-tiny",
+      "model": "2B",
+      "group": "dot",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 90,
+      "program": "next/edge3/stack/test-prefill",
+      "env": {},
+      "expect": "K=544 N=2560 checked=268800 errors=0\n",
+      "must": [
+        "split-four active"
+      ],
+      "forbid": [],
+      "args": [
+        "tiny"
+      ]
+    },
+    {
+      "cell_id": "stack-regular",
+      "arm": "stack-regular",
+      "model": "2B",
+      "group": "dot",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 90,
+      "program": "next/edge3/stack/test-prefill",
+      "env": {},
+      "expect": "K=544 N=2560 checked=268800 errors=0\n",
+      "must": [
+        "split-four active"
+      ],
+      "forbid": [],
+      "args": []
+    }
+  ]
+}

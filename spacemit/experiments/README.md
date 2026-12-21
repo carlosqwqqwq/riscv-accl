@@ -14,6 +14,7 @@ the base and the patch-order instructions of each experiment.
 
 | Experiment | Present interpretation |
 | --- | --- |
+| [K1 matrix and attention patches](2026-12-21-k1-kernels.md) | Five patches use r35 as the base. The local tests cover short batches, weight panels, integer range, value access and masks. Measure speed on K1. |
 | [K1 weight reuse and memory reads](2026-12-21-k1-reads.md) | Four rows share each weight load on the vector cores. At 256 input tokens, reads per input token fall 13.14% on 2B and 17.25% on 4B. |
 | [K1 prefill defaults and memory traffic](2026-12-21-k1-board.md) | K1 uses two-row weight reuse and C2 by default in r22. At 512 tokens, prefill rates increase by 4.09% on 2B and 9.31% on 4B. The output projection split stays off. |
 | [K1 attention stripes](2026-12-21-k1-attention-stripes.md) | The kernel reuses each value across query rows and heads. See the [board tests](2026-12-21-k1-board.md) for the time per block. |

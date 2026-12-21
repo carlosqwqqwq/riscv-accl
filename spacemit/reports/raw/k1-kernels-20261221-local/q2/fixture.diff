@@ -1,0 +1,79 @@
+--- a/spacemit/bench/k1-split/attention/history.cpp
++++ b/spacemit/bench/k1-split/attention/history.cpp
+@@ -40,6 +40,9 @@
+ // below and above one query tile, four mask kinds, sinks and quantized keys
+ // and values. The wide kernel accepts two or more query rows.
+ static const Case cases[] = {
++    {8, 5, 521, "extra", "1", "f16"}, {16, 7, 267, "tiles", "0", "q8_0"},
++    {8, 9, 527, "tiles", "1", "f16"}, {8, 3, 519, "visible", "0", "f16"},
++    {16, 5, 267, "rows", "0", "f16"}, {8, 6, 519, "extra", "0", "q8_0"},
+     {8, 32, 256, "causal", "0", "f16"},   {8, 32, 511, "causal", "0", "f16"},
+     {8, 32, 512, "causal", "0", "f16"},   {8, 32, 513, "causal", "0", "f16"},
+     {8, 32, 1000, "causal", "0", "f16"},  {8, 7, 1000, "causal", "0", "f16"},
+@@ -111,24 +114,13 @@
+     }
+ }
+ 
+-static void drain_counts(const ggml_fp16_t * row, int n, int * counts) {
+-    for (int i = 0; i < period; ++i) {
+-        counts[i] = 0;
+-    }
+-    for (int i = 0; i < n; ++i) {
+-        if (ggml_fp16_to_fp32(row[i]) == 0.0f) {
+-            counts[i % period] += 1;
+-        }
+-    }
+-}
+-
+ static std::vector<float> reference(const ggml_tensor * q, const ggml_tensor * k, const ggml_tensor * v,
+                                     const ggml_tensor * mask, const ggml_tensor * sinks, int heads, int rows, int n) {
+     const int kv = heads / group_size;
+     const auto * k_traits = ggml_get_type_traits(k->type);
+     const auto * v_traits = ggml_get_type_traits(v->type);
+-    std::vector<float> keys(period * kv * dim), values(period * kv * dim);
+-    for (int t = 0; t < period; ++t) {
++    std::vector<float> keys(n * kv * dim), values(n * kv * dim);
++    for (int t = 0; t < n; ++t) {
+         for (int j = 0; j < kv; ++j) {
+             k_traits->to_float((const char *) k->data + t * k->nb[1] + j * k->nb[2],
+                                keys.data() + (t * kv + j) * dim, dim);
+@@ -139,15 +131,13 @@
+     const float * q_data = (const float *) q->data;
+     const float * sink_data = sinks ? (const float *) sinks->data : nullptr;
+     std::vector<float> out((size_t) rows * heads * dim);
+-    int counts[period];
+     for (int tq = 0; tq < rows; ++tq) {
+         const ggml_fp16_t * mask_row = (const ggml_fp16_t *) ((const char *) mask->data + tq * mask->nb[1]);
+-        drain_counts(mask_row, n, counts);
+         for (int h = 0; h < heads; ++h) {
+             const float * x = q_data + (h * rows + tq) * dim;
+             double total = 0., y[dim] = {};
+-            for (int t = 0; t < period; ++t) {
+-                if (counts[t] == 0) {
++            for (int t = 0; t < n; ++t) {
++                if (ggml_fp16_to_fp32(mask_row[t]) == -INFINITY) {
+                     continue;
+                 }
+                 const float * key = keys.data() + (t * kv + h / group_size) * dim;
+@@ -156,7 +146,7 @@
+                 for (int j = 0; j < dim; ++j) {
+                     dot += double(x[j]) * key[j];
+                 }
+-                const double weight = counts[t] * std::exp(dot / std::sqrt(double(dim)));
++                const double weight = std::exp(dot / std::sqrt(double(dim)) + ggml_fp16_to_fp32(mask_row[t]));
+                 total += weight;
+                 for (int j = 0; j < dim; ++j) {
+                     y[j] += weight * value[j];
+@@ -235,7 +225,11 @@
+             } else if (mask_kind == "rows") {
+                 keep = keep && tq % 3 != 1;
+             }
+-            const float value = keep ? 0.f : -INFINITY;
++            if (mask_kind == "visible") {
++                keep = true;
++            }
++            const float bias = mask_kind == "extra" ? (int((tq * 23 + i) % 11) - 5) / 16.f : 0.f;
++            const float value = keep ? bias : -INFINITY;
+             ((ggml_fp16_t *) mask->data)[tq * n + i] = ggml_fp32_to_fp16(value);
+         }
+     }

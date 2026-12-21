@@ -1,0 +1,37 @@
+--- a/spacemit/bench/k1-split/attention/history.cpp
++++ b/spacemit/bench/k1-split/attention/history.cpp
+@@ -40,6 +40,7 @@
+ // below and above one query tile, four mask kinds, sinks and quantized keys
+ // and values. The wide kernel accepts two or more query rows.
+ static const Case cases[] = {
++    {8, 7, 1000, "bias", "0", "f16"},
+     {8, 32, 256, "causal", "0", "f16"},   {8, 32, 511, "causal", "0", "f16"},
+     {8, 32, 512, "causal", "0", "f16"},   {8, 32, 513, "causal", "0", "f16"},
+     {8, 32, 1000, "causal", "0", "f16"},  {8, 7, 1000, "causal", "0", "f16"},
+@@ -116,7 +117,7 @@
+         counts[i] = 0;
+     }
+     for (int i = 0; i < n; ++i) {
+-        if (ggml_fp16_to_fp32(row[i]) == 0.0f) {
++        if (std::isfinite(ggml_fp16_to_fp32(row[i]))) {
+             counts[i % period] += 1;
+         }
+     }
+@@ -156,7 +157,7 @@
+                 for (int j = 0; j < dim; ++j) {
+                     dot += double(x[j]) * key[j];
+                 }
+-                const double weight = counts[t] * std::exp(dot / std::sqrt(double(dim)));
++                const double weight = counts[t] * std::exp(dot / std::sqrt(double(dim)) + ggml_fp16_to_fp32(mask_row[t]));
+                 total += weight;
+                 for (int j = 0; j < dim; ++j) {
+                     y[j] += weight * value[j];
+@@ -235,7 +236,7 @@
+             } else if (mask_kind == "rows") {
+                 keep = keep && tq % 3 != 1;
+             }
+-            const float value = keep ? 0.f : -INFINITY;
++            const float value = keep ? (mask_kind == "bias" ? -float(i % period % 4) / 4.f : 0.f) : -INFINITY;
+             ((ggml_fp16_t *) mask->data)[tq * n + i] = ggml_fp32_to_fp16(value);
+         }
+     }

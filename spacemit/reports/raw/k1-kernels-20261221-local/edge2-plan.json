@@ -1,0 +1,17 @@
+{
+  "patches": {
+    "old": [],
+    "fixed": [
+      "split-dot"
+    ],
+    "stack": [
+      "short-rows",
+      "weight-panels",
+      "split-dot",
+      "direct-values",
+      "mask-tiles"
+    ]
+  },
+  "timeout_s": 120,
+  "retries": 0
+}

@@ -1,0 +1,100 @@
+{
+  "retry_count": 0,
+  "cells": [
+    {
+      "cell_id": "old-tiny",
+      "arm": "old-tiny",
+      "model": "2B",
+      "group": "dot",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 90,
+      "program": "next/edge/old/test-prefill",
+      "env": {},
+      "expect": "K=256 N=2048 checked=2048 errors=0\n",
+      "must": [],
+      "forbid": [],
+      "args": [
+        "tiny"
+      ]
+    },
+    {
+      "cell_id": "fixed-tiny",
+      "arm": "fixed-tiny",
+      "model": "2B",
+      "group": "dot",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 90,
+      "program": "next/edge/fixed/test-prefill",
+      "env": {},
+      "expect": "K=256 N=2048 checked=2048 errors=0\n",
+      "must": [],
+      "forbid": [],
+      "args": [
+        "tiny"
+      ]
+    },
+    {
+      "cell_id": "stack-tiny",
+      "arm": "stack-tiny",
+      "model": "2B",
+      "group": "dot",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 90,
+      "program": "next/edge/stack/test-prefill",
+      "env": {},
+      "expect": "K=256 N=2048 checked=2048 errors=0\n",
+      "must": [],
+      "forbid": [],
+      "args": [
+        "tiny"
+      ]
+    },
+    {
+      "cell_id": "fixed-regular",
+      "arm": "fixed-regular",
+      "model": "2B",
+      "group": "dot",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 90,
+      "program": "next/edge/fixed/test-prefill",
+      "env": {},
+      "expect": "K=256 N=2048 checked=100352 errors=0\n",
+      "must": [
+        "split-four active"
+      ],
+      "forbid": [],
+      "args": []
+    },
+    {
+      "cell_id": "stack-regular",
+      "arm": "stack-regular",
+      "model": "2B",
+      "group": "dot",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 90,
+      "program": "next/edge/stack/test-prefill",
+      "env": {},
+      "expect": "K=256 N=2048 checked=100352 errors=0\n",
+      "must": [
+        "split-four active"
+      ],
+      "forbid": [],
+      "args": []
+    }
+  ]
+}

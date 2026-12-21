@@ -1,0 +1,218 @@
+{
+  "planned": 12,
+  "counts": {
+    "passed": 12,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "gate_passed": true,
+  "arm_summaries": [],
+  "records": [
+    {
+      "cell_id": "baseline-8-5-521-extra-1-f16",
+      "group": "reads",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "baseline-8-5-521-extra-1-f16",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "history 8 5 521 extra 1 f16 10240 5.96046448e-08"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "baseline-16-7-267-tiles-0-q8_0",
+      "group": "reads",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "baseline-16-7-267-tiles-0-q8_0",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "history 16 7 267 tiles 0 q8_0 28672 5.37261367e-05"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "baseline-8-9-527-tiles-1-f16",
+      "group": "reads",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "baseline-8-9-527-tiles-1-f16",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "history 8 9 527 tiles 1 f16 18432 1.1920929e-07"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "baseline-8-3-519-visible-0-f16",
+      "group": "reads",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "baseline-8-3-519-visible-0-f16",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "history 8 3 519 visible 0 f16 6144 8.94069672e-08"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "baseline-16-5-267-rows-0-f16",
+      "group": "reads",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "baseline-16-5-267-rows-0-f16",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "history 16 5 267 rows 0 f16 20480 1.1920929e-07"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "baseline-8-6-519-extra-0-q8_0",
+      "group": "reads",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "baseline-8-6-519-extra-0-q8_0",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "history 8 6 519 extra 0 q8_0 12288 4.47388738e-05"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "both-8-5-521-extra-1-f16",
+      "group": "reads",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "both-8-5-521-extra-1-f16",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "history 8 5 521 extra 1 f16 10240 5.96046448e-08"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "both-16-7-267-tiles-0-q8_0",
+      "group": "reads",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "both-16-7-267-tiles-0-q8_0",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "history 16 7 267 tiles 0 q8_0 28672 5.37261367e-05"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "both-8-9-527-tiles-1-f16",
+      "group": "reads",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "both-8-9-527-tiles-1-f16",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "history 8 9 527 tiles 1 f16 18432 1.1920929e-07"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "both-8-3-519-visible-0-f16",
+      "group": "reads",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "both-8-3-519-visible-0-f16",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "history 8 3 519 visible 0 f16 6144 8.94069672e-08"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "both-16-5-267-rows-0-f16",
+      "group": "reads",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "both-16-5-267-rows-0-f16",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "history 16 5 267 rows 0 f16 20480 1.1920929e-07"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "both-8-6-519-extra-0-q8_0",
+      "group": "reads",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "both-8-6-519-extra-0-q8_0",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "history 8 6 519 extra 0 q8_0 12288 4.47388738e-05"
+      },
+      "quality": {}
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "sets": {
+    "dot": [
+      "split-dot"
+    ],
+    "short": [
+      "short-rows"
+    ],
+    "panels": [
+      "short-rows",
+      "weight-panels"
+    ],
+    "full": [
+      "short-rows",
+      "weight-panels",
+      "split-dot",
+      "direct-values",
+      "mask-tiles"
+    ],
+    "direct": [
+      "direct-values"
+    ],
+    "mask": [
+      "mask-tiles"
+    ],
+    "both": [
+      "direct-values",
+      "mask-tiles"
+    ]
+  },
+  "timeout_s": 120,
+  "retries": 0
+}

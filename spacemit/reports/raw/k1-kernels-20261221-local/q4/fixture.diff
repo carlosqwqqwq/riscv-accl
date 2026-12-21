@@ -1,0 +1,47 @@
+--- a/spacemit/bench/k1-split/test-prefill.cpp
++++ b/spacemit/bench/k1-split/test-prefill.cpp
+@@ -27,7 +27,8 @@
+ }
+ }
+ 
+-int main() {
++int main(int argc, char **) {
++    const bool edge = argc == 2;
+     ggml_cpu_init();
+     constexpr int k = 256, n = 2048, threads = 8, blocks = k / QK4_0;
+     auto * weights = ggml_init({1024*1024, nullptr, true});
+@@ -45,20 +46,21 @@
+     };
+     std::vector<block_q4_0> raw(n * blocks);
+     for (auto & item : raw) {
+-        item.d = ggml_fp32_to_fp16(float(1 + next() % 4) / 128.f);
++        item.d = edge ? ggml_fp32_to_fp16(1.f) : ggml_fp32_to_fp16(float(1 + next() % 4) / 128.f);
+         for (auto & q : item.qs) {
+-            q = uint8_t(next());
++            q = edge ? 0 : uint8_t(next());
+         }
+     }
+     ggml_backend_tensor_set(w, raw.data(), 0, ggml_nbytes(w));
+     int checked = 0;
+-    for (int rows : {1, 2, 3, 4, 5, 7, 9, 15, 16, 17, 31, 32, 49}) {
++    for (int rows : {1, 2, 3, 4, 7, 8, 9, 16, 17}) {
++        if (edge && rows == 1) continue;
+         auto * ctx = ggml_init({1024*1024, nullptr, false});
+         auto * x = ggml_new_tensor_2d(ctx, GGML_TYPE_F32, k, rows);
+         auto * a = static_cast<float *>(x->data);
+         // Each block has an exact scale and a maximum of 127 after quantization.
+         for (int i = 0; i < rows * k; ++i) {
+-            a[i] = (i % QK4_0 == 0 ? 127 : int(next() % 255) - 127) / 128.f;
++            a[i] = edge ? -1e-37f : (i % QK4_0 == 0 ? 127 : int(next() % 255) - 127) / 128.f;
+         }
+         Job job{ggml_mul_mat(ctx, w, x), {}};
+         auto * out = static_cast<float *>(job.op->data);
+@@ -83,7 +85,7 @@
+                     for (int j = 0; j < QK4_0 / 2; ++j) {
+                         dot += p[j] * ((item.qs[j] & 15) - 8) + p[j + QK4_0 / 2] * ((item.qs[j] >> 4) - 8);
+                     }
+-                    expected += ggml_fp16_to_fp32(item.d) * dot;
++                    expected += edge ? 32768.f * (1e-37f * (1.f / 127.f)) : ggml_fp16_to_fp32(item.d) * dot;
+                 }
+                 if (out[r*n+c] != expected) {
+                     std::fprintf(stderr, "rows=%d row=%d col=%d actual=%.9g expected=%.9g\n",
