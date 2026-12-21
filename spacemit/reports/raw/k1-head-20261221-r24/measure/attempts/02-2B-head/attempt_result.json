@@ -1,0 +1,40 @@
+{
+  "cell_id": "02-2B-head",
+  "status": "passed",
+  "failure_reason": null,
+  "memory": {
+    "scope_limit": 6999998464,
+    "swap_limit": 0,
+    "idle": 766967808,
+    "poll_s": 0.05,
+    "scope_sample_peak": 2046795776,
+    "hwm": 3119624192,
+    "used_peak": 2798596096,
+    "scope_kernel_peak": 2046795776,
+    "scope_peak": 2046795776,
+    "packed": 528777216
+  },
+  "client_exit": 0,
+  "server_exit": 0,
+  "metrics": {
+    "cache_n": 0,
+    "prompt_n": 128,
+    "prompt_ms": 4405.869,
+    "prompt_per_token_ms": 34.4208515625,
+    "prompt_per_second": 29.052157474495953,
+    "predicted_n": 32,
+    "predicted_ms": 6007.229,
+    "predicted_per_token_ms": 187.72590625,
+    "predicted_per_second": 5.32691528823023,
+    "client_ttft_ms": 4409.82301600161,
+    "client_total_ms": 10418.769658004749,
+    "peak_vmhwm_kib": 3046508,
+    "server_lifetime_ms": 18875.560856999073
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of the phrase \"The"
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-head-20261221-r24/main/build/bin/libggml-cpu.so.0.16.0",
+  "split_calls_layer0": 186
+}

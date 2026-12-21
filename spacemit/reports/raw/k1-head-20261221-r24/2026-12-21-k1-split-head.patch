@@ -1,0 +1,63 @@
+--- a/ggml/src/ggml-cpu/spacemit/ime.cpp
++++ b/ggml/src/ggml-cpu/spacemit/ime.cpp
+@@ -1658,4 +1658,9 @@
+ using IME = ggml::cpu::riscv64_spacemit::tensor_traits<block_q4_0, QK4_0, 16>;
+ static IME packed;
++
++static bool is_output_head(const ggml_tensor * w) {
++    return w->ne[1] == 248320 && std::strcmp(w->name, "token_embd.weight") == 0;
++}
++
+ constexpr int cores = 4;
+ constexpr int threads = 2 * cores;
+@@ -1693,4 +1698,24 @@
+     struct Shape { int hidden, intermediate, layers; };
+     constexpr Shape models[] = {{2048, 6144, 24}, {2560, 9216, 32}};
++    if (w->ne[1] % (threads * width) != 0) {
++        return false;
++    }
++    // The two models use a copy of the embedding matrix for the output projection.
++    if (split == 2 && is_output_head(w)) {
++        static const bool head = [] {
++            const char * value = std::getenv("SPINE_K1_SPLIT_HEAD");
++            if (!value) {
++                return false;
++            }
++            GGML_ASSERT(std::strcmp(value, "0") == 0 || std::strcmp(value, "1") == 0);
++            return value[0] == '1';
++        }();
++        for (const auto & m : models) {
++            if (w->ne[0] == m.hidden) {
++                return head;
++            }
++        }
++        return false;
++    }
+     int layer = -1, suffix = 0;
+     if (std::sscanf(w->name, "blk.%3d.%n", &layer, &suffix) != 1 || !suffix || layer < 0) {
+@@ -1707,7 +1732,4 @@
+         return false;
+     }
+-    if (w->ne[1] % (threads * width) != 0) {
+-        return false;
+-    }
+     for (const auto & m : models) {
+         if (layer >= m.layers) {
+@@ -1889,4 +1911,8 @@
+
+     const int64_t rows = x->ne[1];
++    const bool output_head = is_output_head(w);
++    if (output_head && rows != 1) {
++        return false;
++    }
+     const int n = w->ne[1];
+     const int tiles = n / (2 * width);
+@@ -1905,5 +1931,7 @@
+         GGML_ASSERT(ggml_cpu_extra_compute_forward(&args, &out));
+         spacemit_spert_set_active_group(0);
+-        if (params->ith == 0 && std::strncmp(w->name, "blk.0.", 6) == 0) {
++        if (params->ith == 0 && output_head) {
++            std::fprintf(stderr, "split-head %s %lld\n", w->name, (long long) head.ne[1]);
++        } else if (params->ith == 0 && std::strncmp(w->name, "blk.0.", 6) == 0) {
+             if (rows == 1) {
+                 std::fprintf(stderr, "split-run %s\n", w->name);

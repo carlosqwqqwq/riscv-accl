@@ -1,0 +1,40 @@
+{
+  "cell_id": "02-2B-combo",
+  "status": "passed",
+  "failure_reason": null,
+  "memory": {
+    "scope_limit": 6999998464,
+    "swap_limit": 0,
+    "idle": 757452800,
+    "poll_s": 0.05,
+    "scope_sample_peak": 1900101632,
+    "hwm": 2976231424,
+    "used_peak": 2657992704,
+    "scope_kernel_peak": 1899847680,
+    "scope_peak": 1900101632,
+    "packed": 385744896
+  },
+  "client_exit": 0,
+  "server_exit": 0,
+  "metrics": {
+    "cache_n": 0,
+    "prompt_n": 512,
+    "prompt_ms": 17137.233,
+    "prompt_per_token_ms": 33.471158203125,
+    "prompt_per_second": 29.8764683890334,
+    "predicted_n": 16,
+    "predicted_ms": 3068.423,
+    "predicted_per_token_ms": 191.7764375,
+    "predicted_per_second": 5.2144049239625705,
+    "client_ttft_ms": 17142.13090800331,
+    "client_total_ms": 20212.468801000796,
+    "peak_vmhwm_kib": 2906476,
+    "server_lifetime_ms": 28866.110595001373
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply": "739261\n\nThe access code for this session is 7"
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-combo-20261221-r22/main/build/bin/libggml-cpu.so.0.16.0",
+  "split_calls_layer0": 90
+}

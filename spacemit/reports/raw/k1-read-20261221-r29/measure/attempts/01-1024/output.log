@@ -1,0 +1,5 @@
+{"buffer_bytes":1073741824,"cpus":"0,1,2,3,4,5,6,7","round":0,"passes":8,"seconds":1.11357,"read_bytes":8589934592,"GB_per_s":7.71385,"checksum":2705474170472366080,"validated":true,"kernel":"rvv_full_read"}
+{"buffer_bytes":1073741824,"cpus":"0,1,2,3,4,5,6,7","round":1,"passes":8,"seconds":1.11043,"read_bytes":8589934592,"GB_per_s":7.73565,"checksum":2705474170472366080,"validated":true,"kernel":"rvv_full_read"}
+{"buffer_bytes":1073741824,"cpus":"0,1,2,3,4,5,6,7","round":2,"passes":8,"seconds":1.12009,"read_bytes":8589934592,"GB_per_s":7.66895,"checksum":2705474170472366080,"validated":true,"kernel":"rvv_full_read"}
+{"buffer_bytes":1073741824,"cpus":"0,1,2,3,4,5,6,7","round":3,"passes":8,"seconds":1.1141,"read_bytes":8589934592,"GB_per_s":7.71021,"checksum":2705474170472366080,"validated":true,"kernel":"rvv_full_read"}
+{"buffer_bytes":1073741824,"cpus":"0,1,2,3,4,5,6,7","round":4,"passes":8,"seconds":1.11511,"read_bytes":8589934592,"GB_per_s":7.70319,"checksum":2705474170472366080,"validated":true,"kernel":"rvv_full_read"}

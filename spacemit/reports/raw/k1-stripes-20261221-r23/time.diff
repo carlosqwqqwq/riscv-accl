@@ -1,0 +1,43 @@
+--- stripes.cpp
++++ timed.cpp
+@@ -5,4 +5,5 @@
+ #include <algorithm>
+ #include <atomic>
++#include <chrono>
+ #include <cmath>
+ #include <cstdio>
+@@ -37,4 +38,5 @@
+ // Cover full and partial stripes, finite bias, and empty rows.
+ static const Case cases[] = {
++    {8, 32, 32768, "causal", "0", "f16"}, {16, 32, 32768, "causal", "0", "f16"},
+     {8, 32, 256, "causal", "0", "f16"},   {8, 32, 511, "causal", "0", "f16"},
+     {8, 32, 512, "causal", "0", "f16"},   {8, 32, 513, "causal", "0", "f16"},
+@@ -253,4 +255,6 @@
+     GGML_ASSERT(pthread_barrier_init(&barrier, nullptr, workers) == 0);
+     std::atomic<bool> failed{false};
++    using Clock = std::chrono::steady_clock;
++    Clock::time_point start[workers], finish[workers];
+     std::vector<std::thread> pool;
+     for (int id = 0; id < workers; ++id) {
+@@ -264,4 +268,14 @@
+                 failed = true;
+             }
++            pthread_barrier_wait(&barrier);
++            if (!id) {
++                std::fill_n((float *) dst->data, ggml_nelements(dst), NAN);
++            }
++            pthread_barrier_wait(&barrier);
++            start[id] = Clock::now();
++            if (!forward_flash_attn_ext_f16_tiled_wide_gqa(&args, dst)) {
++                failed = true;
++            }
++            finish[id] = Clock::now();
+         });
+     }
+@@ -286,4 +300,6 @@
+     std::printf("history %d %d %d %s %s %s %zu %.9g\n", heads, rows, n, item->mask, item->sink, item->type,
+                 expected.size(), error);
++    const auto elapsed = *std::max_element(finish, finish + workers) - *std::min_element(start, start + workers);
++    std::printf("elapsed_ns %lld\n", (long long) std::chrono::duration_cast<std::chrono::nanoseconds>(elapsed).count());
+     ggml_free(ctx);
+ }

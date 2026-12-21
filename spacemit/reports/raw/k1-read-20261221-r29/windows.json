@@ -1,0 +1,9 @@
+{
+  "interval_ms": 100,
+  "skip_start_ms": 350,
+  "skip_end_ms": 250,
+  "port": "CPU",
+  "bytes_per_count": 16,
+  "start": "first_result",
+  "end": "last_result"
+}

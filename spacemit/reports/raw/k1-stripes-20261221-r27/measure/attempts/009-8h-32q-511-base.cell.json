@@ -1,0 +1,22 @@
+{
+  "heads": 8,
+  "queries": 32,
+  "prompt_tokens": 511,
+  "mask": "causal",
+  "sink": 0,
+  "kv_type": "f16",
+  "values": 65536,
+  "tolerance": 9.99999975e-05,
+  "base_group": 1,
+  "split_group": 1,
+  "parts": 1,
+  "group": "2B",
+  "kind": "operator",
+  "model": "2B",
+  "threads": 8,
+  "kv_heads": 2,
+  "arm": "split",
+  "deadline_s": 300,
+  "cell_id": "009-8h-32q-511-base",
+  "binary": "base"
+}

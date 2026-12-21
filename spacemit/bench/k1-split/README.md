@@ -11,6 +11,9 @@
 | `audit.py` | 核对控制组峰值、打包日志、流状态、逐词元列表与计时口径 |
 | `test_audit.py` | 审计脚本的故障注入测试，读取 `spacemit/reports/raw/k1-split-20261219-r2/main` |
 | `compile.sh` | 板端编译分列补丁 `ime.cpp` 与 `ggml-cpu.c` 的命令记录 |
+| [`test-head.cpp`](test-head.cpp) | 用标量点积核对单行和多行输出投影，检查额外权重空间 |
+| [`traffic.py`](traffic.py) | 按首词元到达时间分别统计预填充和解码的内存流量 |
+| [`attention/stripes.cpp`](attention/stripes.cpp) | 用双精度参考核对分组查询注意力的条带复用内核 |
 | `split.cpp` | 独立算子复核程序：读取 GGUF 权重并计时双簇分列矩阵乘 |
 | `gpu/dot.cpp` | PowerVR Vulkan 纹理采样点积试验宿主程序 |
 | `gpu/dot.comp` | 纹理采样计算着色器 |
@@ -29,7 +32,14 @@ python3 -B spacemit/bench/k1-split/audit.py spacemit/reports/raw/k1-split-202612
 python3 -B -m unittest spacemit/bench/k1-split/test_audit.py
 python3 -B -m unittest discover -s spacemit/bench/k1-split -p test_attention.py
 python3 -B -m unittest discover -s spacemit/bench/k1-split -p test_history.py
+python3 -B spacemit/bench/k1-split/traffic.py spacemit/reports/raw/k1-traffic-20261221-r26
 ```
+
+### K1 实验默认值
+
+[板端复测报告](../../experiments/2026-12-21-k1-board.md)给出从 r7 或 r21 应用补丁的顺序。
+双行权重复用和循环状态寄存器复用默认开启。输出层分列默认关闭。
+[本机算子报告](../../experiments/2026-12-21-k1-attention-stripes.md)给出关闭组合的命令和模拟器测试方法。
 
 ### 注意力算子
 

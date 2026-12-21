@@ -1,0 +1,3182 @@
+{
+  "planned": 176,
+  "counts": {
+    "passed": 176,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "gate_passed": true,
+  "arm_summaries": [],
+  "records": [
+    {
+      "cell_id": "001-8h-2q-1000-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 7.4505806e-08,
+        "elapsed_ns": 2047761
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "002-8h-2q-1000-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 7.4505806e-08,
+        "elapsed_ns": 1639584
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "003-8h-2q-1000-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 7.4505806e-08,
+        "elapsed_ns": 1553749
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "004-8h-2q-1000-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 7.4505806e-08,
+        "elapsed_ns": 1790421
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "005-8h-7q-1000-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 2860783
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "006-8h-7q-1000-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 3008287
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "007-8h-7q-1000-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 2865658
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "008-8h-7q-1000-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 3014911
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "009-8h-32q-511-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 511,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 2.23517418e-07,
+        "elapsed_ns": 4163900
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "010-8h-32q-511-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 511,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 2.23517418e-07,
+        "elapsed_ns": 2866283
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "011-8h-32q-511-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 511,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 2.23517418e-07,
+        "elapsed_ns": 2922035
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "012-8h-32q-511-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 511,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 2.23517418e-07,
+        "elapsed_ns": 3984729
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "013-8h-32q-512-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 4959546
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "014-8h-32q-512-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 4030813
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "015-8h-32q-512-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 4110732
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "016-8h-32q-512-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 5069340
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "017-8h-32q-2048-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 16241714
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "018-8h-32q-2048-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 12146941
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "019-8h-32q-2048-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 13503018
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "020-8h-32q-2048-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 24947024
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "021-8h-32q-32768-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 32768,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 2.7269125e-06,
+        "elapsed_ns": 246401737
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "022-8h-32q-32768-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 32768,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 2.7269125e-06,
+        "elapsed_ns": 184262331
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "023-8h-32q-32768-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 32768,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 2.7269125e-06,
+        "elapsed_ns": 182649372
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "024-8h-32q-32768-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 32768,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 2.7269125e-06,
+        "elapsed_ns": 260626941
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "025-16h-2q-1000-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.49011612e-07,
+        "elapsed_ns": 2961202
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "026-16h-2q-1000-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.49011612e-07,
+        "elapsed_ns": 3034662
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "027-16h-2q-1000-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.49011612e-07,
+        "elapsed_ns": 2871449
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "028-16h-2q-1000-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.49011612e-07,
+        "elapsed_ns": 3180957
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "029-16h-7q-1000-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 6304081
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "030-16h-7q-1000-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 5716607
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "031-16h-7q-1000-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 5972155
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "032-16h-7q-1000-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 6076575
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "033-16h-32q-255-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 255,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.63912773e-07,
+        "elapsed_ns": 4327696
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "034-16h-32q-255-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 255,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.63912773e-07,
+        "elapsed_ns": 3278293
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "035-16h-32q-255-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 255,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.63912773e-07,
+        "elapsed_ns": 3365796
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "036-16h-32q-255-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 255,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.63912773e-07,
+        "elapsed_ns": 4776666
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "037-16h-32q-256-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 5401849
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "038-16h-32q-256-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 4756499
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "039-16h-32q-256-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 4297904
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "040-16h-32q-256-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 5127925
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "041-16h-32q-2048-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 3.57627869e-07,
+        "elapsed_ns": 34602275
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "042-16h-32q-2048-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 3.57627869e-07,
+        "elapsed_ns": 24168670
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "043-16h-32q-2048-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 3.57627869e-07,
+        "elapsed_ns": 26838198
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "044-16h-32q-2048-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 3.57627869e-07,
+        "elapsed_ns": 32360008
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "045-16h-32q-32768-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 32768,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 7.4505806e-06,
+        "elapsed_ns": 514896015
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "046-16h-32q-32768-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 32768,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 7.4505806e-06,
+        "elapsed_ns": 353892621
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "047-16h-32q-32768-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 32768,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 7.4505806e-06,
+        "elapsed_ns": 362294131
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "048-16h-32q-32768-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 32768,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 7.4505806e-06,
+        "elapsed_ns": 506767932
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "049-8h-2q-1000-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 7.4505806e-08,
+        "elapsed_ns": 11093080
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "050-8h-2q-1000-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 7.4505806e-08,
+        "elapsed_ns": 1839673
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "051-8h-2q-1000-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 7.4505806e-08,
+        "elapsed_ns": 1693128
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "052-8h-2q-1000-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 7.4505806e-08,
+        "elapsed_ns": 1650751
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "053-8h-7q-1000-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 2898951
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "054-8h-7q-1000-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 3141623
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "055-8h-7q-1000-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 2903867
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "056-8h-7q-1000-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 3010328
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "057-8h-32q-511-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 511,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 2.23517418e-07,
+        "elapsed_ns": 3971478
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "058-8h-32q-511-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 511,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 2.23517418e-07,
+        "elapsed_ns": 2887575
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "059-8h-32q-511-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 511,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 2.23517418e-07,
+        "elapsed_ns": 2876991
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "060-8h-32q-511-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 511,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 2.23517418e-07,
+        "elapsed_ns": 4274778
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "061-8h-32q-512-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 5033964
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "062-8h-32q-512-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 4100357
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "063-8h-32q-512-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 4734123
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "064-8h-32q-512-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 5031256
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "065-8h-32q-2048-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 20109565
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "066-8h-32q-2048-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 12610328
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "067-8h-32q-2048-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 12476533
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "068-8h-32q-2048-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 16693018
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "069-16h-2q-1000-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.49011612e-07,
+        "elapsed_ns": 3049496
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "070-16h-2q-1000-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.49011612e-07,
+        "elapsed_ns": 3417048
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "071-16h-2q-1000-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.49011612e-07,
+        "elapsed_ns": 2826073
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "072-16h-2q-1000-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.49011612e-07,
+        "elapsed_ns": 3030121
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "073-16h-7q-1000-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 5583103
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "074-16h-7q-1000-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 5760400
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "075-16h-7q-1000-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 5269013
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "076-16h-7q-1000-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 9666043
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "077-16h-32q-255-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 255,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.63912773e-07,
+        "elapsed_ns": 4387198
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "078-16h-32q-255-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 255,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.63912773e-07,
+        "elapsed_ns": 3341962
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "079-16h-32q-255-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 255,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.63912773e-07,
+        "elapsed_ns": 3392880
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "080-16h-32q-255-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 255,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.63912773e-07,
+        "elapsed_ns": 4279237
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "081-16h-32q-256-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 5122383
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "082-16h-32q-256-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 4177025
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "083-16h-32q-256-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 4264486
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "084-16h-32q-256-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 5167426
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "085-16h-32q-2048-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 3.57627869e-07,
+        "elapsed_ns": 33291741
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "086-16h-32q-2048-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 3.57627869e-07,
+        "elapsed_ns": 25416745
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "087-16h-32q-2048-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 3.57627869e-07,
+        "elapsed_ns": 25989969
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "088-16h-32q-2048-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 3.57627869e-07,
+        "elapsed_ns": 31283148
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "089-8h-2q-1000-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 7.4505806e-08,
+        "elapsed_ns": 1856423
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "090-8h-2q-1000-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 7.4505806e-08,
+        "elapsed_ns": 1557457
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "091-8h-2q-1000-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 7.4505806e-08,
+        "elapsed_ns": 1640793
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "092-8h-2q-1000-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 7.4505806e-08,
+        "elapsed_ns": 1627459
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "093-8h-7q-1000-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 3078122
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "094-8h-7q-1000-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 2990411
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "095-8h-7q-1000-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 2944660
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "096-8h-7q-1000-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 3094914
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "097-8h-32q-511-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 511,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 2.23517418e-07,
+        "elapsed_ns": 4045147
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "098-8h-32q-511-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 511,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 2.23517418e-07,
+        "elapsed_ns": 2971327
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "099-8h-32q-511-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 511,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 2.23517418e-07,
+        "elapsed_ns": 2731030
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "100-8h-32q-511-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 511,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 2.23517418e-07,
+        "elapsed_ns": 3778765
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "101-8h-32q-512-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 4994963
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "102-8h-32q-512-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 4158192
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "103-8h-32q-512-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 4201860
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "104-8h-32q-512-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 5577312
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "105-8h-32q-2048-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 16275090
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "106-8h-32q-2048-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 12345196
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "107-8h-32q-2048-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 12281611
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "108-8h-32q-2048-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 16161546
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "109-8h-32q-32768-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 32768,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 2.7269125e-06,
+        "elapsed_ns": 249410744
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "110-8h-32q-32768-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 32768,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 2.7269125e-06,
+        "elapsed_ns": 191810286
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "111-8h-32q-32768-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 32768,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 2.7269125e-06,
+        "elapsed_ns": 195174499
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "112-8h-32q-32768-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 32768,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 2.7269125e-06,
+        "elapsed_ns": 261383056
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "113-16h-2q-1000-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.49011612e-07,
+        "elapsed_ns": 3092873
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "114-16h-2q-1000-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.49011612e-07,
+        "elapsed_ns": 2947576
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "115-16h-2q-1000-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.49011612e-07,
+        "elapsed_ns": 2849491
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "116-16h-2q-1000-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.49011612e-07,
+        "elapsed_ns": 2986494
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "117-16h-7q-1000-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 5434184
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "118-16h-7q-1000-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 5608062
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "119-16h-7q-1000-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 9208865
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "120-16h-7q-1000-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 5677023
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "121-16h-32q-255-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 255,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.63912773e-07,
+        "elapsed_ns": 4268736
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "122-16h-32q-255-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 255,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.63912773e-07,
+        "elapsed_ns": 3476341
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "123-16h-32q-255-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 255,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.63912773e-07,
+        "elapsed_ns": 3396047
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "124-16h-32q-255-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 255,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.63912773e-07,
+        "elapsed_ns": 4554327
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "125-16h-32q-256-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 5172802
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "126-16h-32q-256-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 4120232
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "127-16h-32q-256-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 4228235
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "128-16h-32q-256-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 5655189
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "129-16h-32q-2048-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 3.57627869e-07,
+        "elapsed_ns": 33533498
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "130-16h-32q-2048-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 3.57627869e-07,
+        "elapsed_ns": 23419027
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "131-16h-32q-2048-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 3.57627869e-07,
+        "elapsed_ns": 23661158
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "132-16h-32q-2048-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 3.57627869e-07,
+        "elapsed_ns": 32082169
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "133-16h-32q-32768-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 32768,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 7.4505806e-06,
+        "elapsed_ns": 540496122
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "134-16h-32q-32768-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 32768,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 7.4505806e-06,
+        "elapsed_ns": 351346320
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "135-16h-32q-32768-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 32768,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 7.4505806e-06,
+        "elapsed_ns": 364686085
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "136-16h-32q-32768-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 32768,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 7.4505806e-06,
+        "elapsed_ns": 523591726
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "137-8h-2q-1000-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 7.4505806e-08,
+        "elapsed_ns": 1648751
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "138-8h-2q-1000-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 7.4505806e-08,
+        "elapsed_ns": 1688961
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "139-8h-2q-1000-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 7.4505806e-08,
+        "elapsed_ns": 1547874
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "140-8h-2q-1000-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 7.4505806e-08,
+        "elapsed_ns": 1788130
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "141-8h-7q-1000-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 2949827
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "142-8h-7q-1000-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 2893492
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "143-8h-7q-1000-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 2940910
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "144-8h-7q-1000-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 3353754
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "145-8h-32q-511-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 511,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 2.23517418e-07,
+        "elapsed_ns": 3940436
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "146-8h-32q-511-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 511,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 2.23517418e-07,
+        "elapsed_ns": 2886450
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "147-8h-32q-511-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 511,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 2.23517418e-07,
+        "elapsed_ns": 2924451
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "148-8h-32q-511-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 511,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 2.23517418e-07,
+        "elapsed_ns": 3890976
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "149-8h-32q-512-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 5027423
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "150-8h-32q-512-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 4163233
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "151-8h-32q-512-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 4064856
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "152-8h-32q-512-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 4957754
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "153-8h-32q-2048-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 15970041
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "154-8h-32q-2048-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 13539478
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "155-8h-32q-2048-stripes",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 12301279
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "156-8h-32q-2048-base",
+      "group": "2B",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 17389453
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "157-16h-2q-1000-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.49011612e-07,
+        "elapsed_ns": 2969702
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "158-16h-2q-1000-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.49011612e-07,
+        "elapsed_ns": 2863158
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "159-16h-2q-1000-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.49011612e-07,
+        "elapsed_ns": 2765363
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "160-16h-2q-1000-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.49011612e-07,
+        "elapsed_ns": 3103789
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "161-16h-7q-1000-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 6561671
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "162-16h-7q-1000-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 5379932
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "163-16h-7q-1000-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 5580229
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "164-16h-7q-1000-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 1000,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.78813934e-07,
+        "elapsed_ns": 5488101
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "165-16h-32q-255-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 255,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.63912773e-07,
+        "elapsed_ns": 4500659
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "166-16h-32q-255-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 255,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.63912773e-07,
+        "elapsed_ns": 3456049
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "167-16h-32q-255-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 255,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.63912773e-07,
+        "elapsed_ns": 4008855
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "168-16h-32q-255-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 255,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.63912773e-07,
+        "elapsed_ns": 4369239
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "169-16h-32q-256-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 5314180
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "170-16h-32q-256-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 4423865
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "171-16h-32q-256-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 4181567
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "172-16h-32q-256-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 1.04308128e-07,
+        "elapsed_ns": 5201052
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "173-16h-32q-2048-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 3.57627869e-07,
+        "elapsed_ns": 31530781
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "174-16h-32q-2048-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 3.57627869e-07,
+        "elapsed_ns": 22943932
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "175-16h-32q-2048-stripes",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 3.57627869e-07,
+        "elapsed_ns": 23781328
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "176-16h-32q-2048-base",
+      "group": "4B",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "split",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 2048,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "max_error": 3.57627869e-07,
+        "elapsed_ns": 31426861
+      },
+      "quality": {}
+    }
+  ]
+}

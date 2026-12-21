@@ -14,6 +14,8 @@ the base and the patch-order instructions of each experiment.
 
 | Experiment | Present interpretation |
 | --- | --- |
+| [K1 prefill defaults and memory traffic](2026-12-21-k1-board.md) | K1 uses two-row weight reuse and C2 by default in r22. At 512 tokens, prefill rates increase by 4.09% on 2B and 9.31% on 4B. The output projection split stays off. |
+| [K1 attention stripes](2026-12-21-k1-attention-stripes.md) | The kernel reuses each value across query rows and heads. See the [board tests](2026-12-21-k1-board.md) for the time per block. |
 | [K1 history split attention](2026-12-20-k1-history-split.md) | Verified: the history split is the default. Prefill rises 4.42% to 16.93% at 16384 and 32768 tokens ([r20](../reports/raw/k1-history-20261220-r20/measure/summary.json)). First token time falls 4.25% to 14.72%. The 66 operator cells pass ([r21](../reports/raw/k1-history-20261221-r21-op/measure/summary.json)). |
 | [K1 prefill duo and attention probe](2026-12-20-k1-probe.md) | Verified: two-row weight reuse with C2 raises prefill 5.66% on 2B and 9.91% on 4B ([r17](../reports/raw/k1-combo-20261220-r17/measure/summary.json)). History chunking lowers the 32768-token attention block 18.71% on 2B and 12.02% on 4B ([r15](../reports/raw/k1-attn-20261220-r15/measure/summary.json)). Q8 lowers 4B decode 34.76% ([r16](../reports/raw/k1-kv-20261220-r16/measure/summary.json)). |
 | [K1 cluster balance](2026-12-19-k1-balance.md) | The 4B model completes prefill fastest at 3/16 in both passes. The 2B model gives mixed results at 4/16. The report also compares two decode splits for wide matrices. |

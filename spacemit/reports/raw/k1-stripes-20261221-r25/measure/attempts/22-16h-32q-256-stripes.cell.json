@@ -1,0 +1,22 @@
+{
+  "heads": 16,
+  "queries": 32,
+  "prompt_tokens": 256,
+  "mask": "causal",
+  "sink": 0,
+  "kv_type": "f16",
+  "values": 131072,
+  "tolerance": 9.99999975e-05,
+  "base_group": 2,
+  "split_group": 4,
+  "parts": 2,
+  "group": "4B",
+  "kind": "operator",
+  "model": "4B",
+  "threads": 8,
+  "kv_heads": 4,
+  "arm": "split",
+  "deadline_s": 300,
+  "cell_id": "22-16h-32q-256-stripes",
+  "binary": "stripes"
+}

@@ -1,0 +1,11 @@
+patching file candidate/rvv_kernels.cpp (read from original/rvv_kernels.cpp)
+patching file timed.cpp (read from stripes.cpp)
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+usage: -c [-h] --cell-json CELL_JSON --build-bin BUILD_BIN --spert-lib
+          SPERT_LIB --tcm-dir TCM_DIR --attempt-dir ATTEMPT_DIR
+-c: error: the following arguments are required: --cell-json, --build-bin, --spert-lib, --tcm-dir, --attempt-dir
