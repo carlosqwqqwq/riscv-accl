@@ -38,3 +38,5 @@ jobs:
       - name: Check documentation links and original records
         # 与 lint 相同，基线条目不能增加。
         run: bash tools/ci-local.sh docs --base-ref HEAD^
+      - name: Check refusal files and hook
+        run: bash tools/ci-local.sh refusal

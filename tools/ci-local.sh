@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 本地和 CI 共用的检查命令。CI 依赖安装留在 workflow 中。
-#   tools/ci-local.sh <lint|python|docs>  在工作区运行一个阶段
+#   tools/ci-local.sh <lint|python|docs|refusal>  在工作区运行一个阶段
 #   tools/ci-local.sh --staged       提交前检查，pre-commit hook 调用
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -9,6 +9,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 PYTHON_PATHS='^(tools/|spacemit/bench/qemu-screen/predictor/freeze-sources\.py$|spacemit/bench/mtp-r3/|spacemit/bench/memory-bandwidth/|spacemit/bench/inference-placement/|spacemit/bench/long-prefill/|spacemit/bench/repeat-stability/|spacemit/bench/long-state/|spacemit/bench/ablation/|spacemit/bench/bert-gain/|spacemit/bench/final-default/|spacemit/bench/finals-candidates/|spacemit/bench/k1-split/|spacemit/models/tools/|spacemit/final-release/|spacemit/serve/cached-document-chat\.py$|spacemit/serve/decode-router/)'
 DOC_PATHS='\.(md|tex|pdf)$|^\.gitignore$|^tools/check-docs\.py$|^tools/doc_links_baseline\.json$|^spacemit/reports/(raw|snapshots)/'
 SHELL_PATHS='^spacemit/final-release/[^/]*\.sh$'
+REFUSAL_PATHS='^(\.claude/|CLAUDE\.md$|AGENTS\.md$|tools/check-refusal\.sh$)'
 
 stage_lint() { python3 tools/writing_lint.py "$@"; }
 stage_docs() { python3 tools/check-docs.py "$@"; }
@@ -17,6 +18,7 @@ stage_shell() {
     [ "$#" -gt 0 ] || { echo "shell 阶段需要文件路径" >&2; exit 2; }
     for script in "$@"; do bash -n "$script"; done
 }
+stage_refusal() { bash tools/check-refusal.sh; }
 stage_memory() {
     local memory_bench_root=${CI_MEMORY_BENCH_ROOT:-spacemit/bench}
     python3 -m unittest discover -s "$memory_bench_root/memory-bandwidth" -p 'test_*.py' -v
@@ -91,6 +93,11 @@ staged() {
         echo "== python ==" >&2
         stage_python
     fi
+    if grep -qE "$REFUSAL_PATHS" <<<"$changed"; then
+        require_clean "$REFUSAL_PATHS"
+        echo "== refusal ==" >&2
+        stage_refusal
+    fi
 }
 
 case "${1:-}" in
@@ -104,5 +111,6 @@ case "${1:-}" in
     long-state) stage_long_state ;;
     docs) shift; stage_docs "$@" ;;
     shell) shift; stage_shell "$@" ;;
-    *) echo "用法：$0 <lint|python|memory|placement|long-prefill|repeat|long-state|docs|shell 文件|--staged>" >&2; exit 2 ;;
+    refusal) stage_refusal ;;
+    *) echo "用法：$0 <lint|python|memory|placement|long-prefill|repeat|long-state|docs|refusal|shell 文件|--staged>" >&2; exit 2 ;;
 esac
