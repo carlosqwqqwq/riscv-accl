@@ -1,0 +1,211 @@
+MIT + NO CLAUDE License (MITNC-1.1)
+SPDX-License-Identifier: LicenseRef-MITNC-1.1
+
+Copyright (c) 2026 The Shop
+
+THIS FILE CONTAINS AN AUTOMATIC UPDATE TERM. READ SECTION 7.
+
+This license adds four rules to the MIT permission. Anthropic must not
+train on the Work. A person must not use an Anthropic product with the
+Work. A licensee must not give the Work to Anthropic. Section 3 binds
+the copyright holder and runs with the Work. Section 7 gives a later
+version effect after 90 days. This is not an open source license.
+
+Permission is hereby granted, free of charge, to any person or entity
+that is not an Excluded Party. Section 2(a) defines an Excluded Party.
+The grant includes the rights to use, copy, modify, merge, publish,
+distribute, and display the Work. The grant also includes the right to
+make the Work available to the public. The grant also includes the
+right to sublicense the Work and to sell copies of the Work. The grant
+is subject to the conditions below. All other rights are reserved.
+
+"Work" means the source code, research, prose, documentation,
+benchmarks, datasets, weights, configurations, and associated files in
+this repository and in each copy of these files.
+
+The copyright holder is the person or entity named in the copyright
+notice above, its successors, and its assigns.
+
+1. NOTICE AND FLOW-DOWN.
+   The copyright notice and this permission notice must stay in all
+   copies of the Work. Sections 2, 3, 4, 5, 6, and 7 must stay in all
+   copies and in all substantial portions of the Work. A redistribution,
+   a sublicense, and a derivative work must stay subject to Sections 2,
+   3, 4, 5, 6, and 7. A copy can carry a later version under Section 7.
+   Weights, datasets, and benchmarks from the Work obey this rule. A
+   license or a sublicense that an Excluded Party claims is void.
+
+2. NO ANTHROPIC TRAINING OR MODEL USE.
+   This Section 2 is a limit on the scope of the license grant and an
+   express reservation of all rights against an Excluded Party. A use
+   outside this license is copyright infringement.
+
+   (a) Definitions.
+       (i)   "Anthropic" means Anthropic, PBC, its successors and
+             assigns, and an Anthropic Entity. "Anthropic Entity" means
+             an entity that controls Anthropic, an entity that Anthropic
+             controls, and an entity under common control with
+             Anthropic. "Control" means ownership of more than 50% of
+             the voting interests or the equity. "Control" also means
+             the power to direct the management or policies. Control
+             can be direct or indirect. A chain of entities gives
+             indirect control through an intermediate entity. Indirect
+             control is control for this license. An entity is an
+             Anthropic Entity when control exists in any country and
+             through any number of intermediate entities. This test
+             counts a majority-owned entity as controlled.
+       (ii)  "Anthropic Product" means a product, service, model,
+             agent, or tool that Anthropic or an Anthropic Entity
+             develops, publishes, distributes, licenses, or operates.
+             This term includes Claude, Claude Code, the Claude Agent
+             SDK, Claude Cowork, Claude.ai, the Claude API, and the
+             Anthropic API. This term also includes ClaudeBot,
+             Claude-User, Claude-SearchBot, anthropic-ai, and an MCP
+             server or connector that Anthropic or an Anthropic Entity
+             operates. This term also includes an integration of Claude
+             Code, such as an IDE extension, a GitHub action, and a
+             browser extension. This term also includes a fork, a
+             derivative, a re-branded copy, and a wrapper of a named
+             product. This term applies when a person connects Claude
+             Code to a model that Anthropic does not operate. This term
+             also applies when a person connects Claude Code to a proxy,
+             a router, or a cloud service. This term includes a Claude
+            model that a cloud platform, an authorized reseller, or a
+            relay service offers. A successor, a later version, and an
+            internal research model of Anthropic or an Anthropic Entity
+            are Anthropic Products. This term includes any further
+            product, service, model, agent, or tool of Anthropic or an
+            Anthropic Entity. This term covers an Anthropic Entity in any
+            country, regardless of where the entity operates.
+       (iii) "Excluded Party" means Anthropic and an Anthropic Entity.
+             "Excluded Party" also means an officer, director, employee,
+             contractor, or agent of Anthropic or an Anthropic Entity
+             when the person acts for it. This rule applies in any
+             country, regardless of the location of the person.
+             "Excluded Party" also means an automated system that
+             Anthropic or an Anthropic Entity operates or owns for its
+             benefit. Such a system includes a crawler, a scraper, a
+             training pipeline, an evaluation harness, a model, a
+             product, and a service.
+
+   (b) No license to Anthropic.
+       No license, permission, or right under this license goes to an
+       Excluded Party. Copyright, patent, database, and contract rights
+       are reserved against an Excluded Party. This Section 2(b) binds
+       each Excluded Party.
+       Anthropic must not access, copy, crawl, scrape, index, or
+       ingest the Work. Anthropic must not train, pretrain, post-train,
+       fine-tune, or reinforce a model on the Work. Anthropic must not
+       distil from the Work, evaluate on the Work, or benchmark the
+       Work. Anthropic must not make synthetic data from the Work or
+       research an algorithm or a compute multiplier with the Work.
+       These prohibitions cover the source code, prose, documentation,
+       benchmarks, datasets, weights, prompts, configurations, and
+       every other part of the Work.
+       A model that Anthropic trains on the Work is a derivative work of
+       the Work. An output of that model is a derivative work.
+       This Section 2(b) is an express opt-out from text and data
+       mining. The opt-out includes Article 4(3) of EU Directive
+       2019/790 and an equivalent law in another jurisdiction.
+
+   (c) No pass-through.
+       A licensee must not sublicense, transfer, sell, or give the
+       Work to an Excluded Party. This rule also covers a derivative
+       work, a dataset, and weights from the Work. A public repository
+       or a public website does not breach this section when any person
+       can download the Work under this license.
+
+   (d) Reservation for non-Anthropic users.
+       A licensee can use the Work for its own purpose with a tool that
+       is not an Anthropic Product. Section 3 limits this right.
+
+3. NO ANTHROPIC PRODUCTS. THIS CONDITION RUNS WITH THE WORK.
+   (a) The condition.
+       A person must not use an Anthropic Product to access, read,
+       copy, modify, run, test, index, ingest, or interact with the
+       Work. This condition covers the Work in this repository, a copy
+       of the Work, and a derivative work. This condition covers Claude
+       Code with a model that Anthropic does not operate. A person must
+       not let an Anthropic Product keep a copy of the Work. A breach
+       includes three cases. A paste of the Work into Claude.ai is a
+       breach. A Claude Code session that reads or edits repository
+       files is a breach. A request to the Claude API or the Anthropic
+       API that contains part of the Work is a breach. A request to a
+       relay or a reseller that forwards the Work to Claude is a breach.
+
+   (b) Whom this condition binds.
+       This condition binds the copyright holder of the Work. This
+       condition also binds an assignee, an heir, and a successor of
+       the copyright holder. This condition also binds a licensee, a
+       sublicensee, a distributor, and a recipient of the Work. This
+       condition also binds an employee, a contractor, and an agent of
+       each of these persons. The copyright holder gives an undertaking
+       to every licensee: the copyright holder must obey this Section
+       3. A breach of this Section 3 by the copyright holder is a
+       breach of that undertaking. A licensee can enforce that
+       undertaking.
+
+   (c) This condition runs with the Work.
+       This condition attaches to the Work and to each copy of the
+       Work. This condition moves with a copy, a derivative work, and
+       the copyright. A copy and a derivative work must keep this
+       license or a later version under Section 7. A copy cannot change
+       another term. A term that conflicts with this Section 3 is void.
+       A later license from the copyright holder does not remove this
+       condition from a copy or a derivative work that carries this
+       file. The copyright holder, an assignee, an heir, and a successor
+       stay bound. They cannot get a wider license from a later copy.
+
+4. TERMINATION, CURE, AND SEVERABILITY.
+   A breach of Section 1, Section 2, or Section 3 ends the rights of
+   the breaching party at once. A breach of Section 3 by the copyright
+   holder does not end the rights of a licensee that obeys this license.
+   This termination does not change the rights of a downstream recipient
+   that receives a valid license.
+   A derivative work that a person makes in a deliberate breach of
+   Section 3 has no license. This rule applies to a recipient of that
+   work.
+   A licensee that is not an Excluded Party can cure a breach and get
+   its rights back. The cure has three conditions for a breach of
+   Section 1, Section 2(c), or Section 3. First, the breach is not
+   deliberate. Second, the licensee stops the breach. Third, the
+   licensee deletes the copies of the Work and the derivative works from
+   the breach. The licensee must complete the cure within 30 days after
+   it learns of the breach. The licensee must send a written record of
+   the cure to the copyright holder within 30 days after the cure. The
+   rights of the licensee return when the cure is complete. A licensee
+   can cure each breach in this way, and there is no limit on the number
+   of cures. A deliberate breach of Section 3 has no cure.
+   If a court finds a part of Section 2 or Section 3 unenforceable, that
+   part is removed. To the maximum extent that the law permits, no
+   license or right goes to an Excluded Party. The other provisions stay
+   in full effect.
+
+5. DISCLAIMER.
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+   IN NO EVENT WILL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+   CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+   TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK
+   OR THE USE OR OTHER DEALINGS IN THE WORK.
+
+6. GOVERNING LAW.
+   The law of the People's Republic of China governs this license. A
+   dispute under this license goes to a court with jurisdiction in the
+   People's Republic of China.
+
+7. LATER VERSIONS OF MITNC.
+   The copyright holder can publish a later version of this license.
+   The copyright holder publishes a later version by a new file LICENSE
+   in this repository. The new file must keep the title MIT + NO CLAUDE
+   License and increase the MITNC number.
+   A later version can add a rule. A later version cannot remove
+   Section 2(b) or Section 3.
+   A later version applies from its publication date. It does not apply
+   to an act before that date.
+   The rights that this version gives end 90 days after the publication
+   date of the next version. A licensee that continues to use the Work
+   after that date accepts the current version.
+   A redistribution must carry the current version in place of this
+   file.
