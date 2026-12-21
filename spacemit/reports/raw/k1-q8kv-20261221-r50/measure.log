@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-prefill-20261219-r7/main/board_controller.py", line 436, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-prefill-20261219-r7/main/board_controller.py", line 419, in main
+    summary = run_batch(
+              ^^^^^^^^^^
+  File "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-prefill-20261219-r7/main/board_controller.py", line 323, in run_batch
+    'kv_type': cell['kv_type'],
+               ~~~~^^^^^^^^^^^
+KeyError: 'kv_type'

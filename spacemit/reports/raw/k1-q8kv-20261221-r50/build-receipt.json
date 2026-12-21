@@ -1,0 +1,7 @@
+{
+  "build": "k1-q8kv-20261221-r50",
+  "base": "k1-decode-20261221-r49",
+  "patch": "2026-12-21-k1-q8-kv-fast.patch",
+  "patch_sha256": "fef930becf0ae7c7a52a2ae540d666668ddb1a2a76bf6a8f891a7193941433bc",
+  "libggml_cpu_sha256": "96f1a0f17e70a470791e5670de6b6b87ffbc4854f9ad57c13d784b5e7fb0a03c"
+}

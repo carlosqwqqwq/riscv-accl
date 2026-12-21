@@ -1,0 +1,28 @@
+{
+  "planned": 1,
+  "completed": 1,
+  "counts": {
+    "passed": 0,
+    "failed": 1,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "records": [
+    {
+      "cell_id": "01-2B-trace-q8_0",
+      "group": "preflight",
+      "kind": "measure",
+      "model": "2B",
+      "arm": "q8_0",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 256,
+      "status": "failed",
+      "failure_reason": "client_exit_1",
+      "exit_status": 1,
+      "metrics": {},
+      "quality": {}
+    }
+  ]
+}

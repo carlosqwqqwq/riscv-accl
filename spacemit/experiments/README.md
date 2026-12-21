@@ -14,6 +14,7 @@ the base and the patch-order instructions of each experiment.
 
 | Experiment | Present interpretation |
 | --- | --- |
+| [K1 Q8_0 KV decode attention and default enable](2026-12-21-k1-q8-kv.md) | The K1 build enables `SPINE_K1_FA_Q8_KV` by default in r50. At 4B 32768 tokens, operator decode time falls 54.98% below the old path. At 4B 8192 tokens, model decode rises 27.62% and `VmHWM` falls 251.6 MB. |
 | [K1 compact output head and layer splits](2026-12-21-k1-compact.md) | The K1 build enables both compact splits by default in r49. Decode speed rises 3.98% on 2B and 2.39% on 4B, and cgroup peak memory falls 7.49% and 8.71%. |
 | [K1 memory reads and request time](2026-12-21-k1-throughput.md) | With 256 input tokens and a batch size of 64, r41 cuts request time by 7.36% on 2B and 5.66% on 4B. Both tests disable context checkpoints. |
 | [K1 matrix and attention patches](2026-12-21-k1-kernels.md) | Five patches use r35 as the base. Together they reduce prefill reads in r38 and r39. Mean request time increases on both models. |

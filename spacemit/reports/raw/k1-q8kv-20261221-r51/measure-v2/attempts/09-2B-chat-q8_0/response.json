@@ -1,0 +1,43 @@
+{
+  "metrics": {},
+  "quality": {
+    "turns": [
+      {
+        "reply": "42",
+        "correct": true,
+        "metrics": {
+          "cache_n": 0,
+          "prompt_n": 40,
+          "prompt_ms": 1655.713,
+          "prompt_per_token_ms": 41.392825,
+          "prompt_per_second": 24.15877630966236,
+          "predicted_n": 3,
+          "predicted_ms": 393.14,
+          "predicted_per_token_ms": 131.04666666666665,
+          "predicted_per_second": 7.630869410388158
+        },
+        "client_ttft_ms": 1659.7156679927139,
+        "client_total_ms": 2053.623628002242
+      },
+      {
+        "reply": "482917",
+        "correct": true,
+        "metrics": {
+          "cache_n": 0,
+          "prompt_n": 69,
+          "prompt_ms": 2536.688,
+          "prompt_per_token_ms": 36.76359420289855,
+          "prompt_per_second": 27.20082248979772,
+          "predicted_n": 7,
+          "predicted_ms": 1165.97,
+          "predicted_per_token_ms": 166.56714285714287,
+          "predicted_per_second": 6.003584997898745
+        },
+        "client_ttft_ms": 2540.2106609981274,
+        "client_total_ms": 3707.6880899985554
+      }
+    ],
+    "correct": true
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/build/bin/libggml-cpu.so.0.16.0"
+}

@@ -1,0 +1,9 @@
+K1_FA path=reference heads=16 kv_heads=4 history=256 chunk=0:256 worker=1 workers=8
+K1_FA path=reference heads=16 kv_heads=4 history=256 chunk=0:256 worker=3 workers=8
+K1_FA path=reference heads=16 kv_heads=4 history=256 chunk=0:256 worker=6 workers=8
+K1_FA path=reference heads=16 kv_heads=4 history=256 chunk=0:256 worker=0 workers=8
+K1_FA path=reference heads=16 kv_heads=4 history=256 chunk=0:256 worker=2 workers=8
+K1_FA path=reference heads=16 kv_heads=4 history=256 chunk=0:256 worker=5 workers=8
+K1_FA path=reference heads=16 kv_heads=4 history=256 chunk=0:256 worker=4 workers=8
+K1_FA path=reference heads=16 kv_heads=4 history=256 chunk=0:256 worker=7 workers=8
+TRACE_CHECK ok checked=4096 max_err=0.000160722528

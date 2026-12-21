@@ -1,0 +1,1 @@
+{"cell_id": "17-2B-32768-q8_old", "status": "passed", "failure_reason": null, "exit_status": 0, "metrics": {"max_error": 2.60770321e-08, "ms": 23.283245, "arm": "q8_old", "kv_type": "q8_0", "values": 6144}}

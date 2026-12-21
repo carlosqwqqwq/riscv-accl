@@ -1,0 +1,15 @@
+{
+  "cell_id": "11-2B-16384-q8_old",
+  "group": "2B-16384",
+  "kind": "operator",
+  "model": "2B",
+  "heads": 8,
+  "kv_heads": 2,
+  "prompt_tokens": 16384,
+  "threads": 8,
+  "arm": "q8_old",
+  "lib_dir": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-decode-20261221-r49/main/build/bin",
+  "tolerance": 0.002,
+  "deadline_s": 120,
+  "kv_type": "q8_0"
+}

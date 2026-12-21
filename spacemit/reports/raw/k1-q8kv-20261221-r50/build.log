@@ -1,0 +1,772 @@
+In file included from /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/ops.cpp:9:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/vec.h: In function ‘void ggml_vec_mad_f16(int, ggml_fp16_t*, const ggml_fp16_t*, float)’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/vec.h:520:33: warning: dereferencing type-punned pointer will break strict-aliasing rules [-Wstrict-aliasing]
+  520 |         const _Float16 scale = *(const _Float16*)(&s);
+      |                                 ^~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/vec.h: In function ‘void ggml_vec_scale_f16(int, ggml_fp16_t*, float)’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/vec.h:800:33: warning: dereferencing type-punned pointer will break strict-aliasing rules [-Wstrict-aliasing]
+  800 |         const _Float16 scale = *(const _Float16*)(&s);
+      |                                 ^~~~~~~~~~~~~~~~~~~~~
+In file included from /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/ops.cpp:18:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spine-k1-local-attention.h: In function ‘void spine_k1_dot256(const ggml_fp16_t*, const ggml_fp16_t*, float*)’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spine-k1-local-attention.h:61:46: warning: ISO C++ does not allow converting to ‘_Float16’ from ‘float’ with greater conversion rank [-Wnarrowing]
+   61 |     vfloat16m1_t ax = __riscv_vfmv_v_f_f16m1(0.0f, vl), ay = ax;
+      |                                              ^~~~
+In file included from /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/ggml-cpu-impl.h:349,
+                 from /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/traits.h:3,
+                 from /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/common.h:4,
+                 from /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/binary-ops.h:3,
+                 from /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/ops.cpp:5:
+/home/moyamryia/Projects/llm-bench/.toolchain/gcc14/usr/lib/gcc/riscv64-linux-gnu/14/include/riscv_vector.h:40:25: note:   initializing argument 1 of ‘vfloat16m1_t __riscv_vfmv_v_f_f16m1(_Float16, long unsigned int)’
+   40 | #pragma riscv intrinsic "vector"
+      |                         ^~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spine-k1-local-attention.h: In function ‘void spine_k1_dot4(const ggml_fp16_t*, const ggml_fp16_t (*)[256], float*)’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spine-k1-local-attention.h:96:46: warning: ISO C++ does not allow converting to ‘_Float16’ from ‘float’ with greater conversion rank [-Wnarrowing]
+   96 |     vfloat16m1_t ax = __riscv_vfmv_v_f_f16m1(0.0f, vl);
+      |                                              ^~~~
+/home/moyamryia/Projects/llm-bench/.toolchain/gcc14/usr/lib/gcc/riscv64-linux-gnu/14/include/riscv_vector.h:40:25: note:   initializing argument 1 of ‘vfloat16m1_t __riscv_vfmv_v_f_f16m1(_Float16, long unsigned int)’
+   40 | #pragma riscv intrinsic "vector"
+      |                         ^~~~~~~~
+In file included from /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:14:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/ops.h:10:30: warning: use of ‘std::hardware_destructive_interference_size’ [-Winterference-size]
+   10 | #define CACHE_LINE_SIZE std::hardware_destructive_interference_size
+      |                         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro ‘CACHE_LINE_SIZE’
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/ops.h:10:30: note: its value can vary between compiler versions or with different ‘-mtune’ or ‘-mcpu’ flags
+   10 | #define CACHE_LINE_SIZE std::hardware_destructive_interference_size
+      |                         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro ‘CACHE_LINE_SIZE’
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/ops.h:10:30: note: if this use is part of a public ABI, change it to instead use a constant variable you define
+   10 | #define CACHE_LINE_SIZE std::hardware_destructive_interference_size
+      |                         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro ‘CACHE_LINE_SIZE’
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/ops.h:10:30: note: the default value for the current CPU tuning is 32 bytes
+   10 | #define CACHE_LINE_SIZE std::hardware_destructive_interference_size
+      |                         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro ‘CACHE_LINE_SIZE’
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/ops.h:10:30: note: you can stabilize this value with ‘--param hardware_destructive_interference_size=32’, or disable this warning with ‘-Wno-interference-size’
+   10 | #define CACHE_LINE_SIZE std::hardware_destructive_interference_size
+      |                         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro ‘CACHE_LINE_SIZE’
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+In file included from /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:20:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/vec.h: In function ‘void ggml_vec_mad_f16(int, ggml_fp16_t*, const ggml_fp16_t*, float)’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/vec.h:520:33: warning: dereferencing type-punned pointer will break strict-aliasing rules [-Wstrict-aliasing]
+  520 |         const _Float16 scale = *(const _Float16*)(&s);
+      |                                 ^~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/vec.h: In function ‘void ggml_vec_scale_f16(int, ggml_fp16_t*, float)’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/vec.h:800:33: warning: dereferencing type-punned pointer will break strict-aliasing rules [-Wstrict-aliasing]
+  800 |         const _Float16 scale = *(const _Float16*)(&s);
+      |                                 ^~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q5_0; long int INTER_SIZE = 32; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:231:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q5_0; long int INTER_SIZE = 32; long int NB_COLS = 32]’
+  231 |                         forward_mul_mat(params, op);
+      |                         ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:370:39: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘const int64_t’ {aka ‘const long int’} [-Wsign-compare]
+  370 |         if (ith == 0 && params->wsize < gemm_workspace_size) {
+      |                         ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat_id(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q5_0; long int INTER_SIZE = 32; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:250:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q5_0; long int INTER_SIZE = 32; long int NB_COLS = 32]’
+  250 |                         forward_mul_mat_id(params, op);
+      |                         ^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:796:39: warning: comparison of integer expressions of different signedness: ‘int64_t’ {aka ‘long int’} and ‘long unsigned int’ [-Wsign-compare]
+  796 |             for (int64_t ii = ith; ii < ne12 * a_k_blks; ii += nth) {
+      |                                    ~~~^~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:879:60: warning: comparison of integer expressions of different signedness: ‘const size_t’ {aka ‘const long unsigned int’} and ‘long int’ [-Wsign-compare]
+  879 |             valid_act_count_t == n_as && per_nb_cols_wsize <= tcm_buffer_size) {
+      |                                          ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:899:48: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  899 |                 if ((nbw1 + per_nb_cols_wsize) <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:971:68: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  971 |                     (src0_cur_end - src0_cur_start) * row_stride_b <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q5_1; long int INTER_SIZE = 32; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:231:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q5_1; long int INTER_SIZE = 32; long int NB_COLS = 32]’
+  231 |                         forward_mul_mat(params, op);
+      |                         ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:370:39: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘const int64_t’ {aka ‘const long int’} [-Wsign-compare]
+  370 |         if (ith == 0 && params->wsize < gemm_workspace_size) {
+      |                         ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat_id(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q5_1; long int INTER_SIZE = 32; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:250:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q5_1; long int INTER_SIZE = 32; long int NB_COLS = 32]’
+  250 |                         forward_mul_mat_id(params, op);
+      |                         ^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:796:39: warning: comparison of integer expressions of different signedness: ‘int64_t’ {aka ‘long int’} and ‘long unsigned int’ [-Wsign-compare]
+  796 |             for (int64_t ii = ith; ii < ne12 * a_k_blks; ii += nth) {
+      |                                    ~~~^~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:879:60: warning: comparison of integer expressions of different signedness: ‘const size_t’ {aka ‘const long unsigned int’} and ‘long int’ [-Wsign-compare]
+  879 |             valid_act_count_t == n_as && per_nb_cols_wsize <= tcm_buffer_size) {
+      |                                          ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:899:48: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  899 |                 if ((nbw1 + per_nb_cols_wsize) <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:971:68: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  971 |                     (src0_cur_end - src0_cur_start) * row_stride_b <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q5_K; long int INTER_SIZE = 32; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:231:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q5_K; long int INTER_SIZE = 32; long int NB_COLS = 32]’
+  231 |                         forward_mul_mat(params, op);
+      |                         ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:370:39: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘const int64_t’ {aka ‘const long int’} [-Wsign-compare]
+  370 |         if (ith == 0 && params->wsize < gemm_workspace_size) {
+      |                         ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat_id(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q5_K; long int INTER_SIZE = 32; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:250:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q5_K; long int INTER_SIZE = 32; long int NB_COLS = 32]’
+  250 |                         forward_mul_mat_id(params, op);
+      |                         ^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:796:39: warning: comparison of integer expressions of different signedness: ‘int64_t’ {aka ‘long int’} and ‘long unsigned int’ [-Wsign-compare]
+  796 |             for (int64_t ii = ith; ii < ne12 * a_k_blks; ii += nth) {
+      |                                    ~~~^~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:879:60: warning: comparison of integer expressions of different signedness: ‘const size_t’ {aka ‘const long unsigned int’} and ‘long int’ [-Wsign-compare]
+  879 |             valid_act_count_t == n_as && per_nb_cols_wsize <= tcm_buffer_size) {
+      |                                          ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:899:48: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  899 |                 if ((nbw1 + per_nb_cols_wsize) <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:971:68: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  971 |                     (src0_cur_end - src0_cur_start) * row_stride_b <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_mxfp4; long int INTER_SIZE = 32; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:231:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_mxfp4; long int INTER_SIZE = 32; long int NB_COLS = 32]’
+  231 |                         forward_mul_mat(params, op);
+      |                         ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:370:39: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘const int64_t’ {aka ‘const long int’} [-Wsign-compare]
+  370 |         if (ith == 0 && params->wsize < gemm_workspace_size) {
+      |                         ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat_id(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_mxfp4; long int INTER_SIZE = 32; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:250:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_mxfp4; long int INTER_SIZE = 32; long int NB_COLS = 32]’
+  250 |                         forward_mul_mat_id(params, op);
+      |                         ^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:796:39: warning: comparison of integer expressions of different signedness: ‘int64_t’ {aka ‘long int’} and ‘long unsigned int’ [-Wsign-compare]
+  796 |             for (int64_t ii = ith; ii < ne12 * a_k_blks; ii += nth) {
+      |                                    ~~~^~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:879:60: warning: comparison of integer expressions of different signedness: ‘const size_t’ {aka ‘const long unsigned int’} and ‘long int’ [-Wsign-compare]
+  879 |             valid_act_count_t == n_as && per_nb_cols_wsize <= tcm_buffer_size) {
+      |                                          ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:899:48: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  899 |                 if ((nbw1 + per_nb_cols_wsize) <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:971:68: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  971 |                     (src0_cur_end - src0_cur_start) * row_stride_b <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q8_0; long int INTER_SIZE = 32; long int NB_COLS = 16]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:231:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q8_0; long int INTER_SIZE = 32; long int NB_COLS = 16]’
+  231 |                         forward_mul_mat(params, op);
+      |                         ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:370:39: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘const int64_t’ {aka ‘const long int’} [-Wsign-compare]
+  370 |         if (ith == 0 && params->wsize < gemm_workspace_size) {
+      |                         ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat_id(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q8_0; long int INTER_SIZE = 32; long int NB_COLS = 16]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:250:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q8_0; long int INTER_SIZE = 32; long int NB_COLS = 16]’
+  250 |                         forward_mul_mat_id(params, op);
+      |                         ^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:796:39: warning: comparison of integer expressions of different signedness: ‘int64_t’ {aka ‘long int’} and ‘long unsigned int’ [-Wsign-compare]
+  796 |             for (int64_t ii = ith; ii < ne12 * a_k_blks; ii += nth) {
+      |                                    ~~~^~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:879:60: warning: comparison of integer expressions of different signedness: ‘const size_t’ {aka ‘const long unsigned int’} and ‘long int’ [-Wsign-compare]
+  879 |             valid_act_count_t == n_as && per_nb_cols_wsize <= tcm_buffer_size) {
+      |                                          ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:899:48: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  899 |                 if ((nbw1 + per_nb_cols_wsize) <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:971:68: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  971 |                     (src0_cur_end - src0_cur_start) * row_stride_b <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q8_0; long int INTER_SIZE = 32; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:231:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q8_0; long int INTER_SIZE = 32; long int NB_COLS = 32]’
+  231 |                         forward_mul_mat(params, op);
+      |                         ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:370:39: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘const int64_t’ {aka ‘const long int’} [-Wsign-compare]
+  370 |         if (ith == 0 && params->wsize < gemm_workspace_size) {
+      |                         ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat_id(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q8_0; long int INTER_SIZE = 32; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:250:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q8_0; long int INTER_SIZE = 32; long int NB_COLS = 32]’
+  250 |                         forward_mul_mat_id(params, op);
+      |                         ^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:796:39: warning: comparison of integer expressions of different signedness: ‘int64_t’ {aka ‘long int’} and ‘long unsigned int’ [-Wsign-compare]
+  796 |             for (int64_t ii = ith; ii < ne12 * a_k_blks; ii += nth) {
+      |                                    ~~~^~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:879:60: warning: comparison of integer expressions of different signedness: ‘const size_t’ {aka ‘const long unsigned int’} and ‘long int’ [-Wsign-compare]
+  879 |             valid_act_count_t == n_as && per_nb_cols_wsize <= tcm_buffer_size) {
+      |                                          ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:899:48: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  899 |                 if ((nbw1 + per_nb_cols_wsize) <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:971:68: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  971 |                     (src0_cur_end - src0_cur_start) * row_stride_b <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q6_K; long int INTER_SIZE = 32; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:231:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q6_K; long int INTER_SIZE = 32; long int NB_COLS = 32]’
+  231 |                         forward_mul_mat(params, op);
+      |                         ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:370:39: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘const int64_t’ {aka ‘const long int’} [-Wsign-compare]
+  370 |         if (ith == 0 && params->wsize < gemm_workspace_size) {
+      |                         ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat_id(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q6_K; long int INTER_SIZE = 32; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:250:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q6_K; long int INTER_SIZE = 32; long int NB_COLS = 32]’
+  250 |                         forward_mul_mat_id(params, op);
+      |                         ^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:796:39: warning: comparison of integer expressions of different signedness: ‘int64_t’ {aka ‘long int’} and ‘long unsigned int’ [-Wsign-compare]
+  796 |             for (int64_t ii = ith; ii < ne12 * a_k_blks; ii += nth) {
+      |                                    ~~~^~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:879:60: warning: comparison of integer expressions of different signedness: ‘const size_t’ {aka ‘const long unsigned int’} and ‘long int’ [-Wsign-compare]
+  879 |             valid_act_count_t == n_as && per_nb_cols_wsize <= tcm_buffer_size) {
+      |                                          ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:899:48: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  899 |                 if ((nbw1 + per_nb_cols_wsize) <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:971:68: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  971 |                     (src0_cur_end - src0_cur_start) * row_stride_b <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_K; long int INTER_SIZE = 32; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:231:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_K; long int INTER_SIZE = 32; long int NB_COLS = 32]’
+  231 |                         forward_mul_mat(params, op);
+      |                         ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:370:39: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘const int64_t’ {aka ‘const long int’} [-Wsign-compare]
+  370 |         if (ith == 0 && params->wsize < gemm_workspace_size) {
+      |                         ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat_id(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_K; long int INTER_SIZE = 32; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:250:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_K; long int INTER_SIZE = 32; long int NB_COLS = 32]’
+  250 |                         forward_mul_mat_id(params, op);
+      |                         ^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:796:39: warning: comparison of integer expressions of different signedness: ‘int64_t’ {aka ‘long int’} and ‘long unsigned int’ [-Wsign-compare]
+  796 |             for (int64_t ii = ith; ii < ne12 * a_k_blks; ii += nth) {
+      |                                    ~~~^~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:879:60: warning: comparison of integer expressions of different signedness: ‘const size_t’ {aka ‘const long unsigned int’} and ‘long int’ [-Wsign-compare]
+  879 |             valid_act_count_t == n_as && per_nb_cols_wsize <= tcm_buffer_size) {
+      |                                          ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:899:48: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  899 |                 if ((nbw1 + per_nb_cols_wsize) <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:971:68: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  971 |                     (src0_cur_end - src0_cur_start) * row_stride_b <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_1; long int INTER_SIZE = 256; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:231:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_1; long int INTER_SIZE = 256; long int NB_COLS = 32]’
+  231 |                         forward_mul_mat(params, op);
+      |                         ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:370:39: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘const int64_t’ {aka ‘const long int’} [-Wsign-compare]
+  370 |         if (ith == 0 && params->wsize < gemm_workspace_size) {
+      |                         ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat_id(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_1; long int INTER_SIZE = 256; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:250:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_1; long int INTER_SIZE = 256; long int NB_COLS = 32]’
+  250 |                         forward_mul_mat_id(params, op);
+      |                         ^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:796:39: warning: comparison of integer expressions of different signedness: ‘int64_t’ {aka ‘long int’} and ‘long unsigned int’ [-Wsign-compare]
+  796 |             for (int64_t ii = ith; ii < ne12 * a_k_blks; ii += nth) {
+      |                                    ~~~^~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:879:60: warning: comparison of integer expressions of different signedness: ‘const size_t’ {aka ‘const long unsigned int’} and ‘long int’ [-Wsign-compare]
+  879 |             valid_act_count_t == n_as && per_nb_cols_wsize <= tcm_buffer_size) {
+      |                                          ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:899:48: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  899 |                 if ((nbw1 + per_nb_cols_wsize) <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:971:68: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  971 |                     (src0_cur_end - src0_cur_start) * row_stride_b <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_0; long int INTER_SIZE = 256; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:231:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_0; long int INTER_SIZE = 256; long int NB_COLS = 32]’
+  231 |                         forward_mul_mat(params, op);
+      |                         ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:370:39: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘const int64_t’ {aka ‘const long int’} [-Wsign-compare]
+  370 |         if (ith == 0 && params->wsize < gemm_workspace_size) {
+      |                         ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat_id(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_0; long int INTER_SIZE = 256; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:250:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_0; long int INTER_SIZE = 256; long int NB_COLS = 32]’
+  250 |                         forward_mul_mat_id(params, op);
+      |                         ^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:796:39: warning: comparison of integer expressions of different signedness: ‘int64_t’ {aka ‘long int’} and ‘long unsigned int’ [-Wsign-compare]
+  796 |             for (int64_t ii = ith; ii < ne12 * a_k_blks; ii += nth) {
+      |                                    ~~~^~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:879:60: warning: comparison of integer expressions of different signedness: ‘const size_t’ {aka ‘const long unsigned int’} and ‘long int’ [-Wsign-compare]
+  879 |             valid_act_count_t == n_as && per_nb_cols_wsize <= tcm_buffer_size) {
+      |                                          ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:899:48: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  899 |                 if ((nbw1 + per_nb_cols_wsize) <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:971:68: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  971 |                     (src0_cur_end - src0_cur_start) * row_stride_b <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_1; long int INTER_SIZE = 32; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:231:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_1; long int INTER_SIZE = 32; long int NB_COLS = 32]’
+  231 |                         forward_mul_mat(params, op);
+      |                         ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:370:39: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘const int64_t’ {aka ‘const long int’} [-Wsign-compare]
+  370 |         if (ith == 0 && params->wsize < gemm_workspace_size) {
+      |                         ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat_id(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_1; long int INTER_SIZE = 32; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:250:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_1; long int INTER_SIZE = 32; long int NB_COLS = 32]’
+  250 |                         forward_mul_mat_id(params, op);
+      |                         ^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:796:39: warning: comparison of integer expressions of different signedness: ‘int64_t’ {aka ‘long int’} and ‘long unsigned int’ [-Wsign-compare]
+  796 |             for (int64_t ii = ith; ii < ne12 * a_k_blks; ii += nth) {
+      |                                    ~~~^~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:879:60: warning: comparison of integer expressions of different signedness: ‘const size_t’ {aka ‘const long unsigned int’} and ‘long int’ [-Wsign-compare]
+  879 |             valid_act_count_t == n_as && per_nb_cols_wsize <= tcm_buffer_size) {
+      |                                          ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:899:48: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  899 |                 if ((nbw1 + per_nb_cols_wsize) <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:971:68: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  971 |                     (src0_cur_end - src0_cur_start) * row_stride_b <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_0; long int INTER_SIZE = 32; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:231:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_0; long int INTER_SIZE = 32; long int NB_COLS = 32]’
+  231 |                         forward_mul_mat(params, op);
+      |                         ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:370:39: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘const int64_t’ {aka ‘const long int’} [-Wsign-compare]
+  370 |         if (ith == 0 && params->wsize < gemm_workspace_size) {
+      |                         ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat_id(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_0; long int INTER_SIZE = 32; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:250:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_0; long int INTER_SIZE = 32; long int NB_COLS = 32]’
+  250 |                         forward_mul_mat_id(params, op);
+      |                         ^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:796:39: warning: comparison of integer expressions of different signedness: ‘int64_t’ {aka ‘long int’} and ‘long unsigned int’ [-Wsign-compare]
+  796 |             for (int64_t ii = ith; ii < ne12 * a_k_blks; ii += nth) {
+      |                                    ~~~^~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:879:60: warning: comparison of integer expressions of different signedness: ‘const size_t’ {aka ‘const long unsigned int’} and ‘long int’ [-Wsign-compare]
+  879 |             valid_act_count_t == n_as && per_nb_cols_wsize <= tcm_buffer_size) {
+      |                                          ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:899:48: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  899 |                 if ((nbw1 + per_nb_cols_wsize) <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:971:68: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  971 |                     (src0_cur_end - src0_cur_start) * row_stride_b <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q3_K; long int INTER_SIZE = 256; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:231:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q3_K; long int INTER_SIZE = 256; long int NB_COLS = 32]’
+  231 |                         forward_mul_mat(params, op);
+      |                         ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:370:39: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘const int64_t’ {aka ‘const long int’} [-Wsign-compare]
+  370 |         if (ith == 0 && params->wsize < gemm_workspace_size) {
+      |                         ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat_id(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q3_K; long int INTER_SIZE = 256; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:250:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q3_K; long int INTER_SIZE = 256; long int NB_COLS = 32]’
+  250 |                         forward_mul_mat_id(params, op);
+      |                         ^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:796:39: warning: comparison of integer expressions of different signedness: ‘int64_t’ {aka ‘long int’} and ‘long unsigned int’ [-Wsign-compare]
+  796 |             for (int64_t ii = ith; ii < ne12 * a_k_blks; ii += nth) {
+      |                                    ~~~^~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:879:60: warning: comparison of integer expressions of different signedness: ‘const size_t’ {aka ‘const long unsigned int’} and ‘long int’ [-Wsign-compare]
+  879 |             valid_act_count_t == n_as && per_nb_cols_wsize <= tcm_buffer_size) {
+      |                                          ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:899:48: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  899 |                 if ((nbw1 + per_nb_cols_wsize) <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:971:68: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  971 |                     (src0_cur_end - src0_cur_start) * row_stride_b <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q2_K; long int INTER_SIZE = 256; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:231:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q2_K; long int INTER_SIZE = 256; long int NB_COLS = 32]’
+  231 |                         forward_mul_mat(params, op);
+      |                         ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:370:39: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘const int64_t’ {aka ‘const long int’} [-Wsign-compare]
+  370 |         if (ith == 0 && params->wsize < gemm_workspace_size) {
+      |                         ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat_id(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q2_K; long int INTER_SIZE = 256; long int NB_COLS = 32]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:250:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q2_K; long int INTER_SIZE = 256; long int NB_COLS = 32]’
+  250 |                         forward_mul_mat_id(params, op);
+      |                         ^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:796:39: warning: comparison of integer expressions of different signedness: ‘int64_t’ {aka ‘long int’} and ‘long unsigned int’ [-Wsign-compare]
+  796 |             for (int64_t ii = ith; ii < ne12 * a_k_blks; ii += nth) {
+      |                                    ~~~^~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:879:60: warning: comparison of integer expressions of different signedness: ‘const size_t’ {aka ‘const long unsigned int’} and ‘long int’ [-Wsign-compare]
+  879 |             valid_act_count_t == n_as && per_nb_cols_wsize <= tcm_buffer_size) {
+      |                                          ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:899:48: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  899 |                 if ((nbw1 + per_nb_cols_wsize) <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:971:68: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  971 |                     (src0_cur_end - src0_cur_start) * row_stride_b <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_K; long int INTER_SIZE = 32; long int NB_COLS = 16]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:231:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_K; long int INTER_SIZE = 32; long int NB_COLS = 16]’
+  231 |                         forward_mul_mat(params, op);
+      |                         ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:370:39: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘const int64_t’ {aka ‘const long int’} [-Wsign-compare]
+  370 |         if (ith == 0 && params->wsize < gemm_workspace_size) {
+      |                         ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat_id(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_K; long int INTER_SIZE = 32; long int NB_COLS = 16]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:250:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_K; long int INTER_SIZE = 32; long int NB_COLS = 16]’
+  250 |                         forward_mul_mat_id(params, op);
+      |                         ^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:796:39: warning: comparison of integer expressions of different signedness: ‘int64_t’ {aka ‘long int’} and ‘long unsigned int’ [-Wsign-compare]
+  796 |             for (int64_t ii = ith; ii < ne12 * a_k_blks; ii += nth) {
+      |                                    ~~~^~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:879:60: warning: comparison of integer expressions of different signedness: ‘const size_t’ {aka ‘const long unsigned int’} and ‘long int’ [-Wsign-compare]
+  879 |             valid_act_count_t == n_as && per_nb_cols_wsize <= tcm_buffer_size) {
+      |                                          ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:899:48: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  899 |                 if ((nbw1 + per_nb_cols_wsize) <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:971:68: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  971 |                     (src0_cur_end - src0_cur_start) * row_stride_b <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_1; long int INTER_SIZE = 32; long int NB_COLS = 16]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:231:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_1; long int INTER_SIZE = 32; long int NB_COLS = 16]’
+  231 |                         forward_mul_mat(params, op);
+      |                         ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:370:39: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘const int64_t’ {aka ‘const long int’} [-Wsign-compare]
+  370 |         if (ith == 0 && params->wsize < gemm_workspace_size) {
+      |                         ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat_id(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_1; long int INTER_SIZE = 32; long int NB_COLS = 16]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:250:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_1; long int INTER_SIZE = 32; long int NB_COLS = 16]’
+  250 |                         forward_mul_mat_id(params, op);
+      |                         ^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:796:39: warning: comparison of integer expressions of different signedness: ‘int64_t’ {aka ‘long int’} and ‘long unsigned int’ [-Wsign-compare]
+  796 |             for (int64_t ii = ith; ii < ne12 * a_k_blks; ii += nth) {
+      |                                    ~~~^~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:879:60: warning: comparison of integer expressions of different signedness: ‘const size_t’ {aka ‘const long unsigned int’} and ‘long int’ [-Wsign-compare]
+  879 |             valid_act_count_t == n_as && per_nb_cols_wsize <= tcm_buffer_size) {
+      |                                          ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:899:48: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  899 |                 if ((nbw1 + per_nb_cols_wsize) <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:971:68: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  971 |                     (src0_cur_end - src0_cur_start) * row_stride_b <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_0; long int INTER_SIZE = 32; long int NB_COLS = 16]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:231:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_0; long int INTER_SIZE = 32; long int NB_COLS = 16]’
+  231 |                         forward_mul_mat(params, op);
+      |                         ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:370:39: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘const int64_t’ {aka ‘const long int’} [-Wsign-compare]
+  370 |         if (ith == 0 && params->wsize < gemm_workspace_size) {
+      |                         ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp: In instantiation of ‘void ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::forward_mul_mat_id(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_0; long int INTER_SIZE = 32; long int NB_COLS = 16]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:250:25:   required from ‘bool ggml::cpu::riscv64_spacemit::tensor_traits<BLOC_TYPE, INTER_SIZE, NB_COLS>::compute_forward(ggml_compute_params*, ggml_tensor*) [with BLOC_TYPE = block_q4_0; long int INTER_SIZE = 32; long int NB_COLS = 16]’
+  250 |                         forward_mul_mat_id(params, op);
+      |                         ^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:217:10:   required from here
+  217 |     bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override {
+      |          ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:796:39: warning: comparison of integer expressions of different signedness: ‘int64_t’ {aka ‘long int’} and ‘long unsigned int’ [-Wsign-compare]
+  796 |             for (int64_t ii = ith; ii < ne12 * a_k_blks; ii += nth) {
+      |                                    ~~~^~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:879:60: warning: comparison of integer expressions of different signedness: ‘const size_t’ {aka ‘const long unsigned int’} and ‘long int’ [-Wsign-compare]
+  879 |             valid_act_count_t == n_as && per_nb_cols_wsize <= tcm_buffer_size) {
+      |                                          ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:899:48: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  899 |                 if ((nbw1 + per_nb_cols_wsize) <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/ime.cpp:971:68: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘long int’ [-Wsign-compare]
+  971 |                     (src0_cur_end - src0_cur_start) * row_stride_b <= tcm_buffer_size) {
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+In file included from /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:9:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/ops.h:10:30: warning: use of ‘std::hardware_destructive_interference_size’ [-Winterference-size]
+   10 | #define CACHE_LINE_SIZE std::hardware_destructive_interference_size
+      |                         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro ‘CACHE_LINE_SIZE’
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/ops.h:10:30: note: its value can vary between compiler versions or with different ‘-mtune’ or ‘-mcpu’ flags
+   10 | #define CACHE_LINE_SIZE std::hardware_destructive_interference_size
+      |                         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro ‘CACHE_LINE_SIZE’
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/ops.h:10:30: note: if this use is part of a public ABI, change it to instead use a constant variable you define
+   10 | #define CACHE_LINE_SIZE std::hardware_destructive_interference_size
+      |                         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro ‘CACHE_LINE_SIZE’
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/ops.h:10:30: note: the default value for the current CPU tuning is 32 bytes
+   10 | #define CACHE_LINE_SIZE std::hardware_destructive_interference_size
+      |                         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro ‘CACHE_LINE_SIZE’
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/ops.h:10:30: note: you can stabilize this value with ‘--param hardware_destructive_interference_size=32’, or disable this warning with ‘-Wno-interference-size’
+   10 | #define CACHE_LINE_SIZE std::hardware_destructive_interference_size
+      |                         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro ‘CACHE_LINE_SIZE’
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp: In function ‘void spacemit_kernels::rvv::{anonymous}::flash_attn_ext_f16_one_chunk_inner_vlen1024_vf16_m1(const float*, const char*, const char*, const ggml_fp16_t*, const float*, float*, float, float, float, int64_t, int64_t, int64_t, int64_t, int64_t)’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:961:51: warning: ISO C++ does not allow converting to ‘_Float16’ from ‘float’ with greater conversion rank [-Wnarrowing]
+  961 |     vfloat16m2_t VKQ16_v = __riscv_vfmv_v_f_f16m2(0.0f, DV);
+      |                                                   ^~~~
+In file included from /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/ggml-cpu-impl.h:349,
+                 from /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.h:3,
+                 from /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:1:
+/home/moyamryia/Projects/llm-bench/.toolchain/gcc14/usr/lib/gcc/riscv64-linux-gnu/14/include/riscv_vector.h:40:25: note:   initializing argument 1 of ‘vfloat16m2_t __riscv_vfmv_v_f_f16m2(_Float16, long unsigned int)’
+   40 | #pragma riscv intrinsic "vector"
+      |                         ^~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:1001:55: warning: ISO C++ does not allow converting to ‘_Float16’ from ‘float’ with greater conversion rank [-Wnarrowing]
+ 1001 |             VKQ16_v = __riscv_vfmul_vf_f16m2(VKQ16_v, ms, DV);
+      |                                                       ^~
+/home/moyamryia/Projects/llm-bench/.toolchain/gcc14/usr/lib/gcc/riscv64-linux-gnu/14/include/riscv_vector.h:40:25: note:   initializing argument 2 of ‘vfloat16m2_t __riscv_vfmul_vf_f16m2(vfloat16m2_t, _Float16, long unsigned int)’
+   40 | #pragma riscv intrinsic "vector"
+      |                         ^~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:1007:52: warning: ISO C++ does not allow converting to ‘_Float16’ from ‘float’ with greater conversion rank [-Wnarrowing]
+ 1007 |         VKQ16_v = __riscv_vfmacc_vf_f16m2(VKQ16_v, vs, v_data_v, DV);
+      |                                                    ^~
+/home/moyamryia/Projects/llm-bench/.toolchain/gcc14/usr/lib/gcc/riscv64-linux-gnu/14/include/riscv_vector.h:40:25: note:   initializing argument 2 of ‘vfloat16m2_t __riscv_vfmacc_vf_f16m2(vfloat16m2_t, _Float16, vfloat16m2_t, long unsigned int)’
+   40 | #pragma riscv intrinsic "vector"
+      |                         ^~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp: In function ‘void spacemit_kernels::rvv::forward_flash_attn_ext_f16_one_chunk_vlen1024_vf16(const ggml_compute_params*, ggml_tensor*, int, int, void*, size_t)’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:1186:54: warning: dereferencing type-punned pointer will break strict-aliasing rules [-Wstrict-aliasing]
+ 1186 |     float scale         = *((float *) dst->op_params + 0);
+      |                            ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:1271:54: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+ 1271 |         if (tcm_buffer != nullptr && 4 * KV_row_size < tcm_buffer_size && ir < (ir1 - 3) && mp_equal_4 &&
+      |                                      ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:1299:61: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+ 1299 |         } else if (tcm_buffer != nullptr && 2 * KV_row_size < tcm_buffer_size && ir < (ir1 - 1) && mp_equal_2 &&
+      |                                             ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:1173:19: warning: unused variable ‘N’ [-Wunused-variable]
+ 1173 |     const int64_t N  = neq1;
+      |                   ^
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:1202:9: warning: unused variable ‘ith’ [-Wunused-variable]
+ 1202 |     int ith     = params->ith;
+      |         ^~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp: At global scope:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:1782:6: warning: no previous declaration for ‘bool spacemit_kernels::rvv::forward_flash_attn_ext_f16_tiled_wide_gqa(const ggml_compute_params*, ggml_tensor*)’ [-Wmissing-declarations]
+ 1782 | bool forward_flash_attn_ext_f16_tiled_wide_gqa(const ggml_compute_params * params, ggml_tensor * dst) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp: In function ‘void spacemit_kernels::rvv::forward_rms_norm_f32(ggml_compute_params*, ggml_tensor*)’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:2185:23: warning: dereferencing type-punned pointer will break strict-aliasing rules [-Wstrict-aliasing]
+ 2185 |     float epsilon = *((float *) dst->op_params);
+      |                      ~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp: In function ‘void spacemit_kernels::rvv::forward_norm_f32(ggml_compute_params*, ggml_tensor*)’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:3088:23: warning: dereferencing type-punned pointer will break strict-aliasing rules [-Wstrict-aliasing]
+ 3088 |     float epsilon = *((float *) dst->op_params);
+      |                      ~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp: In instantiation of ‘void spacemit_kernels::rvv::{anonymous}::flash_attn_ext_f16_one_chunk_inner_vlen1024_vf16_mrow(float**, const char*, const char*, const ggml_fp16_t*, float**, float**, float, float, float, int64_t, int64_t, int64_t, int64_t, int64_t, void*, size_t) [with long unsigned int QLEN = 4; ggml_fp16_t = short unsigned int; int64_t = long int; size_t = long unsigned int]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:1291:69:   required from here
+ 1291 |             flash_attn_ext_f16_one_chunk_inner_vlen1024_vf16_mrow<4>(  //
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+ 1292 |                 pq_buffer.data(),                                      //
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1293 |                 (const char *) k->data + (ik2 * nbk2 + ik3 * nbk3),    //
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1294 |                 (const char *) v->data + (iv2 * nbv2 + iv3 * nbv3),    //
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1295 |                 mp,                                                    //
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1296 |                 sinks_buffer.data(),                                   //
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1297 |                 dst_buffer.data(),                                     //
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1298 |                 scale, logit_softcap, slope, nek1, nbk1, nbv1, DV, DK, tcm_buffer, tcm_buffer_size);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:706:55: warning: ISO C++ does not allow converting to ‘_Float16’ from ‘float’ with greater conversion rank [-Wnarrowing]
+  706 |         vfloat16m2_t VKQ16_v = __riscv_vfmv_v_f_f16m2(0.0f, DV);
+      |                                                       ^~~~
+/home/moyamryia/Projects/llm-bench/.toolchain/gcc14/usr/lib/gcc/riscv64-linux-gnu/14/include/riscv_vector.h:40:25: note:   initializing argument 1 of ‘vfloat16m2_t __riscv_vfmv_v_f_f16m2(_Float16, long unsigned int)’
+   40 | #pragma riscv intrinsic "vector"
+      |                         ^~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:707:31: warning: comparison of integer expressions of different signedness: ‘int64_t’ {aka ‘long int’} and ‘long unsigned int’ [-Wsign-compare]
+  707 |         for (int64_t i = 0; i < QLEN; ++i) {
+      |                             ~~^~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:798:35: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+  798 |                 for (int i = 0; i < QLEN; ++i) {
+      |                                 ~~^~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:877:31: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+  877 |             for (int i = 0; i < QLEN; ++i) {
+      |                             ~~^~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:899:63: warning: ISO C++ does not allow converting to ‘_Float16’ from ‘float’ with greater conversion rank [-Wnarrowing]
+  899 |                     VKQ16_v = __riscv_vfmul_vf_f16m2(VKQ16_v, ms, DV);
+      |                                                               ^~
+/home/moyamryia/Projects/llm-bench/.toolchain/gcc14/usr/lib/gcc/riscv64-linux-gnu/14/include/riscv_vector.h:40:25: note:   initializing argument 2 of ‘vfloat16m2_t __riscv_vfmul_vf_f16m2(vfloat16m2_t, _Float16, long unsigned int)’
+   40 | #pragma riscv intrinsic "vector"
+      |                         ^~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:904:60: warning: ISO C++ does not allow converting to ‘_Float16’ from ‘float’ with greater conversion rank [-Wnarrowing]
+  904 |                 VKQ16_v = __riscv_vfmacc_vf_f16m2(VKQ16_v, vs, v_data_v, DV);
+      |                                                            ^~
+/home/moyamryia/Projects/llm-bench/.toolchain/gcc14/usr/lib/gcc/riscv64-linux-gnu/14/include/riscv_vector.h:40:25: note:   initializing argument 2 of ‘vfloat16m2_t __riscv_vfmacc_vf_f16m2(vfloat16m2_t, _Float16, vfloat16m2_t, long unsigned int)’
+   40 | #pragma riscv intrinsic "vector"
+      |                         ^~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:911:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+  911 |     for (int i = 0; i < QLEN; ++i) {
+      |                     ~~^~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp: In instantiation of ‘void spacemit_kernels::rvv::{anonymous}::flash_attn_ext_f16_one_chunk_inner_vlen1024_vf16_mrow(float**, const char*, const char*, const ggml_fp16_t*, float**, float**, float, float, float, int64_t, int64_t, int64_t, int64_t, int64_t, void*, size_t) [with long unsigned int QLEN = 2; ggml_fp16_t = short unsigned int; int64_t = long int; size_t = long unsigned int]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:1312:69:   required from here
+ 1312 |             flash_attn_ext_f16_one_chunk_inner_vlen1024_vf16_mrow<2>(  //
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+ 1313 |                 pq_buffer.data(),                                      //
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1314 |                 (const char *) k->data + (ik2 * nbk2 + ik3 * nbk3),    //
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1315 |                 (const char *) v->data + (iv2 * nbv2 + iv3 * nbv3),    //
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1316 |                 mp,                                                    //
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1317 |                 sinks_buffer.data(),                                   //
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1318 |                 dst_buffer.data(),                                     //
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1319 |                 scale, logit_softcap, slope, nek1, nbk1, nbv1, DV, DK, tcm_buffer, tcm_buffer_size);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:706:55: warning: ISO C++ does not allow converting to ‘_Float16’ from ‘float’ with greater conversion rank [-Wnarrowing]
+  706 |         vfloat16m2_t VKQ16_v = __riscv_vfmv_v_f_f16m2(0.0f, DV);
+      |                                                       ^~~~
+/home/moyamryia/Projects/llm-bench/.toolchain/gcc14/usr/lib/gcc/riscv64-linux-gnu/14/include/riscv_vector.h:40:25: note:   initializing argument 1 of ‘vfloat16m2_t __riscv_vfmv_v_f_f16m2(_Float16, long unsigned int)’
+   40 | #pragma riscv intrinsic "vector"
+      |                         ^~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:707:31: warning: comparison of integer expressions of different signedness: ‘int64_t’ {aka ‘long int’} and ‘long unsigned int’ [-Wsign-compare]
+  707 |         for (int64_t i = 0; i < QLEN; ++i) {
+      |                             ~~^~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:798:35: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+  798 |                 for (int i = 0; i < QLEN; ++i) {
+      |                                 ~~^~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:877:31: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+  877 |             for (int i = 0; i < QLEN; ++i) {
+      |                             ~~^~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:899:63: warning: ISO C++ does not allow converting to ‘_Float16’ from ‘float’ with greater conversion rank [-Wnarrowing]
+  899 |                     VKQ16_v = __riscv_vfmul_vf_f16m2(VKQ16_v, ms, DV);
+      |                                                               ^~
+/home/moyamryia/Projects/llm-bench/.toolchain/gcc14/usr/lib/gcc/riscv64-linux-gnu/14/include/riscv_vector.h:40:25: note:   initializing argument 2 of ‘vfloat16m2_t __riscv_vfmul_vf_f16m2(vfloat16m2_t, _Float16, long unsigned int)’
+   40 | #pragma riscv intrinsic "vector"
+      |                         ^~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:904:60: warning: ISO C++ does not allow converting to ‘_Float16’ from ‘float’ with greater conversion rank [-Wnarrowing]
+  904 |                 VKQ16_v = __riscv_vfmacc_vf_f16m2(VKQ16_v, vs, v_data_v, DV);
+      |                                                            ^~
+/home/moyamryia/Projects/llm-bench/.toolchain/gcc14/usr/lib/gcc/riscv64-linux-gnu/14/include/riscv_vector.h:40:25: note:   initializing argument 2 of ‘vfloat16m2_t __riscv_vfmacc_vf_f16m2(vfloat16m2_t, _Float16, vfloat16m2_t, long unsigned int)’
+   40 | #pragma riscv intrinsic "vector"
+      |                         ^~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:911:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+  911 |     for (int i = 0; i < QLEN; ++i) {
+      |                     ~~^~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp: In instantiation of ‘void spacemit_kernels::rvv::quantize_a_nrow_i8k_ref(size_t, const float*, size_t, uint8_t*) [with long unsigned int MB_ROWS = 1; size_t = long unsigned int; uint8_t = unsigned char]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:2939:35:   required from here
+ 2939 |         quantize_a_nrow_i8k_ref<1>(blk_len, a_ptr, count_k, quant_a_ptr);
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:2367:42: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int64_t’ {aka ‘long int’} [-Wsign-compare]
+ 2367 |                 for (size_t bki = 0; bki < a_sum_size; bki++) {
+      |                                      ~~~~^~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:2379:38: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int64_t’ {aka ‘long int’} [-Wsign-compare]
+ 2379 |             for (size_t bki = 0; bki < a_sum_size; bki++) {
+      |                                  ~~~~^~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:2355:19: warning: variable ‘max_a’ set but not used [-Wunused-but-set-variable]
+ 2355 |             float max_a     = 0.0f;
+      |                   ^~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp: In instantiation of ‘void spacemit_kernels::rvv::quantize_a_nrow_i8k_ref(size_t, const float*, size_t, uint8_t*) [with long unsigned int MB_ROWS = 4; size_t = long unsigned int; uint8_t = unsigned char]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:3035:35:   required from here
+ 3035 |         quantize_a_nrow_i8k_ref<4>(blk_len, a_ptr, count_k, quant_a_ptr);
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:2367:42: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int64_t’ {aka ‘long int’} [-Wsign-compare]
+ 2367 |                 for (size_t bki = 0; bki < a_sum_size; bki++) {
+      |                                      ~~~~^~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:2379:38: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int64_t’ {aka ‘long int’} [-Wsign-compare]
+ 2379 |             for (size_t bki = 0; bki < a_sum_size; bki++) {
+      |                                  ~~~~^~~~~~~~~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:2355:19: warning: variable ‘max_a’ set but not used [-Wunused-but-set-variable]
+ 2355 |             float max_a     = 0.0f;
+      |                   ^~~~~
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp: In instantiation of ‘void spacemit_kernels::rvv::forward_sum_rows(const ggml_compute_params*, ggml_tensor*) [with T = _Float16]’:
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:3876:94:   required from here
+ 3876 | template void forward_sum_rows<_Float16>(const ggml_compute_params * params, ggml_tensor * op);
+      |                                                                                              ^
+/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp:3465:22: warning: ISO C++ does not allow converting to ‘_Float16’ from ‘float’ with greater conversion rank [-Wnarrowing]
+ 3465 |         dst_row[0] = row_sum;
+      |                      ^~~~~~~

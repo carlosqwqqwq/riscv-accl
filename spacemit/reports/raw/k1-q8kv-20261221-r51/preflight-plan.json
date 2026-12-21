@@ -1,0 +1,25 @@
+{
+  "cells": [
+    {
+      "cell_id": "01-2B-trace-q8_0",
+      "group": "preflight",
+      "kind": "measure",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "q8_0",
+      "threads": 8,
+      "context": 4096,
+      "kv_type": "q8_0",
+      "prompt_tokens": 256,
+      "n_predict": 8,
+      "port": 18180,
+      "deadline_s": 300,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "env_extra": {
+        "SPINE_K1_TRACE": "1"
+      }
+    }
+  ],
+  "retry_count": 0
+}

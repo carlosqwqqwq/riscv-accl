@@ -1,0 +1,15 @@
+{
+  "cell_id": "33-4B-32768-q8_new",
+  "group": "4B-32768",
+  "kind": "operator",
+  "model": "4B",
+  "heads": 16,
+  "kv_heads": 4,
+  "prompt_tokens": 32768,
+  "threads": 8,
+  "arm": "q8_new",
+  "lib_dir": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/build/bin",
+  "tolerance": 0.002,
+  "deadline_s": 120,
+  "kv_type": "q8_0"
+}

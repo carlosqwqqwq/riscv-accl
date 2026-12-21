@@ -1,0 +1,40 @@
+{
+  "cell_id": "11-2B-8192-f16",
+  "status": "passed",
+  "failure_reason": null,
+  "memory": {
+    "scope_limit": 6999998464,
+    "swap_limit": 0,
+    "idle": 795746304,
+    "poll_s": 0.05,
+    "scope_sample_peak": 1812779008,
+    "hwm": 2885267456,
+    "used_peak": 2598928384,
+    "scope_kernel_peak": 1812779008,
+    "scope_peak": 1812779008,
+    "packed": 241532928
+  },
+  "client_exit": 0,
+  "server_exit": 0,
+  "metrics": {
+    "cache_n": 0,
+    "prompt_n": 8192,
+    "prompt_ms": 297557.68,
+    "prompt_per_token_ms": 36.322958984375,
+    "prompt_per_second": 27.530796718135456,
+    "predicted_n": 32,
+    "predicted_ms": 7374.631,
+    "predicted_per_token_ms": 230.45721875,
+    "predicted_per_second": 4.339200157946886,
+    "client_ttft_ms": 297574.0266560024,
+    "client_total_ms": 304954.3901270081,
+    "peak_vmhwm_kib": 2817644,
+    "server_lifetime_ms": 313208.30545299395
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply": "739261\n\nThe access code for this session is 739261. Remember it exactly. 73926"
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/build/bin/libggml-cpu.so.0.16.0",
+  "split_calls_layer0": 186
+}

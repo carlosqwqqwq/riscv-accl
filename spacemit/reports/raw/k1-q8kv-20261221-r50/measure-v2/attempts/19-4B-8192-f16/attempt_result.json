@@ -1,0 +1,1 @@
+{"cell_id": "19-4B-8192-f16", "status": "passed", "failure_reason": null, "exit_status": 0, "metrics": {"max_error": 5.2023679e-06, "ms": 19.430105, "arm": "f16", "kv_type": "f16", "values": 12288}}
