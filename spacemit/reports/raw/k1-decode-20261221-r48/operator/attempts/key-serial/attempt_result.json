@@ -1,0 +1,1 @@
+{"cell_id": "key-serial", "status": "passed", "failure_reason": null, "exit_status": 0, "metrics": {"output": "K=2048 N=512 rows=2 split=1 extra=221184 checked=1024 errors=0"}}

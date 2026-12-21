@@ -1,0 +1,13 @@
+{
+  "cell_id": "01-signed0",
+  "arm": "signed0",
+  "kind": "operator",
+  "model": "4B",
+  "group": "dot",
+  "threads": 4,
+  "kv_type": "none",
+  "prompt_tokens": 0,
+  "deadline_s": 30,
+  "rounds": 7,
+  "outputs": 24576
+}

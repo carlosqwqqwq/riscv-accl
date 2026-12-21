@@ -1,0 +1,14 @@
+{
+  "cell_id": "4B-compact1",
+  "arm": "compact",
+  "layout": "compact",
+  "rows": 1,
+  "model": "4B",
+  "group": "4B",
+  "kind": "operator",
+  "threads": 8,
+  "kv_type": "f16",
+  "prompt_tokens": 0,
+  "deadline_s": 180,
+  "expected": "K=2560 N=248320 rows=1 split=1 extra=0 checked=248320 errors=0\n"
+}

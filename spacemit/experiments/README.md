@@ -14,6 +14,7 @@ the base and the patch-order instructions of each experiment.
 
 | Experiment | Present interpretation |
 | --- | --- |
+| [K1 compact output head and layer splits](2026-12-21-k1-compact.md) | Two opt-in patches split the output projection with zero extra memory and drop unused layer copies. In r48, decode speed rises 2.72% on 2B and 2.74% on 4B, and cgroup peak memory falls 7.65% and 8.94%. |
 | [K1 memory reads and request time](2026-12-21-k1-throughput.md) | With 256 input tokens and a batch size of 64, r41 cuts request time by 7.36% on 2B and 5.66% on 4B. Both tests disable context checkpoints. |
 | [K1 matrix and attention patches](2026-12-21-k1-kernels.md) | Five patches use r35 as the base. Together they reduce prefill reads in r38 and r39. Mean request time increases on both models. |
 | [K1 weight reuse and memory reads](2026-12-21-k1-reads.md) | Four rows share each weight load on the vector cores. At 256 input tokens, reads per input token fall 13.14% on 2B and 17.25% on 4B. |

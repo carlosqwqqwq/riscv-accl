@@ -1,0 +1,4 @@
+scan.cpp: In function ‘int main(int, char**)’:
+scan.cpp:203:61: warning: ISO C++ does not allow converting to ‘_Float16’ from ‘float’ with greater conversion rank [-Wnarrowing]
+  203 |         for(int c=0;c<width;++c)t.scale[c]=float(next()%4+1)/128;
+      |                                            ~~~~~~~~~~~~~~~~~^~~~

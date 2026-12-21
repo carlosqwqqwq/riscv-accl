@@ -1,0 +1,1 @@
+{"cell_id": "15-signed2", "status": "passed", "failure_reason": null, "exit_status": 0, "metrics": {"arm": "signed2", "checked": 24576, "errors": 0, "ns": [7828598, 6043589, 6012172, 6126841, 5747414, 5955086, 5993295]}}

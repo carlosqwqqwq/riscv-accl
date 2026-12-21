@@ -1,0 +1,64 @@
+{
+  "planned": 3,
+  "completed": 3,
+  "counts": {
+    "passed": 1,
+    "failed": 2,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "records": [
+    {
+      "cell_id": "empty",
+      "group": "projection",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "empty",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "failed",
+      "failure_reason": "exit_-6",
+      "exit_status": 1,
+      "metrics": {
+        "output": ""
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "missing-copy",
+      "group": "projection",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "missing-copy",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "failed",
+      "failure_reason": "exit_1",
+      "exit_status": 1,
+      "metrics": {
+        "output": ""
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "healthy",
+      "group": "projection",
+      "kind": "operator",
+      "model": "other",
+      "arm": "healthy",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=256 N=248320 rows=1 split=0 extra=0 checked=248320 errors=0"
+      },
+      "quality": {}
+    }
+  ]
+}

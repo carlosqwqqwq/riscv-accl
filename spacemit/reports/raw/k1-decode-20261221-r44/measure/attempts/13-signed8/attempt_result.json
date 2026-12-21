@@ -1,0 +1,1 @@
+{"cell_id": "13-signed8", "status": "passed", "failure_reason": null, "exit_status": 0, "metrics": {"arm": "signed8", "checked": 24576, "errors": 0, "ns": [6482810, 6165675, 6609855, 6125425, 6066298, 5913294, 6054506]}}

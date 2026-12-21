@@ -1,0 +1,28 @@
+{
+  "cell_id": "04-2B-base",
+  "group": "2B",
+  "kind": "timing_recall",
+  "model": "2B",
+  "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+  "arm": "base",
+  "threads": 8,
+  "kv_type": "f16",
+  "prompt_tokens": 128,
+  "n_predict": 32,
+  "context": 12288,
+  "port": 18599,
+  "deadline_s": 300,
+  "env_extra": {},
+  "chatml_nothink": true,
+  "split_defaults": true,
+  "ubatch": 128,
+  "flags": [
+    "--ctx-checkpoints",
+    "0"
+  ],
+  "batch": 128,
+  "prompt_rows": [
+    128
+  ],
+  "expected_cpu_sha256": "2684870dc416754f67ed38eba3320e58add723eb44cc35ea7813974349a4e8c7"
+}

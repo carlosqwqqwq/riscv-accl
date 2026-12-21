@@ -1,0 +1,98 @@
+{
+  "planned": 5,
+  "completed": 5,
+  "counts": {
+    "passed": 5,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "records": [
+    {
+      "cell_id": "2B-on",
+      "group": "projection",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "2B-on",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=2048 N=248320 rows=1 split=1 extra=0 checked=248320 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "2B-strided",
+      "group": "projection",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "2B-strided",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=2048 N=248320 rows=2 split=0 extra=0 checked=496640 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "4B-single",
+      "group": "projection",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "4B-single",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=2560 N=248320 rows=2 split=0 extra=0 checked=496640 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "2B-off",
+      "group": "projection",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "2B-off",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=2048 N=248320 rows=1 split=0 extra=0 checked=248320 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "4B-two",
+      "group": "projection",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "4B-two",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=2560 N=248320 rows=2 split=1 extra=0 checked=496640 errors=0"
+      },
+      "quality": {}
+    }
+  ]
+}

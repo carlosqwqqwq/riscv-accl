@@ -1,0 +1,269 @@
+{
+  "planned": 8,
+  "completed": 8,
+  "counts": {
+    "passed": 8,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "records": [
+    {
+      "cell_id": "01-2B-base",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 128,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 128,
+        "prompt_ms": 3806.587,
+        "prompt_per_token_ms": 29.7389609375,
+        "prompt_per_second": 33.62592264409036,
+        "predicted_n": 48,
+        "predicted_ms": 9398.533,
+        "predicted_per_token_ms": 195.8027708333333,
+        "predicted_per_second": 5.107180024797487,
+        "client_ttft_ms": 3810.621235999861,
+        "client_total_ms": 13210.534921992803,
+        "peak_vmhwm_kib": 2874092,
+        "server_lifetime_ms": 21934.73270200775
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of the phrase \"The archive holds reports about weather, shipping schedules and harbour maintenance\" in the prompt is"
+      }
+    },
+    {
+      "cell_id": "02-2B-compact",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "compact",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 128,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 128,
+        "prompt_ms": 3795.07,
+        "prompt_per_token_ms": 29.648984375,
+        "prompt_per_second": 33.72796812707012,
+        "predicted_n": 48,
+        "predicted_ms": 9147.51,
+        "predicted_per_token_ms": 190.573125,
+        "predicted_per_second": 5.247329601170154,
+        "client_ttft_ms": 3799.1107999987435,
+        "client_total_ms": 12948.502765997546,
+        "peak_vmhwm_kib": 2873836,
+        "server_lifetime_ms": 21233.443823002744
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of the phrase \"The archive holds reports about weather, shipping schedules and harbour maintenance\" in the prompt is"
+      }
+    },
+    {
+      "cell_id": "03-2B-compact",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "compact",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 128,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 128,
+        "prompt_ms": 3916.685,
+        "prompt_per_token_ms": 30.5991015625,
+        "prompt_per_second": 32.68069809034937,
+        "predicted_n": 48,
+        "predicted_ms": 9144.788,
+        "predicted_per_token_ms": 190.5164166666667,
+        "predicted_per_second": 5.248891499726401,
+        "client_ttft_ms": 3920.642734010471,
+        "client_total_ms": 13066.858621998108,
+        "peak_vmhwm_kib": 2874220,
+        "server_lifetime_ms": 21079.568034998374
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of the phrase \"The archive holds reports about weather, shipping schedules and harbour maintenance\" in the prompt is"
+      }
+    },
+    {
+      "cell_id": "04-2B-base",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 128,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 128,
+        "prompt_ms": 3685.081,
+        "prompt_per_token_ms": 28.7896953125,
+        "prompt_per_second": 34.73465033740099,
+        "predicted_n": 48,
+        "predicted_ms": 9417.279,
+        "predicted_per_token_ms": 196.19331250000002,
+        "predicted_per_second": 5.097013691534465,
+        "client_ttft_ms": 3689.559274003841,
+        "client_total_ms": 13108.685266008251,
+        "peak_vmhwm_kib": 2874220,
+        "server_lifetime_ms": 21595.662519990583
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of the phrase \"The archive holds reports about weather, shipping schedules and harbour maintenance\" in the prompt is"
+      }
+    },
+    {
+      "cell_id": "05-4B-base",
+      "group": "4B",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 128,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 128,
+        "prompt_ms": 9783.74,
+        "prompt_per_token_ms": 76.43546875,
+        "prompt_per_second": 13.082931476102186,
+        "predicted_n": 48,
+        "predicted_ms": 19960.167,
+        "predicted_per_token_ms": 415.8368125,
+        "predicted_per_second": 2.4047894990056946,
+        "client_ttft_ms": 9787.679999993998,
+        "client_total_ms": 29749.603498989018,
+        "peak_vmhwm_kib": 6346616,
+        "server_lifetime_ms": 43524.19336998719
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739"
+      }
+    },
+    {
+      "cell_id": "06-4B-compact",
+      "group": "4B",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "compact",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 128,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 128,
+        "prompt_ms": 10099.442,
+        "prompt_per_token_ms": 78.901890625,
+        "prompt_per_second": 12.673967532067614,
+        "predicted_n": 48,
+        "predicted_ms": 19362.54,
+        "predicted_per_token_ms": 403.38625,
+        "predicted_per_second": 2.479013600488366,
+        "client_ttft_ms": 10103.28438700526,
+        "client_total_ms": 29467.59768600168,
+        "peak_vmhwm_kib": 6346484,
+        "server_lifetime_ms": 42257.34807399567
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739"
+      }
+    },
+    {
+      "cell_id": "07-4B-compact",
+      "group": "4B",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "compact",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 128,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 128,
+        "prompt_ms": 10186.03,
+        "prompt_per_token_ms": 79.578359375,
+        "prompt_per_second": 12.566230415578984,
+        "predicted_n": 48,
+        "predicted_ms": 19367.966,
+        "predicted_per_token_ms": 403.4992916666667,
+        "predicted_per_second": 2.478319096594862,
+        "client_ttft_ms": 10190.355113998521,
+        "client_total_ms": 29559.75114800094,
+        "peak_vmhwm_kib": 6346616,
+        "server_lifetime_ms": 42273.49172400136
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739"
+      }
+    },
+    {
+      "cell_id": "08-4B-base",
+      "group": "4B",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 128,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 128,
+        "prompt_ms": 9606.082,
+        "prompt_per_token_ms": 75.047515625,
+        "prompt_per_second": 13.324891459389999,
+        "predicted_n": 48,
+        "predicted_ms": 20295.187,
+        "predicted_per_token_ms": 422.8163958333334,
+        "predicted_per_second": 2.3650927680538247,
+        "client_ttft_ms": 9609.977530999458,
+        "client_total_ms": 29906.71008299978,
+        "peak_vmhwm_kib": 6346488,
+        "server_lifetime_ms": 43402.400462000514
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n739"
+      }
+    }
+  ]
+}

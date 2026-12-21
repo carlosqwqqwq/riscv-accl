@@ -1,0 +1,4 @@
+patching file ggml/src/ggml-cpu/spacemit/ime.cpp
+K=256 N=2048 checked=391168 errors=0
+split-four active
+run.sh: line 69: operator.log: cannot overwrite existing file

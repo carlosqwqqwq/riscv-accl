@@ -1,0 +1,582 @@
+{
+  "retry_count": 0,
+  "cells": [
+    {
+      "cell_id": "key-decode",
+      "group": "projection",
+      "model": "key",
+      "kind": "operator",
+      "threads": 8,
+      "kv_type": "f16",
+      "arm": "key-decode",
+      "prompt_tokens": 0,
+      "deadline_s": 300,
+      "program": "decode/c4/test-head",
+      "env": {
+        "SPINE_K1_COMPACT_LAYERS": "1"
+      },
+      "expect": "K=2048 N=512 rows=1 split=1 extra=221184 checked=512 errors=0\n",
+      "must": [
+        "split-pack blk.0.attn_k.weight 221184\n",
+        "split-run blk.0.attn_k.weight\n"
+      ],
+      "forbid": [],
+      "args": [
+        "key",
+        "compact",
+        "1"
+      ]
+    },
+    {
+      "cell_id": "key-prefill",
+      "group": "projection",
+      "model": "key",
+      "kind": "operator",
+      "threads": 8,
+      "kv_type": "f16",
+      "arm": "key-prefill",
+      "prompt_tokens": 0,
+      "deadline_s": 300,
+      "program": "decode/c4/test-head",
+      "env": {
+        "SPINE_K1_COMPACT_LAYERS": "1"
+      },
+      "expect": "K=2048 N=512 rows=2 split=1 extra=221184 checked=1024 errors=0\n",
+      "must": [
+        "split-pack blk.0.attn_k.weight 221184\n",
+        "split-prefill blk.0.attn_k.weight 2 64\n"
+      ],
+      "forbid": [],
+      "args": [
+        "key",
+        "compact",
+        "2"
+      ]
+    },
+    {
+      "cell_id": "key-serial",
+      "group": "projection",
+      "model": "key",
+      "kind": "operator",
+      "threads": 8,
+      "kv_type": "f16",
+      "arm": "key-serial",
+      "prompt_tokens": 0,
+      "deadline_s": 300,
+      "program": "decode/c4/test-head",
+      "env": {
+        "SPINE_K1_COMPACT_LAYERS": "1",
+        "SPINE_K1_SPLIT_PACK": "0"
+      },
+      "expect": "K=2048 N=512 rows=2 split=1 extra=221184 checked=1024 errors=0\n",
+      "must": [
+        "split-pack blk.0.attn_k.weight 221184\n",
+        "split-prefill blk.0.attn_k.weight 2 64\n"
+      ],
+      "forbid": [],
+      "args": [
+        "key",
+        "compact",
+        "2"
+      ]
+    },
+    {
+      "cell_id": "key-single",
+      "group": "projection",
+      "model": "key",
+      "kind": "operator",
+      "threads": 8,
+      "kv_type": "f16",
+      "arm": "key-single",
+      "prompt_tokens": 0,
+      "deadline_s": 300,
+      "program": "decode/c4/test-head",
+      "env": {
+        "SPINE_K1_COMPACT_LAYERS": "1"
+      },
+      "expect": "K=2048 N=512 rows=2 split=0 extra=221184 checked=1024 errors=0\n",
+      "must": [
+        "split-pack blk.0.attn_k.weight 221184\n"
+      ],
+      "forbid": [
+        "split-run ",
+        "split-prefill ",
+        "split-head "
+      ],
+      "args": [
+        "key",
+        "single",
+        "2"
+      ]
+    },
+    {
+      "cell_id": "key-strided",
+      "group": "projection",
+      "model": "key",
+      "kind": "operator",
+      "threads": 8,
+      "kv_type": "f16",
+      "arm": "key-strided",
+      "prompt_tokens": 0,
+      "deadline_s": 300,
+      "program": "decode/c4/test-head",
+      "env": {
+        "SPINE_K1_COMPACT_LAYERS": "1"
+      },
+      "expect": "K=2048 N=512 rows=2 split=0 extra=221184 checked=1024 errors=0\n",
+      "must": [
+        "split-pack blk.0.attn_k.weight 221184\n"
+      ],
+      "forbid": [
+        "split-run ",
+        "split-prefill ",
+        "split-head "
+      ],
+      "args": [
+        "key",
+        "strided",
+        "2"
+      ]
+    },
+    {
+      "cell_id": "key-off",
+      "group": "projection",
+      "model": "key",
+      "kind": "operator",
+      "threads": 8,
+      "kv_type": "f16",
+      "arm": "key-off",
+      "prompt_tokens": 0,
+      "deadline_s": 300,
+      "program": "decode/c4/test-head",
+      "env": {
+        "SPINE_K1_COMPACT_LAYERS": "0"
+      },
+      "expect": "K=2048 N=512 rows=1 split=1 extra=294912 checked=512 errors=0\n",
+      "must": [
+        "split-pack blk.0.attn_k.weight 294912\n",
+        "split-run blk.0.attn_k.weight\n"
+      ],
+      "forbid": [],
+      "args": [
+        "key",
+        "packed",
+        "1"
+      ]
+    },
+    {
+      "cell_id": "key-default",
+      "group": "projection",
+      "model": "key",
+      "kind": "operator",
+      "threads": 8,
+      "kv_type": "f16",
+      "arm": "key-default",
+      "prompt_tokens": 0,
+      "deadline_s": 300,
+      "program": "decode/c4/test-head",
+      "env": {},
+      "expect": "K=2048 N=512 rows=2 split=1 extra=294912 checked=1024 errors=0\n",
+      "must": [
+        "split-pack blk.0.attn_k.weight 294912\n",
+        "split-prefill blk.0.attn_k.weight 2 64\n"
+      ],
+      "forbid": [],
+      "args": [
+        "key",
+        "packed",
+        "2"
+      ]
+    },
+    {
+      "cell_id": "attention-decode",
+      "group": "projection",
+      "model": "attention",
+      "kind": "operator",
+      "threads": 8,
+      "kv_type": "f16",
+      "arm": "attention-decode",
+      "prompt_tokens": 0,
+      "deadline_s": 300,
+      "program": "decode/c4/test-head",
+      "env": {
+        "SPINE_K1_COMPACT_LAYERS": "1"
+      },
+      "expect": "K=2560 N=2560 rows=1 split=1 extra=1198080 checked=2560 errors=0\n",
+      "must": [
+        "split-pack blk.0.attn_output.weight 1198080\n",
+        "split-run blk.0.attn_output.weight\n"
+      ],
+      "forbid": [],
+      "args": [
+        "attention",
+        "compact",
+        "1"
+      ]
+    },
+    {
+      "cell_id": "attention-prefill",
+      "group": "projection",
+      "model": "attention",
+      "kind": "operator",
+      "threads": 8,
+      "kv_type": "f16",
+      "arm": "attention-prefill",
+      "prompt_tokens": 0,
+      "deadline_s": 300,
+      "program": "decode/c4/test-head",
+      "env": {
+        "SPINE_K1_COMPACT_LAYERS": "1"
+      },
+      "expect": "K=2560 N=2560 rows=2 split=1 extra=1198080 checked=5120 errors=0\n",
+      "must": [
+        "split-pack blk.0.attn_output.weight 1198080\n",
+        "split-prefill blk.0.attn_output.weight 2 448\n"
+      ],
+      "forbid": [],
+      "args": [
+        "attention",
+        "compact",
+        "2"
+      ]
+    },
+    {
+      "cell_id": "attention-serial",
+      "group": "projection",
+      "model": "attention",
+      "kind": "operator",
+      "threads": 8,
+      "kv_type": "f16",
+      "arm": "attention-serial",
+      "prompt_tokens": 0,
+      "deadline_s": 300,
+      "program": "decode/c4/test-head",
+      "env": {
+        "SPINE_K1_COMPACT_LAYERS": "1",
+        "SPINE_K1_SPLIT_PACK": "0"
+      },
+      "expect": "K=2560 N=2560 rows=2 split=1 extra=1198080 checked=5120 errors=0\n",
+      "must": [
+        "split-pack blk.0.attn_output.weight 1198080\n",
+        "split-prefill blk.0.attn_output.weight 2 448\n"
+      ],
+      "forbid": [],
+      "args": [
+        "attention",
+        "compact",
+        "2"
+      ]
+    },
+    {
+      "cell_id": "attention-single",
+      "group": "projection",
+      "model": "attention",
+      "kind": "operator",
+      "threads": 8,
+      "kv_type": "f16",
+      "arm": "attention-single",
+      "prompt_tokens": 0,
+      "deadline_s": 300,
+      "program": "decode/c4/test-head",
+      "env": {
+        "SPINE_K1_COMPACT_LAYERS": "1"
+      },
+      "expect": "K=2560 N=2560 rows=2 split=0 extra=1198080 checked=5120 errors=0\n",
+      "must": [
+        "split-pack blk.0.attn_output.weight 1198080\n"
+      ],
+      "forbid": [
+        "split-run ",
+        "split-prefill ",
+        "split-head "
+      ],
+      "args": [
+        "attention",
+        "single",
+        "2"
+      ]
+    },
+    {
+      "cell_id": "attention-strided",
+      "group": "projection",
+      "model": "attention",
+      "kind": "operator",
+      "threads": 8,
+      "kv_type": "f16",
+      "arm": "attention-strided",
+      "prompt_tokens": 0,
+      "deadline_s": 300,
+      "program": "decode/c4/test-head",
+      "env": {
+        "SPINE_K1_COMPACT_LAYERS": "1"
+      },
+      "expect": "K=2560 N=2560 rows=2 split=0 extra=1198080 checked=5120 errors=0\n",
+      "must": [
+        "split-pack blk.0.attn_output.weight 1198080\n"
+      ],
+      "forbid": [
+        "split-run ",
+        "split-prefill ",
+        "split-head "
+      ],
+      "args": [
+        "attention",
+        "strided",
+        "2"
+      ]
+    },
+    {
+      "cell_id": "attention-off",
+      "group": "projection",
+      "model": "attention",
+      "kind": "operator",
+      "threads": 8,
+      "kv_type": "f16",
+      "arm": "attention-off",
+      "prompt_tokens": 0,
+      "deadline_s": 300,
+      "program": "decode/c4/test-head",
+      "env": {
+        "SPINE_K1_COMPACT_LAYERS": "0"
+      },
+      "expect": "K=2560 N=2560 rows=1 split=1 extra=1843200 checked=2560 errors=0\n",
+      "must": [
+        "split-pack blk.0.attn_output.weight 1843200\n",
+        "split-run blk.0.attn_output.weight\n"
+      ],
+      "forbid": [],
+      "args": [
+        "attention",
+        "packed",
+        "1"
+      ]
+    },
+    {
+      "cell_id": "attention-default",
+      "group": "projection",
+      "model": "attention",
+      "kind": "operator",
+      "threads": 8,
+      "kv_type": "f16",
+      "arm": "attention-default",
+      "prompt_tokens": 0,
+      "deadline_s": 300,
+      "program": "decode/c4/test-head",
+      "env": {},
+      "expect": "K=2560 N=2560 rows=2 split=1 extra=1843200 checked=5120 errors=0\n",
+      "must": [
+        "split-pack blk.0.attn_output.weight 1843200\n",
+        "split-prefill blk.0.attn_output.weight 2 448\n"
+      ],
+      "forbid": [],
+      "args": [
+        "attention",
+        "packed",
+        "2"
+      ]
+    },
+    {
+      "cell_id": "share-1",
+      "group": "prefill",
+      "model": "2B",
+      "kind": "operator",
+      "threads": 8,
+      "kv_type": "f16",
+      "arm": "share-1",
+      "prompt_tokens": 0,
+      "deadline_s": 120,
+      "program": "decode/c4/test-prefill",
+      "env": {
+        "SPINE_K1_COMPACT_LAYERS": "1",
+        "SPINE_K1_SPLIT_PREFILL": "1"
+      },
+      "expect": "K=256 N=2048 checked=391168 errors=0\n",
+      "must": [
+        "split-pack blk.0.attn_output.weight 129024\n",
+        "split-four active\n"
+      ],
+      "forbid": []
+    },
+    {
+      "cell_id": "share-2",
+      "group": "prefill",
+      "model": "2B",
+      "kind": "operator",
+      "threads": 8,
+      "kv_type": "f16",
+      "arm": "share-2",
+      "prompt_tokens": 0,
+      "deadline_s": 120,
+      "program": "decode/c4/test-prefill",
+      "env": {
+        "SPINE_K1_COMPACT_LAYERS": "1",
+        "SPINE_K1_SPLIT_PREFILL": "2"
+      },
+      "expect": "K=256 N=2048 checked=391168 errors=0\n",
+      "must": [
+        "split-pack blk.0.attn_output.weight 110592\n",
+        "split-four active\n"
+      ],
+      "forbid": []
+    },
+    {
+      "cell_id": "share-3",
+      "group": "prefill",
+      "model": "2B",
+      "kind": "operator",
+      "threads": 8,
+      "kv_type": "f16",
+      "arm": "share-3",
+      "prompt_tokens": 0,
+      "deadline_s": 120,
+      "program": "decode/c4/test-prefill",
+      "env": {
+        "SPINE_K1_COMPACT_LAYERS": "1",
+        "SPINE_K1_SPLIT_PREFILL": "3"
+      },
+      "expect": "K=256 N=2048 checked=391168 errors=0\n",
+      "must": [
+        "split-pack blk.0.attn_output.weight 92160\n",
+        "split-four active\n"
+      ],
+      "forbid": []
+    },
+    {
+      "cell_id": "share-4",
+      "group": "prefill",
+      "model": "2B",
+      "kind": "operator",
+      "threads": 8,
+      "kv_type": "f16",
+      "arm": "share-4",
+      "prompt_tokens": 0,
+      "deadline_s": 120,
+      "program": "decode/c4/test-prefill",
+      "env": {
+        "SPINE_K1_COMPACT_LAYERS": "1",
+        "SPINE_K1_SPLIT_PREFILL": "4"
+      },
+      "expect": "K=256 N=2048 checked=391168 errors=0\n",
+      "must": [
+        "split-pack blk.0.attn_output.weight 73728\n",
+        "split-four active\n"
+      ],
+      "forbid": []
+    },
+    {
+      "cell_id": "share-5",
+      "group": "prefill",
+      "model": "2B",
+      "kind": "operator",
+      "threads": 8,
+      "kv_type": "f16",
+      "arm": "share-5",
+      "prompt_tokens": 0,
+      "deadline_s": 120,
+      "program": "decode/c4/test-prefill",
+      "env": {
+        "SPINE_K1_COMPACT_LAYERS": "1",
+        "SPINE_K1_SPLIT_PREFILL": "5"
+      },
+      "expect": "K=256 N=2048 checked=391168 errors=0\n",
+      "must": [
+        "split-pack blk.0.attn_output.weight 55296\n",
+        "split-four active\n"
+      ],
+      "forbid": []
+    },
+    {
+      "cell_id": "share-6",
+      "group": "prefill",
+      "model": "2B",
+      "kind": "operator",
+      "threads": 8,
+      "kv_type": "f16",
+      "arm": "share-6",
+      "prompt_tokens": 0,
+      "deadline_s": 120,
+      "program": "decode/c4/test-prefill",
+      "env": {
+        "SPINE_K1_COMPACT_LAYERS": "1",
+        "SPINE_K1_SPLIT_PREFILL": "6"
+      },
+      "expect": "K=256 N=2048 checked=391168 errors=0\n",
+      "must": [
+        "split-pack blk.0.attn_output.weight 36864\n",
+        "split-four active\n"
+      ],
+      "forbid": []
+    },
+    {
+      "cell_id": "share-7",
+      "group": "prefill",
+      "model": "2B",
+      "kind": "operator",
+      "threads": 8,
+      "kv_type": "f16",
+      "arm": "share-7",
+      "prompt_tokens": 0,
+      "deadline_s": 120,
+      "program": "decode/c4/test-prefill",
+      "env": {
+        "SPINE_K1_COMPACT_LAYERS": "1",
+        "SPINE_K1_SPLIT_PREFILL": "7"
+      },
+      "expect": "K=256 N=2048 checked=391168 errors=0\n",
+      "must": [
+        "split-pack blk.0.attn_output.weight 18432\n",
+        "split-four active\n"
+      ],
+      "forbid": []
+    },
+    {
+      "cell_id": "share-8",
+      "group": "prefill",
+      "model": "2B",
+      "kind": "operator",
+      "threads": 8,
+      "kv_type": "f16",
+      "arm": "share-8",
+      "prompt_tokens": 0,
+      "deadline_s": 120,
+      "program": "decode/c4/test-prefill",
+      "env": {
+        "SPINE_K1_COMPACT_LAYERS": "1",
+        "SPINE_K1_SPLIT_PREFILL": "8"
+      },
+      "expect": "K=256 N=2048 checked=391168 errors=0\n",
+      "must": [
+        "split-pack blk.0.attn_output.weight 0\n",
+        "split-four active\n"
+      ],
+      "forbid": []
+    },
+    {
+      "cell_id": "both",
+      "group": "projection",
+      "model": "2B",
+      "kind": "operator",
+      "threads": 8,
+      "kv_type": "f16",
+      "arm": "both",
+      "prompt_tokens": 0,
+      "deadline_s": 300,
+      "program": "decode/c4/test-head",
+      "env": {
+        "SPINE_K1_COMPACT_LAYERS": "1",
+        "SPINE_K1_SPLIT_HEAD": "1"
+      },
+      "expect": "K=2048 N=248320 rows=1 split=1 extra=0 checked=248320 errors=0\n",
+      "must": [
+        "split-pack token_embd.weight 0\n",
+        "split-head token_embd.weight 124160\n"
+      ],
+      "forbid": [],
+      "args": [
+        "2B",
+        "compact",
+        "1"
+      ]
+    }
+  ]
+}

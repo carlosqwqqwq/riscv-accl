@@ -1,0 +1,200 @@
+{
+  "planned": 11,
+  "completed": 11,
+  "counts": {
+    "passed": 11,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "records": [
+    {
+      "cell_id": "key-decode",
+      "group": "projection",
+      "kind": "operator",
+      "model": "key",
+      "arm": "key-decode",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=2048 N=512 rows=1 split=1 extra=221184 checked=512 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "key-prefill",
+      "group": "projection",
+      "kind": "operator",
+      "model": "key",
+      "arm": "key-prefill",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=2048 N=512 rows=2 split=1 extra=221184 checked=1024 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "key-serial",
+      "group": "projection",
+      "kind": "operator",
+      "model": "key",
+      "arm": "key-serial",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=2048 N=512 rows=2 split=1 extra=221184 checked=1024 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "key-single",
+      "group": "projection",
+      "kind": "operator",
+      "model": "key",
+      "arm": "key-single",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=2048 N=512 rows=2 split=0 extra=221184 checked=1024 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "key-strided",
+      "group": "projection",
+      "kind": "operator",
+      "model": "key",
+      "arm": "key-strided",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=2048 N=512 rows=2 split=0 extra=221184 checked=1024 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "attention-decode",
+      "group": "projection",
+      "kind": "operator",
+      "model": "attention",
+      "arm": "attention-decode",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=2560 N=2560 rows=1 split=1 extra=1198080 checked=2560 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "attention-prefill",
+      "group": "projection",
+      "kind": "operator",
+      "model": "attention",
+      "arm": "attention-prefill",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=2560 N=2560 rows=2 split=1 extra=1198080 checked=5120 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "attention-serial",
+      "group": "projection",
+      "kind": "operator",
+      "model": "attention",
+      "arm": "attention-serial",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=2560 N=2560 rows=2 split=1 extra=1198080 checked=5120 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "attention-single",
+      "group": "projection",
+      "kind": "operator",
+      "model": "attention",
+      "arm": "attention-single",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=2560 N=2560 rows=2 split=0 extra=1198080 checked=5120 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "attention-strided",
+      "group": "projection",
+      "kind": "operator",
+      "model": "attention",
+      "arm": "attention-strided",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=2560 N=2560 rows=2 split=0 extra=1198080 checked=5120 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "both",
+      "group": "projection",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "both",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=2048 N=248320 rows=1 split=1 extra=0 checked=248320 errors=0"
+      },
+      "quality": {}
+    }
+  ]
+}

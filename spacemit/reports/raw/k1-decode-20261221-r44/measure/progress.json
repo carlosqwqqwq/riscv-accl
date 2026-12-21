@@ -1,0 +1,461 @@
+{
+  "planned": 16,
+  "completed": 16,
+  "counts": {
+    "passed": 16,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "records": [
+    {
+      "cell_id": "01-signed0",
+      "group": "dot",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "signed0",
+      "threads": 4,
+      "kv_type": "none",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "arm": "signed0",
+        "checked": 24576,
+        "errors": 0,
+        "ns": [
+          5723539,
+          5840333,
+          5658828,
+          5764039,
+          5677412,
+          5817416,
+          5766248
+        ]
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "02-signed2",
+      "group": "dot",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "signed2",
+      "threads": 4,
+      "kv_type": "none",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "arm": "signed2",
+        "checked": 24576,
+        "errors": 0,
+        "ns": [
+          5958170,
+          6217677,
+          5982045,
+          5937670,
+          5930253,
+          6085007,
+          5929128
+        ]
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "03-signed4",
+      "group": "dot",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "signed4",
+      "threads": 4,
+      "kv_type": "none",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "arm": "signed4",
+        "checked": 24576,
+        "errors": 0,
+        "ns": [
+          6501311,
+          5884793,
+          5980713,
+          5822458,
+          5582451,
+          5994879,
+          5617243
+        ]
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "04-signed8",
+      "group": "dot",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "signed8",
+      "threads": 4,
+      "kv_type": "none",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "arm": "signed8",
+        "checked": 24576,
+        "errors": 0,
+        "ns": [
+          6903822,
+          6150009,
+          5928752,
+          5846041,
+          6126633,
+          6035464,
+          5882542
+        ]
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "05-bias0",
+      "group": "dot",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "bias0",
+      "threads": 4,
+      "kv_type": "none",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "arm": "bias0",
+        "checked": 24576,
+        "errors": 0,
+        "ns": [
+          6893446,
+          8086855,
+          7494630,
+          5768873,
+          5908710,
+          5972295,
+          5767372
+        ]
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "06-bias2",
+      "group": "dot",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "bias2",
+      "threads": 4,
+      "kv_type": "none",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "arm": "bias2",
+        "checked": 24576,
+        "errors": 0,
+        "ns": [
+          6250679,
+          6271096,
+          5968296,
+          5867376,
+          5876210,
+          5870793,
+          5934919
+        ]
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "07-bias4",
+      "group": "dot",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "bias4",
+      "threads": 4,
+      "kv_type": "none",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "arm": "bias4",
+        "checked": 24576,
+        "errors": 0,
+        "ns": [
+          5910668,
+          5899084,
+          6139842,
+          6118507,
+          6134550,
+          5731164,
+          5721913
+        ]
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "08-bias8",
+      "group": "dot",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "bias8",
+      "threads": 4,
+      "kv_type": "none",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "arm": "bias8",
+        "checked": 24576,
+        "errors": 0,
+        "ns": [
+          6154259,
+          5706871,
+          5786290,
+          5798748,
+          5901127,
+          5698746,
+          6391266
+        ]
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "09-bias8",
+      "group": "dot",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "bias8",
+      "threads": 4,
+      "kv_type": "none",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "arm": "bias8",
+        "checked": 24576,
+        "errors": 0,
+        "ns": [
+          6070757,
+          5650577,
+          5852958,
+          6388266,
+          6211385,
+          5764247,
+          5781082
+        ]
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "10-bias4",
+      "group": "dot",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "bias4",
+      "threads": 4,
+      "kv_type": "none",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "arm": "bias4",
+        "checked": 24576,
+        "errors": 0,
+        "ns": [
+          5833208,
+          9029091,
+          8610412,
+          8180275,
+          5782456,
+          5652578,
+          6262803
+        ]
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "11-bias2",
+      "group": "dot",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "bias2",
+      "threads": 4,
+      "kv_type": "none",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "arm": "bias2",
+        "checked": 24576,
+        "errors": 0,
+        "ns": [
+          5959170,
+          6092507,
+          5844458,
+          5729581,
+          6760026,
+          6735859,
+          6626147
+        ]
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "12-bias0",
+      "group": "dot",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "bias0",
+      "threads": 4,
+      "kv_type": "none",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "arm": "bias0",
+        "checked": 24576,
+        "errors": 0,
+        "ns": [
+          5909668,
+          5935377,
+          5926752,
+          5859459,
+          5999004,
+          6048715,
+          5985337
+        ]
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "13-signed8",
+      "group": "dot",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "signed8",
+      "threads": 4,
+      "kv_type": "none",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "arm": "signed8",
+        "checked": 24576,
+        "errors": 0,
+        "ns": [
+          6482810,
+          6165675,
+          6609855,
+          6125425,
+          6066298,
+          5913294,
+          6054506
+        ]
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "14-signed4",
+      "group": "dot",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "signed4",
+      "threads": 4,
+      "kv_type": "none",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "arm": "signed4",
+        "checked": 24576,
+        "errors": 0,
+        "ns": [
+          5940711,
+          6041798,
+          5939252,
+          6442683,
+          6701733,
+          6402933,
+          6013713
+        ]
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "15-signed2",
+      "group": "dot",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "signed2",
+      "threads": 4,
+      "kv_type": "none",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "arm": "signed2",
+        "checked": 24576,
+        "errors": 0,
+        "ns": [
+          7828598,
+          6043589,
+          6012172,
+          6126841,
+          5747414,
+          5955086,
+          5993295
+        ]
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "16-signed0",
+      "group": "dot",
+      "kind": "operator",
+      "model": "4B",
+      "arm": "signed0",
+      "threads": 4,
+      "kv_type": "none",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "arm": "signed0",
+        "checked": 24576,
+        "errors": 0,
+        "ns": [
+          5863834,
+          5683496,
+          5796290,
+          6018838,
+          5829499,
+          5744414,
+          5972253
+        ]
+      },
+      "quality": {}
+    }
+  ]
+}

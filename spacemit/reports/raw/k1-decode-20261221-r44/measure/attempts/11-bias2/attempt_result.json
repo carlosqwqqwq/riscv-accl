@@ -1,0 +1,1 @@
+{"cell_id": "11-bias2", "status": "passed", "failure_reason": null, "exit_status": 0, "metrics": {"arm": "bias2", "checked": 24576, "errors": 0, "ns": [5959170, 6092507, 5844458, 5729581, 6760026, 6735859, 6626147]}}

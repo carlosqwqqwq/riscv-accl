@@ -1,0 +1,70 @@
+{
+  "retry_count": 0,
+  "cells": [
+    {
+      "cell_id": "01-crash",
+      "arm": "injection",
+      "model": "2B",
+      "group": "preflight",
+      "kv_type": "f16",
+      "threads": 8,
+      "kind": "operator",
+      "prompt_tokens": 512,
+      "deadline_s": 5,
+      "test_mode": "crash",
+      "fake_metrics": {}
+    },
+    {
+      "cell_id": "02-timeout",
+      "arm": "injection",
+      "model": "2B",
+      "group": "preflight",
+      "kv_type": "f16",
+      "threads": 8,
+      "kind": "operator",
+      "prompt_tokens": 512,
+      "deadline_s": -29,
+      "test_mode": "timeout",
+      "fake_metrics": {}
+    },
+    {
+      "cell_id": "03-truncation",
+      "arm": "injection",
+      "model": "2B",
+      "group": "preflight",
+      "kv_type": "f16",
+      "threads": 8,
+      "kind": "operator",
+      "prompt_tokens": 512,
+      "deadline_s": 5,
+      "test_mode": "truncation",
+      "fake_metrics": {}
+    },
+    {
+      "cell_id": "04-bad_quality",
+      "arm": "injection",
+      "model": "2B",
+      "group": "preflight",
+      "kv_type": "f16",
+      "threads": 8,
+      "kind": "operator",
+      "prompt_tokens": 512,
+      "deadline_s": 5,
+      "test_mode": "bad_quality",
+      "fake_metrics": {}
+    },
+    {
+      "cell_id": "05-pass",
+      "arm": "injection",
+      "model": "2B",
+      "group": "preflight",
+      "kv_type": "f16",
+      "threads": 8,
+      "kind": "operator",
+      "prompt_tokens": 512,
+      "deadline_s": 5,
+      "test_mode": "pass",
+      "fake_metrics": {}
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-decode-20261221-r45/decode-worker.py", line 337, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-decode-20261221-r45/decode-worker.py", line 327, in main
+    trial(cell, args, result)
+  File "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-decode-20261221-r45/decode-worker.py", line 280, in trial
+    memory['packed'], result['split_calls_layer0'] = check_split(cell, lines)
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-decode-20261221-r45/decode-worker.py", line 169, in check_split
+    raise RuntimeError('output_head')
+RuntimeError: output_head

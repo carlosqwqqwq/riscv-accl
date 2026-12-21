@@ -1,0 +1,81 @@
+{
+  "planned": 4,
+  "completed": 4,
+  "counts": {
+    "passed": 1,
+    "failed": 3,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "records": [
+    {
+      "cell_id": "invalid",
+      "group": "projection",
+      "kind": "operator",
+      "model": "key",
+      "arm": "invalid",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "failed",
+      "failure_reason": "exit_-6",
+      "exit_status": 1,
+      "metrics": {
+        "output": ""
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "wrong-size",
+      "group": "projection",
+      "kind": "operator",
+      "model": "key",
+      "arm": "wrong-size",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "failed",
+      "failure_reason": "exit_-6",
+      "exit_status": 1,
+      "metrics": {
+        "output": ""
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "wrong-layout",
+      "group": "projection",
+      "kind": "operator",
+      "model": "key",
+      "arm": "wrong-layout",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "failed",
+      "failure_reason": "exit_-6",
+      "exit_status": 1,
+      "metrics": {
+        "output": ""
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "healthy",
+      "group": "projection",
+      "kind": "operator",
+      "model": "key",
+      "arm": "healthy",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=2048 N=512 rows=1 split=1 extra=221184 checked=512 errors=0"
+      },
+      "quality": {}
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+--- a/ggml/src/ggml-cpu/spacemit/ime.cpp
++++ b/ggml/src/ggml-cpu/spacemit/ime.cpp
+@@ -1658,4 +1658,14 @@
+ using IME = ggml::cpu::riscv64_spacemit::tensor_traits<block_q4_0, QK4_0, 16>;
+ static IME packed;
++
++struct Head : IME {
++    bool compute_forward(ggml_compute_params * params, ggml_tensor * op) override;
++};
++static Head projection;
++
++static bool is_output_head(const ggml_tensor * w) {
++    return w->ne[1] == 248320 && std::strcmp(w->name, "token_embd.weight") == 0;
++}
++
+ constexpr int cores = 4;
+ constexpr int threads = 2 * cores;
+@@ -1693,4 +1703,24 @@
+     struct Shape { int hidden, intermediate, layers; };
+     constexpr Shape models[] = {{2048, 6144, 24}, {2560, 9216, 32}};
++    if (w->ne[1] % (threads * width) != 0) {
++        return false;
++    }
++    // The two models use a copy of the embedding matrix for the output projection.
++    if (split == 2 && is_output_head(w)) {
++        static const bool head = [] {
++            const char * value = std::getenv("SPINE_K1_SPLIT_HEAD");
++            if (!value) {
++                return false;
++            }
++            GGML_ASSERT(std::strcmp(value, "0") == 0 || std::strcmp(value, "1") == 0);
++            return value[0] == '1';
++        }();
++        for (const auto & m : models) {
++            if (w->ne[0] == m.hidden) {
++                return head;
++            }
++        }
++        return false;
++    }
+     int layer = -1, suffix = 0;
+     if (std::sscanf(w->name, "blk.%3d.%n", &layer, &suffix) != 1 || !suffix || layer < 0) {
+@@ -1707,7 +1737,4 @@
+         return false;
+     }
+-    if (w->ne[1] % (threads * width) != 0) {
+-        return false;
+-    }
+     for (const auto & m : models) {
+         if (layer >= m.layers) {
+@@ -1727,8 +1754,9 @@
+
+ static Tile * tail(const ggml_tensor * w) {
+-    return reinterpret_cast<Tile *>(static_cast<uint8_t *>(w->data) + ggml_nbytes(w));
+-}
+-
+-// Keep the full IME matrix for prefill. Append the RVV columns in the same allocation.
++    const size_t offset = w->extra == &projection ? ggml_nbytes(w) / 2 : ggml_nbytes(w);
++    return reinterpret_cast<Tile *>(static_cast<uint8_t *>(w->data) + offset);
++}
++
++// The head stores two disjoint halves. Layer matrices keep the full IME layout for prefill.
+ static void pack(ggml_tensor * w, const block_q4_0 * raw) {
+     static const bool parallel = [] {
+@@ -1757,5 +1785,5 @@
+         // Each worker owns complete IME groups and complete RVV tiles.
+         ggml_tensor slice = *w;
+-        slice.ne[1] /= nth;
++        slice.ne[1] = (w->extra == &projection ? first : w->ne[1]) / nth;
+         const size_t offset = rank * slice.ne[1] * blocks;
+         slice.data = static_cast<uint8_t *>(w->data) + offset * sizeof(*raw);
+@@ -1785,5 +1813,5 @@
+         std::fprintf(stderr, "split-pack-threads %s %d\n", w->name, threads);
+     }
+-    std::fprintf(stderr, "split-pack %s %zu\n", w->name, ggml_nbytes(w) / 2);
++    std::fprintf(stderr, "split-pack %s %zu\n", w->name, w->extra == &projection ? size_t(0) : ggml_nbytes(w) / 2);
+ }
+
+@@ -1878,4 +1906,5 @@
+ }
+
++template<bool Output = false>
+ static void vector_part(int start, int count, const ggml_tensor * w, const float * x, float * result) {
+     const int k = w->ne[0], first = w->ne[1] / 2;
+@@ -1901,8 +1930,38 @@
+             }
+             auto scale = __riscv_vfmul_vf_f32m8(__riscv_vfwcvt_f_f_v_f32m8(__riscv_vle16_v_f16m4(w.scale, width), width), local[b].scale, width);
+-            y = __riscv_vfmacc_vv_f32m8(y, __riscv_vfwcvt_f_x_v_f32m8(dot, width), scale, width);
++            if constexpr (Output) {
++                // The negative block sum fits in int16 even for a sum of 32768.
++                const auto neg = __riscv_vneg_v_i16m4(dot, width);
++                y = __riscv_vfnmsac_vv_f32m8(y, __riscv_vfwcvt_f_x_v_f32m8(neg, width), scale, width);
++            } else {
++                y = __riscv_vfmacc_vv_f32m8(y, __riscv_vfwcvt_f_x_v_f32m8(dot, width), scale, width);
++            }
+         }
+         __riscv_vse32_v_f32m8(result + first + i*width, y, width);
+     }
++}
++
++static void head_columns(int rank, int nth, const ggml_tensor * w, const ggml_tensor * x, ggml_tensor * out) {
++    const int tiles = w->ne[1] / (2 * width);
++    const int start = tiles * rank / nth;
++    const int count = tiles * (rank + 1) / nth - start;
++    const float * input = static_cast<const float *>(x->data);
++    float * result = static_cast<float *>(out->data);
++    const int64_t rows = ggml_nrows(x);
++    for (int64_t row = 0; row < rows; ++row) {
++        vector_part<true>(start, count, w, input + row * x->ne[0], result + row * w->ne[1]);
++    }
++}
++
++// Without the second cluster, the same team computes both halves.
++bool Head::compute_forward(ggml_compute_params * params, ggml_tensor * op) {
++    const auto * w = op->src[0];
++    ggml_tensor left = *w, out = *op;
++    left.ne[1] /= 2;
++    left.extra = &packed;
++    out.src[0] = &left;
++    GGML_ASSERT(ggml_cpu_extra_compute_forward(params, &out));
++    head_columns(params->ith, params->nth, w, op->src[1], op);
++    return true;
+ }
+
+@@ -1913,6 +1972,7 @@
+     const auto * w = node->src[0];
+     const auto * x = node->src[1];
++    const bool is_head = w->extra == &projection;
+     if (ime_nth != cores || params->nth != threads || params->use_ref ||
+-        node->op != GGML_OP_MUL_MAT || w->extra != &packed ||
++        node->op != GGML_OP_MUL_MAT || (!is_head && w->extra != &packed) ||
+         x->type != GGML_TYPE_F32 || !ggml_is_matrix(x) || !ggml_is_contiguous(x) ||
+         node->type != GGML_TYPE_F32 || !ggml_is_contiguous(node)) {
+@@ -1923,5 +1983,5 @@
+     const int n = w->ne[1];
+     const int tiles = n / (2 * width);
+-    const int count = rows == 1 ? tiles : tiles * prefill_share() / parts;
++    const int count = (is_head || rows == 1) ? tiles : tiles * prefill_share() / parts;
+     if (!count) {
+         return false;
+@@ -1931,4 +1991,5 @@
+         ggml_tensor head = *w, out = *node;
+         head.ne[1] = n - count * width;
++        head.extra = &packed;
+         out.src[0] = &head;
+         auto args = *params;
+@@ -1937,5 +1998,7 @@
+         GGML_ASSERT(ggml_cpu_extra_compute_forward(&args, &out));
+         spacemit_spert_set_active_group(0);
+-        if (params->ith == 0 && std::strncmp(w->name, "blk.0.", 6) == 0) {
++        if (params->ith == 0 && is_head) {
++            std::fprintf(stderr, "split-head %s %lld\n", w->name, (long long) head.ne[1]);
++        } else if (params->ith == 0 && std::strncmp(w->name, "blk.0.", 6) == 0) {
+             if (rows == 1) {
+                 std::fprintf(stderr, "split-run %s\n", w->name);
+@@ -1944,4 +2007,6 @@
+             }
+         }
++    } else if (is_head) {
++        head_columns(params->ith - cores, cores, w, x, node);
+     } else {
+         const int rank = params->ith - cores;
+@@ -2010,6 +2075,6 @@
+ #if defined(RISCV64_SPACEMIT_IME1)
+         if (split_ffn::eligible(tensor)) {
++            tensor->extra = split_ffn::is_output_head(tensor) ? &split_ffn::projection : &split_ffn::packed;
+             split_ffn::pack(tensor, static_cast<const block_q4_0 *>(data));
+-            tensor->extra = &split_ffn::packed;
+             return;
+         }
+@@ -2136,5 +2201,5 @@
+
+ #if defined(RISCV64_SPACEMIT_IME1)
+-    if (split_ffn::eligible(tensor)) {
++    if (split_ffn::eligible(tensor) && !split_ffn::is_output_head(tensor)) {
+         nbytes += nbytes / 2;
+     }

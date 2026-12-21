@@ -126,7 +126,15 @@ def split_shapes(cell, *, include_head=False):
 def split_layout(cell):
     """Return the expected pack records and layer 0 output widths."""
     shapes = split_shapes(cell, include_head=True)
-    packs = {name: k * n // Q4_0_ELEMENTS * Q4_0_BYTES // 2 for name, (k, n) in shapes.items()}
+    share = split_settings(cell)[1] if cell['env_extra'].get('SPINE_K1_COMPACT_LAYERS') == '1' else 0
+    packs = {}
+    for name, (k, n) in shapes.items():
+        columns = n // 2
+        if name != OUTPUT_HEAD:
+            columns -= prefill_columns(n, share)
+        packs[name] = k // Q4_0_ELEMENTS * Q4_0_BYTES * columns
+    if cell.get('compact_head', False):
+        packs[OUTPUT_HEAD] = 0
     return packs, {name.split('.')[2]: n for name, (_, n) in shapes.items() if name.startswith('blk.0.')}
 
 
@@ -137,11 +145,16 @@ def prefill_columns(n, share):
 
 def check_split(cell, lines, turns):
     """Check the weights and the layer 0 calls for each phase."""
-    if cell['env_extra'].get('SPINE_K1_SPLIT_HEAD', '0') not in ('0', '1'):
+    mode, share, pack = split_settings(cell)
+    head = cell['env_extra'].get('SPINE_K1_SPLIT_HEAD', '0')
+    compact = cell.get('compact_head', False)
+    if (head not in ('0', '1') or not isinstance(compact, bool) or
+            (compact and (mode != '2' or head != '1'))):
         raise RuntimeError('head_setting')
+    if cell['env_extra'].get('SPINE_K1_COMPACT_LAYERS', '0') not in ('0', '1'):
+        raise RuntimeError('layer_setting')
     packs = Counter(line for line in lines if line.startswith('split-pack '))
     parallel = Counter(line for line in lines if line.startswith('split-pack-threads '))
-    mode, share, pack = split_settings(cell)
     head_calls = [i for i, line in enumerate(lines) if line.startswith('split-head')]
     if mode == '0':
         if packs or parallel or head_calls or any(line.startswith(('split-prefill ', 'split-run ', 'decode-width ')) for line in lines):
