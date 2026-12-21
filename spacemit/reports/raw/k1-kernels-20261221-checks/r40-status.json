@@ -1,0 +1,93 @@
+{
+  "planned": 16,
+  "counts": {
+    "passed": 0,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 16,
+    "unattempted": 0
+  },
+  "gate_passed": false,
+  "records": [
+    {
+      "cell_id": "01-2B-base",
+      "status": "blocked",
+      "failure_reason": "preflight_import_error"
+    },
+    {
+      "cell_id": "02-2B-flat32",
+      "status": "blocked",
+      "failure_reason": "preflight_import_error"
+    },
+    {
+      "cell_id": "03-2B-flat64",
+      "status": "blocked",
+      "failure_reason": "preflight_import_error"
+    },
+    {
+      "cell_id": "04-2B-ub64",
+      "status": "blocked",
+      "failure_reason": "preflight_import_error"
+    },
+    {
+      "cell_id": "05-2B-ub64",
+      "status": "blocked",
+      "failure_reason": "preflight_import_error"
+    },
+    {
+      "cell_id": "06-2B-flat64",
+      "status": "blocked",
+      "failure_reason": "preflight_import_error"
+    },
+    {
+      "cell_id": "07-2B-flat32",
+      "status": "blocked",
+      "failure_reason": "preflight_import_error"
+    },
+    {
+      "cell_id": "08-2B-base",
+      "status": "blocked",
+      "failure_reason": "preflight_import_error"
+    },
+    {
+      "cell_id": "09-4B-base",
+      "status": "blocked",
+      "failure_reason": "preflight_import_error"
+    },
+    {
+      "cell_id": "10-4B-flat32",
+      "status": "blocked",
+      "failure_reason": "preflight_import_error"
+    },
+    {
+      "cell_id": "11-4B-flat64",
+      "status": "blocked",
+      "failure_reason": "preflight_import_error"
+    },
+    {
+      "cell_id": "12-4B-ub64",
+      "status": "blocked",
+      "failure_reason": "preflight_import_error"
+    },
+    {
+      "cell_id": "13-4B-ub64",
+      "status": "blocked",
+      "failure_reason": "preflight_import_error"
+    },
+    {
+      "cell_id": "14-4B-flat64",
+      "status": "blocked",
+      "failure_reason": "preflight_import_error"
+    },
+    {
+      "cell_id": "15-4B-flat32",
+      "status": "blocked",
+      "failure_reason": "preflight_import_error"
+    },
+    {
+      "cell_id": "16-4B-base",
+      "status": "blocked",
+      "failure_reason": "preflight_import_error"
+    }
+  ]
+}

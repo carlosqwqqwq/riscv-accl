@@ -1,0 +1,90 @@
+--- a/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp
++++ b/ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp
+@@ -549,5 +549,6 @@
+                                             const _Float16 * v_pack,
+                                             int64_t          kv_tile,
+-                                            int64_t          dv) {
++                                            int64_t          dv,
++                                            size_t           value_stride) {
+     int64_t d_left = dv;
+     int64_t d_off  = 0;
+@@ -558,5 +559,5 @@
+
+         for (int64_t tk = 0; tk < kv_tile; ++tk) {
+-            const vfloat16m2_t v16 = __riscv_vle16_v_f16m2(v_pack + tk * dv + d_off, vl);
++            const vfloat16m2_t v16 = __riscv_vle16_v_f16m2(v_pack + tk * value_stride + d_off, vl);
+             const vfloat32m4_t v32 = __riscv_vfwcvt_f_f_v_f32m4(v16, vl);
+             acc                    = __riscv_vfmacc_vf_f32m4(acc, prob[tk], v32, vl);
+@@ -579,5 +580,6 @@
+                                             const _Float16 * v_pack,
+                                             int64_t          kv_tile,
+-                                            int64_t          dv) {
++                                            int64_t          dv,
++                                            size_t           value_stride) {
+     int64_t d_left = dv;
+     int64_t d_off  = 0;
+@@ -591,5 +593,5 @@
+
+         for (int64_t tk = 0; tk < kv_tile; ++tk) {
+-            const vfloat16m2_t v16 = __riscv_vle16_v_f16m2(v_pack + tk * dv + d_off, vl);
++            const vfloat16m2_t v16 = __riscv_vle16_v_f16m2(v_pack + tk * value_stride + d_off, vl);
+             const vfloat32m4_t v32 = __riscv_vfwcvt_f_f_v_f32m4(v16, vl);
+             acc0                   = __riscv_vfmacc_vf_f32m4(acc0, prob0[tk], v32, vl);
+@@ -1619,5 +1621,5 @@
+                             if (!skip[tq + i]) {
+                                 rvv_pv_accumulate_f16_x1(VKQ32 + (tq + i) * DV, KQ + (tq + i) * KV_TILE_SZ, V_f16,
+-                                                         KV_TILE_SZ, DV);
++                                                         KV_TILE_SZ, DV, DV);
+                             }
+                         }
+@@ -1628,9 +1630,9 @@
+                                              VKQ32 + (tq + 3) * DV, KQ + (tq + 0) * KV_TILE_SZ,
+                                              KQ + (tq + 1) * KV_TILE_SZ, KQ + (tq + 2) * KV_TILE_SZ,
+-                                             KQ + (tq + 3) * KV_TILE_SZ, V_f16, KV_TILE_SZ, DV);
++                                             KQ + (tq + 3) * KV_TILE_SZ, V_f16, KV_TILE_SZ, DV, DV);
+                 }
+                 for (; tq < tile_rows; ++tq) {
+                     if (!skip[tq]) {
+-                        rvv_pv_accumulate_f16_x1(VKQ32 + tq * DV, KQ + tq * KV_TILE_SZ, V_f16, KV_TILE_SZ, DV);
++                        rvv_pv_accumulate_f16_x1(VKQ32 + tq * DV, KQ + tq * KV_TILE_SZ, V_f16, KV_TILE_SZ, DV, DV);
+                     }
+                 }
+@@ -2022,8 +2024,15 @@
+                 }
+
++                // Read aligned F16 values directly from the cache, including interleaved heads.
++                const char * data = v_base_ptr + ic * nbv1;
++                const _Float16 * values = KV_f16;
++                size_t value_stride = DV;
+                 if (kv_is_q8_0) {
+-                    rvv_unpack_q8_0_rows_to_f16(KV_f16, v_base_ptr + ic * nbv1, nbv1, kv_tile);
++                    rvv_unpack_q8_0_rows_to_f16(KV_f16, data, nbv1, kv_tile);
++                } else if (reinterpret_cast<uintptr_t>(data) % alignof(_Float16) == 0 && nbv1 % sizeof(_Float16) == 0) {
++                    values = reinterpret_cast<const _Float16 *>(data);
++                    value_stride = nbv1 / sizeof(_Float16);
+                 } else {
+-                    rvv_copy_512b_rows_f16(KV_f16, v_base_ptr + ic * nbv1, (int64_t) nbv1, kv_tile);
++                    rvv_copy_512b_rows_f16(KV_f16, data, (int64_t) nbv1, kv_tile);
+                 }
+
+@@ -2036,6 +2045,6 @@
+                             for (int i = 0; i < 4; ++i) {
+                                 if (!skip[g][tq + i]) {
+-                                    rvv_pv_accumulate_f16_x1(vg + (tq + i) * DV, kqg + (tq + i) * KV_TILE_SZ, KV_f16,
+-                                                             kv_tile, DV);
++                                    rvv_pv_accumulate_f16_x1(vg + (tq + i) * DV, kqg + (tq + i) * KV_TILE_SZ, values,
++                                                             kv_tile, DV, value_stride);
+                                 }
+                             }
+@@ -2045,9 +2054,9 @@
+                                                  vg + (tq + 3) * DV, kqg + (tq + 0) * KV_TILE_SZ,
+                                                  kqg + (tq + 1) * KV_TILE_SZ, kqg + (tq + 2) * KV_TILE_SZ,
+-                                                 kqg + (tq + 3) * KV_TILE_SZ, KV_f16, kv_tile, DV);
++                                                 kqg + (tq + 3) * KV_TILE_SZ, values, kv_tile, DV, value_stride);
+                     }
+                     for (; tq < tile_rows; ++tq) {
+                         if (!skip[g][tq]) {
+-                            rvv_pv_accumulate_f16_x1(vg + tq * DV, kqg + tq * KV_TILE_SZ, KV_f16, kv_tile, DV);
++                            rvv_pv_accumulate_f16_x1(vg + tq * DV, kqg + tq * KV_TILE_SZ, values, kv_tile, DV, value_stride);
+                         }
+                     }

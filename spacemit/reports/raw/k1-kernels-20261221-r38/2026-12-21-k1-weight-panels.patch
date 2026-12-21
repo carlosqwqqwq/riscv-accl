@@ -1,0 +1,36 @@
+--- a/ggml/src/ggml-cpu/spacemit/ime.cpp
++++ b/ggml/src/ggml-cpu/spacemit/ime.cpp
+@@ -1818,10 +1818,25 @@
+     }
+     for (int i = start; i < start + count; ++i) {
+-        for (int off = 0; off < width; off += lanes) {
++        // Consume both halves of each cache line before the next panel.
++        constexpr int panel_blocks = 16;
++        constexpr int strips = width / lanes;
++        for (int strip = 0; strip < strips * ((blocks + panel_blocks - 1) / panel_blocks); ++strip) {
++            const int off = strip % strips * lanes;
++            const int begin = strip / strips * panel_blocks;
++            const int end = std::min(begin + panel_blocks, blocks);
++            float * out = result + n / 2 + i * width + off;
+             auto y0 = __riscv_vfmv_v_f_f32m4(0.f, lanes);
+             auto y1 = y0;
+             auto y2 = y0;
+             auto y3 = y0;
+-            for (int b = 0; b < blocks; ++b) {
++            if (begin) {
++                y0 = __riscv_vle32_v_f32m4(out, lanes);
++                y1 = __riscv_vle32_v_f32m4(out + Stride * n, lanes);
++                if constexpr (Rows == four_rows) {
++                    y2 = __riscv_vle32_v_f32m4(out + 2 * Stride * n, lanes);
++                    y3 = __riscv_vle32_v_f32m4(out + 3 * Stride * n, lanes);
++                }
++            }
++            for (int b = begin; b < end; ++b) {
+                 const Tile & tile = tiles[i * blocks + b];
+                 const A & a0 = rows[b];
+@@ -1860,5 +1875,4 @@
+                 }
+             }
+-            float * out = result + n / 2 + i * width + off;
+             __riscv_vse32_v_f32m4(out, y0, lanes);
+             __riscv_vse32_v_f32m4(out + Stride * n, y1, lanes);

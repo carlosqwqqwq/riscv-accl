@@ -1,0 +1,200 @@
+[
+  {
+    "patches": [
+      "mask-tiles"
+    ],
+    "exit": 0,
+    "restored": true
+  },
+  {
+    "patches": [
+      "direct-values"
+    ],
+    "exit": 0,
+    "restored": true
+  },
+  {
+    "patches": [
+      "direct-values",
+      "mask-tiles"
+    ],
+    "exit": 0,
+    "restored": true
+  },
+  {
+    "patches": [
+      "split-dot"
+    ],
+    "exit": 0,
+    "restored": true
+  },
+  {
+    "patches": [
+      "split-dot",
+      "mask-tiles"
+    ],
+    "exit": 0,
+    "restored": true
+  },
+  {
+    "patches": [
+      "split-dot",
+      "direct-values"
+    ],
+    "exit": 0,
+    "restored": true
+  },
+  {
+    "patches": [
+      "split-dot",
+      "direct-values",
+      "mask-tiles"
+    ],
+    "exit": 0,
+    "restored": true
+  },
+  {
+    "patches": [
+      "short-rows"
+    ],
+    "exit": 0,
+    "restored": true
+  },
+  {
+    "patches": [
+      "short-rows",
+      "mask-tiles"
+    ],
+    "exit": 0,
+    "restored": true
+  },
+  {
+    "patches": [
+      "short-rows",
+      "direct-values"
+    ],
+    "exit": 0,
+    "restored": true
+  },
+  {
+    "patches": [
+      "short-rows",
+      "direct-values",
+      "mask-tiles"
+    ],
+    "exit": 0,
+    "restored": true
+  },
+  {
+    "patches": [
+      "short-rows",
+      "split-dot"
+    ],
+    "exit": 0,
+    "restored": true
+  },
+  {
+    "patches": [
+      "short-rows",
+      "split-dot",
+      "mask-tiles"
+    ],
+    "exit": 0,
+    "restored": true
+  },
+  {
+    "patches": [
+      "short-rows",
+      "split-dot",
+      "direct-values"
+    ],
+    "exit": 0,
+    "restored": true
+  },
+  {
+    "patches": [
+      "short-rows",
+      "split-dot",
+      "direct-values",
+      "mask-tiles"
+    ],
+    "exit": 0,
+    "restored": true
+  },
+  {
+    "patches": [
+      "short-rows",
+      "weight-panels"
+    ],
+    "exit": 0,
+    "restored": true
+  },
+  {
+    "patches": [
+      "short-rows",
+      "weight-panels",
+      "mask-tiles"
+    ],
+    "exit": 0,
+    "restored": true
+  },
+  {
+    "patches": [
+      "short-rows",
+      "weight-panels",
+      "direct-values"
+    ],
+    "exit": 0,
+    "restored": true
+  },
+  {
+    "patches": [
+      "short-rows",
+      "weight-panels",
+      "direct-values",
+      "mask-tiles"
+    ],
+    "exit": 0,
+    "restored": true
+  },
+  {
+    "patches": [
+      "short-rows",
+      "weight-panels",
+      "split-dot"
+    ],
+    "exit": 0,
+    "restored": true
+  },
+  {
+    "patches": [
+      "short-rows",
+      "weight-panels",
+      "split-dot",
+      "mask-tiles"
+    ],
+    "exit": 0,
+    "restored": true
+  },
+  {
+    "patches": [
+      "short-rows",
+      "weight-panels",
+      "split-dot",
+      "direct-values"
+    ],
+    "exit": 0,
+    "restored": true
+  },
+  {
+    "patches": [
+      "short-rows",
+      "weight-panels",
+      "split-dot",
+      "direct-values",
+      "mask-tiles"
+    ],
+    "exit": 0,
+    "restored": true
+  }
+]

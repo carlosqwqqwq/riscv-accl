@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-prefill-20261219-r7/main/audit.py", line 15, in <module>
+    from worker import MICROBATCH, SHUTDOWN_S, BUDGET, CAP, RESERVE, MODELS, Q4_0_ELEMENTS, Q4_0_BYTES, check_split, valid_scope_peak
+ImportError: cannot import name 'MICROBATCH' from 'worker' (/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-kernels-20261221-r40/worker.py)

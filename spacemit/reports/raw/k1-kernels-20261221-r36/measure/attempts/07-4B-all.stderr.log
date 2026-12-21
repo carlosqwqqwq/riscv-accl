@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-kernels-20261221-r36/worker.py", line 363, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-kernels-20261221-r36/worker.py", line 353, in main
+    trial(cell, args, result)
+  File "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-kernels-20261221-r36/worker.py", line 306, in trial
+    raise RuntimeError('wrong_dispatch')
+RuntimeError: wrong_dispatch

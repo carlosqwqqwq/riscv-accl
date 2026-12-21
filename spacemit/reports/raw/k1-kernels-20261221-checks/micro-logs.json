@@ -1,0 +1,650 @@
+[
+  {
+    "cell_id": "01-2B-base",
+    "case": "correct",
+    "result": [
+      385744896,
+      90
+    ],
+    "error": null
+  },
+  {
+    "cell_id": "01-2B-base",
+    "case": "context",
+    "result": null,
+    "error": "wrong_settings"
+  },
+  {
+    "cell_id": "01-2B-base",
+    "case": "conflict",
+    "result": null,
+    "error": "wrong_settings"
+  },
+  {
+    "cell_id": "01-2B-base",
+    "case": "wrong-batch",
+    "result": null,
+    "error": "wrong_settings"
+  },
+  {
+    "cell_id": "01-2B-base",
+    "case": "other-mode",
+    "result": null,
+    "error": "prefill_sequence"
+  },
+  {
+    "cell_id": "01-2B-base",
+    "case": "missing-row",
+    "result": null,
+    "error": "prefill_sequence"
+  },
+  {
+    "cell_id": "01-2B-base",
+    "case": "malformed",
+    "result": null,
+    "error": "prefill_record"
+  },
+  {
+    "cell_id": "01-2B-base",
+    "case": "wrong-width",
+    "result": null,
+    "error": "prefill_width"
+  },
+  {
+    "cell_id": "01-2B-base",
+    "case": "skip-decode",
+    "result": null,
+    "error": "split_run_counts"
+  },
+  {
+    "cell_id": "01-2B-base",
+    "case": "unexpected",
+    "result": null,
+    "error": "unexpected_projection"
+  },
+  {
+    "cell_id": "01-2B-base",
+    "case": "parallel",
+    "result": null,
+    "error": "parallel_pack"
+  },
+  {
+    "cell_id": "01-2B-base",
+    "case": "pack",
+    "result": null,
+    "error": "split_pack"
+  },
+  {
+    "cell_id": "01-2B-base",
+    "case": "second",
+    "result": null,
+    "error": "split_requests"
+  },
+  {
+    "cell_id": "02-2B-flat32",
+    "case": "correct",
+    "result": [
+      385744896,
+      90
+    ],
+    "error": null
+  },
+  {
+    "cell_id": "02-2B-flat32",
+    "case": "context",
+    "result": null,
+    "error": "wrong_settings"
+  },
+  {
+    "cell_id": "02-2B-flat32",
+    "case": "conflict",
+    "result": null,
+    "error": "wrong_settings"
+  },
+  {
+    "cell_id": "02-2B-flat32",
+    "case": "wrong-batch",
+    "result": null,
+    "error": "wrong_settings"
+  },
+  {
+    "cell_id": "02-2B-flat32",
+    "case": "other-mode",
+    "result": null,
+    "error": "prefill_sequence"
+  },
+  {
+    "cell_id": "02-2B-flat32",
+    "case": "missing-row",
+    "result": null,
+    "error": "prefill_sequence"
+  },
+  {
+    "cell_id": "02-2B-flat32",
+    "case": "malformed",
+    "result": null,
+    "error": "prefill_record"
+  },
+  {
+    "cell_id": "02-2B-flat32",
+    "case": "wrong-width",
+    "result": null,
+    "error": "prefill_width"
+  },
+  {
+    "cell_id": "02-2B-flat32",
+    "case": "skip-decode",
+    "result": null,
+    "error": "split_run_counts"
+  },
+  {
+    "cell_id": "02-2B-flat32",
+    "case": "unexpected",
+    "result": null,
+    "error": "unexpected_projection"
+  },
+  {
+    "cell_id": "02-2B-flat32",
+    "case": "parallel",
+    "result": null,
+    "error": "parallel_pack"
+  },
+  {
+    "cell_id": "02-2B-flat32",
+    "case": "pack",
+    "result": null,
+    "error": "split_pack"
+  },
+  {
+    "cell_id": "02-2B-flat32",
+    "case": "second",
+    "result": null,
+    "error": "split_requests"
+  },
+  {
+    "cell_id": "03-2B-flat64",
+    "case": "correct",
+    "result": [
+      385744896,
+      90
+    ],
+    "error": null
+  },
+  {
+    "cell_id": "03-2B-flat64",
+    "case": "context",
+    "result": null,
+    "error": "wrong_settings"
+  },
+  {
+    "cell_id": "03-2B-flat64",
+    "case": "conflict",
+    "result": null,
+    "error": "wrong_settings"
+  },
+  {
+    "cell_id": "03-2B-flat64",
+    "case": "wrong-batch",
+    "result": null,
+    "error": "wrong_settings"
+  },
+  {
+    "cell_id": "03-2B-flat64",
+    "case": "other-mode",
+    "result": null,
+    "error": "prefill_sequence"
+  },
+  {
+    "cell_id": "03-2B-flat64",
+    "case": "missing-row",
+    "result": null,
+    "error": "prefill_sequence"
+  },
+  {
+    "cell_id": "03-2B-flat64",
+    "case": "malformed",
+    "result": null,
+    "error": "prefill_record"
+  },
+  {
+    "cell_id": "03-2B-flat64",
+    "case": "wrong-width",
+    "result": null,
+    "error": "prefill_width"
+  },
+  {
+    "cell_id": "03-2B-flat64",
+    "case": "skip-decode",
+    "result": null,
+    "error": "split_run_counts"
+  },
+  {
+    "cell_id": "03-2B-flat64",
+    "case": "unexpected",
+    "result": null,
+    "error": "unexpected_projection"
+  },
+  {
+    "cell_id": "03-2B-flat64",
+    "case": "parallel",
+    "result": null,
+    "error": "parallel_pack"
+  },
+  {
+    "cell_id": "03-2B-flat64",
+    "case": "pack",
+    "result": null,
+    "error": "split_pack"
+  },
+  {
+    "cell_id": "03-2B-flat64",
+    "case": "second",
+    "result": null,
+    "error": "split_requests"
+  },
+  {
+    "cell_id": "04-2B-ub64",
+    "case": "correct",
+    "result": [
+      385744896,
+      90
+    ],
+    "error": null
+  },
+  {
+    "cell_id": "04-2B-ub64",
+    "case": "context",
+    "result": null,
+    "error": "wrong_settings"
+  },
+  {
+    "cell_id": "04-2B-ub64",
+    "case": "conflict",
+    "result": null,
+    "error": "wrong_settings"
+  },
+  {
+    "cell_id": "04-2B-ub64",
+    "case": "wrong-batch",
+    "result": null,
+    "error": "wrong_settings"
+  },
+  {
+    "cell_id": "04-2B-ub64",
+    "case": "other-mode",
+    "result": null,
+    "error": "prefill_sequence"
+  },
+  {
+    "cell_id": "04-2B-ub64",
+    "case": "missing-row",
+    "result": null,
+    "error": "prefill_sequence"
+  },
+  {
+    "cell_id": "04-2B-ub64",
+    "case": "malformed",
+    "result": null,
+    "error": "prefill_record"
+  },
+  {
+    "cell_id": "04-2B-ub64",
+    "case": "wrong-width",
+    "result": null,
+    "error": "prefill_width"
+  },
+  {
+    "cell_id": "04-2B-ub64",
+    "case": "skip-decode",
+    "result": null,
+    "error": "split_run_counts"
+  },
+  {
+    "cell_id": "04-2B-ub64",
+    "case": "unexpected",
+    "result": null,
+    "error": "unexpected_projection"
+  },
+  {
+    "cell_id": "04-2B-ub64",
+    "case": "parallel",
+    "result": null,
+    "error": "parallel_pack"
+  },
+  {
+    "cell_id": "04-2B-ub64",
+    "case": "pack",
+    "result": null,
+    "error": "split_pack"
+  },
+  {
+    "cell_id": "04-2B-ub64",
+    "case": "second",
+    "result": null,
+    "error": "split_requests"
+  },
+  {
+    "cell_id": "09-4B-base",
+    "case": "correct",
+    "result": [
+      1002700800,
+      90
+    ],
+    "error": null
+  },
+  {
+    "cell_id": "09-4B-base",
+    "case": "context",
+    "result": null,
+    "error": "wrong_settings"
+  },
+  {
+    "cell_id": "09-4B-base",
+    "case": "conflict",
+    "result": null,
+    "error": "wrong_settings"
+  },
+  {
+    "cell_id": "09-4B-base",
+    "case": "wrong-batch",
+    "result": null,
+    "error": "wrong_settings"
+  },
+  {
+    "cell_id": "09-4B-base",
+    "case": "other-mode",
+    "result": null,
+    "error": "prefill_sequence"
+  },
+  {
+    "cell_id": "09-4B-base",
+    "case": "missing-row",
+    "result": null,
+    "error": "prefill_sequence"
+  },
+  {
+    "cell_id": "09-4B-base",
+    "case": "malformed",
+    "result": null,
+    "error": "prefill_record"
+  },
+  {
+    "cell_id": "09-4B-base",
+    "case": "wrong-width",
+    "result": null,
+    "error": "prefill_width"
+  },
+  {
+    "cell_id": "09-4B-base",
+    "case": "skip-decode",
+    "result": null,
+    "error": "split_run_counts"
+  },
+  {
+    "cell_id": "09-4B-base",
+    "case": "unexpected",
+    "result": null,
+    "error": "unexpected_projection"
+  },
+  {
+    "cell_id": "09-4B-base",
+    "case": "parallel",
+    "result": null,
+    "error": "parallel_pack"
+  },
+  {
+    "cell_id": "09-4B-base",
+    "case": "pack",
+    "result": null,
+    "error": "split_pack"
+  },
+  {
+    "cell_id": "09-4B-base",
+    "case": "second",
+    "result": null,
+    "error": "split_requests"
+  },
+  {
+    "cell_id": "10-4B-flat32",
+    "case": "correct",
+    "result": [
+      1002700800,
+      90
+    ],
+    "error": null
+  },
+  {
+    "cell_id": "10-4B-flat32",
+    "case": "context",
+    "result": null,
+    "error": "wrong_settings"
+  },
+  {
+    "cell_id": "10-4B-flat32",
+    "case": "conflict",
+    "result": null,
+    "error": "wrong_settings"
+  },
+  {
+    "cell_id": "10-4B-flat32",
+    "case": "wrong-batch",
+    "result": null,
+    "error": "wrong_settings"
+  },
+  {
+    "cell_id": "10-4B-flat32",
+    "case": "other-mode",
+    "result": null,
+    "error": "prefill_sequence"
+  },
+  {
+    "cell_id": "10-4B-flat32",
+    "case": "missing-row",
+    "result": null,
+    "error": "prefill_sequence"
+  },
+  {
+    "cell_id": "10-4B-flat32",
+    "case": "malformed",
+    "result": null,
+    "error": "prefill_record"
+  },
+  {
+    "cell_id": "10-4B-flat32",
+    "case": "wrong-width",
+    "result": null,
+    "error": "prefill_width"
+  },
+  {
+    "cell_id": "10-4B-flat32",
+    "case": "skip-decode",
+    "result": null,
+    "error": "split_run_counts"
+  },
+  {
+    "cell_id": "10-4B-flat32",
+    "case": "unexpected",
+    "result": null,
+    "error": "unexpected_projection"
+  },
+  {
+    "cell_id": "10-4B-flat32",
+    "case": "parallel",
+    "result": null,
+    "error": "parallel_pack"
+  },
+  {
+    "cell_id": "10-4B-flat32",
+    "case": "pack",
+    "result": null,
+    "error": "split_pack"
+  },
+  {
+    "cell_id": "10-4B-flat32",
+    "case": "second",
+    "result": null,
+    "error": "split_requests"
+  },
+  {
+    "cell_id": "11-4B-flat64",
+    "case": "correct",
+    "result": [
+      1002700800,
+      90
+    ],
+    "error": null
+  },
+  {
+    "cell_id": "11-4B-flat64",
+    "case": "context",
+    "result": null,
+    "error": "wrong_settings"
+  },
+  {
+    "cell_id": "11-4B-flat64",
+    "case": "conflict",
+    "result": null,
+    "error": "wrong_settings"
+  },
+  {
+    "cell_id": "11-4B-flat64",
+    "case": "wrong-batch",
+    "result": null,
+    "error": "wrong_settings"
+  },
+  {
+    "cell_id": "11-4B-flat64",
+    "case": "other-mode",
+    "result": null,
+    "error": "prefill_sequence"
+  },
+  {
+    "cell_id": "11-4B-flat64",
+    "case": "missing-row",
+    "result": null,
+    "error": "prefill_sequence"
+  },
+  {
+    "cell_id": "11-4B-flat64",
+    "case": "malformed",
+    "result": null,
+    "error": "prefill_record"
+  },
+  {
+    "cell_id": "11-4B-flat64",
+    "case": "wrong-width",
+    "result": null,
+    "error": "prefill_width"
+  },
+  {
+    "cell_id": "11-4B-flat64",
+    "case": "skip-decode",
+    "result": null,
+    "error": "split_run_counts"
+  },
+  {
+    "cell_id": "11-4B-flat64",
+    "case": "unexpected",
+    "result": null,
+    "error": "unexpected_projection"
+  },
+  {
+    "cell_id": "11-4B-flat64",
+    "case": "parallel",
+    "result": null,
+    "error": "parallel_pack"
+  },
+  {
+    "cell_id": "11-4B-flat64",
+    "case": "pack",
+    "result": null,
+    "error": "split_pack"
+  },
+  {
+    "cell_id": "11-4B-flat64",
+    "case": "second",
+    "result": null,
+    "error": "split_requests"
+  },
+  {
+    "cell_id": "12-4B-ub64",
+    "case": "correct",
+    "result": [
+      1002700800,
+      90
+    ],
+    "error": null
+  },
+  {
+    "cell_id": "12-4B-ub64",
+    "case": "context",
+    "result": null,
+    "error": "wrong_settings"
+  },
+  {
+    "cell_id": "12-4B-ub64",
+    "case": "conflict",
+    "result": null,
+    "error": "wrong_settings"
+  },
+  {
+    "cell_id": "12-4B-ub64",
+    "case": "wrong-batch",
+    "result": null,
+    "error": "wrong_settings"
+  },
+  {
+    "cell_id": "12-4B-ub64",
+    "case": "other-mode",
+    "result": null,
+    "error": "prefill_sequence"
+  },
+  {
+    "cell_id": "12-4B-ub64",
+    "case": "missing-row",
+    "result": null,
+    "error": "prefill_sequence"
+  },
+  {
+    "cell_id": "12-4B-ub64",
+    "case": "malformed",
+    "result": null,
+    "error": "prefill_record"
+  },
+  {
+    "cell_id": "12-4B-ub64",
+    "case": "wrong-width",
+    "result": null,
+    "error": "prefill_width"
+  },
+  {
+    "cell_id": "12-4B-ub64",
+    "case": "skip-decode",
+    "result": null,
+    "error": "split_run_counts"
+  },
+  {
+    "cell_id": "12-4B-ub64",
+    "case": "unexpected",
+    "result": null,
+    "error": "unexpected_projection"
+  },
+  {
+    "cell_id": "12-4B-ub64",
+    "case": "parallel",
+    "result": null,
+    "error": "parallel_pack"
+  },
+  {
+    "cell_id": "12-4B-ub64",
+    "case": "pack",
+    "result": null,
+    "error": "split_pack"
+  },
+  {
+    "cell_id": "12-4B-ub64",
+    "case": "second",
+    "result": null,
+    "error": "split_requests"
+  }
+]

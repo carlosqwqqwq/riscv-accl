@@ -1,0 +1,59 @@
+--- a/ggml/src/ggml-cpu/spacemit/ime.cpp
++++ b/ggml/src/ggml-cpu/spacemit/ime.cpp
+@@ -1806,5 +1806,5 @@
+ constexpr int four_rows = 4;
+ // Each group uses one weight load for each pair of 4-bit values.
+-template<int Rows>
++template<int Rows, int Stride = cores>
+ static void vector_group(int start, int count, const ggml_tensor * w, const float * x, float * result) {
+     constexpr int lanes = width / 2;
+@@ -1815,5 +1815,5 @@
+     for (int r = 0; r < Rows; ++r) {
+         auto * dst = reinterpret_cast<uint8_t *>(rows.data() + r * blocks);
+-        spacemit_kernels::ime1::quantize_a_row_i8(block, x + r * cores * k, k, dst);
++        spacemit_kernels::ime1::quantize_a_row_i8(block, x + r * Stride * k, k, dst);
+     }
+     for (int i = start; i < start + count; ++i) {
+@@ -1862,14 +1862,14 @@
+             float * out = result + n / 2 + i * width + off;
+             __riscv_vse32_v_f32m4(out, y0, lanes);
+-            __riscv_vse32_v_f32m4(out + cores * n, y1, lanes);
++            __riscv_vse32_v_f32m4(out + Stride * n, y1, lanes);
+             if constexpr (Rows == four_rows) {
+-                __riscv_vse32_v_f32m4(out + 2 * cores * n, y2, lanes);
+-                __riscv_vse32_v_f32m4(out + 3 * cores * n, y3, lanes);
++                __riscv_vse32_v_f32m4(out + 2 * Stride * n, y2, lanes);
++                __riscv_vse32_v_f32m4(out + 3 * Stride * n, y3, lanes);
+             }
+         }
+     }
+     if constexpr (Rows == four_rows) {
+         static const bool logged = [] {
+-            std::fprintf(stderr, "split-four active\n");
++            std::fputs(Stride == 1 ? "split-four-short active\n" : "split-four active\n", stderr);
+             return true;
+         }();
+@@ -1976,4 +1976,23 @@
+                     return value[0] == '1';
+                 }();
++                // Split the columns when the input cannot fill one group per core.
++                if (four && rows < four_rows * cores && count >= cores) {
++                    const int first = count * rank / cores;
++                    const int size = count * (rank + 1) / cores - first;
++                    const int start = tiles - count + first;
++                    const int k = x->ne[0];
++                    r = 0;
++                    for (; r + four_rows <= rows; r += four_rows) {
++                        vector_group<four_rows, 1>(start, size, w, input + r * k, output + r * n);
++                    }
++                    if (r + two_rows <= rows) {
++                        vector_group<two_rows, 1>(start, size, w, input + r * k, output + r * n);
++                        r += two_rows;
++                    }
++                    if (r < rows) {
++                        vector_part(start, size, w, input + r * k, output + r * n);
++                    }
++                    return true;
++                }
+                 if (four && rows >= four_rows * cores) {
+                     for (; r + (four_rows - 1) * cores < rows; r += four_rows * cores) {

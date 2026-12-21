@@ -1,0 +1,42 @@
+{
+  "cell_id": "05-4B-base",
+  "status": "passed",
+  "failure_reason": null,
+  "memory": {
+    "scope_limit": 6999998464,
+    "swap_limit": 0,
+    "idle": 789471232,
+    "poll_s": 0.05,
+    "scope_sample_peak": 4305539072,
+    "hwm": 6667886592,
+    "used_peak": 5075857408,
+    "scope_kernel_peak": 4305539072,
+    "scope_peak": 4305539072,
+    "packed": 1002700800
+  },
+  "client_exit": 0,
+  "server_exit": 0,
+  "metrics": {
+    "cache_n": 0,
+    "prompt_n": 98,
+    "prompt_ms": 8996.035,
+    "prompt_per_token_ms": 91.79627551020408,
+    "prompt_per_second": 10.89368816372991,
+    "predicted_n": 45,
+    "predicted_ms": 10374.83,
+    "predicted_per_token_ms": 230.55177777777777,
+    "predicted_per_second": 4.337420468576353,
+    "draft_n": 35,
+    "draft_n_accepted": 34,
+    "client_ttft_ms": 8999.927868993836,
+    "client_total_ms": 19377.129774991772,
+    "peak_vmhwm_kib": 6511608,
+    "server_lifetime_ms": 33104.22463998839
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply": "The library will close at noon on Saturday for a routine equipment check. Books can be returned at the east entrance until six in the evening. The reading room and the computer lab will open again at nine on Monday morning."
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-reads-20261221-r35/main/build/bin/libggml-cpu.so.0.16.0",
+  "split_calls_layer0": 30
+}

@@ -1,0 +1,370 @@
+[
+  {
+    "run": 38,
+    "cell_id": "01-2B-base",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 38,
+    "cell_id": "02-2B-all",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 38,
+    "cell_id": "03-2B-all",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 38,
+    "cell_id": "04-2B-base",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 38,
+    "cell_id": "05-4B-base",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 38,
+    "cell_id": "06-4B-all",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 38,
+    "cell_id": "07-4B-all",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 38,
+    "cell_id": "08-4B-base",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 39,
+    "cell_id": "01-2B-base",
+    "stop_type": "eos",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 39,
+    "cell_id": "02-2B-all",
+    "stop_type": "eos",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 39,
+    "cell_id": "03-2B-all",
+    "stop_type": "eos",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 39,
+    "cell_id": "04-2B-base",
+    "stop_type": "eos",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 39,
+    "cell_id": "05-4B-base",
+    "stop_type": "eos",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 39,
+    "cell_id": "06-4B-all",
+    "stop_type": "eos",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 39,
+    "cell_id": "07-4B-all",
+    "stop_type": "eos",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 39,
+    "cell_id": "08-4B-base",
+    "stop_type": "eos",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 41,
+    "cell_id": "01-2B-base",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 41,
+    "cell_id": "02-2B-flat32",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 41,
+    "cell_id": "03-2B-flat64",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 41,
+    "cell_id": "04-2B-ub64",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 41,
+    "cell_id": "05-2B-ub64",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 41,
+    "cell_id": "06-2B-flat64",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 41,
+    "cell_id": "07-2B-flat32",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 41,
+    "cell_id": "08-2B-base",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 41,
+    "cell_id": "09-4B-base",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 41,
+    "cell_id": "10-4B-flat32",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 41,
+    "cell_id": "11-4B-flat64",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 41,
+    "cell_id": "12-4B-ub64",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 41,
+    "cell_id": "13-4B-ub64",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 41,
+    "cell_id": "14-4B-flat64",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 41,
+    "cell_id": "15-4B-flat32",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 41,
+    "cell_id": "16-4B-base",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 42,
+    "cell_id": "01-2B-base",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 42,
+    "cell_id": "02-2B-ub128",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 42,
+    "cell_id": "03-2B-ub128",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 42,
+    "cell_id": "04-2B-base",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 42,
+    "cell_id": "05-4B-base",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 42,
+    "cell_id": "06-4B-ub128",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 42,
+    "cell_id": "07-4B-ub128",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 42,
+    "cell_id": "08-4B-base",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 43,
+    "cell_id": "01-2B-base",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 43,
+    "cell_id": "02-2B-ub128",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 43,
+    "cell_id": "03-2B-ub256",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 43,
+    "cell_id": "04-2B-ub256",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 43,
+    "cell_id": "05-2B-ub128",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  },
+  {
+    "run": 43,
+    "cell_id": "06-2B-base",
+    "stop_type": "limit",
+    "truncated": false,
+    "truncation_rejected": true,
+    "error_rejected": true
+  }
+]

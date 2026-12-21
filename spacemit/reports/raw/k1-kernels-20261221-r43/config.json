@@ -1,0 +1,179 @@
+{
+  "cells": [
+    {
+      "cell_id": "01-2B-base",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "n_predict": 16,
+      "context": 12288,
+      "port": 18599,
+      "deadline_s": 300,
+      "env_extra": {},
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "ubatch": 32,
+      "flags": [],
+      "batch": 64,
+      "prompt_rows": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        28,
+        32,
+        4
+      ]
+    },
+    {
+      "cell_id": "02-2B-ub128",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "ub128",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "n_predict": 16,
+      "context": 12288,
+      "port": 18599,
+      "deadline_s": 300,
+      "env_extra": {},
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "ubatch": 128,
+      "flags": [
+        "--ctx-checkpoints",
+        "0"
+      ],
+      "batch": 128,
+      "prompt_rows": [
+        128,
+        128
+      ]
+    },
+    {
+      "cell_id": "03-2B-ub256",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "ub256",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "n_predict": 16,
+      "context": 12288,
+      "port": 18599,
+      "deadline_s": 300,
+      "env_extra": {},
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "ubatch": 256,
+      "flags": [
+        "--ctx-checkpoints",
+        "0"
+      ],
+      "batch": 256,
+      "prompt_rows": [
+        256
+      ]
+    },
+    {
+      "cell_id": "04-2B-ub256",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "ub256",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "n_predict": 16,
+      "context": 12288,
+      "port": 18599,
+      "deadline_s": 300,
+      "env_extra": {},
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "ubatch": 256,
+      "flags": [
+        "--ctx-checkpoints",
+        "0"
+      ],
+      "batch": 256,
+      "prompt_rows": [
+        256
+      ]
+    },
+    {
+      "cell_id": "05-2B-ub128",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "ub128",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "n_predict": 16,
+      "context": 12288,
+      "port": 18599,
+      "deadline_s": 300,
+      "env_extra": {},
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "ubatch": 128,
+      "flags": [
+        "--ctx-checkpoints",
+        "0"
+      ],
+      "batch": 128,
+      "prompt_rows": [
+        128,
+        128
+      ]
+    },
+    {
+      "cell_id": "06-2B-base",
+      "group": "2B",
+      "kind": "timing_recall",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "n_predict": 16,
+      "context": 12288,
+      "port": 18599,
+      "deadline_s": 300,
+      "env_extra": {},
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "ubatch": 32,
+      "flags": [],
+      "batch": 64,
+      "prompt_rows": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        28,
+        32,
+        4
+      ]
+    }
+  ],
+  "retry_count": 0
+}

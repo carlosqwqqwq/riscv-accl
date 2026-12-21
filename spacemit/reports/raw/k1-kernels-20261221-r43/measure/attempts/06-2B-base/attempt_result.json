@@ -1,0 +1,40 @@
+{
+  "cell_id": "06-2B-base",
+  "status": "passed",
+  "failure_reason": null,
+  "memory": {
+    "scope_limit": 6999998464,
+    "swap_limit": 0,
+    "idle": 787820544,
+    "poll_s": 0.05,
+    "scope_sample_peak": 1901891584,
+    "hwm": 2974920704,
+    "used_peak": 2680389632,
+    "scope_kernel_peak": 1901891584,
+    "scope_peak": 1901891584,
+    "packed": 385744896
+  },
+  "client_exit": 0,
+  "server_exit": 0,
+  "metrics": {
+    "cache_n": 0,
+    "prompt_n": 256,
+    "prompt_ms": 8371.184,
+    "prompt_per_token_ms": 32.6999375,
+    "prompt_per_second": 30.581098205462933,
+    "predicted_n": 16,
+    "predicted_ms": 3035.211,
+    "predicted_per_token_ms": 189.7006875,
+    "predicted_per_second": 5.271462181706643,
+    "client_ttft_ms": 8375.187298996025,
+    "client_total_ms": 11412.058988003992,
+    "peak_vmhwm_kib": 2905196,
+    "server_lifetime_ms": 20079.526510002324
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply": "739261\n\nThe access code for this session is 7"
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-reads-20261221-r35/main/build/bin/libggml-cpu.so.0.16.0",
+  "split_calls_layer0": 90
+}

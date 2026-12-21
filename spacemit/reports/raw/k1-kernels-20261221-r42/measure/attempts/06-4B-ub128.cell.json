@@ -1,0 +1,29 @@
+{
+  "cell_id": "06-4B-ub128",
+  "group": "4B",
+  "kind": "timing_recall",
+  "model": "4B",
+  "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+  "arm": "ub128",
+  "threads": 8,
+  "kv_type": "f16",
+  "prompt_tokens": 256,
+  "n_predict": 16,
+  "context": 12288,
+  "port": 18599,
+  "deadline_s": 300,
+  "env_extra": {},
+  "chatml_nothink": true,
+  "split_defaults": true,
+  "ubatch": 128,
+  "flags": [
+    "--ctx-checkpoints",
+    "0"
+  ],
+  "batch": 128,
+  "prompt_rows": [
+    128,
+    128
+  ],
+  "expected_cpu_sha256": "c0496e40d7f62dfd6bc7e6018dc789c5dade746b6ec6e16e5b868ed226b5b8dc"
+}

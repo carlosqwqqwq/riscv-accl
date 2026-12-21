@@ -1,0 +1,53 @@
+{
+  "planned": 8,
+  "counts": {
+    "passed": 0,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 8,
+    "unattempted": 0
+  },
+  "gate_passed": false,
+  "records": [
+    {
+      "cell_id": "01-2B-base",
+      "status": "blocked",
+      "failure_reason": "r36_batch_exit_1"
+    },
+    {
+      "cell_id": "02-2B-all",
+      "status": "blocked",
+      "failure_reason": "r36_batch_exit_1"
+    },
+    {
+      "cell_id": "03-2B-all",
+      "status": "blocked",
+      "failure_reason": "r36_batch_exit_1"
+    },
+    {
+      "cell_id": "04-2B-base",
+      "status": "blocked",
+      "failure_reason": "r36_batch_exit_1"
+    },
+    {
+      "cell_id": "05-4B-base",
+      "status": "blocked",
+      "failure_reason": "r36_batch_exit_1"
+    },
+    {
+      "cell_id": "06-4B-all",
+      "status": "blocked",
+      "failure_reason": "r36_batch_exit_1"
+    },
+    {
+      "cell_id": "07-4B-all",
+      "status": "blocked",
+      "failure_reason": "r36_batch_exit_1"
+    },
+    {
+      "cell_id": "08-4B-base",
+      "status": "blocked",
+      "failure_reason": "r36_batch_exit_1"
+    }
+  ]
+}

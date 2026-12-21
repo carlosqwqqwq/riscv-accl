@@ -1,0 +1,48 @@
+{
+  "planned": 2,
+  "counts": {
+    "passed": 2,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "gate_passed": true,
+  "arm_summaries": [],
+  "records": [
+    {
+      "cell_id": "stack-tiny",
+      "group": "dot",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "stack-tiny",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=544 N=2560 checked=268800 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "stack-regular",
+      "group": "dot",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "stack-regular",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=544 N=2560 checked=268800 errors=0"
+      },
+      "quality": {}
+    }
+  ]
+}

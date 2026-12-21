@@ -14,7 +14,7 @@
 +        spacemit_kernels::ime1::quantize_a_row_i8(block, x + r * Stride * k, k, dst);
      }
      for (int i = start; i < start + count; ++i) {
-@@ -1862,8 +1862,8 @@
+@@ -1862,14 +1862,14 @@
              float * out = result + n / 2 + i * width + off;
              __riscv_vse32_v_f32m4(out, y0, lanes);
 -            __riscv_vse32_v_f32m4(out + cores * n, y1, lanes);
@@ -26,6 +26,13 @@
 +                __riscv_vse32_v_f32m4(out + 3 * Stride * n, y3, lanes);
              }
          }
+     }
+     if constexpr (Rows == four_rows) {
+         static const bool logged = [] {
+-            std::fprintf(stderr, "split-four active\n");
++            std::fputs(Stride == 1 ? "split-four-short active\n" : "split-four active\n", stderr);
+             return true;
+         }();
 @@ -1976,4 +1976,23 @@
                      return value[0] == '1';
                  }();

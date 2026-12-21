@@ -1,0 +1,1 @@
+{"cell_id": "05-healthy", "status": "passed", "failure_reason": null, "metrics": {"prompt_per_second": 10.0, "predicted_per_second": 4.0}, "quality": {"recall_ok": true}}

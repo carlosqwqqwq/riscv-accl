@@ -1,0 +1,40 @@
+{
+  "cell_id": "02-2B-all",
+  "status": "failed",
+  "failure_reason": "wrong_dispatch",
+  "memory": {
+    "scope_limit": 6999998464,
+    "swap_limit": 0,
+    "idle": 789868544,
+    "poll_s": 0.05,
+    "scope_sample_peak": 1901948928,
+    "hwm": 2975313920,
+    "used_peak": 2681917440,
+    "scope_kernel_peak": 1901948928,
+    "scope_peak": 1901948928,
+    "packed": 385744896
+  },
+  "client_exit": 0,
+  "server_exit": 0,
+  "metrics": {
+    "cache_n": 0,
+    "prompt_n": 256,
+    "prompt_ms": 8355.859,
+    "prompt_per_token_ms": 32.64007421875,
+    "prompt_per_second": 30.63718523732868,
+    "predicted_n": 16,
+    "predicted_ms": 3086.746,
+    "predicted_per_token_ms": 192.921625,
+    "predicted_per_second": 5.18345208838045,
+    "client_ttft_ms": 8361.283167992951,
+    "client_total_ms": 11449.518861001707,
+    "peak_vmhwm_kib": 2905580,
+    "server_lifetime_ms": 20186.669004004216
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply": "739261\n\nThe access code for this session is 7"
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-kernels-20261221-r36/main/build/bin/libggml-cpu.so.0.16.0",
+  "split_calls_layer0": 90
+}

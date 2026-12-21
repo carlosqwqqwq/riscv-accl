@@ -1,0 +1,12 @@
+patching file ggml/src/ggml-cpu/spacemit/ime.cpp
+patching file ggml/src/ggml-cpu/spacemit/ime.cpp
+patching file ggml/src/ggml-cpu/spacemit/ime.cpp
+Hunk #2 succeeded at 1870 (offset 15 lines).
+Hunk #3 succeeded at 1912 (offset 14 lines).
+patching file ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp
+patching file ggml/src/ggml-cpu/spacemit/rvv_kernels.cpp
+Hunk #1 succeeded at 1941 (offset 2 lines).
+Hunk #2 succeeded at 2003 (offset 2 lines).
+K=256 N=2048 checked=391168 errors=0
+split-four active
+split-four active

@@ -1,0 +1,388 @@
+{
+  "r38-base": [
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active"
+      ],
+      "wrong_dispatch": false
+    },
+    {
+      "lines": [
+        "split-four active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-four-short active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-four active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-duo active"
+      ],
+      "wrong_dispatch": true
+    }
+  ],
+  "r38-all": [
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-four-short active"
+      ],
+      "wrong_dispatch": false
+    },
+    {
+      "lines": [
+        "split-four active",
+        "split-four-short active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four-short active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-four-short active",
+        "split-four-short active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-four-short active",
+        "split-four active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-four-short active",
+        "split-duo active"
+      ],
+      "wrong_dispatch": true
+    }
+  ],
+  "r39-base": [
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active"
+      ],
+      "wrong_dispatch": false
+    },
+    {
+      "lines": [
+        "split-four active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-four-short active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-four active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-duo active"
+      ],
+      "wrong_dispatch": true
+    }
+  ],
+  "r39-all": [
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-four-short active"
+      ],
+      "wrong_dispatch": false
+    },
+    {
+      "lines": [
+        "split-four active",
+        "split-four-short active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four-short active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-four-short active",
+        "split-four-short active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-four-short active",
+        "split-four active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-four-short active",
+        "split-duo active"
+      ],
+      "wrong_dispatch": true
+    }
+  ],
+  "r40-base": [
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active"
+      ],
+      "wrong_dispatch": false
+    },
+    {
+      "lines": [
+        "split-four active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-four-short active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-four active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-duo active"
+      ],
+      "wrong_dispatch": true
+    }
+  ],
+  "r40-ub64": [
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active"
+      ],
+      "wrong_dispatch": false
+    },
+    {
+      "lines": [
+        "split-four active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-four-short active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-four active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-duo active"
+      ],
+      "wrong_dispatch": true
+    }
+  ],
+  "r40-flat32": [
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active"
+      ],
+      "wrong_dispatch": false
+    },
+    {
+      "lines": [
+        "split-four active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-four-short active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-four active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-duo active"
+      ],
+      "wrong_dispatch": true
+    }
+  ],
+  "r40-flat64": [
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active"
+      ],
+      "wrong_dispatch": false
+    },
+    {
+      "lines": [
+        "split-four active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-four-short active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-four active"
+      ],
+      "wrong_dispatch": true
+    },
+    {
+      "lines": [
+        "split-duo active",
+        "split-four active",
+        "split-duo active"
+      ],
+      "wrong_dispatch": true
+    }
+  ]
+}

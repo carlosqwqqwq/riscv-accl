@@ -1,0 +1,22 @@
+{
+  "metrics": {
+    "cache_n": 0,
+    "prompt_n": 98,
+    "prompt_ms": 3307.167,
+    "prompt_per_token_ms": 33.74660204081633,
+    "prompt_per_second": 29.632613049174715,
+    "predicted_n": 45,
+    "predicted_ms": 3941.903,
+    "predicted_per_token_ms": 87.59784444444443,
+    "predicted_per_second": 11.415806020594623,
+    "draft_n": 35,
+    "draft_n_accepted": 34,
+    "client_ttft_ms": 3311.575965999509,
+    "client_total_ms": 7255.410657991888
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply": "The library will close at noon on Saturday for a routine equipment check. Books can be returned at the east entrance until six in the evening. The reading room and the computer lab will open again at nine on Monday morning."
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-kernels-20261221-r38/main/build/bin/libggml-cpu.so.0.16.0"
+}

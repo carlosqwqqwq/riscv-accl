@@ -1,0 +1,70 @@
+{
+  "retry_count": 0,
+  "cells": [
+    {
+      "cell_id": "01-crash",
+      "group": "pf",
+      "kind": "timing_recall",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "a",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "deadline_s": 5,
+      "fault_mode": "crash"
+    },
+    {
+      "cell_id": "02-timeout",
+      "group": "pf",
+      "kind": "timing_recall",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "a",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "deadline_s": -28,
+      "fault_mode": "timeout"
+    },
+    {
+      "cell_id": "03-trunc",
+      "group": "pf",
+      "kind": "timing_recall",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "a",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "deadline_s": 5,
+      "fault_mode": "truncation"
+    },
+    {
+      "cell_id": "04-qual",
+      "group": "pf",
+      "kind": "timing_recall",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "a",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "deadline_s": 5,
+      "fault_mode": "bad_quality"
+    },
+    {
+      "cell_id": "05-healthy",
+      "group": "pf",
+      "kind": "timing_recall",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+      "arm": "a",
+      "threads": 4,
+      "kv_type": "f16",
+      "prompt_tokens": 512,
+      "deadline_s": 5,
+      "fault_mode": "pass"
+    }
+  ]
+}
