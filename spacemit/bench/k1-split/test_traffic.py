@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from traffic import report
+from traffic import phase_bytes, report
 
 
 class TrafficTests(unittest.TestCase):
@@ -46,11 +46,20 @@ class TrafficTests(unittest.TestCase):
     def test_rates(self):
         phases = report(self.root)['x']
         self.assertEqual(phases['prefill'], dict(samples=2, ms=192, read_bytes=480000000,
+                         phase_read_bytes=480000032, phase_write_bytes=96000032,
                          write_bytes=96000000, read_GB_s=2.5, write_GB_s=0.5, read_fraction=5/6,
                          estimated_read_GB_per_token=0.25))
         self.assertEqual(phases['decode'], dict(samples=2, ms=200, read_bytes=160000000,
+                         phase_read_bytes=160000032, phase_write_bytes=32,
                          write_bytes=0, read_GB_s=0.8, write_GB_s=0, read_fraction=1,
                          estimated_read_GB_per_token=0.4))
+
+    def test_partial_samples(self):
+        data = [(10, 10, 5, 5), (90, 79, 160, 80), (190, 100, 400, 300), (310, 120, 360, 60)]
+        # The first phase uses 60 ms at 2 B/ms and 25 ms at 4 B/ms.
+        self.assertEqual(phase_bytes(data, 30, 115), (220, 135))
+        self.assertEqual(phase_bytes(data, 115, 230), (420, 245))
+        self.assertEqual(phase_bytes(data, 115, 135), (80, 60))
 
     def test_bad_port_data(self):
         original = self.rows[4]

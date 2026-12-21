@@ -2,7 +2,7 @@
 import argparse
 import csv
 from decimal import Decimal
-from itertools import groupby
+from itertools import groupby, pairwise
 import json
 import math
 from pathlib import Path
@@ -34,6 +34,21 @@ def samples(rows, config):
     return result
 
 
+def phase_bytes(data, start_ms, end_ms):
+    """Use the overlap with each sample to estimate the bytes in the full phase."""
+    reads = writes = 0.0
+    for previous, (end, _, rd, wr) in pairwise(data):
+        start = previous[0]
+        if end <= start_ms:
+            continue
+        if start >= end_ms:
+            break
+        fraction = (min(end_ms, end) - max(start_ms, start)) / (end - start)
+        reads += rd * fraction
+        writes += wr * fraction
+    return reads, writes
+
+
 def phases(data, config, offset, clock, metrics):
     """Select samples by end time. Use the first token as the phase boundary."""
     start, first, end = (clock[k] for k in ('start', 'first', 'end'))
@@ -45,14 +60,18 @@ def phases(data, config, offset, clock, metrics):
     result = {}
     for phase, left, right, rate in [('prefill', start, first, 'prompt_per_second'),
                                      ('decode', first, end, 'predicted_per_second')]:
-        lo = (left + offset) * 1000 + config['skip_start_ms']
-        hi = (right + offset) * 1000 - config['skip_end_ms']
+        start_ms = (left + offset) * 1000
+        end_ms = (right + offset) * 1000
+        lo = start_ms + config['skip_start_ms']
+        hi = end_ms - config['skip_end_ms']
         window = [row for row in data if lo <= row[0] <= hi]
         require(window, f'empty {phase} window')
         ms, rd, wr = map(sum, zip(*(row[1:] for row in window)))
         speed = metrics[rate]
         require(rd + wr > 0 and 0 < speed < math.inf, f'{phase} totals')
+        full_rd, full_wr = phase_bytes(data, start_ms, end_ms)
         result[phase] = dict(samples=len(window), ms=ms, read_bytes=rd, write_bytes=wr,
+                             phase_read_bytes=full_rd, phase_write_bytes=full_wr,
                              read_GB_s=rd / ms / 1e6, write_GB_s=wr / ms / 1e6,
                              read_fraction=rd / (rd + wr), estimated_read_GB_per_token=rd / ms / 1e6 / speed)
     return result
