@@ -1,0 +1,210 @@
+{
+  "planned": 6,
+  "counts": {
+    "passed": 6,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "gate_passed": true,
+  "arm_summaries": [],
+  "records": [
+    {
+      "cell_id": "01-2B-duo",
+      "group": "notice",
+      "kind": "exact",
+      "model": "2B",
+      "arm": "duo",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 98,
+        "prompt_ms": 3432.202,
+        "prompt_per_token_ms": 35.0224693877551,
+        "prompt_per_second": 28.55309798199523,
+        "predicted_n": 45,
+        "predicted_ms": 8815.375,
+        "predicted_per_token_ms": 195.8972222222222,
+        "predicted_per_second": 5.104717609857777,
+        "client_ttft_ms": 3436.8734330055304,
+        "client_total_ms": 12253.813214003458,
+        "peak_vmhwm_kib": 2904940,
+        "server_lifetime_ms": 20922.998580004787
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "The library will close at noon on Saturday for a routine equipment check. Books can be returned at the east entrance until six in the evening. The reading room and the computer lab will open again at nine on Monday morning."
+      }
+    },
+    {
+      "cell_id": "02-2B-base",
+      "group": "notice",
+      "kind": "exact",
+      "model": "2B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 98,
+        "prompt_ms": 3405.257,
+        "prompt_per_token_ms": 34.74752040816327,
+        "prompt_per_second": 28.779031949717744,
+        "predicted_n": 45,
+        "predicted_ms": 8780.237,
+        "predicted_per_token_ms": 195.11637777777776,
+        "predicted_per_second": 5.125146394112141,
+        "client_ttft_ms": 3409.63308600476,
+        "client_total_ms": 12191.392508000717,
+        "peak_vmhwm_kib": 2905496,
+        "server_lifetime_ms": 20898.709068002063
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "The library will close at noon on Saturday for a routine equipment check. Books can be returned at the east entrance until six in the evening. The reading room and the computer lab will open again at nine on Monday morning."
+      }
+    },
+    {
+      "cell_id": "03-2B-lookup",
+      "group": "notice",
+      "kind": "exact",
+      "model": "2B",
+      "arm": "lookup",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 98,
+        "prompt_ms": 3428.767,
+        "prompt_per_token_ms": 34.98741836734694,
+        "prompt_per_second": 28.58170298535888,
+        "predicted_n": 45,
+        "predicted_ms": 3873.965,
+        "predicted_per_token_ms": 86.08811111111112,
+        "predicted_per_second": 11.61600582349092,
+        "draft_n": 35,
+        "draft_n_accepted": 34,
+        "client_ttft_ms": 3433.0625500006136,
+        "client_total_ms": 7309.509390004678,
+        "peak_vmhwm_kib": 2938860,
+        "server_lifetime_ms": 15996.574011005578
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "The library will close at noon on Saturday for a routine equipment check. Books can be returned at the east entrance until six in the evening. The reading room and the computer lab will open again at nine on Monday morning."
+      }
+    },
+    {
+      "cell_id": "04-4B-lookup",
+      "group": "notice",
+      "kind": "exact",
+      "model": "4B",
+      "arm": "lookup",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 98,
+        "prompt_ms": 8992.889,
+        "prompt_per_token_ms": 91.76417346938774,
+        "prompt_per_second": 10.897499124030109,
+        "predicted_n": 45,
+        "predicted_ms": 10983.767,
+        "predicted_per_token_ms": 244.0837111111111,
+        "predicted_per_second": 4.096955079254686,
+        "draft_n": 35,
+        "draft_n_accepted": 34,
+        "client_ttft_ms": 8996.896327997092,
+        "client_total_ms": 19983.100002995343,
+        "peak_vmhwm_kib": 6512056,
+        "server_lifetime_ms": 33679.679731998476
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "The library will close at noon on Saturday for a routine equipment check. Books can be returned at the east entrance until six in the evening. The reading room and the computer lab will open again at nine on Monday morning."
+      }
+    },
+    {
+      "cell_id": "05-4B-base",
+      "group": "notice",
+      "kind": "exact",
+      "model": "4B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 98,
+        "prompt_ms": 8676.693,
+        "prompt_per_token_ms": 88.53768367346937,
+        "prompt_per_second": 11.294625728949958,
+        "predicted_n": 45,
+        "predicted_ms": 18569.239,
+        "predicted_per_token_ms": 412.6497555555556,
+        "predicted_per_second": 2.4233626375318877,
+        "client_ttft_ms": 8680.552411999088,
+        "client_total_ms": 27252.004723995924,
+        "peak_vmhwm_kib": 6449528,
+        "server_lifetime_ms": 40968.39392800757
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "The library will close at noon on Saturday for a routine equipment check. Books can be returned at the east entrance until six in the evening. The reading room and the computer lab will open again at nine on Monday morning."
+      }
+    },
+    {
+      "cell_id": "06-4B-duo",
+      "group": "notice",
+      "kind": "exact",
+      "model": "4B",
+      "arm": "duo",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 98,
+        "prompt_ms": 8751.156,
+        "prompt_per_token_ms": 89.29751020408165,
+        "prompt_per_second": 11.198520515461041,
+        "predicted_n": 45,
+        "predicted_ms": 18534.129,
+        "predicted_per_token_ms": 411.8695333333334,
+        "predicted_per_second": 2.42795331790342,
+        "client_ttft_ms": 8755.52283100842,
+        "client_total_ms": 27291.214873999706,
+        "peak_vmhwm_kib": 6449168,
+        "server_lifetime_ms": 41045.63385200163
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "The library will close at noon on Saturday for a routine equipment check. Books can be returned at the east entrance until six in the evening. The reading room and the computer lab will open again at nine on Monday morning."
+      }
+    }
+  ]
+}

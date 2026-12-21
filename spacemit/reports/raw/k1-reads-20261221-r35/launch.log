@@ -1,0 +1,5 @@
+patching file ggml/src/ggml-cpu/spacemit/ime.cpp
+patching file ggml/include/spine-k1-defaults.h
+patching file ggml/src/ggml-cpu/spacemit/ime.cpp
+K=256 N=2048 checked=391168 errors=0
+split-four active
