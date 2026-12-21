@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-lookup-20261221-r30/lookup-worker.py", line 379, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-lookup-20261221-r30/lookup-worker.py", line 369, in main
+    trial(cell, args, result)
+  File "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-lookup-20261221-r30/lookup-worker.py", line 331, in trial
+    raise RuntimeError('quality_failure_recall')
+RuntimeError: quality_failure_recall

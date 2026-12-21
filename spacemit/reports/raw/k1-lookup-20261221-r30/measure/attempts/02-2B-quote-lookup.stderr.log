@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-lookup-20261221-r30/lookup-worker.py", line 379, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-lookup-20261221-r30/lookup-worker.py", line 369, in main
+    trial(cell, args, result)
+  File "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-lookup-20261221-r30/lookup-worker.py", line 322, in trial
+    memory['packed'], result['split_calls_layer0'] = check_split(cell, lines, turns)
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-lookup-20261221-r30/lookup-worker.py", line 210, in check_split
+    raise RuntimeError('bad_projection_count')
+RuntimeError: bad_projection_count

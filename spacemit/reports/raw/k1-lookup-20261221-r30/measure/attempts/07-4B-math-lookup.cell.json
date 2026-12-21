@@ -1,0 +1,29 @@
+{
+  "cell_id": "07-4B-math-lookup",
+  "group": "math",
+  "kind": "exact",
+  "model": "4B",
+  "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+  "arm": "lookup",
+  "threads": 8,
+  "kv_type": "f16",
+  "prompt_tokens": 0,
+  "n_predict": 128,
+  "context": 12288,
+  "port": 18599,
+  "deadline_s": 300,
+  "expected_cpu_sha256": "5c2415c8cbdedb4580c03f81e33d349f57ad2abe1825c2f152b560436ff8855a",
+  "env_extra": {},
+  "chatml_nothink": true,
+  "split_defaults": true,
+  "prompt": "<|im_start|>user\nWrite the squares of the integers from 1 to 10 in order. Return only the ten numbers separated by a comma and a space. No trailing punctuation.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "gold": "1, 4, 9, 16, 25, 36, 49, 64, 81, 100",
+  "flags": [
+    "--spec-type",
+    "ngram-simple",
+    "--spec-ngram-simple-size-n",
+    "5",
+    "--spec-ngram-simple-size-m",
+    "7"
+  ]
+}

@@ -1,0 +1,54 @@
+/tmp/tmp.ngg7w12xtk
+patching file ggml/src/ggml-cpu/ggml-cpu.c
+patching file ggml/src/ggml-cpu/spacemit/ime.cpp
+patching file ggml/src/ggml-cpu/spacemit/ime.h
+patching file ggml/src/ggml-cpu/spacemit/ime.cpp
+In file included from /tmp/tmp.ngg7w12xtk/ggml/src/ggml-cpu/spacemit/ime.cpp:14:
+/home/moyamryia/Projects/riscv/riscv-accl/lab/finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:10:30: warning: use of 'std::hardware_destructive_interference_size' [-Winterference-size]
+   10 | #define CACHE_LINE_SIZE std::hardware_destructive_interference_size
+      |                         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv/riscv-accl/lab/finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro 'CACHE_LINE_SIZE'
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv/riscv-accl/lab/finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:10:30: note: its value can vary between compiler versions or with different '-mtune' or '-mcpu' flags
+/home/moyamryia/Projects/riscv/riscv-accl/lab/finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro 'CACHE_LINE_SIZE'
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv/riscv-accl/lab/finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:10:30: note: if this use is part of a public ABI, change it to instead use a constant variable you define
+/home/moyamryia/Projects/riscv/riscv-accl/lab/finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro 'CACHE_LINE_SIZE'
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv/riscv-accl/lab/finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:10:30: note: the default value for the current CPU tuning is 32 bytes
+/home/moyamryia/Projects/riscv/riscv-accl/lab/finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro 'CACHE_LINE_SIZE'
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+/home/moyamryia/Projects/riscv/riscv-accl/lab/finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:10:30: note: you can stabilize this value with '--param hardware_destructive_interference_size=32', or disable this warning with '-Wno-interference-size'
+/home/moyamryia/Projects/riscv/riscv-accl/lab/finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/ops.h:21:43: note: in expansion of macro 'CACHE_LINE_SIZE'
+   21 | static const size_t CACHE_LINE_SIZE_F32 = CACHE_LINE_SIZE/sizeof(float);
+      |                                           ^~~~~~~~~~~~~~~
+repack: repack tensor blk.0.attn_output.weight with q4_0_16x32
+repack: repack tensor blk.0.attn_output.weight with q4_0_16x32
+repack: repack tensor blk.0.attn_output.weight with q4_0_16x32
+repack: repack tensor blk.0.attn_output.weight with q4_0_16x32
+repack: repack tensor blk.0.attn_output.weight with q4_0_16x32
+repack: repack tensor blk.0.attn_output.weight with q4_0_16x32
+repack: repack tensor blk.0.attn_output.weight with q4_0_16x32
+repack: repack tensor blk.0.attn_output.weight with q4_0_16x32
+split-pack-threads blk.0.attn_output.weight 8
+split-pack blk.0.attn_output.weight 147456
+K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072
+split-run blk.0.attn_output.weight
+K1_GEMM_ROUTE mode=1 phase=prefill eligible=1 bypass=1 buffer_size=131072
+split-prefill blk.0.attn_output.weight 2 384
+split-prefill blk.0.attn_output.weight 3 384
+split-prefill blk.0.attn_output.weight 4 384
+split-prefill blk.0.attn_output.weight 5 384
+split-prefill blk.0.attn_output.weight 7 384
+split-prefill blk.0.attn_output.weight 9 384
+split-prefill blk.0.attn_output.weight 15 384
+split-prefill blk.0.attn_output.weight 16 384
+split-prefill blk.0.attn_output.weight 17 384
+split-prefill blk.0.attn_output.weight 31 384
+split-prefill blk.0.attn_output.weight 32 384
+split-prefill blk.0.attn_output.weight 49 384
+K=256 N=2048 checked=391168 errors=0

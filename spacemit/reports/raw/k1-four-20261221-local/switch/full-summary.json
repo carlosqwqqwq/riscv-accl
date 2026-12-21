@@ -1,0 +1,201 @@
+{
+  "planned": 11,
+  "counts": {
+    "passed": 11,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "gate_passed": true,
+  "arm_summaries": [],
+  "records": [
+    {
+      "cell_id": "default",
+      "group": "four",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "default",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=256 N=2048 checked=391168 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "disabled",
+      "group": "four",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "disabled",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=256 N=2048 checked=391168 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "enabled",
+      "group": "four",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "enabled",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=256 N=2048 checked=391168 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "duo-off",
+      "group": "four",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "duo-off",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=256 N=2048 checked=391168 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "share1",
+      "group": "four",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "share1",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=256 N=2048 checked=391168 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "share2",
+      "group": "four",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "share2",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=256 N=2048 checked=391168 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "share4",
+      "group": "four",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "share4",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=256 N=2048 checked=391168 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "share5",
+      "group": "four",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "share5",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=256 N=2048 checked=391168 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "share6",
+      "group": "four",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "share6",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=256 N=2048 checked=391168 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "share7",
+      "group": "four",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "share7",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=256 N=2048 checked=391168 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "share8",
+      "group": "four",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "share8",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=256 N=2048 checked=391168 errors=0"
+      },
+      "quality": {}
+    }
+  ]
+}

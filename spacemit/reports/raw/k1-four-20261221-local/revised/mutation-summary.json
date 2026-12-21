@@ -1,0 +1,48 @@
+{
+  "planned": 2,
+  "counts": {
+    "passed": 1,
+    "failed": 1,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "gate_passed": false,
+  "arm_summaries": [],
+  "records": [
+    {
+      "cell_id": "skip-loop",
+      "group": "four",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "skip-loop",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "failed",
+      "failure_reason": "missing_trace",
+      "exit_status": 1,
+      "metrics": {
+        "output": "K=256 N=2048 checked=391168 errors=0"
+      },
+      "quality": {}
+    },
+    {
+      "cell_id": "normal",
+      "group": "four",
+      "kind": "operator",
+      "model": "2B",
+      "arm": "normal",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "output": "K=256 N=2048 checked=391168 errors=0"
+      },
+      "quality": {}
+    }
+  ]
+}

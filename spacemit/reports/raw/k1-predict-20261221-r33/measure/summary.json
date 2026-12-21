@@ -1,0 +1,278 @@
+{
+  "planned": 8,
+  "counts": {
+    "passed": 6,
+    "failed": 2,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "gate_passed": false,
+  "arm_summaries": [],
+  "records": [
+    {
+      "cell_id": "01-2B-months-base",
+      "group": "months",
+      "kind": "exact",
+      "model": "2B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 45,
+        "prompt_ms": 1789.525,
+        "prompt_per_token_ms": 39.76722222222222,
+        "prompt_per_second": 25.146337715315514,
+        "predicted_n": 24,
+        "predicted_ms": 4625.875,
+        "predicted_per_token_ms": 192.74479166666666,
+        "predicted_per_second": 5.188207636393114,
+        "client_ttft_ms": 1793.3886050013825,
+        "client_total_ms": 6421.421442995779,
+        "peak_vmhwm_kib": 2905196,
+        "server_lifetime_ms": 15108.352444993216
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "January, February, March, April, May, June, July, August, September, October, November, December"
+      }
+    },
+    {
+      "cell_id": "02-2B-months-mtp",
+      "group": "months",
+      "kind": "exact",
+      "model": "2B",
+      "arm": "mtp",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 45,
+        "prompt_ms": 1891.127,
+        "prompt_per_token_ms": 42.02504444444445,
+        "prompt_per_second": 23.795334739549485,
+        "predicted_n": 24,
+        "predicted_ms": 5394.243,
+        "predicted_per_token_ms": 224.76012500000002,
+        "predicted_per_second": 4.449187772964621,
+        "draft_n": 18,
+        "draft_n_accepted": 17,
+        "client_ttft_ms": 1895.094223000342,
+        "client_total_ms": 7292.530434002401,
+        "peak_vmhwm_kib": 2980556,
+        "server_lifetime_ms": 16091.834141989239
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "January, February, March, April, May, June, July, August, September, October, November, December"
+      }
+    },
+    {
+      "cell_id": "03-2B-odd-mtp",
+      "group": "odd",
+      "kind": "exact",
+      "model": "2B",
+      "arm": "mtp",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "failed",
+      "failure_reason": "quality_failure_recall",
+      "exit_status": 1,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 43,
+        "prompt_ms": 1881.991,
+        "prompt_per_token_ms": 43.76723255813953,
+        "prompt_per_second": 22.84814326954805,
+        "predicted_n": 31,
+        "predicted_ms": 4463.856,
+        "predicted_per_token_ms": 143.99535483870966,
+        "predicted_per_second": 6.944668466007864,
+        "draft_n": 24,
+        "draft_n_accepted": 23,
+        "client_ttft_ms": 1886.3930629886454,
+        "client_total_ms": 6353.321831993526,
+        "peak_vmhwm_kib": 2980328,
+        "server_lifetime_ms": 15126.710504002403
+      },
+      "quality": {
+        "recall_ok": false,
+        "reply": "1 3 5 7 9 11 13 15 17 19 21 23"
+      }
+    },
+    {
+      "cell_id": "04-2B-odd-base",
+      "group": "odd",
+      "kind": "exact",
+      "model": "2B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "failed",
+      "failure_reason": "quality_failure_recall",
+      "exit_status": 1,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 43,
+        "prompt_ms": 1775.915,
+        "prompt_per_token_ms": 41.3003488372093,
+        "prompt_per_second": 24.21287054842152,
+        "predicted_n": 31,
+        "predicted_ms": 6055.075,
+        "predicted_per_token_ms": 195.325,
+        "predicted_per_second": 5.119672340970178,
+        "client_ttft_ms": 1780.1534720056225,
+        "client_total_ms": 7836.873002001084,
+        "peak_vmhwm_kib": 2905068,
+        "server_lifetime_ms": 16272.590669002966
+      },
+      "quality": {
+        "recall_ok": false,
+        "reply": "1 3 5 7 9 11 13 15 17 19 21 23"
+      }
+    },
+    {
+      "cell_id": "05-4B-months-mtp",
+      "group": "months",
+      "kind": "exact",
+      "model": "4B",
+      "arm": "mtp",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 45,
+        "prompt_ms": 5024.948,
+        "prompt_per_token_ms": 111.66551111111112,
+        "prompt_per_second": 8.955316552529498,
+        "predicted_n": 24,
+        "predicted_ms": 7197.185,
+        "predicted_per_token_ms": 299.88270833333337,
+        "predicted_per_second": 3.3346370838042922,
+        "draft_n": 18,
+        "draft_n_accepted": 17,
+        "client_ttft_ms": 5029.323761991691,
+        "client_total_ms": 12230.662401998416,
+        "peak_vmhwm_kib": 6586616,
+        "server_lifetime_ms": 25997.704416993656
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "January, February, March, April, May, June, July, August, September, October, November, December"
+      }
+    },
+    {
+      "cell_id": "06-4B-months-base",
+      "group": "months",
+      "kind": "exact",
+      "model": "4B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 45,
+        "prompt_ms": 4553.605,
+        "prompt_per_token_ms": 101.19122222222221,
+        "prompt_per_second": 9.882280083582131,
+        "predicted_n": 24,
+        "predicted_ms": 9944.062,
+        "predicted_per_token_ms": 414.33591666666666,
+        "predicted_per_second": 2.413500639879357,
+        "client_ttft_ms": 4557.4174739886075,
+        "client_total_ms": 14503.00790098845,
+        "peak_vmhwm_kib": 6449272,
+        "server_lifetime_ms": 28044.77614800271
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "January, February, March, April, May, June, July, August, September, October, November, December"
+      }
+    },
+    {
+      "cell_id": "07-4B-odd-base",
+      "group": "odd",
+      "kind": "exact",
+      "model": "4B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 43,
+        "prompt_ms": 4893.086,
+        "prompt_per_token_ms": 113.7926976744186,
+        "prompt_per_second": 8.787910124612566,
+        "predicted_n": 42,
+        "predicted_ms": 17583.539,
+        "predicted_per_token_ms": 418.6556904761905,
+        "predicted_per_second": 2.3885976537487705,
+        "client_ttft_ms": 4897.024994003004,
+        "client_total_ms": 22482.62706400419,
+        "peak_vmhwm_kib": 6449272,
+        "server_lifetime_ms": 36212.39712899842
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23"
+      }
+    },
+    {
+      "cell_id": "08-4B-odd-mtp",
+      "group": "odd",
+      "kind": "exact",
+      "model": "4B",
+      "arm": "mtp",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 43,
+        "prompt_ms": 4575.349,
+        "prompt_per_token_ms": 106.40346511627908,
+        "prompt_per_second": 9.398190170848169,
+        "predicted_n": 42,
+        "predicted_ms": 13865.27,
+        "predicted_per_token_ms": 330.1254761904762,
+        "predicted_per_second": 3.0291512534555762,
+        "draft_n": 33,
+        "draft_n_accepted": 31,
+        "client_ttft_ms": 4579.635879999842,
+        "client_total_ms": 18447.05829700979,
+        "peak_vmhwm_kib": 6586616,
+        "server_lifetime_ms": 32497.1282339975
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23"
+      }
+    }
+  ]
+}

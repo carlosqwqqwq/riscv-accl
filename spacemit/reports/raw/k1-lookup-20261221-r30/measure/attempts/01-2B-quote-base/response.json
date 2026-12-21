@@ -1,0 +1,20 @@
+{
+  "metrics": {
+    "cache_n": 0,
+    "prompt_n": 107,
+    "prompt_ms": 3828.363,
+    "prompt_per_token_ms": 35.77909345794392,
+    "prompt_per_second": 27.949282761326447,
+    "predicted_n": 49,
+    "predicted_ms": 9955.095,
+    "predicted_per_token_ms": 203.16520408163265,
+    "predicted_per_second": 4.922102702184159,
+    "client_ttft_ms": 3832.411843002774,
+    "client_total_ms": 13789.08947299351
+  },
+  "quality": {
+    "recall_ok": false,
+    "reply": "B: Maintenance starts at 09:30 on Friday. Before the update, save the active configuration and disconnect the test cable. After the status light turns green, reconnect the cable and record the firmware version in the service log."
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-combo-20261221-r22/main/build/bin/libggml-cpu.so.0.16.0"
+}

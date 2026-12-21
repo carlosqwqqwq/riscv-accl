@@ -1,0 +1,29 @@
+{
+  "cell_id": "02-2B-months-mtp",
+  "group": "months",
+  "kind": "exact",
+  "model": "2B",
+  "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+  "arm": "mtp",
+  "threads": 8,
+  "kv_type": "f16",
+  "prompt_tokens": 0,
+  "n_predict": 128,
+  "context": 12288,
+  "port": 18599,
+  "deadline_s": 300,
+  "expected_cpu_sha256": "5c2415c8cbdedb4580c03f81e33d349f57ad2abe1825c2f152b560436ff8855a",
+  "env_extra": {},
+  "chatml_nothink": true,
+  "split_defaults": true,
+  "prompt": "<|im_start|>user\nList the full English names of the twelve months in calendar order. Use a comma and a space between names. Output only the list. Do not add a period.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "gold": "January, February, March, April, May, June, July, August, September, October, November, December",
+  "flags": [
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "3",
+    "--spec-draft-p-min",
+    "0.0"
+  ]
+}

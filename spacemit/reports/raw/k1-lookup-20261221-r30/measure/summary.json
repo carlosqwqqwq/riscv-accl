@@ -1,0 +1,274 @@
+{
+  "planned": 8,
+  "counts": {
+    "passed": 3,
+    "failed": 5,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "gate_passed": false,
+  "arm_summaries": [],
+  "records": [
+    {
+      "cell_id": "01-2B-quote-base",
+      "group": "quote",
+      "kind": "exact",
+      "model": "2B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "failed",
+      "failure_reason": "quality_failure_recall",
+      "exit_status": 1,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 107,
+        "prompt_ms": 3828.363,
+        "prompt_per_token_ms": 35.77909345794392,
+        "prompt_per_second": 27.949282761326447,
+        "predicted_n": 49,
+        "predicted_ms": 9955.095,
+        "predicted_per_token_ms": 203.16520408163265,
+        "predicted_per_second": 4.922102702184159,
+        "client_ttft_ms": 3832.411843002774,
+        "client_total_ms": 13789.08947299351,
+        "peak_vmhwm_kib": 2904940,
+        "server_lifetime_ms": 22474.546378987725
+      },
+      "quality": {
+        "recall_ok": false,
+        "reply": "B: Maintenance starts at 09:30 on Friday. Before the update, save the active configuration and disconnect the test cable. After the status light turns green, reconnect the cable and record the firmware version in the service log."
+      }
+    },
+    {
+      "cell_id": "02-2B-quote-lookup",
+      "group": "quote",
+      "kind": "exact",
+      "model": "2B",
+      "arm": "lookup",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "failed",
+      "failure_reason": "bad_projection_count",
+      "exit_status": 1,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 107,
+        "prompt_ms": 3902.961,
+        "prompt_per_token_ms": 36.47627102803738,
+        "prompt_per_second": 27.415083061296283,
+        "predicted_n": 49,
+        "predicted_ms": 3960.258,
+        "predicted_per_token_ms": 80.82159183673468,
+        "predicted_per_second": 12.372931258519017,
+        "draft_n": 42,
+        "draft_n_accepted": 39,
+        "client_ttft_ms": 3907.015541000874,
+        "client_total_ms": 7870.231492997846,
+        "peak_vmhwm_kib": 2938604,
+        "server_lifetime_ms": 16616.897567000706
+      },
+      "quality": {
+        "recall_ok": false,
+        "reply": "B: Maintenance starts at 09:30 on Friday. Before the update, save the active configuration and disconnect the test cable. After the status light turns green, reconnect the cable and record the firmware version in the service log."
+      }
+    },
+    {
+      "cell_id": "03-2B-math-base",
+      "group": "math",
+      "kind": "exact",
+      "model": "2B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 45,
+        "prompt_ms": 1821.922,
+        "prompt_per_token_ms": 40.48715555555555,
+        "prompt_per_second": 24.699191293589955,
+        "predicted_n": 37,
+        "predicted_ms": 7521.903,
+        "predicted_per_token_ms": 203.29467567567568,
+        "predicted_per_second": 4.918967979246741,
+        "client_ttft_ms": 1825.7487469963962,
+        "client_total_ms": 9349.163841994596,
+        "peak_vmhwm_kib": 2905324,
+        "server_lifetime_ms": 18038.550211000256
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "1, 4, 9, 16, 25, 36, 49, 64, 81, 100"
+      }
+    },
+    {
+      "cell_id": "04-2B-math-lookup",
+      "group": "math",
+      "kind": "exact",
+      "model": "2B",
+      "arm": "lookup",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "failed",
+      "failure_reason": "bad_projection_count",
+      "exit_status": 1,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 45,
+        "prompt_ms": 1779.021,
+        "prompt_per_token_ms": 39.5338,
+        "prompt_per_second": 25.294811022466853,
+        "predicted_n": 37,
+        "predicted_ms": 7549.908,
+        "predicted_per_token_ms": 204.0515675675676,
+        "predicted_per_second": 4.900721969062404,
+        "client_ttft_ms": 1782.8816249966621,
+        "client_total_ms": 9334.42280399322,
+        "peak_vmhwm_kib": 2905196,
+        "server_lifetime_ms": 17984.25125500944
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "1, 4, 9, 16, 25, 36, 49, 64, 81, 100"
+      }
+    },
+    {
+      "cell_id": "05-4B-quote-lookup",
+      "group": "quote",
+      "kind": "exact",
+      "model": "4B",
+      "arm": "lookup",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "failed",
+      "failure_reason": "bad_projection_count",
+      "exit_status": 1,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 107,
+        "prompt_ms": 10038.485,
+        "prompt_per_token_ms": 93.81761682242991,
+        "prompt_per_second": 10.658978919627812,
+        "predicted_n": 47,
+        "predicted_ms": 10234.026,
+        "predicted_per_token_ms": 217.7452340425532,
+        "predicted_per_second": 4.592523020754491,
+        "draft_n": 42,
+        "draft_n_accepted": 36,
+        "client_ttft_ms": 10042.701096012024,
+        "client_total_ms": 20278.085286001442,
+        "peak_vmhwm_kib": 6511528,
+        "server_lifetime_ms": 34063.824677010416
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "Maintenance starts at 09:30 on Friday. Before the update, save the active configuration and disconnect the test cable. After the status light turns green, reconnect the cable and record the firmware version in the service log."
+      }
+    },
+    {
+      "cell_id": "06-4B-quote-base",
+      "group": "quote",
+      "kind": "exact",
+      "model": "4B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 107,
+        "prompt_ms": 9684.748,
+        "prompt_per_token_ms": 90.51166355140187,
+        "prompt_per_second": 11.048299862835874,
+        "predicted_n": 47,
+        "predicted_ms": 19679.708,
+        "predicted_per_token_ms": 418.71719148936165,
+        "predicted_per_second": 2.3882468174832674,
+        "client_ttft_ms": 9688.740027995664,
+        "client_total_ms": 29369.471723999595,
+        "peak_vmhwm_kib": 6449144,
+        "server_lifetime_ms": 43060.40451799345
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "Maintenance starts at 09:30 on Friday. Before the update, save the active configuration and disconnect the test cable. After the status light turns green, reconnect the cable and record the firmware version in the service log."
+      }
+    },
+    {
+      "cell_id": "07-4B-math-lookup",
+      "group": "math",
+      "kind": "exact",
+      "model": "4B",
+      "arm": "lookup",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "failed",
+      "failure_reason": "bad_projection_count",
+      "exit_status": 1,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 45,
+        "prompt_ms": 4586.436,
+        "prompt_per_token_ms": 101.9208,
+        "prompt_per_second": 9.811539940816791,
+        "predicted_n": 37,
+        "predicted_ms": 15583.481,
+        "predicted_per_token_ms": 421.17516216216217,
+        "predicted_per_second": 2.3743090520019243,
+        "client_ttft_ms": 4590.303121003672,
+        "client_total_ms": 20176.064008992398,
+        "peak_vmhwm_kib": 6449400,
+        "server_lifetime_ms": 33871.70151999453
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "1, 4, 9, 16, 25, 36, 49, 64, 81, 100"
+      }
+    },
+    {
+      "cell_id": "08-4B-math-base",
+      "group": "math",
+      "kind": "exact",
+      "model": "4B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 45,
+        "prompt_ms": 4564.306,
+        "prompt_per_token_ms": 101.42902222222222,
+        "prompt_per_second": 9.85911111130586,
+        "predicted_n": 37,
+        "predicted_ms": 15543.463,
+        "predicted_per_token_ms": 420.0935945945946,
+        "predicted_per_second": 2.3804219175610997,
+        "client_ttft_ms": 4568.112009001197,
+        "client_total_ms": 20113.048409999465,
+        "peak_vmhwm_kib": 6449144,
+        "server_lifetime_ms": 33809.70952700591
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "1, 4, 9, 16, 25, 36, 49, 64, 81, 100"
+      }
+    }
+  ]
+}

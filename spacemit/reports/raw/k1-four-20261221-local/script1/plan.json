@@ -1,0 +1,37 @@
+[
+  {
+    "name": "invalid",
+    "cmd": [
+      "bash",
+      "../../spacemit/bench/k1-split/test-prefill.sh",
+      "../finals-merge-20261218-tcm",
+      "--invalid"
+    ],
+    "expect": 2,
+    "timeout_s": 210,
+    "retries": 0
+  },
+  {
+    "name": "four",
+    "cmd": [
+      "bash",
+      "../../spacemit/bench/k1-split/test-prefill.sh",
+      "../finals-merge-20261218-tcm",
+      "--four"
+    ],
+    "expect": 0,
+    "timeout_s": 210,
+    "retries": 0
+  },
+  {
+    "name": "original",
+    "cmd": [
+      "bash",
+      "../../spacemit/bench/k1-split/test-prefill.sh",
+      "../finals-merge-20261218-tcm"
+    ],
+    "expect": 0,
+    "timeout_s": 210,
+    "retries": 0
+  }
+]

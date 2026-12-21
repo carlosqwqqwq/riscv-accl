@@ -1,0 +1,29 @@
+{
+  "cell_id": "03-2B-odd-mtp",
+  "group": "odd",
+  "kind": "exact",
+  "model": "2B",
+  "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+  "arm": "mtp",
+  "threads": 8,
+  "kv_type": "f16",
+  "prompt_tokens": 0,
+  "n_predict": 128,
+  "context": 12288,
+  "port": 18599,
+  "deadline_s": 300,
+  "expected_cpu_sha256": "5c2415c8cbdedb4580c03f81e33d349f57ad2abe1825c2f152b560436ff8855a",
+  "env_extra": {},
+  "chatml_nothink": true,
+  "split_defaults": true,
+  "prompt": "<|im_start|>user\nList the first twelve positive odd numbers in ascending order. Use a comma and a space between numbers. Output only the list. Do not add a period.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "gold": "1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23",
+  "flags": [
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "3",
+    "--spec-draft-p-min",
+    "0.0"
+  ]
+}

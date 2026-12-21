@@ -1,0 +1,243 @@
+{
+  "retry_count": 0,
+  "cells": [
+    {
+      "cell_id": "default",
+      "arm": "default",
+      "model": "2B",
+      "group": "four",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 90,
+      "program": "revised/test-prefill",
+      "env": {},
+      "expect": "K=256 N=2048 checked=391168 errors=0\n",
+      "must": [
+        "split-duo active",
+        "split-four active"
+      ],
+      "forbid": []
+    },
+    {
+      "cell_id": "disabled",
+      "arm": "disabled",
+      "model": "2B",
+      "group": "four",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 90,
+      "program": "revised/test-prefill",
+      "env": {
+        "SPINE_K1_SPLIT_FOUR": "0"
+      },
+      "expect": "K=256 N=2048 checked=391168 errors=0\n",
+      "must": [
+        "split-duo active"
+      ],
+      "forbid": [
+        "split-four active"
+      ]
+    },
+    {
+      "cell_id": "enabled",
+      "arm": "enabled",
+      "model": "2B",
+      "group": "four",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 90,
+      "program": "revised/test-prefill",
+      "env": {
+        "SPINE_K1_SPLIT_FOUR": "1"
+      },
+      "expect": "K=256 N=2048 checked=391168 errors=0\n",
+      "must": [
+        "split-duo active",
+        "split-four active"
+      ],
+      "forbid": []
+    },
+    {
+      "cell_id": "duo-off",
+      "arm": "duo-off",
+      "model": "2B",
+      "group": "four",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 90,
+      "program": "revised/test-prefill",
+      "env": {
+        "SPINE_K1_SPLIT_FOUR": "1",
+        "SPINE_K1_SPLIT_DUO": "0"
+      },
+      "expect": "K=256 N=2048 checked=391168 errors=0\n",
+      "must": [],
+      "forbid": [
+        "split-duo active",
+        "split-four active"
+      ]
+    },
+    {
+      "cell_id": "share1",
+      "arm": "share1",
+      "model": "2B",
+      "group": "four",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 90,
+      "program": "revised/test-prefill",
+      "env": {
+        "SPINE_K1_SPLIT_FOUR": "1",
+        "SPINE_K1_SPLIT_PREFILL": "1"
+      },
+      "expect": "K=256 N=2048 checked=391168 errors=0\n",
+      "must": [
+        "split-duo active",
+        "split-four active"
+      ],
+      "forbid": []
+    },
+    {
+      "cell_id": "share2",
+      "arm": "share2",
+      "model": "2B",
+      "group": "four",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 90,
+      "program": "revised/test-prefill",
+      "env": {
+        "SPINE_K1_SPLIT_FOUR": "1",
+        "SPINE_K1_SPLIT_PREFILL": "2"
+      },
+      "expect": "K=256 N=2048 checked=391168 errors=0\n",
+      "must": [
+        "split-duo active",
+        "split-four active"
+      ],
+      "forbid": []
+    },
+    {
+      "cell_id": "share4",
+      "arm": "share4",
+      "model": "2B",
+      "group": "four",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 90,
+      "program": "revised/test-prefill",
+      "env": {
+        "SPINE_K1_SPLIT_FOUR": "1",
+        "SPINE_K1_SPLIT_PREFILL": "4"
+      },
+      "expect": "K=256 N=2048 checked=391168 errors=0\n",
+      "must": [
+        "split-duo active",
+        "split-four active"
+      ],
+      "forbid": []
+    },
+    {
+      "cell_id": "share5",
+      "arm": "share5",
+      "model": "2B",
+      "group": "four",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 90,
+      "program": "revised/test-prefill",
+      "env": {
+        "SPINE_K1_SPLIT_FOUR": "1",
+        "SPINE_K1_SPLIT_PREFILL": "5"
+      },
+      "expect": "K=256 N=2048 checked=391168 errors=0\n",
+      "must": [
+        "split-duo active",
+        "split-four active"
+      ],
+      "forbid": []
+    },
+    {
+      "cell_id": "share6",
+      "arm": "share6",
+      "model": "2B",
+      "group": "four",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 90,
+      "program": "revised/test-prefill",
+      "env": {
+        "SPINE_K1_SPLIT_FOUR": "1",
+        "SPINE_K1_SPLIT_PREFILL": "6"
+      },
+      "expect": "K=256 N=2048 checked=391168 errors=0\n",
+      "must": [
+        "split-duo active",
+        "split-four active"
+      ],
+      "forbid": []
+    },
+    {
+      "cell_id": "share7",
+      "arm": "share7",
+      "model": "2B",
+      "group": "four",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 90,
+      "program": "revised/test-prefill",
+      "env": {
+        "SPINE_K1_SPLIT_FOUR": "1",
+        "SPINE_K1_SPLIT_PREFILL": "7"
+      },
+      "expect": "K=256 N=2048 checked=391168 errors=0\n",
+      "must": [
+        "split-duo active",
+        "split-four active"
+      ],
+      "forbid": []
+    },
+    {
+      "cell_id": "share8",
+      "arm": "share8",
+      "model": "2B",
+      "group": "four",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 90,
+      "program": "revised/test-prefill",
+      "env": {
+        "SPINE_K1_SPLIT_FOUR": "1",
+        "SPINE_K1_SPLIT_PREFILL": "8"
+      },
+      "expect": "K=256 N=2048 checked=391168 errors=0\n",
+      "must": [
+        "split-duo active",
+        "split-four active"
+      ],
+      "forbid": []
+    }
+  ]
+}

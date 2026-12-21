@@ -1,0 +1,29 @@
+{
+  "cell_id": "07-4B-copy-lookup",
+  "group": "copy",
+  "kind": "exact",
+  "model": "4B",
+  "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+  "arm": "lookup",
+  "threads": 8,
+  "kv_type": "f16",
+  "prompt_tokens": 0,
+  "n_predict": 128,
+  "context": 12288,
+  "port": 18599,
+  "deadline_s": 300,
+  "expected_cpu_sha256": "5c2415c8cbdedb4580c03f81e33d349f57ad2abe1825c2f152b560436ff8855a",
+  "env_extra": {},
+  "chatml_nothink": true,
+  "split_defaults": true,
+  "prompt": "<|im_start|>user\nRepeat the following paragraph exactly as written. Output only the paragraph, with no quotation marks and no commentary.\n\nWhen the blue indicator turns on, open the side panel and read the serial number on the first line. Enter the number in the service log. Close the panel before you press the green button. Wait for the second tone and record the time on the test sheet.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "gold": "When the blue indicator turns on, open the side panel and read the serial number on the first line. Enter the number in the service log. Close the panel before you press the green button. Wait for the second tone and record the time on the test sheet.",
+  "flags": [
+    "--spec-type",
+    "ngram-simple",
+    "--spec-ngram-simple-size-n",
+    "5",
+    "--spec-ngram-simple-size-m",
+    "7"
+  ]
+}

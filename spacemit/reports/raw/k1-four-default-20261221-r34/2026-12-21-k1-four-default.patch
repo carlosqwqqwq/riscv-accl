@@ -1,0 +1,21 @@
+--- a/ggml/include/spine-k1-defaults.h
++++ b/ggml/include/spine-k1-defaults.h
+@@ -4,6 +4,7 @@
+ #define SPINE_K1_DEFAULT_C1 3
+ #define SPINE_K1_DEFAULT_C2 ((SPINE_K1_DEFAULT_MASK & 4) != 0)
+ #define SPINE_K1_DEFAULT_SPLIT_DUO 1
++#define SPINE_K1_DEFAULT_SPLIT_FOUR 1
+ #define SPINE_K1_DEFAULT_B1 1
+ #define SPINE_K1_DEFAULT_THREADS 8
+ #define SPINE_K1_DEFAULT_BATCH 32
+--- a/ggml/src/ggml-cpu/spacemit/ime.cpp
++++ b/ggml/src/ggml-cpu/spacemit/ime.cpp
+@@ -1962,7 +1962,7 @@
+                 static const bool four = [] {
+                     const char * value = std::getenv("SPINE_K1_SPLIT_FOUR");
+                     if (!value) {
+-                        return false;
++                        return SPINE_K1_DEFAULT_SPLIT_FOUR != 0;
+                     }
+                     GGML_ASSERT(std::strcmp(value, "0") == 0 || std::strcmp(value, "1") == 0);
+                     return value[0] == '1';

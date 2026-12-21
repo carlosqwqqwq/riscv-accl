@@ -1,0 +1,126 @@
+{
+  "planned": 2,
+  "counts": {
+    "passed": 2,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "gate_passed": true,
+  "arm_summaries": [],
+  "records": [
+    {
+      "cell_id": "2B-chat",
+      "group": "chat_2B",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "four",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2905392,
+        "server_lifetime_ms": 14344.074306995026
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "42",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 40,
+              "prompt_ms": 1641.604,
+              "prompt_per_token_ms": 41.0401,
+              "prompt_per_second": 24.366412362542977,
+              "predicted_n": 3,
+              "predicted_ms": 422.443,
+              "predicted_per_token_ms": 140.81433333333334,
+              "predicted_per_second": 7.101549794883571
+            },
+            "client_ttft_ms": 1645.3914849989815,
+            "client_total_ms": 2068.945880004321
+          },
+          {
+            "reply": "482917",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 69,
+              "prompt_ms": 2580.778,
+              "prompt_per_token_ms": 37.40257971014493,
+              "prompt_per_second": 26.736123758029557,
+              "predicted_n": 7,
+              "predicted_ms": 1226.115,
+              "predicted_per_token_ms": 175.15928571428572,
+              "predicted_per_second": 5.709089277922544
+            },
+            "client_ttft_ms": 2584.7406889952254,
+            "client_total_ms": 3812.067216000287
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "4B-chat",
+      "group": "chat_4B",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "four",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6449504,
+        "server_lifetime_ms": 28180.48342500697
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "42",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 40,
+              "prompt_ms": 4469.576,
+              "prompt_per_token_ms": 111.7394,
+              "prompt_per_second": 8.949394752432893,
+              "predicted_n": 3,
+              "predicted_ms": 872.035,
+              "predicted_per_token_ms": 290.67833333333334,
+              "predicted_per_second": 3.440228889895475
+            },
+            "client_ttft_ms": 4473.53551100241,
+            "client_total_ms": 5346.934674002114
+          },
+          {
+            "reply": "482917",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 69,
+              "prompt_ms": 6262.366,
+              "prompt_per_token_ms": 90.75892753623188,
+              "prompt_per_second": 11.01819983054328,
+              "predicted_n": 7,
+              "predicted_ms": 2633.833,
+              "predicted_per_token_ms": 376.26185714285714,
+              "predicted_per_second": 2.6577235534675125
+            },
+            "client_ttft_ms": 6265.8314340078505,
+            "client_total_ms": 8901.773753997986
+          }
+        ],
+        "correct": true
+      }
+    }
+  ]
+}

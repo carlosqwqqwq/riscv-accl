@@ -1,0 +1,43 @@
+{
+  "retry_count": 0,
+  "cells": [
+    {
+      "cell_id": "skip-loop",
+      "arm": "skip-loop",
+      "model": "2B",
+      "group": "four",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 90,
+      "program": "mutation/test-prefill",
+      "env": {},
+      "expect": "K=256 N=2048 checked=391168 errors=0\n",
+      "must": [
+        "split-duo active",
+        "split-four active"
+      ],
+      "forbid": []
+    },
+    {
+      "cell_id": "normal",
+      "arm": "normal",
+      "model": "2B",
+      "group": "four",
+      "kind": "operator",
+      "kv_type": "f16",
+      "threads": 8,
+      "prompt_tokens": 0,
+      "deadline_s": 90,
+      "program": "revised/test-prefill",
+      "env": {},
+      "expect": "K=256 N=2048 checked=391168 errors=0\n",
+      "must": [
+        "split-duo active",
+        "split-four active"
+      ],
+      "forbid": []
+    }
+  ]
+}

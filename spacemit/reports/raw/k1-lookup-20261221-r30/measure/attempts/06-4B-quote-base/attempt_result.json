@@ -1,0 +1,40 @@
+{
+  "cell_id": "06-4B-quote-base",
+  "status": "passed",
+  "failure_reason": null,
+  "memory": {
+    "scope_limit": 6999998464,
+    "swap_limit": 0,
+    "idle": 770314240,
+    "poll_s": 0.05,
+    "scope_sample_peak": 4242157568,
+    "hwm": 6603923456,
+    "used_peak": 5006303232,
+    "scope_kernel_peak": 4242157568,
+    "scope_peak": 4242157568,
+    "packed": 1002700800
+  },
+  "client_exit": 0,
+  "server_exit": 0,
+  "metrics": {
+    "cache_n": 0,
+    "prompt_n": 107,
+    "prompt_ms": 9684.748,
+    "prompt_per_token_ms": 90.51166355140187,
+    "prompt_per_second": 11.048299862835874,
+    "predicted_n": 47,
+    "predicted_ms": 19679.708,
+    "predicted_per_token_ms": 418.71719148936165,
+    "predicted_per_second": 2.3882468174832674,
+    "client_ttft_ms": 9688.740027995664,
+    "client_total_ms": 29369.471723999595,
+    "peak_vmhwm_kib": 6449144,
+    "server_lifetime_ms": 43060.40451799345
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply": "Maintenance starts at 09:30 on Friday. Before the update, save the active configuration and disconnect the test cable. After the status light turns green, reconnect the cable and record the firmware version in the service log."
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-combo-20261221-r22/main/build/bin/libggml-cpu.so.0.16.0",
+  "split_calls_layer0": 276
+}

@@ -1,0 +1,29 @@
+{
+  "cell_id": "05-4B-quote-lookup",
+  "group": "quote",
+  "kind": "exact",
+  "model": "4B",
+  "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+  "arm": "lookup",
+  "threads": 8,
+  "kv_type": "f16",
+  "prompt_tokens": 0,
+  "n_predict": 128,
+  "context": 12288,
+  "port": 18599,
+  "deadline_s": 300,
+  "expected_cpu_sha256": "5c2415c8cbdedb4580c03f81e33d349f57ad2abe1825c2f152b560436ff8855a",
+  "env_extra": {},
+  "chatml_nothink": true,
+  "split_defaults": true,
+  "prompt": "<|im_start|>user\nThe service notes contain three entries. Return only the full text of entry B, exactly as written, without its label.\nA: Store the spare cable in the upper drawer.\nB: Maintenance starts at 09:30 on Friday. Before the update, save the active configuration and disconnect the test cable. After the status light turns green, reconnect the cable and record the firmware version in the service log.\nC: Check the supply voltage after lunch.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "gold": "Maintenance starts at 09:30 on Friday. Before the update, save the active configuration and disconnect the test cable. After the status light turns green, reconnect the cable and record the firmware version in the service log.",
+  "flags": [
+    "--spec-type",
+    "ngram-simple",
+    "--spec-ngram-simple-size-n",
+    "5",
+    "--spec-ngram-simple-size-m",
+    "7"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "metrics": {
+    "cache_n": 0,
+    "prompt_n": 87,
+    "prompt_ms": 8005.659,
+    "prompt_per_token_ms": 92.01906896551723,
+    "prompt_per_second": 10.867312734654325,
+    "predicted_n": 54,
+    "predicted_ms": 11754.164,
+    "predicted_per_token_ms": 217.6697037037037,
+    "predicted_per_second": 4.594116604124292,
+    "draft_n": 49,
+    "draft_n_accepted": 46,
+    "client_ttft_ms": 8010.022265996668,
+    "client_total_ms": 19766.246111001237
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply": "When the blue indicator turns on, open the side panel and read the serial number on the first line. Enter the number in the service log. Close the panel before you press the green button. Wait for the second tone and record the time on the test sheet."
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-combo-20261221-r22/main/build/bin/libggml-cpu.so.0.16.0"
+}

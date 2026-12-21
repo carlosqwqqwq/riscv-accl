@@ -1,0 +1,42 @@
+{
+  "cell_id": "03-2B-copy-lookup",
+  "status": "passed",
+  "failure_reason": null,
+  "memory": {
+    "scope_limit": 6999998464,
+    "swap_limit": 0,
+    "idle": 770863104,
+    "poll_s": 0.05,
+    "scope_sample_peak": 1935663104,
+    "hwm": 3009130496,
+    "used_peak": 2701844480,
+    "scope_kernel_peak": 1935667200,
+    "scope_peak": 1935667200,
+    "packed": 385744896
+  },
+  "client_exit": 0,
+  "server_exit": 0,
+  "metrics": {
+    "cache_n": 0,
+    "prompt_n": 87,
+    "prompt_ms": 3114.211,
+    "prompt_per_token_ms": 35.79552873563218,
+    "prompt_per_second": 27.936450035016893,
+    "predicted_n": 54,
+    "predicted_ms": 4210.718,
+    "predicted_per_token_ms": 77.97625925925925,
+    "predicted_per_second": 12.824416168453933,
+    "draft_n": 49,
+    "draft_n_accepted": 46,
+    "client_ttft_ms": 3118.1303710036445,
+    "client_total_ms": 7330.36865000031,
+    "peak_vmhwm_kib": 2938604,
+    "server_lifetime_ms": 15808.249778012396
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply": "When the blue indicator turns on, open the side panel and read the serial number on the first line. Enter the number in the service log. Close the panel before you press the green button. Wait for the second tone and record the time on the test sheet."
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-combo-20261221-r22/main/build/bin/libggml-cpu.so.0.16.0",
+  "split_calls_layer0": 18
+}

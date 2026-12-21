@@ -1,0 +1,40 @@
+{
+  "cell_id": "02-2B-four",
+  "status": "passed",
+  "failure_reason": null,
+  "memory": {
+    "scope_limit": 6999998464,
+    "swap_limit": 0,
+    "idle": 784048128,
+    "poll_s": 0.05,
+    "scope_sample_peak": 1903280128,
+    "hwm": 2976358400,
+    "used_peak": 2665574400,
+    "scope_kernel_peak": 1903280128,
+    "scope_peak": 1903280128,
+    "packed": 385744896
+  },
+  "client_exit": 0,
+  "server_exit": 0,
+  "metrics": {
+    "cache_n": 0,
+    "prompt_n": 512,
+    "prompt_ms": 16240.71,
+    "prompt_per_token_ms": 31.72013671875,
+    "prompt_per_second": 31.525715316633327,
+    "predicted_n": 16,
+    "predicted_ms": 3048.72,
+    "predicted_per_token_ms": 190.545,
+    "predicted_per_second": 5.248104122385788,
+    "client_ttft_ms": 16245.185641993885,
+    "client_total_ms": 19295.681231000344,
+    "peak_vmhwm_kib": 2906600,
+    "server_lifetime_ms": 27753.18474599044
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply": "739261\n\nThe access code for this session is 7"
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-four-default-20261221-r34/main/build/bin/libggml-cpu.so.0.16.0",
+  "split_calls_layer0": 90
+}
