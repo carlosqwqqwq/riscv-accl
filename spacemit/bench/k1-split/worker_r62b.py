@@ -280,17 +280,21 @@ def mtp_flags(cell):
         return []
     limit = cell['mtp_max']
     env = cell['env_extra']
+    p_min = cell.get('mtp_p_min', 0.0)
     if (cell['kind'] != 'chat' or type(limit) is not int or not 0 < limit < MICROBATCH or
+            isinstance(p_min, bool) or not isinstance(p_min, (int, float)) or
+            not 0.0 <= float(p_min) <= 1.0 or
             env.get('SPINE_SPEC_RS') not in ('0', '1') or env.get('LLAMA_TRACE') != '1'):
         raise RuntimeError('mtp_settings')
-    return ['--spec-type', 'draft-mtp', '--spec-draft-n-max', str(limit), '--spec-draft-p-min', '0.0']
+    return ['--spec-type', 'draft-mtp', '--spec-draft-n-max', str(limit),
+            '--spec-draft-p-min', f'{float(p_min):.6g}']
 
 
-def mtp_rows(lines, metrics, limit, snapshots):
+def mtp_rows(lines, metrics, limit, snapshots, allow_early_stop=False):
     """Check each draft and return the target batch sizes in order."""
     rows = []
     pending = None
-    proposed = first = reported = emitted = replays = 0
+    proposed = first = reported = emitted = replays = accepted = 0
     for line in lines:
         if re.search(r'\bE spec\s', line):
             raise RuntimeError('mtp_server_error')
@@ -313,7 +317,8 @@ def mtp_rows(lines, metrics, limit, snapshots):
         if not restore:
             reported += accepted
             emitted += accepted + 1
-    if (not rows or pending is not None or proposed != metrics.get('draft_n') or
+    if ((not rows and not allow_early_stop) or pending is not None or
+            proposed != metrics.get('draft_n') or
             reported != metrics.get('draft_n_accepted')):
         raise RuntimeError('mtp_totals')
     # The final batch can include tokens after the end of the answer.
@@ -321,6 +326,11 @@ def mtp_rows(lines, metrics, limit, snapshots):
     if decoded < emitted - accepted:
         raise RuntimeError('mtp_output')
     # Direct decode can finish the request after the server stops drafts.
+    if allow_early_stop:
+        metrics.update(first_accepted=first, replay_batches=replays,
+                       mtp_emitted=emitted, mtp_last_accepted=accepted,
+                       target_rows=sum(rows), target_batches=len(rows))
+        return rows
     rows.extend([1] * (decoded - emitted))
     metrics.update(first_accepted=first, replay_batches=replays, target_rows=sum(rows), target_batches=len(rows))
     return rows
@@ -393,14 +403,55 @@ def check_split(cell, lines, turns):
         # The last prompt row supplies the first output token.
         verify = None
         if 'mtp_max' in cell:
-            verify = mtp_rows(lines[start:end], metrics, cell['mtp_max'], cell['env_extra']['SPINE_SPEC_RS'] == '1')
+            conf_raw = cell['env_extra'].get('SPINE_SPEC_DSPARK_CONF_MIN', '0')
+            try:
+                conf_min = float(conf_raw)
+            except ValueError as error:
+                raise RuntimeError('mtp_settings') from error
+            if not 0.0 <= conf_min <= 1.0:
+                raise RuntimeError('mtp_settings')
+            allow_early_stop = (float(cell.get('mtp_p_min', 0.0)) > 0.0) or (conf_min > 0.0)
+            verify = mtp_rows(lines[start:end], metrics, cell['mtp_max'],
+                              cell['env_extra']['SPINE_SPEC_RS'] == '1',
+                              allow_early_stop=allow_early_stop)
             seq = next(iter(batches.values()))
-            prefill = seq[:-len(verify)]
-            if (seq[-len(verify):] != verify or sum(prefill) != prompt or
+            prefill_len = None
+            total = 0
+            for idx, r in enumerate(seq):
+                total += r
+                if total == prompt:
+                    prefill_len = idx + 1
+                    break
+            if prefill_len is None:
+                raise RuntimeError('mtp_projection')
+            prefill = seq[:prefill_len]
+            tail = seq[prefill_len:]
+            if allow_early_stop:
+                decoded = metrics['predicted_n'] - 1
+                verify_multi = [r for r in verify if r > 1]
+                tail_multi = [r for r in tail if r > 1]
+                n_direct = sum(1 for r in tail if r == 1)
+                if tail_multi != verify_multi:
+                    raise RuntimeError('mtp_projection')
+                if not verify_multi:
+                    if n_direct != decoded:
+                        raise RuntimeError('mtp_projection')
+                else:
+                    overshoot = metrics['mtp_emitted'] + n_direct - decoded
+                    if not (0 <= overshoot <= metrics['mtp_last_accepted']):
+                        raise RuntimeError('mtp_projection')
+                metrics.update(target_rows=sum(tail), target_batches=len(tail))
+                expected_heads = 1 + len(tail)
+                order_ok = True
+            else:
+                order_ok = tail == verify
+                expected_heads = 1 + len(verify)
+            if (not order_ok or
                     (prompt > 1 and all(n == 1 for n in prefill)) or
                     any(other != seq for other in batches.values())):
                 raise RuntimeError('mtp_projection')
-        expected_heads = generated if verify is None else 1 + len(verify)
+        else:
+            expected_heads = generated
         if OUTPUT_HEAD in expected and sum(start <= i < end for i in head_calls) != expected_heads:
             raise RuntimeError('output_head')
         if verify is None:
