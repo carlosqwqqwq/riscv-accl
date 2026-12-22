@@ -1,0 +1,242 @@
+From 76e6dd1fab4bd7d07690e09b7eb18e4f6466e004 Mon Sep 17 00:00:00 2001
+From: MoyaMryia <MryiaMoya@outlook.com>
+Date: Tue, 22 Dec 2026 23:49:29 +0800
+Subject: [PATCH] perf(k1): fuse GDN decode step and short-batch K1 M4 tails
+
+- Add a single-pass RVV fast path in ggml_gdn_decode_step_rvv for S_v == 2 * vlmax with zero vector register spills and Zicbop row prefetch.
+- Move the generic S_v fallback into ggml_gdn_decode_step_rvv_generic so the hot path keeps zero stack frame overhead.
+- Share one ime_direct_m4() helper and fuse rows_remaining == 2 or 3 into one 4-row IME1 M4 call in the K1 direct-DDR path.
+---
+ ggml/src/ggml-cpu/ops.cpp          | 124 ++++++++++++++++++++++++++++-
+ ggml/src/ggml-cpu/spacemit/ime.cpp |  52 ++++++++++--
+ 2 files changed, 164 insertions(+), 12 deletions(-)
+
+diff --git a/ggml/src/ggml-cpu/ops.cpp b/ggml/src/ggml-cpu/ops.cpp
+index 7dca9dd..c6cf570 100644
+--- a/ggml/src/ggml-cpu/ops.cpp
++++ b/ggml/src/ggml-cpu/ops.cpp
+@@ -10988,10 +10988,9 @@ void ggml_compute_forward_solve_tri(const struct ggml_compute_params * params, s
+ // results are bitwise-identical - only the per-row calls and the extra
+ // state sweeps are gone.
+ __attribute__((noinline))
+-static void ggml_gdn_decode_step_rvv(float * s_out, const float * k_d, const float * v_d,
+-                                     const float * q_d, float ge, float beta_val, float scale,
+-                                     int64_t S_v, float * attn_data) {
+-    const size_t vlmax = __riscv_vsetvlmax_e32m8();
++static void ggml_gdn_decode_step_rvv_generic(float * s_out, const float * k_d, const float * v_d,
++                                             const float * q_d, float ge, float beta_val, float scale,
++                                             int64_t S_v, float * attn_data, size_t vlmax) {
+     for (int64_t j = 0; j < S_v; ++j) {
+         float * row = s_out + j * S_v;
+         vfloat32m8_t acck = __riscv_vfmv_v_f_f32m8(0.0f, vlmax);
+@@ -11020,6 +11019,123 @@ static void ggml_gdn_decode_step_rvv(float * s_out, const float * k_d, const flo
+         attn_data[j] = sumq * scale;
+     }
+ }
++
++__attribute__((noinline))
++static void ggml_gdn_decode_step_rvv(float * s_out, const float * k_d, const float * v_d,
++                                     const float * q_d, float ge, float beta_val, float scale,
++                                     int64_t S_v, float * attn_data) {
++    const size_t vlmax = __riscv_vsetvlmax_e32m8();
++    if (S_v == static_cast<int64_t>(2 * vlmax)) {
++        const size_t half_bytes = vlmax * sizeof(float);
++        for (int64_t j = 0; j < S_v; ++j) {
++            float * row = s_out + j * S_v;
++            float * row1 = row + vlmax;
++            const float * k1 = k_d + vlmax;
++            const float * q1 = q_d + vlmax;
++            float vj = v_d[j];
++            float out_j = 0.0f;
++#if defined(__riscv_zicbop)
++            if (j + 1 < S_v && half_bytes == 256) {
++                __asm__ volatile(
++                    "vsetvli       t0, zero, e32, m8, ta, ma \n\t"
++                    "vle32.v       v8, (%[r0])               \n\t"
++                    "prefetch.r    512(%[r0])                \n\t"
++                    "vfmul.vf      v8, v8, %[ge]             \n\t"
++                    "vle32.v       v0, (%[k0])               \n\t"
++                    "prefetch.r    576(%[r0])                \n\t"
++                    "vmv.v.i       v24, 0                    \n\t"
++                    "vfmacc.vv     v24, v8, v0               \n\t"
++                    "vle32.v       v16, (%[r1])              \n\t"
++                    "prefetch.r    640(%[r0])                \n\t"
++                    "vfmul.vf      v16, v16, %[ge]           \n\t"
++                    "vle32.v       v0, (%[k1])               \n\t"
++                    "prefetch.r    704(%[r0])                \n\t"
++                    "vfmacc.vv     v24, v16, v0              \n\t"
++                    "vmv.s.x       v0, zero                  \n\t"
++                    "vfredusum.vs  v0, v24, v0               \n\t"
++                    "vfmv.f.s      ft0, v0                   \n\t"
++                    "fsub.s        ft0, %[vj], ft0           \n\t"
++                    "fmul.s        ft0, ft0, %[beta]         \n\t"
++                    "vle32.v       v0, (%[k0])               \n\t"
++                    "prefetch.r    768(%[r0])                \n\t"
++                    "vfmacc.vf     v8, ft0, v0               \n\t"
++                    "vse32.v       v8, (%[r0])               \n\t"
++                    "vle32.v       v0, (%[q0])               \n\t"
++                    "prefetch.r    832(%[r0])                \n\t"
++                    "vmv.v.i       v24, 0                    \n\t"
++                    "vfmacc.vv     v24, v8, v0               \n\t"
++                    "vle32.v       v0, (%[k1])               \n\t"
++                    "prefetch.r    896(%[r0])                \n\t"
++                    "vfmacc.vf     v16, ft0, v0              \n\t"
++                    "vse32.v       v16, (%[r1])              \n\t"
++                    "vle32.v       v0, (%[q1])               \n\t"
++                    "prefetch.r    960(%[r0])                \n\t"
++                    "vfmacc.vv     v24, v16, v0              \n\t"
++                    "vmv.s.x       v0, zero                  \n\t"
++                    "vfredusum.vs  v0, v24, v0               \n\t"
++                    "vfmv.f.s      ft0, v0                   \n\t"
++                    "fmul.s        %[out], ft0, %[scale]     \n\t"
++                    : [out] "=f"(out_j)
++                    : [r0] "r"(row), [r1] "r"(row1),
++                      [k0] "r"(k_d), [k1] "r"(k1),
++                      [q0] "r"(q_d), [q1] "r"(q1),
++                      [ge] "f"(ge), [vj] "f"(vj), [beta] "f"(beta_val), [scale] "f"(scale)
++                    : "t0", "ft0", "memory",
++                      "v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7",
++                      "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15",
++                      "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23",
++                      "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31");
++                attn_data[j] = out_j;
++                continue;
++            }
++#endif
++            __asm__ volatile(
++                "vsetvli       t0, zero, e32, m8, ta, ma \n\t"
++                "vle32.v       v8, (%[r0])               \n\t"
++                "vfmul.vf      v8, v8, %[ge]             \n\t"
++                "vle32.v       v0, (%[k0])               \n\t"
++                "vmv.v.i       v24, 0                    \n\t"
++                "vfmacc.vv     v24, v8, v0               \n\t"
++                "vle32.v       v16, (%[r1])              \n\t"
++                "vfmul.vf      v16, v16, %[ge]           \n\t"
++                "vle32.v       v0, (%[k1])               \n\t"
++                "vfmacc.vv     v24, v16, v0              \n\t"
++                "vmv.s.x       v0, zero                  \n\t"
++                "vfredusum.vs  v0, v24, v0               \n\t"
++                "vfmv.f.s      ft0, v0                   \n\t"
++                "fsub.s        ft0, %[vj], ft0           \n\t"
++                "fmul.s        ft0, ft0, %[beta]         \n\t"
++                "vle32.v       v0, (%[k0])               \n\t"
++                "vfmacc.vf     v8, ft0, v0               \n\t"
++                "vse32.v       v8, (%[r0])               \n\t"
++                "vle32.v       v0, (%[q0])               \n\t"
++                "vmv.v.i       v24, 0                    \n\t"
++                "vfmacc.vv     v24, v8, v0               \n\t"
++                "vle32.v       v0, (%[k1])               \n\t"
++                "vfmacc.vf     v16, ft0, v0              \n\t"
++                "vse32.v       v16, (%[r1])              \n\t"
++                "vle32.v       v0, (%[q1])               \n\t"
++                "vfmacc.vv     v24, v16, v0              \n\t"
++                "vmv.s.x       v0, zero                  \n\t"
++                "vfredusum.vs  v0, v24, v0               \n\t"
++                "vfmv.f.s      ft0, v0                   \n\t"
++                "fmul.s        %[out], ft0, %[scale]     \n\t"
++                : [out] "=f"(out_j)
++                : [r0] "r"(row), [r1] "r"(row1),
++                  [k0] "r"(k_d), [k1] "r"(k1),
++                  [q0] "r"(q_d), [q1] "r"(q1),
++                  [ge] "f"(ge), [vj] "f"(vj), [beta] "f"(beta_val), [scale] "f"(scale)
++                : "t0", "ft0", "memory",
++                  "v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7",
++                  "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15",
++                  "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23",
++                  "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31");
++            attn_data[j] = out_j;
++        }
++        return;
++    }
++    ggml_gdn_decode_step_rvv_generic(s_out, k_d, v_d, q_d, ge, beta_val, scale, S_v, attn_data, vlmax);
++}
+ #endif
+ 
+ #include "spine-k1-gdn-prefill-r2.h"
+diff --git a/ggml/src/ggml-cpu/spacemit/ime.cpp b/ggml/src/ggml-cpu/spacemit/ime.cpp
+index 9305433..1b1b625 100644
+--- a/ggml/src/ggml-cpu/spacemit/ime.cpp
++++ b/ggml/src/ggml-cpu/spacemit/ime.cpp
+@@ -150,6 +150,18 @@ template <typename BLOC_TYPE> constexpr bool block_type_has_zp() {
+     }
+ }
+ 
++static bool ime_direct_m4() {
++    static const bool enabled = [] {
++        const char * value = std::getenv("SPINE_K1_IME_DIRECT_M4");
++        if (!value) {
++            return true;
++        }
++        GGML_ASSERT((value[0] == '0' || value[0] == '1') && value[1] == '\0');
++        return value[0] == '1';
++    }();
++    return enabled;
++}
++
+ class tensor_traits_base : public ggml::cpu::tensor_traits {
+   public:
+     virtual int repack(ggml_tensor * t, const void * data, size_t data_size) = 0;
+@@ -536,14 +548,7 @@ template <typename BLOC_TYPE, int64_t INTER_SIZE, int64_t NB_COLS> class tensor_
+                 }
+             }
+             if constexpr (std::is_same_v<BLOC_TYPE, block_q4_0> && INTER_SIZE == 256 && NB_COLS == 32) {
+-                static const bool direct_m4 = [] {
+-                    const char * value = std::getenv("SPINE_K1_IME_DIRECT_M4");
+-                    if (!value) {
+-                        return true;
+-                    }
+-                    GGML_ASSERT((value[0] == '0' || value[0] == '1') && value[1] == '\0');
+-                    return value[0] == '1';
+-                }();
++                const bool direct_m4 = ime_direct_m4();
+                 if (direct_m4 && gemm_m == 4 && gemm_workspace_size <= tcm_buffer_size) {
+                     uint8_t * a_tcm = reinterpret_cast<uint8_t *>(tcm_buffer);
+                     spacemit_kernels::rvv::memcpy1d(a_tcm, quant_a_buffer, gemm_workspace_size);
+@@ -691,6 +696,10 @@ template <typename BLOC_TYPE, int64_t INTER_SIZE, int64_t NB_COLS> class tensor_
+             int64_t task_per_thread = (task_count + nth - 1) / nth;
+             int64_t start           = ith * task_per_thread;
+             int64_t end             = std::min((ith + 1) * task_per_thread, task_count);
++            static thread_local std::vector<float>   k1_pad_a;
++            static thread_local std::vector<uint8_t> k1_pad_q;
++            int64_t cached_tail_row = -1;
++
+             for (int64_t compute_idx = start; compute_idx < end; compute_idx++) {
+                 const auto tid_n = compute_idx / task_count_m;
+                 const auto tid_m = compute_idx % task_count_m;
+@@ -720,6 +729,33 @@ template <typename BLOC_TYPE, int64_t INTER_SIZE, int64_t NB_COLS> class tensor_
+                     uint8_t * b_col_zp_cur = b_col_zp;
+ 
+                     while (rows_remaining > 0) {
++                        if constexpr (std::is_same_v<BLOC_TYPE, block_q4_0> && INTER_SIZE == 32 && NB_COLS == 16) {
++                            if (ime_direct_m4() && (rows_remaining == 2 || rows_remaining == 3) &&
++                                quantize_a_4row_i8 != nullptr) {
++                                const int64_t tail_row = m_start + (m_count - rows_remaining);
++                                if (cached_tail_row != tail_row) {
++                                    k1_pad_a.resize(size_t(4) * gemm_k);
++                                    k1_pad_q.resize(size_t(4) * row_stride_a);
++                                    const float * src_tail = feature + tail_row * gemm_k;
++                                    std::memcpy(k1_pad_a.data(), src_tail,
++                                                size_t(rows_remaining) * gemm_k * sizeof(float));
++                                    for (int64_t r = rows_remaining; r < 4; ++r) {
++                                        std::memcpy(k1_pad_a.data() + size_t(r) * gemm_k, src_tail,
++                                                    size_t(gemm_k) * sizeof(float));
++                                    }
++                                    quantize_a_4row_i8(a_blk_len, k1_pad_a.data(), gemm_k, k1_pad_q.data());
++                                    cached_tail_row = tail_row;
++                                }
++                                alignas(64) float c_tmp[4 * NB_COLS];
++                                gemm_kernel(b_blk_len, k1_pad_q.data(), b_col_cur, nullptr, c_tmp, 4,
++                                            n_blk_real, b_k_blks, NB_COLS);
++                                for (int64_t r = 0; r < rows_remaining; ++r) {
++                                    std::memcpy(c_blk + r * ldc, c_tmp + r * NB_COLS,
++                                                size_t(n_blk_real) * sizeof(float));
++                                }
++                                break;
++                            }
++                        }
+                         auto rows_handled = gemm_kernel(b_blk_len, a_row, b_col_cur, b_col_zp_cur, c_blk,
+                                                         rows_remaining, n_blk_real, b_k_blks, ldc);
+ 
+-- 
+2.43.0
+
