@@ -1,0 +1,20 @@
+{
+  "metrics": {
+    "cache_n": 0,
+    "prompt_n": 256,
+    "prompt_ms": 8288.836,
+    "prompt_per_token_ms": 32.378265625,
+    "prompt_per_second": 30.88491556594919,
+    "predicted_n": 32,
+    "predicted_ms": 6086.255,
+    "predicted_per_token_ms": 190.19546875,
+    "predicted_per_second": 5.25774881269352,
+    "client_ttft_ms": 8293.032792018494,
+    "client_total_ms": 14381.048729002941
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of the phrase \"The"
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/build/bin/libggml-cpu.so.0.16.0"
+}

@@ -1,0 +1,6 @@
+{
+  "run": "k1-sprint-20261222-r53-model-v2",
+  "libggml_cpu_sha256": "049ca9e85f43bba94e89ef343d473f7b363c48d4044de0ccd56ac84d0c85d001",
+  "r50_libggml_cpu_sha256": "96f1a0f17e70a470791e5670de6b6b87ffbc4854f9ad57c13d784b5e7fb0a03c",
+  "build_bin": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-sprint-20261222-r53/main-def/build/bin"
+}

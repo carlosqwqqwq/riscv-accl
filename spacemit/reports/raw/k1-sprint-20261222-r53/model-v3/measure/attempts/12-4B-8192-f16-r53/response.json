@@ -1,0 +1,20 @@
+{
+  "metrics": {
+    "cache_n": 0,
+    "prompt_n": 8192,
+    "prompt_ms": 683353.544,
+    "prompt_per_token_ms": 83.4171806640625,
+    "prompt_per_second": 11.987938120651643,
+    "predicted_n": 32,
+    "predicted_ms": 15679.184,
+    "predicted_per_token_ms": 489.9745,
+    "predicted_per_second": 2.040922537805539,
+    "client_ttft_ms": 683369.5767449972,
+    "client_total_ms": 699054.0282599977
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply": "739261\nThe archive holds reports about weather, shipping schedules and harbour maintenance. The archive holds reports about weather, shipping schedules and harbour maintenance"
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-sprint-20261222-r53/main-def/build/bin/libggml-cpu.so.0.16.0"
+}

@@ -1,0 +1,266 @@
+{
+  "planned": 6,
+  "counts": {
+    "passed": 6,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "gate_passed": true,
+  "arm_summaries": [],
+  "records": [
+    {
+      "cell_id": "01-2B-zh-base",
+      "group": "zh",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2622828,
+        "server_lifetime_ms": 16636.798516003182
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 1818.888,
+              "prompt_per_token_ms": 33.68311111111111,
+              "prompt_per_second": 29.68846899864093,
+              "predicted_n": 19,
+              "predicted_ms": 3517.921,
+              "predicted_per_token_ms": 185.15373684210525,
+              "predicted_per_second": 5.400917189442287
+            },
+            "client_ttft_ms": 1822.8034950152505,
+            "client_total_ms": 5342.213457013713
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "02-2B-zh-rs3",
+      "group": "zh",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "rs3",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2740968,
+        "server_lifetime_ms": 16218.402058002539
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 2065.317,
+              "prompt_per_token_ms": 38.246611111111115,
+              "prompt_per_second": 26.14610735301167,
+              "predicted_n": 19,
+              "predicted_ms": 5890.244,
+              "predicted_per_token_ms": 310.01284210526313,
+              "predicted_per_second": 3.2256728244194983,
+              "draft_n": 33,
+              "draft_n_accepted": 9,
+              "first_accepted": 9,
+              "replay_batches": 0,
+              "target_rows": 44,
+              "target_batches": 11
+            },
+            "client_ttft_ms": 2069.2388429888524,
+            "client_total_ms": 7961.644077004166
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "03-2B-python-rs3",
+      "group": "python",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "rs3",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2740736,
+        "server_lifetime_ms": 13594.310671003768
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 68,
+              "prompt_ms": 2350.06,
+              "prompt_per_token_ms": 34.559705882352944,
+              "prompt_per_second": 28.93543143579313,
+              "predicted_n": 20,
+              "predicted_ms": 3197.879,
+              "predicted_per_token_ms": 159.89395,
+              "predicted_per_second": 6.2541453256986905,
+              "draft_n": 18,
+              "draft_n_accepted": 15,
+              "first_accepted": 15,
+              "replay_batches": 0,
+              "target_rows": 24,
+              "target_batches": 6
+            },
+            "client_ttft_ms": 2354.0575279912446,
+            "client_total_ms": 5554.185760993278
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "04-2B-python-base",
+      "group": "python",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2623336,
+        "server_lifetime_ms": 13589.895511977375
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 68,
+              "prompt_ms": 2092.361,
+              "prompt_per_token_ms": 30.77001470588235,
+              "prompt_per_second": 32.49917198800781,
+              "predicted_n": 20,
+              "predicted_ms": 3711.648,
+              "predicted_per_token_ms": 185.5824,
+              "predicted_per_second": 5.388442007431738
+            },
+            "client_ttft_ms": 2096.331332984846,
+            "client_total_ms": 5809.132883994607
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "05-2B-months-base",
+      "group": "months",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2623336,
+        "server_lifetime_ms": 13878.322487988044
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "January, February, March, April, May, June, July, August, September, October, November, December",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 45,
+              "prompt_ms": 1689.337,
+              "prompt_per_token_ms": 37.540822222222225,
+              "prompt_per_second": 26.6376690974033,
+              "predicted_n": 24,
+              "predicted_ms": 4444.456,
+              "predicted_per_token_ms": 185.18566666666666,
+              "predicted_per_second": 5.399985960036504
+            },
+            "client_ttft_ms": 1693.1308589992113,
+            "client_total_ms": 6139.277634007158
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "06-2B-months-rs3",
+      "group": "months",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "rs3",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2740968,
+        "server_lifetime_ms": 13658.210570021765
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "January, February, March, April, May, June, July, August, September, October, November, December",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 45,
+              "prompt_ms": 1907.349,
+              "prompt_per_token_ms": 42.385533333333335,
+              "prompt_per_second": 23.59295545807296,
+              "predicted_n": 24,
+              "predicted_ms": 3697.195,
+              "predicted_per_token_ms": 154.04979166666666,
+              "predicted_per_second": 6.4914076752781495,
+              "draft_n": 21,
+              "draft_n_accepted": 19,
+              "first_accepted": 19,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 1911.250031000236,
+            "client_total_ms": 5610.700117016677
+          }
+        ],
+        "correct": true
+      }
+    }
+  ]
+}

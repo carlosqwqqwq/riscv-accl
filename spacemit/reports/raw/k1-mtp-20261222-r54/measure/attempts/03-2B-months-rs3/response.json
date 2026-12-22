@@ -1,0 +1,28 @@
+{
+  "metrics": {},
+  "quality": {
+    "turns": [
+      {
+        "reply": "January, February, March, April, May, June, July, August, September, October, November, December",
+        "correct": true,
+        "metrics": {
+          "cache_n": 0,
+          "prompt_n": 45,
+          "prompt_ms": 1931.512,
+          "prompt_per_token_ms": 42.922488888888886,
+          "prompt_per_second": 23.29781021293163,
+          "predicted_n": 24,
+          "predicted_ms": 4019.996,
+          "predicted_per_token_ms": 167.49983333333333,
+          "predicted_per_second": 5.970155194184273,
+          "draft_n": 21,
+          "draft_n_accepted": 16
+        },
+        "client_ttft_ms": 1935.367228987161,
+        "client_total_ms": 5957.643736997852
+      }
+    ],
+    "correct": true
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-sprint-20261222-r53/main/build/bin/libggml-cpu.so.0.16.0"
+}

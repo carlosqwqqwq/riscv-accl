@@ -93,14 +93,15 @@ static std::vector<float> reference(const ggml_tensor * q, const ggml_tensor * k
     return result;
 }
 
-static bool run_case(const ShapeSpec & spec, float & max_err_out, size_t & checked_out) {
+static bool run_case(const ShapeSpec & spec, ggml_type format, float tol,
+        float & max_err_out, size_t & checked_out) {
     const int heads = spec.heads;
     const int n     = spec.n;
     const int kv    = heads / kGroupSize;
     const std::string mask_mode(spec.mask_mode);
     const std::string value_mode(spec.value_mode);
 
-    const size_t kv_bytes = 2 * ggml_row_size(GGML_TYPE_Q8_0, kDim) * static_cast<size_t>(n) * kv;
+    const size_t kv_bytes = 2 * ggml_row_size(format, kDim) * static_cast<size_t>(n) * kv;
     const size_t mem_size = 16 * 1024 * 1024 + kv_bytes;
     ggml_context * ctx = ggml_init({mem_size, nullptr, false});
     if (!ctx) {
@@ -109,8 +110,8 @@ static bool run_case(const ShapeSpec & spec, float & max_err_out, size_t & check
     }
 
     auto * q = ggml_new_tensor_4d(ctx, GGML_TYPE_F32, kDim, 1, heads, 1);
-    auto * k = ggml_new_tensor_4d(ctx, GGML_TYPE_Q8_0, kDim, n, kv, 1);
-    auto * v = ggml_new_tensor_4d(ctx, GGML_TYPE_Q8_0, kDim, n, kv, 1);
+    auto * k = ggml_new_tensor_4d(ctx, format, kDim, n, kv, 1);
+    auto * v = ggml_new_tensor_4d(ctx, format, kDim, n, kv, 1);
     ggml_tensor * mask = nullptr;
     if (mask_mode != "none") {
         const int64_t m_heads = (mask_mode == "per_head") ? heads : 1;
@@ -172,8 +173,12 @@ static bool run_case(const ShapeSpec & spec, float & max_err_out, size_t & check
                 }
             }
         }
-        ggml_get_type_traits(GGML_TYPE_Q8_0)->from_float_ref(buf.data(), tensor->data, buf.size());
-        tensor->nb[2] = ggml_row_size(GGML_TYPE_Q8_0, kDim);
+        if (format == GGML_TYPE_F16) {
+            ggml_fp32_to_fp16_row(buf.data(), static_cast<ggml_fp16_t *>(tensor->data), buf.size());
+        } else {
+            ggml_get_type_traits(format)->from_float_ref(buf.data(), tensor->data, buf.size());
+        }
+        tensor->nb[2] = ggml_row_size(format, kDim);
         tensor->nb[1] = tensor->nb[2] * kv;
     }
 
@@ -198,7 +203,7 @@ static bool run_case(const ShapeSpec & spec, float & max_err_out, size_t & check
     float max_err = 0.0f;
     for (size_t i = 0; i < expected.size(); ++i) {
         const float diff = std::fabs(out[i] - expected[i]);
-        if (!std::isfinite(out[i]) || !(diff <= kTol)) {
+        if (!std::isfinite(out[i]) || !(diff <= tol)) {
             std::fprintf(stderr, "Mismatch heads=%d n=%d mask=%s val=%s idx=%zu: got=%.9g ref=%.9g diff=%.9g\n",
                 heads, n, spec.mask_mode, spec.value_mode, i, out[i], expected[i], diff);
             ggml_free(ctx);
@@ -221,19 +226,36 @@ static bool run_case(const ShapeSpec & spec, float & max_err_out, size_t & check
 } // namespace
 
 int main(int argc, char ** argv) {
+    constexpr float kF16Tol = 1e-4f;
     ggml_cpu_init();
+    bool use_f16 = false;
+    bool trace_check = false;
+    for (int i = 1; i < argc; ++i) {
+        const std::string arg = argv[i];
+        if (arg == "--f16") {
+            use_f16 = true;
+        } else if (arg == "--trace-check") {
+            trace_check = true;
+        } else {
+            std::fprintf(stderr, "Unknown option: %s\nUsage: %s [--f16] [--trace-check]\n",
+                         arg.c_str(), argv[0]);
+            return 2;
+        }
+    }
+    const ggml_type format = use_f16 ? GGML_TYPE_F16 : GGML_TYPE_Q8_0;
 
-    if (argc == 2 && std::string(argv[1]) == "--trace-check") {
+    if (trace_check) {
         float max_err = 0.0f;
         size_t checked = 0;
         const ShapeSpec spec = {16, 256, "zeros", "std"};
         setenv("SPINE_K1_TRACE", "1", 1);
-        const bool ok = run_case(spec, max_err, checked);
+        const bool ok = run_case(spec, format, use_f16 ? kF16Tol : kTol, max_err, checked);
         unsetenv("SPINE_K1_TRACE");
         if (!ok) {
             return 1;
         }
-        std::printf("TRACE_CHECK ok checked=%zu max_err=%.9g\n", checked, max_err);
+        std::printf("TRACE_CHECK type=%s ok checked=%zu max_err=%.9g\n",
+            use_f16 ? "f16" : "q8_0", checked, max_err);
         return 0;
     }
 
@@ -274,11 +296,12 @@ int main(int argc, char ** argv) {
     float max_err = 0.0f;
     size_t checked = 0;
     for (const auto & spec : cases) {
-        if (!run_case(spec, max_err, checked)) {
+        const float tol = (use_f16 && std::string(spec.value_mode) != "high_q") ? kF16Tol : kTol;
+        if (!run_case(spec, format, tol, max_err, checked)) {
             return 1;
         }
     }
-    std::printf("Q8_DECODE_OK cases=%zu checked=%zu max_err=%.9g tol=%.9g\n",
-        cases.size(), checked, max_err, kTol);
+    std::printf("%s_DECODE_OK cases=%zu checked=%zu max_err=%.9g tol=%.9g\n",
+        use_f16 ? "F16" : "Q8", cases.size(), checked, max_err, use_f16 ? kF16Tol : kTol);
     return 0;
 }

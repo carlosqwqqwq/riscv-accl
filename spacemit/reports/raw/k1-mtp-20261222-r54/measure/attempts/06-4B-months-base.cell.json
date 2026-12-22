@@ -1,0 +1,31 @@
+{
+  "cell_id": "06-4B-months-base",
+  "group": "months",
+  "kind": "chat",
+  "model": "4B",
+  "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+  "arm": "base",
+  "threads": 8,
+  "kv_type": "f16",
+  "prompt_tokens": 0,
+  "n_predict": 128,
+  "context": 12288,
+  "port": 18654,
+  "deadline_s": 300,
+  "expected_cpu_sha256": "c39138116e3cc7c190da57302c1d8885a4ae63a19eac7fa23d0e579dba57e51f",
+  "env_extra": {
+    "SPINE_K1_SPLIT_PREFILL": "6",
+    "SPINE_K1_BARRIER_SPIN": "0",
+    "LLAMA_TRACE": "1",
+    "SPINE_SPEC_RS": "0"
+  },
+  "chatml_nothink": true,
+  "split_defaults": true,
+  "compact_defaults": true,
+  "turns": [
+    [
+      "List the full English names of the twelve months in calendar order. Use a comma and a space between names. Output only the list. Do not add a period.",
+      "January, February, March, April, May, June, July, August, September, October, November, December"
+    ]
+  ]
+}

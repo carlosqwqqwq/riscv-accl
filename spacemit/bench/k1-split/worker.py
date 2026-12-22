@@ -4,6 +4,7 @@ from collections import Counter
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import time
@@ -40,7 +41,7 @@ def request(cell, url, folder, prompt=None):
     answer = []
     first = None
     last = {}
-    token_ids = []
+    decoded = 0
     with (folder / 'output.sse').open('xb', buffering=0) as log:
         start = time.monotonic()
         with urllib.request.urlopen(req, timeout=deadline) as reply:
@@ -52,7 +53,16 @@ def request(cell, url, folder, prompt=None):
                 if data == b'[DONE]':
                     break
                 last = json.loads(data)
-                token_ids.extend(last['tokens'])
+                if prompt is None:
+                    decoded += len(last['tokens'])
+                elif not last['stop']:
+                    # The server waits for a complete UTF-8 character before it sends text.
+                    step = last['tokens_predicted'] - decoded
+                    text = last['content']
+                    if (len(last['tokens']) != 1 or step < 1 or
+                            (step > 1 and (text.isascii() or step > len(text.encode())))):
+                        raise RuntimeError('chat_stream_gap')
+                    decoded = last['tokens_predicted']
                 if last.get('content'):
                     if first is None:
                         first = time.monotonic()
@@ -60,10 +70,13 @@ def request(cell, url, folder, prompt=None):
         elapsed = time.monotonic() - start
     if not last.get('stop') or first is None:
         raise RuntimeError('incomplete_stream')
-    if prompt is None and len(token_ids) != cell['n_predict']:
+    if prompt is None and decoded != cell['n_predict']:
         raise RuntimeError('missing_tokens')
     if prompt is not None and (last['stop_type'] != 'eos' or last['truncated']):
         raise RuntimeError('chat_incomplete')
+    if prompt is not None and (last['timings']['predicted_n'] != decoded or
+                               last['timings']['prompt_n'] != len(tokens)):
+        raise RuntimeError('chat_token_count')
     return ''.join(answer), last['timings'], (first - start) * 1000, elapsed * 1000
 
 
@@ -170,6 +183,58 @@ def prefill_columns(n, share):
     return n * share // (16 * TILE) * TILE
 
 
+def mtp_flags(cell):
+    """Select fixed-length MTP for a chat test with a trace."""
+    if 'mtp_max' not in cell:
+        return []
+    limit = cell['mtp_max']
+    env = cell['env_extra']
+    if (cell['kind'] != 'chat' or type(limit) is not int or not 0 < limit < MICROBATCH or
+            env.get('SPINE_SPEC_RS') not in ('0', '1') or env.get('LLAMA_TRACE') != '1'):
+        raise RuntimeError('mtp_settings')
+    return ['--spec-type', 'draft-mtp', '--spec-draft-n-max', str(limit), '--spec-draft-p-min', '0.0']
+
+
+def mtp_rows(lines, metrics, limit, snapshots):
+    """Check each draft and return the target batch sizes in order."""
+    rows = []
+    pending = None
+    proposed = first = reported = emitted = replays = 0
+    for line in lines:
+        if re.search(r'\bE spec\s', line):
+            raise RuntimeError('mtp_server_error')
+        event = re.search(r'accepted\s+(\d+)/\s*(\d+) draft tokens( \(restore checkpoint\))?$', line)
+        if not event:
+            continue
+        accepted, size = int(event[1]), int(event[2])
+        restore = bool(event[3])
+        if not 0 < size <= limit or accepted > size or restore != (not snapshots and accepted < size):
+            raise RuntimeError('mtp_event')
+        if pending is None:
+            proposed += size
+            first += accepted
+        else:
+            if size != pending:
+                raise RuntimeError('mtp_replay')
+            replays += 1
+        rows.append(size + 1)
+        pending = accepted + 1 if restore else None
+        if not restore:
+            reported += accepted
+            emitted += accepted + 1
+    if (not rows or pending is not None or proposed != metrics.get('draft_n') or
+            reported != metrics.get('draft_n_accepted')):
+        raise RuntimeError('mtp_totals')
+    # The final batch can include tokens after the end of the answer.
+    decoded = metrics['predicted_n'] - 1
+    if decoded < emitted - accepted:
+        raise RuntimeError('mtp_output')
+    # Direct decode can finish the request after the server stops drafts.
+    rows.extend([1] * (decoded - emitted))
+    metrics.update(first_accepted=first, replay_batches=replays, target_rows=sum(rows), target_batches=len(rows))
+    return rows
+
+
 def check_split(cell, lines, turns):
     """Check the weights and the layer 0 calls for each phase."""
     mode, share, pack = settings = split_settings(cell)
@@ -178,6 +243,8 @@ def check_split(cell, lines, turns):
     parallel = Counter(line for line in lines if line.startswith('split-pack-threads '))
     head_calls = [i for i, line in enumerate(lines) if line.startswith('split-head')]
     if mode == '0':
+        if 'mtp_max' in cell:
+            raise RuntimeError('mtp_requires_split')
         if packs or parallel or head_calls or any(line.startswith(('split-prefill ', 'split-run ', 'decode-width ')) for line in lines):
             raise RuntimeError('unexpected_split')
         return 0, 0
@@ -195,10 +262,8 @@ def check_split(cell, lines, turns):
         raise RuntimeError('unexpected_parallel_pack')
 
     # A single prompt row uses the decode path.
-    if cell['kind'] == 'chat':
-        requests = [(t['prompt_n'], t['predicted_n']) for t in turns]
-    else:
-        requests = [(cell['prompt_tokens'], cell['n_predict'])]
+    requests = turns if cell['kind'] == 'chat' else [
+        dict(prompt_n=cell['prompt_tokens'], predicted_n=cell['n_predict'])]
     starts = [i for i, line in enumerate(lines) if 'processing task,' in line]
     if len(starts) != len(requests):
         raise RuntimeError('split_requests')
@@ -208,13 +273,17 @@ def check_split(cell, lines, turns):
         raise RuntimeError('decode_setting')
     reduction = TILE * (cell['threads'] // 2) if trim == '1' else 0
     calls = 0
-    for start, end, (prompt, generated) in zip(starts, starts[1:] + [len(lines)], requests):
-        totals = Counter()
+    for start, end, metrics in zip(starts, starts[1:] + [len(lines)], requests):
+        prompt, generated = metrics['prompt_n'], metrics['predicted_n']
         runs = Counter()
         observed = Counter()
+        batches = {w: [] for w in columns}
         for line in lines[start:end]:
             if line.startswith('split-run '):
-                runs[line.removeprefix('split-run ')] += 1
+                name = line.removeprefix('split-run ')
+                runs[name] += 1
+                if name in batches:
+                    batches[name].append(1)
             elif line.startswith('decode-width '):
                 observed[line] += 1
             elif line.startswith('split-prefill '):
@@ -225,17 +294,29 @@ def check_split(cell, lines, turns):
                     raise RuntimeError('prefill_record') from error
                 if not share or columns.get(weight) != cols or not 1 < rows <= MICROBATCH:
                     raise RuntimeError('prefill_shape')
-                totals[weight] += rows
+                batches[weight].append(rows)
         # The last prompt row supplies the first output token.
-        if OUTPUT_HEAD in expected and sum(start <= i < end for i in head_calls) != generated:
+        verify = None
+        if 'mtp_max' in cell:
+            verify = mtp_rows(lines[start:end], metrics, cell['mtp_max'], cell['env_extra']['SPINE_SPEC_RS'] == '1')
+            seq = next(iter(batches.values()))
+            prefill = seq[:-len(verify)]
+            if (seq[-len(verify):] != verify or sum(prefill) != prompt or
+                    (prompt > 1 and all(n == 1 for n in prefill)) or
+                    any(other != seq for other in batches.values())):
+                raise RuntimeError('mtp_projection')
+        expected_heads = generated if verify is None else 1 + len(verify)
+        if OUTPUT_HEAD in expected and sum(start <= i < end for i in head_calls) != expected_heads:
             raise RuntimeError('output_head')
-        for op in widths:
-            weight = f'blk.0.{op}.weight'
-            if runs[weight] < generated - 1:
-                raise RuntimeError('missing_split_' + op.removeprefix('ffn_'))
-            if share and (totals[weight] + runs[weight] != prompt + generated - 1 or
-                          (prompt > 1 and not totals[weight])):
-                raise RuntimeError('missing_prefill_' + op)
+        if verify is None:
+            for op in widths:
+                weight = f'blk.0.{op}.weight'
+                seq = batches[weight]
+                if runs[weight] < generated - 1:
+                    raise RuntimeError('missing_split_' + op.removeprefix('ffn_'))
+                if share and (sum(seq) != prompt + generated - 1 or
+                              (prompt > 1 and len(seq) == runs[weight])):
+                    raise RuntimeError('missing_prefill_' + op)
         if runs.keys() - columns.keys() or len({runs[w] for w in columns}) != 1:
             raise RuntimeError('split_run_counts')
         if trim is not None or observed:
@@ -277,6 +358,7 @@ def trial(cell, args, result):
            '--port', port, '-c', str(cell['context']), '-ngl', '0', '-np', '1', '-fa', 'on',
            '-b', '64', '-ub', str(MICROBATCH), '-t', threads, '-tb', threads,
            '-ctk', cell['kv_type'], '-ctv', cell['kv_type']]
+    cmd.extend(mtp_flags(cell))
     base.save_json(folder / 'launch.json', dict(argv=cmd, libs=env['LD_LIBRARY_PATH'], extra=cell['env_extra']))
     log = folder / 'server.log'
     with log.open('xb') as stream:

@@ -14,6 +14,8 @@ the base and the patch-order instructions of each experiment.
 
 | Experiment | Present interpretation |
 | --- | --- |
+| [K1 MTP replay and draft vocabulary](2026-12-22-k1-mtp.md) | Direct decode remains the default. Runs r54 to r57 measure checkpoint replay, token snapshots, `rs1`, low-acceptance fallback, and a 32k Chinese draft map on K1. |
+| [K1 F16 decode, vector_group4_half, and prefill share 6](2026-12-22-k1-sprint.md) | Default prefill share rises from 3 to 6 in r53/main-def. F16 4B decode attention drops 45.79% to 48.90%. At 4B 8192/32 F16, prefill rises 8.78%, decode rises 16.83%, and `VmHWM` falls 366.1 MiB. |
 | [K1 Q8_0 KV decode attention and default enable](2026-12-21-k1-q8-kv.md) | The K1 build enables `SPINE_K1_FA_Q8_KV` by default in r50. At 4B 32768 tokens, operator decode time falls 54.98% below the old path. At 4B 8192 tokens, model decode rises 27.62% and `VmHWM` falls 251.6 MB. |
 | [K1 compact output head and layer splits](2026-12-21-k1-compact.md) | The K1 build enables both compact splits by default in r49. Decode speed rises 3.98% on 2B and 2.39% on 4B, and cgroup peak memory falls 7.49% and 8.71%. |
 | [K1 memory reads and request time](2026-12-21-k1-throughput.md) | With 256 input tokens and a batch size of 64, r41 cuts request time by 7.36% on 2B and 5.66% on 4B. Both tests disable context checkpoints. |

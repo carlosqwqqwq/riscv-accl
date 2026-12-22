@@ -1,0 +1,2145 @@
+CPU_RISCV64_SPACEMIT: tcm is available, blk_size: 131072, blk_num: 4, is_fake_tcm: 0
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.017.706 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.019.480 W srv  llama_server: -----------------
+0.00.019.517 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.019.521 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.019.524 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.019.526 W srv  llama_server: -----------------
+0.00.021.788 I srv    load_model: loading model '/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf'
+split-pack token_embd.weight 0
+split-pack-threads blk.0.attn_qkv.weight 8
+split-pack blk.0.attn_qkv.weight 3686400
+split-pack-threads blk.0.attn_gate.weight 8
+split-pack blk.0.attn_gate.weight 1843200
+split-pack-threads blk.0.ssm_out.weight 8
+split-pack blk.0.ssm_out.weight 1916928
+split-pack-threads blk.0.ffn_gate.weight 8
+split-pack blk.0.ffn_gate.weight 4147200
+split-pack-threads blk.0.ffn_down.weight 8
+split-pack blk.0.ffn_down.weight 4313088
+split-pack-threads blk.0.ffn_up.weight 8
+split-pack blk.0.ffn_up.weight 4147200
+split-pack blk.1.attn_qkv.weight 3686400
+split-pack blk.1.attn_gate.weight 1843200
+split-pack blk.1.ssm_out.weight 1916928
+split-pack blk.1.ffn_gate.weight 4147200
+split-pack blk.1.ffn_down.weight 4313088
+split-pack blk.1.ffn_up.weight 4147200
+split-pack blk.2.attn_qkv.weight 3686400
+split-pack blk.2.attn_gate.weight 1843200
+split-pack blk.2.ssm_out.weight 1916928
+split-pack blk.2.ffn_gate.weight 4147200
+split-pack blk.2.ffn_down.weight 4313088
+split-pack blk.2.ffn_up.weight 4147200
+split-pack blk.3.attn_q.weight 3686400
+split-pack blk.3.attn_k.weight 460800
+split-pack blk.3.attn_v.weight 460800
+split-pack blk.3.attn_output.weight 1916928
+split-pack blk.3.ffn_gate.weight 4147200
+split-pack blk.3.ffn_down.weight 4313088
+split-pack blk.3.ffn_up.weight 4147200
+split-pack blk.4.attn_qkv.weight 3686400
+split-pack blk.4.attn_gate.weight 1843200
+split-pack blk.4.ssm_out.weight 1916928
+split-pack blk.4.ffn_gate.weight 4147200
+split-pack blk.4.ffn_down.weight 4313088
+split-pack blk.4.ffn_up.weight 4147200
+split-pack blk.5.attn_qkv.weight 3686400
+split-pack blk.5.attn_gate.weight 1843200
+split-pack blk.5.ssm_out.weight 1916928
+split-pack blk.5.ffn_gate.weight 4147200
+split-pack blk.5.ffn_down.weight 4313088
+split-pack blk.5.ffn_up.weight 4147200
+split-pack blk.6.attn_qkv.weight 3686400
+split-pack blk.6.attn_gate.weight 1843200
+split-pack blk.6.ssm_out.weight 1916928
+split-pack blk.6.ffn_gate.weight 4147200
+split-pack blk.6.ffn_down.weight 4313088
+split-pack blk.6.ffn_up.weight 4147200
+split-pack blk.7.attn_q.weight 3686400
+split-pack blk.7.attn_k.weight 460800
+split-pack blk.7.attn_v.weight 460800
+split-pack blk.7.attn_output.weight 1916928
+split-pack blk.7.ffn_gate.weight 4147200
+split-pack blk.7.ffn_down.weight 4313088
+split-pack blk.7.ffn_up.weight 4147200
+split-pack blk.8.attn_qkv.weight 3686400
+split-pack blk.8.attn_gate.weight 1843200
+split-pack blk.8.ssm_out.weight 1916928
+split-pack blk.8.ffn_gate.weight 4147200
+split-pack blk.8.ffn_down.weight 4313088
+split-pack blk.8.ffn_up.weight 4147200
+split-pack blk.9.attn_qkv.weight 3686400
+split-pack blk.9.attn_gate.weight 1843200
+split-pack blk.9.ssm_out.weight 1916928
+split-pack blk.9.ffn_gate.weight 4147200
+split-pack blk.9.ffn_down.weight 4313088
+split-pack blk.9.ffn_up.weight 4147200
+split-pack blk.10.attn_qkv.weight 3686400
+split-pack blk.10.attn_gate.weight 1843200
+split-pack blk.10.ssm_out.weight 1916928
+split-pack blk.10.ffn_gate.weight 4147200
+split-pack blk.10.ffn_down.weight 4313088
+split-pack blk.10.ffn_up.weight 4147200
+split-pack blk.11.attn_q.weight 3686400
+split-pack blk.11.attn_k.weight 460800
+split-pack blk.11.attn_v.weight 460800
+split-pack blk.11.attn_output.weight 1916928
+split-pack blk.11.ffn_gate.weight 4147200
+split-pack blk.11.ffn_down.weight 4313088
+split-pack blk.11.ffn_up.weight 4147200
+split-pack blk.12.attn_qkv.weight 3686400
+split-pack blk.12.attn_gate.weight 1843200
+split-pack blk.12.ssm_out.weight 1916928
+split-pack blk.12.ffn_gate.weight 4147200
+split-pack blk.12.ffn_down.weight 4313088
+split-pack blk.12.ffn_up.weight 4147200
+split-pack blk.13.attn_qkv.weight 3686400
+split-pack blk.13.attn_gate.weight 1843200
+split-pack blk.13.ssm_out.weight 1916928
+split-pack blk.13.ffn_gate.weight 4147200
+split-pack blk.13.ffn_down.weight 4313088
+split-pack blk.13.ffn_up.weight 4147200
+split-pack blk.14.attn_qkv.weight 3686400
+split-pack blk.14.attn_gate.weight 1843200
+split-pack blk.14.ssm_out.weight 1916928
+split-pack blk.14.ffn_gate.weight 4147200
+split-pack blk.14.ffn_down.weight 4313088
+split-pack blk.14.ffn_up.weight 4147200
+split-pack blk.15.attn_q.weight 3686400
+split-pack blk.15.attn_k.weight 460800
+split-pack blk.15.attn_v.weight 460800
+split-pack blk.15.attn_output.weight 1916928
+split-pack blk.15.ffn_gate.weight 4147200
+split-pack blk.15.ffn_down.weight 4313088
+split-pack blk.15.ffn_up.weight 4147200
+split-pack blk.16.attn_qkv.weight 3686400
+split-pack blk.16.attn_gate.weight 1843200
+split-pack blk.16.ssm_out.weight 1916928
+split-pack blk.16.ffn_gate.weight 4147200
+split-pack blk.16.ffn_down.weight 4313088
+split-pack blk.16.ffn_up.weight 4147200
+split-pack blk.17.attn_qkv.weight 3686400
+split-pack blk.17.attn_gate.weight 1843200
+split-pack blk.17.ssm_out.weight 1916928
+split-pack blk.17.ffn_gate.weight 4147200
+split-pack blk.17.ffn_down.weight 4313088
+split-pack blk.17.ffn_up.weight 4147200
+split-pack blk.18.attn_qkv.weight 3686400
+split-pack blk.18.attn_gate.weight 1843200
+split-pack blk.18.ssm_out.weight 1916928
+split-pack blk.18.ffn_gate.weight 4147200
+split-pack blk.18.ffn_down.weight 4313088
+split-pack blk.18.ffn_up.weight 4147200
+split-pack blk.19.attn_q.weight 3686400
+split-pack blk.19.attn_k.weight 460800
+split-pack blk.19.attn_v.weight 460800
+split-pack blk.19.attn_output.weight 1916928
+split-pack blk.19.ffn_gate.weight 4147200
+split-pack blk.19.ffn_down.weight 4313088
+split-pack blk.19.ffn_up.weight 4147200
+split-pack blk.20.attn_qkv.weight 3686400
+split-pack blk.20.attn_gate.weight 1843200
+split-pack blk.20.ssm_out.weight 1916928
+split-pack blk.20.ffn_gate.weight 4147200
+split-pack blk.20.ffn_down.weight 4313088
+split-pack blk.20.ffn_up.weight 4147200
+split-pack blk.21.attn_qkv.weight 3686400
+split-pack blk.21.attn_gate.weight 1843200
+split-pack blk.21.ssm_out.weight 1916928
+split-pack blk.21.ffn_gate.weight 4147200
+split-pack blk.21.ffn_down.weight 4313088
+split-pack blk.21.ffn_up.weight 4147200
+split-pack blk.22.attn_qkv.weight 3686400
+split-pack blk.22.attn_gate.weight 1843200
+split-pack blk.22.ssm_out.weight 1916928
+split-pack blk.22.ffn_gate.weight 4147200
+split-pack blk.22.ffn_down.weight 4313088
+split-pack blk.22.ffn_up.weight 4147200
+split-pack blk.23.attn_q.weight 3686400
+split-pack blk.23.attn_k.weight 460800
+split-pack blk.23.attn_v.weight 460800
+split-pack blk.23.attn_output.weight 1916928
+split-pack blk.23.ffn_gate.weight 4147200
+split-pack blk.23.ffn_down.weight 4313088
+split-pack blk.23.ffn_up.weight 4147200
+split-pack blk.24.attn_qkv.weight 3686400
+split-pack blk.24.attn_gate.weight 1843200
+split-pack blk.24.ssm_out.weight 1916928
+split-pack blk.24.ffn_gate.weight 4147200
+split-pack blk.24.ffn_down.weight 4313088
+split-pack blk.24.ffn_up.weight 4147200
+split-pack blk.25.attn_qkv.weight 3686400
+split-pack blk.25.attn_gate.weight 1843200
+split-pack blk.25.ssm_out.weight 1916928
+split-pack blk.25.ffn_gate.weight 4147200
+split-pack blk.25.ffn_down.weight 4313088
+split-pack blk.25.ffn_up.weight 4147200
+split-pack blk.26.attn_qkv.weight 3686400
+split-pack blk.26.attn_gate.weight 1843200
+split-pack blk.26.ssm_out.weight 1916928
+split-pack blk.26.ffn_gate.weight 4147200
+split-pack blk.26.ffn_down.weight 4313088
+split-pack blk.26.ffn_up.weight 4147200
+split-pack blk.27.attn_q.weight 3686400
+split-pack blk.27.attn_k.weight 460800
+split-pack blk.27.attn_v.weight 460800
+split-pack blk.27.attn_output.weight 1916928
+split-pack blk.27.ffn_gate.weight 4147200
+split-pack blk.27.ffn_down.weight 4313088
+split-pack blk.27.ffn_up.weight 4147200
+split-pack blk.28.attn_qkv.weight 3686400
+split-pack blk.28.attn_gate.weight 1843200
+split-pack blk.28.ssm_out.weight 1916928
+split-pack blk.28.ffn_gate.weight 4147200
+split-pack blk.28.ffn_down.weight 4313088
+split-pack blk.28.ffn_up.weight 4147200
+split-pack blk.29.attn_qkv.weight 3686400
+split-pack blk.29.attn_gate.weight 1843200
+split-pack blk.29.ssm_out.weight 1916928
+split-pack blk.29.ffn_gate.weight 4147200
+split-pack blk.29.ffn_down.weight 4313088
+split-pack blk.29.ffn_up.weight 4147200
+split-pack blk.30.attn_qkv.weight 3686400
+split-pack blk.30.attn_gate.weight 1843200
+split-pack blk.30.ssm_out.weight 1916928
+split-pack blk.30.ffn_gate.weight 4147200
+split-pack blk.30.ffn_down.weight 4313088
+split-pack blk.30.ffn_up.weight 4147200
+split-pack blk.31.attn_q.weight 3686400
+split-pack blk.31.attn_k.weight 460800
+split-pack blk.31.attn_v.weight 460800
+split-pack blk.31.attn_output.weight 1916928
+split-pack blk.31.ffn_gate.weight 4147200
+split-pack blk.31.ffn_down.weight 4313088
+split-pack blk.31.ffn_up.weight 4147200
+K1_GEMM_ROUTE mode=1 phase=prefill eligible=1 bypass=1 buffer_size=131072
+split-prefill blk.0.attn_qkv.weight 2 1536
+SPINE_GDN_PREFILL: scalar-gate K1 RVV fusion enabled
+SPINE_GDN_PREFILL_R2: retained two state segments; S=128; VLEN=256
+split-prefill blk.0.attn_gate.weight 2 768
+split-prefill blk.0.ssm_out.weight 2 448
+split-prefill blk.0.ffn_gate.weight 2 1728
+split-prefill blk.0.ffn_up.weight 2 1728
+split-prefill blk.0.ffn_down.weight 2 448
+SPINE_FA_WIDE_TILE: RVV tiled attention enabled for 256-dim heads
+SPINE_FA_WIDE_GQA: history split across 2 parts (G=4)
+SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled (G=4)
+K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072
+split-head token_embd.weight 124160
+K1_EFFECTIVE_DEFAULTS threads=8 batch_threads=8 batch=64 ubatch=32 context=16384 slots=1 flash=1 gpu=0 key=f16 value=f16 mask=7
+split-prefill blk.0.attn_qkv.weight 2 1536
+split-prefill blk.0.attn_gate.weight 2 768
+split-prefill blk.0.ssm_out.weight 2 448
+split-prefill blk.0.ffn_gate.weight 2 1728
+split-prefill blk.0.ffn_up.weight 2 1728
+split-prefill blk.0.ffn_down.weight 2 448
+split-head token_embd.weight 124160
+0.10.562.969 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'false'
+0.10.738.388 I srv  llama_server: model loaded
+0.10.738.633 I srv  llama_server: listening on http://127.0.0.1:18619
+0.10.903.795 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+0.10.904.228 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+split-duo active
+split-four active
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+0.15.867.164 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =     64, progress = 0.01, t =   4.96 s / 12.90 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+0.20.635.234 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    128, progress = 0.02, t =   9.73 s / 13.15 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+0.25.527.614 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    192, progress = 0.02, t =  14.62 s / 13.13 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+0.30.364.859 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    256, progress = 0.03, t =  19.46 s / 13.15 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+0.35.283.843 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    320, progress = 0.04, t =  24.38 s / 13.13 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+0.40.299.501 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    384, progress = 0.05, t =  29.40 s / 13.06 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+0.45.421.926 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    448, progress = 0.05, t =  34.52 s / 12.98 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+0.50.333.963 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    512, progress = 0.06, t =  39.43 s / 12.99 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+0.55.231.930 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    576, progress = 0.07, t =  44.33 s / 12.99 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+1.00.169.237 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    640, progress = 0.08, t =  49.26 s / 12.99 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+1.05.102.227 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    704, progress = 0.09, t =  54.20 s / 12.99 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+1.10.094.446 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    768, progress = 0.09, t =  59.19 s / 12.98 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+1.15.078.159 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    832, progress = 0.10, t =  64.17 s / 12.96 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+1.20.236.460 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    896, progress = 0.11, t =  69.33 s / 12.92 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+1.25.256.197 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    960, progress = 0.12, t =  74.35 s / 12.91 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+1.30.305.475 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1024, progress = 0.12, t =  79.40 s / 12.90 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+1.35.362.192 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1088, progress = 0.13, t =  84.46 s / 12.88 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+1.40.414.585 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1152, progress = 0.14, t =  89.51 s / 12.87 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+1.45.612.639 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1216, progress = 0.15, t =  94.71 s / 12.84 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+1.50.949.066 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1280, progress = 0.16, t = 100.04 s / 12.79 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+1.56.129.443 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1344, progress = 0.16, t = 105.23 s / 12.77 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+2.01.248.562 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1408, progress = 0.17, t = 110.34 s / 12.76 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+2.06.532.311 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1472, progress = 0.18, t = 115.63 s / 12.73 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+2.11.716.689 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1536, progress = 0.19, t = 120.81 s / 12.71 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+2.16.942.180 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1600, progress = 0.20, t = 126.04 s / 12.69 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+2.22.107.328 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1664, progress = 0.20, t = 131.20 s / 12.68 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+2.27.232.663 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1728, progress = 0.21, t = 136.33 s / 12.68 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+2.32.702.669 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1792, progress = 0.22, t = 141.80 s / 12.64 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+2.38.016.780 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1856, progress = 0.23, t = 147.11 s / 12.62 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+2.43.415.660 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1920, progress = 0.23, t = 152.51 s / 12.59 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+2.48.696.747 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1984, progress = 0.24, t = 157.79 s / 12.57 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+2.54.022.367 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2048, progress = 0.25, t = 163.12 s / 12.56 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+2.59.424.543 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2112, progress = 0.26, t = 168.52 s / 12.53 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+3.04.862.233 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2176, progress = 0.27, t = 173.96 s / 12.51 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+3.10.119.124 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2240, progress = 0.27, t = 179.21 s / 12.50 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+3.15.788.766 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2304, progress = 0.28, t = 184.88 s / 12.46 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+3.21.113.836 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2368, progress = 0.29, t = 190.21 s / 12.45 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+3.26.548.924 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2432, progress = 0.30, t = 195.64 s / 12.43 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+3.31.868.098 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2496, progress = 0.30, t = 200.96 s / 12.42 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+3.37.337.704 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2560, progress = 0.31, t = 206.43 s / 12.40 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+3.42.891.009 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2624, progress = 0.32, t = 211.99 s / 12.38 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+3.48.307.073 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2688, progress = 0.33, t = 217.40 s / 12.36 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+3.53.786.211 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2752, progress = 0.34, t = 222.88 s / 12.35 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+3.59.345.380 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2816, progress = 0.34, t = 228.44 s / 12.33 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+4.04.867.919 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2880, progress = 0.35, t = 233.96 s / 12.31 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+4.10.479.428 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2944, progress = 0.36, t = 239.58 s / 12.29 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+4.15.911.038 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   3008, progress = 0.37, t = 245.01 s / 12.28 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+4.21.424.299 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   3072, progress = 0.38, t = 250.52 s / 12.26 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+4.27.026.545 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   3136, progress = 0.38, t = 256.12 s / 12.24 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+4.32.573.890 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   3200, progress = 0.39, t = 261.67 s / 12.23 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+4.38.220.611 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   3264, progress = 0.40, t = 267.32 s / 12.21 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+4.43.887.355 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   3328, progress = 0.41, t = 272.98 s / 12.19 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+4.49.519.143 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   3392, progress = 0.41, t = 278.61 s / 12.17 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+4.55.255.778 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   3456, progress = 0.42, t = 284.35 s / 12.15 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+5.00.846.916 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   3520, progress = 0.43, t = 289.94 s / 12.14 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+5.06.400.061 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   3584, progress = 0.44, t = 295.50 s / 12.13 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+5.11.979.298 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   3648, progress = 0.45, t = 301.07 s / 12.12 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+5.17.645.631 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   3712, progress = 0.45, t = 306.74 s / 12.10 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+5.23.358.038 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   3776, progress = 0.46, t = 312.45 s / 12.08 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+5.29.053.860 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   3840, progress = 0.47, t = 318.15 s / 12.07 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+5.34.725.536 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   3904, progress = 0.48, t = 323.82 s / 12.06 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+5.40.494.668 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   3968, progress = 0.48, t = 329.59 s / 12.04 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+5.46.259.184 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4032, progress = 0.49, t = 335.35 s / 12.02 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+5.52.050.851 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4096, progress = 0.50, t = 341.15 s / 12.01 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+5.57.915.273 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4160, progress = 0.51, t = 347.01 s / 11.99 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+6.03.810.260 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4224, progress = 0.52, t = 352.91 s / 11.97 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+6.09.632.470 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4288, progress = 0.52, t = 358.73 s / 11.95 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+6.15.441.416 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4352, progress = 0.53, t = 364.54 s / 11.94 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+6.21.224.364 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4416, progress = 0.54, t = 370.32 s / 11.92 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+6.27.030.693 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4480, progress = 0.55, t = 376.13 s / 11.91 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+6.33.004.428 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4544, progress = 0.55, t = 382.10 s / 11.89 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+6.38.973.582 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4608, progress = 0.56, t = 388.07 s / 11.87 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+6.44.888.736 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4672, progress = 0.57, t = 393.98 s / 11.86 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+6.50.941.583 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4736, progress = 0.58, t = 400.04 s / 11.84 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+6.56.851.554 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4800, progress = 0.59, t = 405.95 s / 11.82 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+7.02.719.310 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4864, progress = 0.59, t = 411.81 s / 11.81 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+7.08.686.077 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4928, progress = 0.60, t = 417.78 s / 11.80 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+7.14.702.510 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4992, progress = 0.61, t = 423.80 s / 11.78 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+7.20.598.236 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   5056, progress = 0.62, t = 429.69 s / 11.77 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+7.26.671.963 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   5120, progress = 0.62, t = 435.77 s / 11.75 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+7.32.708.777 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   5184, progress = 0.63, t = 441.80 s / 11.73 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+7.38.683.366 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   5248, progress = 0.64, t = 447.78 s / 11.72 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+7.44.702.208 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   5312, progress = 0.65, t = 453.80 s / 11.71 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+7.50.940.751 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   5376, progress = 0.66, t = 460.04 s / 11.69 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+7.56.929.990 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   5440, progress = 0.66, t = 466.03 s / 11.67 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+8.02.938.761 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   5504, progress = 0.67, t = 472.03 s / 11.66 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+8.08.938.056 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   5568, progress = 0.68, t = 478.03 s / 11.65 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+8.15.157.195 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   5632, progress = 0.69, t = 484.25 s / 11.63 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+8.21.394.794 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   5696, progress = 0.70, t = 490.49 s / 11.61 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+8.27.622.284 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   5760, progress = 0.70, t = 496.72 s / 11.60 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+8.33.828.000 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   5824, progress = 0.71, t = 502.92 s / 11.58 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+8.40.090.554 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   5888, progress = 0.72, t = 509.19 s / 11.56 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+8.46.335.876 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   5952, progress = 0.73, t = 515.43 s / 11.55 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+8.52.544.153 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   6016, progress = 0.73, t = 521.64 s / 11.53 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+8.58.720.230 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   6080, progress = 0.74, t = 527.82 s / 11.52 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+9.04.851.311 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   6144, progress = 0.75, t = 533.95 s / 11.51 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+9.11.046.479 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   6208, progress = 0.76, t = 540.14 s / 11.49 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+9.17.449.550 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   6272, progress = 0.77, t = 546.55 s / 11.48 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+9.23.845.066 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   6336, progress = 0.77, t = 552.94 s / 11.46 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+9.30.255.616 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   6400, progress = 0.78, t = 559.35 s / 11.44 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+9.36.653.292 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   6464, progress = 0.79, t = 565.75 s / 11.43 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+9.43.104.530 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   6528, progress = 0.80, t = 572.20 s / 11.41 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+9.49.484.768 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   6592, progress = 0.80, t = 578.58 s / 11.39 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+9.55.845.499 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   6656, progress = 0.81, t = 584.94 s / 11.38 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+10.02.255.871 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   6720, progress = 0.82, t = 591.35 s / 11.36 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+10.08.588.029 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   6784, progress = 0.83, t = 597.68 s / 11.35 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+10.15.093.071 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   6848, progress = 0.84, t = 604.19 s / 11.33 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+10.21.609.956 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   6912, progress = 0.84, t = 610.71 s / 11.32 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+10.28.186.145 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   6976, progress = 0.85, t = 617.28 s / 11.30 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+10.34.684.605 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   7040, progress = 0.86, t = 623.78 s / 11.29 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+10.41.199.438 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   7104, progress = 0.87, t = 630.30 s / 11.27 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+10.47.710.450 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   7168, progress = 0.88, t = 636.81 s / 11.26 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+10.54.129.894 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   7232, progress = 0.88, t = 643.23 s / 11.24 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+11.00.518.060 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   7296, progress = 0.89, t = 649.61 s / 11.23 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+11.06.958.849 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   7360, progress = 0.90, t = 656.05 s / 11.22 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+11.13.417.482 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   7424, progress = 0.91, t = 662.51 s / 11.21 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+11.20.217.349 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   7488, progress = 0.91, t = 669.31 s / 11.19 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+11.26.860.102 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   7552, progress = 0.92, t = 675.96 s / 11.17 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+11.33.391.347 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   7616, progress = 0.93, t = 682.49 s / 11.16 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+11.39.924.639 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   7680, progress = 0.94, t = 689.02 s / 11.15 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+11.46.439.109 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   7744, progress = 0.95, t = 695.53 s / 11.13 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+11.53.012.297 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   7808, progress = 0.95, t = 702.11 s / 11.12 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+11.59.707.803 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   7872, progress = 0.96, t = 708.80 s / 11.11 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+12.06.324.105 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   7936, progress = 0.97, t = 715.42 s / 11.09 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+12.13.032.785 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   8000, progress = 0.98, t = 722.13 s / 11.08 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+12.19.722.253 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   8064, progress = 0.98, t = 728.82 s / 11.06 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+12.26.533.968 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   8128, progress = 0.99, t = 735.63 s / 11.05 tokens per second
+split-prefill blk.0.attn_qkv.weight 28 1536
+split-prefill blk.0.attn_gate.weight 28 768
+split-prefill blk.0.ssm_out.weight 28 448
+split-prefill blk.0.ffn_gate.weight 28 1728
+split-prefill blk.0.ffn_up.weight 28 1728
+split-prefill blk.0.ffn_down.weight 28 448
+12.29.608.995 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   8156, progress = 1.00, t = 738.70 s / 11.04 tokens per second
+split-prefill blk.0.attn_qkv.weight 32 1536
+split-prefill blk.0.attn_gate.weight 32 768
+split-prefill blk.0.ssm_out.weight 32 448
+split-prefill blk.0.ffn_gate.weight 32 1728
+split-prefill blk.0.ffn_up.weight 32 1728
+split-prefill blk.0.ffn_down.weight 32 448
+12.33.117.801 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   8188, progress = 1.00, t = 742.21 s / 11.03 tokens per second
+split-prefill blk.0.attn_qkv.weight 4 1536
+split-prefill blk.0.attn_gate.weight 4 768
+split-prefill blk.0.ssm_out.weight 4 448
+split-prefill blk.0.ffn_gate.weight 4 1728
+split-prefill blk.0.ffn_up.weight 4 1728
+split-prefill blk.0.ffn_down.weight 4 448
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+12.52.603.353 I slot print_timing: id  0 | task 0 | prompt eval time =  743380.70 ms /  8192 tokens (   90.74 ms per token,    11.02 tokens per second)
+12.52.603.380 I slot print_timing: id  0 | task 0 |        eval time =   18318.17 ms /    32 tokens (  572.44 ms per token,     1.75 tokens per second)
+12.52.603.388 I slot print_timing: id  0 | task 0 |       total time =  761698.87 ms /  8224 tokens
+12.52.603.426 I slot print_timing: id  0 | task 0 |    graphs reused =        252
+12.52.604.905 I slot      release: id  0 | task 0 | stop processing: n_tokens = 8223, truncated = 0
+12.52.756.493 I srv    operator(): operator(): cleaning up before exit...

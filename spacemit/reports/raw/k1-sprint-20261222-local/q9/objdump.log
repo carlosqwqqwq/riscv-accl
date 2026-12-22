@@ -1,0 +1,47 @@
+=== vector_group4_half stats ===
+len_lines=130
+tls_get_addr=0
+vec_spills=0
+prefetch_r=5
+=== spine_k1_split_ffn stats ===
+len_lines=1473
+tls_get_addr_total=0
+vec_spills_total=1
+=== spacemit_spert_grid_sync stats ===
+len_lines=218
+pause=2
+ecall=0
+syscall_plt=0
+futex_98=2
+=== vector_group4_half prefetch lines ===
+     17e:	4815e013          	prefetch.r	1152(a1)
+     182:	48156013          	prefetch.r	1152(a0)
+     186:	58156013          	prefetch.r	1408(a0)
+     18a:	68156013          	prefetch.r	1664(a0)
+     18e:	78156013          	prefetch.r	1920(a0)
+     19c:	02036027          	vse32.v	v0,(t1)
+     1a4:	02036227          	vse32.v	v4,(t1)
+     1ac:	02036427          	vse32.v	v8,(t1)
+     1b4:	02036627          	vse32.v	v12,(t1)
+=== spacemit_spert_grid_sync pause/futex lines ===
+     ade:	000080e7          	jalr	ra # ada <spacemit_spert_grid_sync+0xc>
+     b56:	0100000f          	pause
+     b62:	08088713          	addi	a4,a7,128
+     b74:	08000613          	li	a2,128
+     b78:	06200513          	li	a0,98
+     b86:	000080e7          	jalr	ra # b82 <.L278+0x16>
+     b98:	2781                	sext.w	a5,a5
+     ba0:	08088713          	addi	a4,a7,128
+     baa:	0100000f          	pause
+     bd0:	08088793          	addi	a5,a7,128
+     bec:	08100613          	li	a2,129
+     bf0:	06200513          	li	a0,98
+     c10:	000080e7          	jalr	ra # c0c <.L302+0xe>
+     c28:	000080e7          	jalr	ra # c24 <.L302+0x26>
+     c54:	000080e7          	jalr	ra # c50 <.L302+0x52>
+     c98:	00000097          	auipc	ra,0x0
+     c9c:	000080e7          	jalr	ra # c98 <.L270+0x12>
+     cc4:	000080e7          	jalr	ra # cc0 <.LEHB7>
+     cce:	000080e7          	jalr	ra # cca <.LEHE7+0x2>
+     ce2:	000080e7          	jalr	ra # cde <.L281+0xc>
+     cec:	000080e7          	jalr	ra # ce8 <.LEHB8>

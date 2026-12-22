@@ -1,0 +1,6 @@
+=== SPINE_K1_BARRIER_SPIN=0 ===
+BARRIER_OK rounds=2000 threads=8
+=== SPINE_K1_BARRIER_SPIN=1 ===
+BARRIER_OK rounds=2000 threads=8
+=== SPINE_K1_BARRIER_SPIN=2000 ===
+BARRIER_OK rounds=2000 threads=8

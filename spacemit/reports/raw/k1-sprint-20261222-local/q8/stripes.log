@@ -1,0 +1,18 @@
+SPINE_FA_WIDE_GQA: history split across 4 parts (G=4)
+SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled (G=4)
+history 8 32 1000 causal 0 f16 65536 1.04308128e-07
+SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled (G=4)
+SPINE_FA_WIDE_GQA: history split across 2 parts (G=4)
+history 16 32 1000 causal 0 f16 131072 1.78813934e-07
+SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled (G=4)
+SPINE_FA_WIDE_GQA: history split across 4 parts (G=4)
+history 8 32 1000 causal 0 q8_0 65536 3.92496586e-05
+SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled (G=4)
+SPINE_FA_WIDE_GQA: history split across 2 parts (G=4)
+history 16 32 1000 causal 0 q8_0 131072 4.18359414e-05
+SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled (G=4)
+SPINE_FA_WIDE_GQA: history split across 4 parts (G=4)
+history 8 32 2048 causal 0 q8_0 65536 3.8549304e-05
+SPINE_FA_WIDE_GQA: GQA K/V-shared wide RVV attention enabled (G=4)
+SPINE_FA_WIDE_GQA: history split across 2 parts (G=4)
+history 16 32 2048 causal 0 f16 131072 3.57627869e-07

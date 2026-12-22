@@ -1,0 +1,8 @@
+2026-12-22T02:34:42,335832268+08:00
+Linux moyamryia-spacemitk1xmusepiproboard 6.6.63 #2.2.9.2 SMP PREEMPT Tue Jan 27 21:48:13 UTC 2026 riscv64 riscv64 riscv64 GNU/Linux
+MemTotal:       16282584 kB
+MemAvailable:   15519136 kB
+/sys/class/drm/card1-HDMI-A-1/dpms:On
+/sys/class/thermal/thermal_zone0/temp:43000
+/sys/class/thermal/thermal_zone1/temp:44000
+/sys/devices/system/cpu/cpufreq/policy0/scaling_governor:performance

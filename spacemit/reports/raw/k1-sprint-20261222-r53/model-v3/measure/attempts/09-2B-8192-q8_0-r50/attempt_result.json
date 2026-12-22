@@ -1,0 +1,40 @@
+{
+  "cell_id": "09-2B-8192-q8_0-r50",
+  "status": "passed",
+  "failure_reason": null,
+  "memory": {
+    "scope_limit": 6999998464,
+    "swap_limit": 0,
+    "idle": 799748096,
+    "poll_s": 0.05,
+    "scope_sample_peak": 1718984704,
+    "hwm": 2791157760,
+    "used_peak": 2677694464,
+    "scope_kernel_peak": 1718984704,
+    "scope_peak": 1718984704,
+    "packed": 241532928
+  },
+  "client_exit": 0,
+  "server_exit": 0,
+  "metrics": {
+    "cache_n": 0,
+    "prompt_n": 8192,
+    "prompt_ms": 304717.081,
+    "prompt_per_token_ms": 37.19690930175781,
+    "prompt_per_second": 26.88395403735178,
+    "predicted_n": 32,
+    "predicted_ms": 6591.585,
+    "predicted_per_token_ms": 205.98703125,
+    "predicted_per_second": 4.8546745585469955,
+    "client_ttft_ms": 304733.2523140067,
+    "client_total_ms": 311330.26169100776,
+    "peak_vmhwm_kib": 2725740,
+    "server_lifetime_ms": 319318.0122440099
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply": "739261\n\nThe access code for this session is 739261. Remember it exactly. 73926"
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/build/bin/libggml-cpu.so.0.16.0",
+  "split_calls_layer0": 186
+}

@@ -1,0 +1,27 @@
+--- q8_0 ---
+CPU_RISCV64_SPACEMIT: tcm is available, blk_size: 131072, blk_num: 4, is_fake_tcm: 0
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+Q8_DECODE_OK cases=81 checked=321536 max_err=0.00132240355 tol=0.00200000009
+--- f16 ---
+CPU_RISCV64_SPACEMIT: tcm is available, blk_size: 131072, blk_num: 4, is_fake_tcm: 0
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+F16_DECODE_OK cases=81 checked=321536 max_err=0.000835487619 tol=9.99999975e-05
+--- f16 trace ---
+CPU_RISCV64_SPACEMIT: tcm is available, blk_size: 131072, blk_num: 4, is_fake_tcm: 0
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+K1_FA path=B1 heads=16 kv_heads=4 history=256 chunk=128:160 worker=4 workers=8
+K1_FA path=B1 heads=16 kv_heads=4 history=256 chunk=224:256 worker=7 workers=8
+K1_FA path=B1 heads=16 kv_heads=4 history=256 chunk=64:96 worker=2 workers=8
+K1_FA path=B1 heads=16 kv_heads=4 history=256 chunk=192:224 worker=6 workers=8
+K1_FA path=B1 heads=16 kv_heads=4 history=256 chunk=32:64 worker=1 workers=8
+K1_FA path=B1 heads=16 kv_heads=4 history=256 chunk=0:32 worker=0 workers=8
+K1_FA group=4 stack_bytes=25728 shared=K,V
+K1_FA path=B1 heads=16 kv_heads=4 history=256 chunk=160:192 worker=5 workers=8
+K1_FA path=B1 heads=16 kv_heads=4 history=256 chunk=96:128 worker=3 workers=8
+TRACE_CHECK type=f16 ok checked=4096 max_err=9.290874e-06

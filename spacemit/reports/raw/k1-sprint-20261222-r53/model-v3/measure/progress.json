@@ -1,0 +1,621 @@
+{
+  "planned": 16,
+  "completed": 16,
+  "counts": {
+    "passed": 16,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "records": [
+    {
+      "cell_id": "01-2B-256-f16-r50",
+      "group": "2B-256-f16-r50",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "r50",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 256,
+        "prompt_ms": 8054.756,
+        "prompt_per_token_ms": 31.463890625,
+        "prompt_per_second": 31.782464918862843,
+        "predicted_n": 32,
+        "predicted_ms": 6040.378,
+        "predicted_per_token_ms": 188.7618125,
+        "predicted_per_second": 5.297681701376967,
+        "client_ttft_ms": 8058.943961979821,
+        "client_total_ms": 14101.390369993169,
+        "peak_vmhwm_kib": 2765932,
+        "server_lifetime_ms": 22320.83839000552
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of the phrase \"The"
+      }
+    },
+    {
+      "cell_id": "02-2B-256-f16-r53",
+      "group": "2B-256-f16-r53",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "r53",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 256,
+        "prompt_ms": 7184.831,
+        "prompt_per_token_ms": 28.06574609375,
+        "prompt_per_second": 35.63062234866763,
+        "predicted_n": 32,
+        "predicted_ms": 6117.575,
+        "predicted_per_token_ms": 191.17421875,
+        "predicted_per_second": 5.230830843920998,
+        "client_ttft_ms": 7189.177966996795,
+        "client_total_ms": 13309.03229600517,
+        "peak_vmhwm_kib": 2622696,
+        "server_lifetime_ms": 21259.236525016604
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of the phrase \"The"
+      }
+    },
+    {
+      "cell_id": "03-2B-256-f16-r53",
+      "group": "2B-256-f16-r53",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "r53",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 256,
+        "prompt_ms": 7329.442,
+        "prompt_per_token_ms": 28.6306328125,
+        "prompt_per_second": 34.927624776892976,
+        "predicted_n": 32,
+        "predicted_ms": 6037.581,
+        "predicted_per_token_ms": 188.67440625,
+        "predicted_per_second": 5.300135931923729,
+        "client_ttft_ms": 7333.63138398272,
+        "client_total_ms": 13373.057382996194,
+        "peak_vmhwm_kib": 2622824,
+        "server_lifetime_ms": 21552.33102699276
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of the phrase \"The"
+      }
+    },
+    {
+      "cell_id": "04-2B-256-f16-r50",
+      "group": "2B-256-f16-r50",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "r50",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 256,
+        "prompt_ms": 8288.836,
+        "prompt_per_token_ms": 32.378265625,
+        "prompt_per_second": 30.88491556594919,
+        "predicted_n": 32,
+        "predicted_ms": 6086.255,
+        "predicted_per_token_ms": 190.19546875,
+        "predicted_per_second": 5.25774881269352,
+        "client_ttft_ms": 8293.032792018494,
+        "client_total_ms": 14381.048729002941,
+        "peak_vmhwm_kib": 2766188,
+        "server_lifetime_ms": 22578.286787000252
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n\nThe access code for this session is 739261.\n\n(Note: The repetition of the phrase \"The"
+      }
+    },
+    {
+      "cell_id": "05-4B-256-f16-r50",
+      "group": "4B-256-f16-r50",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "r50",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 256,
+        "prompt_ms": 20503.647,
+        "prompt_per_token_ms": 80.09237109375,
+        "prompt_per_second": 12.48558366226262,
+        "predicted_n": 32,
+        "predicted_ms": 13019.911,
+        "predicted_per_token_ms": 406.87221875,
+        "predicted_per_second": 2.45777409691971,
+        "client_ttft_ms": 20507.72626500111,
+        "client_total_ms": 33529.42433298449,
+        "peak_vmhwm_kib": 6089400,
+        "server_lifetime_ms": 46020.64417101792
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n73926"
+      }
+    },
+    {
+      "cell_id": "06-4B-256-f16-r53",
+      "group": "4B-256-f16-r53",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "r53",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 256,
+        "prompt_ms": 19239.01,
+        "prompt_per_token_ms": 75.1523828125,
+        "prompt_per_second": 13.306297985187388,
+        "predicted_n": 32,
+        "predicted_ms": 12979.298,
+        "predicted_per_token_ms": 405.6030625,
+        "predicted_per_second": 2.465464619118846,
+        "client_ttft_ms": 19243.19238800672,
+        "client_total_ms": 32224.827364989324,
+        "peak_vmhwm_kib": 5714420,
+        "server_lifetime_ms": 44139.58197899046
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n73926"
+      }
+    },
+    {
+      "cell_id": "07-4B-256-f16-r53",
+      "group": "4B-256-f16-r53",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "r53",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 256,
+        "prompt_ms": 19345.8,
+        "prompt_per_token_ms": 75.56953125,
+        "prompt_per_second": 13.23284640593824,
+        "predicted_n": 32,
+        "predicted_ms": 12938.337,
+        "predicted_per_token_ms": 404.32303125,
+        "predicted_per_second": 2.4732699418789292,
+        "client_ttft_ms": 19349.774845002685,
+        "client_total_ms": 32289.86614700989,
+        "peak_vmhwm_kib": 5714676,
+        "server_lifetime_ms": 44251.75891700201
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n73926"
+      }
+    },
+    {
+      "cell_id": "08-4B-256-f16-r50",
+      "group": "4B-256-f16-r50",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "r50",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 256,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 256,
+        "prompt_ms": 20549.04,
+        "prompt_per_token_ms": 80.2696875,
+        "prompt_per_second": 12.458002904271927,
+        "predicted_n": 32,
+        "predicted_ms": 13036.242,
+        "predicted_per_token_ms": 407.3825625,
+        "predicted_per_second": 2.4546951491081557,
+        "client_ttft_ms": 20553.19293998764,
+        "client_total_ms": 33591.24208800495,
+        "peak_vmhwm_kib": 6089404,
+        "server_lifetime_ms": 45835.202354996
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n73926"
+      }
+    },
+    {
+      "cell_id": "09-2B-8192-q8_0-r50",
+      "group": "2B-8192-q8_0-r50",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "r50",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 8192,
+        "prompt_ms": 304717.081,
+        "prompt_per_token_ms": 37.19690930175781,
+        "prompt_per_second": 26.88395403735178,
+        "predicted_n": 32,
+        "predicted_ms": 6591.585,
+        "predicted_per_token_ms": 205.98703125,
+        "predicted_per_second": 4.8546745585469955,
+        "client_ttft_ms": 304733.2523140067,
+        "client_total_ms": 311330.26169100776,
+        "peak_vmhwm_kib": 2725740,
+        "server_lifetime_ms": 319318.0122440099
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n\nThe access code for this session is 739261. Remember it exactly. 73926"
+      }
+    },
+    {
+      "cell_id": "10-2B-8192-q8_0-r53",
+      "group": "2B-8192-q8_0-r53",
+      "kind": "timing_recall",
+      "model": "2B",
+      "arm": "r53",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 8192,
+        "prompt_ms": 257577.429,
+        "prompt_per_token_ms": 31.442557250976563,
+        "prompt_per_second": 31.804028915903185,
+        "predicted_n": 32,
+        "predicted_ms": 6599.839,
+        "predicted_per_token_ms": 206.24496875,
+        "predicted_per_second": 4.848603125015625,
+        "client_ttft_ms": 257593.3976089873,
+        "client_total_ms": 264198.6112569866,
+        "peak_vmhwm_kib": 2582376,
+        "server_lifetime_ms": 272146.119698009
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n\nThe access code for this session is 739261. Remember it exactly.  The archive holds reports about"
+      }
+    },
+    {
+      "cell_id": "11-4B-8192-f16-r50",
+      "group": "4B-8192-f16-r50",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "r50",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 8192,
+        "prompt_ms": 743380.704,
+        "prompt_per_token_ms": 90.74471484375,
+        "prompt_per_second": 11.019925531992286,
+        "predicted_n": 32,
+        "predicted_ms": 18318.167,
+        "predicted_per_token_ms": 572.44271875,
+        "predicted_per_second": 1.7468996761520952,
+        "client_ttft_ms": 743397.3658549949,
+        "client_total_ms": 761720.5945290043,
+        "peak_vmhwm_kib": 6221556,
+        "server_lifetime_ms": 774267.9565699946
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\n</think>\n\n739261\n</think>\n\n739261\n</think>\n\n73926"
+      }
+    },
+    {
+      "cell_id": "12-4B-8192-f16-r53",
+      "group": "4B-8192-f16-r53",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "r53",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 8192,
+        "prompt_ms": 683353.544,
+        "prompt_per_token_ms": 83.4171806640625,
+        "prompt_per_second": 11.987938120651643,
+        "predicted_n": 32,
+        "predicted_ms": 15679.184,
+        "predicted_per_token_ms": 489.9745,
+        "predicted_per_second": 2.040922537805539,
+        "client_ttft_ms": 683369.5767449972,
+        "client_total_ms": 699054.0282599977,
+        "peak_vmhwm_kib": 5846644,
+        "server_lifetime_ms": 711361.374414002
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\nThe archive holds reports about weather, shipping schedules and harbour maintenance. The archive holds reports about weather, shipping schedules and harbour maintenance"
+      }
+    },
+    {
+      "cell_id": "13-2B-chat-q8_0-r50",
+      "group": "2B-chat-q8_0-r50",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "r50",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2723392,
+        "server_lifetime_ms": 13749.514985014684
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "42",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 40,
+              "prompt_ms": 1691.29,
+              "prompt_per_token_ms": 42.28225,
+              "prompt_per_second": 23.6505862389064,
+              "predicted_n": 3,
+              "predicted_ms": 403.066,
+              "predicted_per_token_ms": 134.35533333333333,
+              "predicted_per_second": 7.442949789860719
+            },
+            "client_ttft_ms": 1695.7457999815233,
+            "client_total_ms": 2100.2206159755588
+          },
+          {
+            "reply": "482917",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 69,
+              "prompt_ms": 2499.451,
+              "prompt_per_token_ms": 36.22392753623188,
+              "prompt_per_second": 27.606062291279166,
+              "predicted_n": 7,
+              "predicted_ms": 1162.474,
+              "predicted_per_token_ms": 166.0677142857143,
+              "predicted_per_second": 6.0216400538850765
+            },
+            "client_ttft_ms": 2502.882706001401,
+            "client_total_ms": 3666.3964859908447
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "14-2B-chat-q8_0-r53",
+      "group": "2B-chat-q8_0-r53",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "r53",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2580456,
+        "server_lifetime_ms": 13316.936627001269
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "42",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 40,
+              "prompt_ms": 1540.426,
+              "prompt_per_token_ms": 38.51065,
+              "prompt_per_second": 25.966842938252146,
+              "predicted_n": 3,
+              "predicted_ms": 397.632,
+              "predicted_per_token_ms": 132.544,
+              "predicted_per_second": 7.544664413326895
+            },
+            "client_ttft_ms": 1544.2891489947215,
+            "client_total_ms": 1943.066253006691
+          },
+          {
+            "reply": "482917",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 69,
+              "prompt_ms": 2270.491,
+              "prompt_per_token_ms": 32.90566666666667,
+              "prompt_per_second": 30.389902448413142,
+              "predicted_n": 7,
+              "predicted_ms": 1162.991,
+              "predicted_per_token_ms": 166.14157142857144,
+              "predicted_per_second": 6.018963173403749
+            },
+            "client_ttft_ms": 2273.9327650051564,
+            "client_total_ms": 3438.4120060130954
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "15-4B-chat-q8_0-r50",
+      "group": "4B-chat-q8_0-r50",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "r50",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 5974628,
+        "server_lifetime_ms": 26783.587345998967
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "42",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 40,
+              "prompt_ms": 4201.278,
+              "prompt_per_token_ms": 105.03195000000001,
+              "prompt_per_second": 9.520912446165191,
+              "predicted_n": 3,
+              "predicted_ms": 842.996,
+              "predicted_per_token_ms": 280.9986666666667,
+              "predicted_per_second": 3.5587357472633325
+            },
+            "client_ttft_ms": 4205.647336988477,
+            "client_total_ms": 5049.411701009376
+          },
+          {
+            "reply": "482917",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 69,
+              "prompt_ms": 6411.535,
+              "prompt_per_token_ms": 92.92079710144927,
+              "prompt_per_second": 10.761853440712716,
+              "predicted_n": 7,
+              "predicted_ms": 3076.344,
+              "predicted_per_token_ms": 439.4777142857143,
+              "predicted_per_second": 2.275428235593939
+            },
+            "client_ttft_ms": 6415.027585986536,
+            "client_total_ms": 9492.771903984249
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "16-4B-chat-q8_0-r53",
+      "group": "4B-chat-q8_0-r53",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "r53",
+      "threads": 8,
+      "kv_type": "q8_0",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 5600128,
+        "server_lifetime_ms": 25115.943835000508
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "42",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 40,
+              "prompt_ms": 3841.698,
+              "prompt_per_token_ms": 96.04245,
+              "prompt_per_second": 10.41206258274336,
+              "predicted_n": 3,
+              "predicted_ms": 839.878,
+              "predicted_per_token_ms": 279.95933333333335,
+              "predicted_per_second": 3.5719473542585947
+            },
+            "client_ttft_ms": 3845.9689960000105,
+            "client_total_ms": 4687.424097006442
+          },
+          {
+            "reply": "482917",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 69,
+              "prompt_ms": 5921.874,
+              "prompt_per_token_ms": 85.82426086956521,
+              "prompt_per_second": 11.651717007150102,
+              "predicted_n": 7,
+              "predicted_ms": 2522.736,
+              "predicted_per_token_ms": 360.3908571428571,
+              "predicted_per_second": 2.7747651755871403
+            },
+            "client_ttft_ms": 5925.708932016278,
+            "client_total_ms": 8449.954790004995
+          }
+        ],
+        "correct": true
+      }
+    }
+  ]
+}

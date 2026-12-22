@@ -1,0 +1,677 @@
+diff -ruN a/ggml/src/ggml-cpu/ops.cpp b/ggml/src/ggml-cpu/ops.cpp
+--- a/ggml/src/ggml-cpu/ops.cpp	2026-12-21 23:47:04.723611903 +0800
++++ b/ggml/src/ggml-cpu/ops.cpp	2026-12-22 02:00:01.472771455 +0800
+@@ -9328,21 +9328,29 @@
+         spine_k1_fa_trace(params, dst, "B1", first, last);
+         if (ith == 0 && spine_k1_flag("SPINE_K1_TRACE")) {
+             fprintf(stderr, "K1_FA group=4 stack_bytes=%zu shared=K,V\n",
+-                gqa_v2 ? sizeof(spine_k1_group_scratch_v2) : sizeof(spine_k1_group_scratch));
++                gqa_v2 ? sizeof(spine_k1_multi_scratch) : sizeof(spine_k1_group_scratch));
+         }
+-        auto chunk_fn = gqa_v2 ? spine_k1_gqa_chunk_v2 : spine_k1_gqa_chunk;
+         if (use_split_kv_path) {
+             const int64_t partial_size = 2 + DV;
+             float * base = (float *) params->wdata + nth*(DK + 2*DV + CACHE_LINE_SIZE_F32);
+-            for (int64_t group = 0; group < nek2; ++group) {
+-                chunk_fn(params, dst, group, first, last,
++            if (gqa_v2) {
++                spine_k1_gqa_chunk_v2_groups(params, dst, 0, nek2, first, last,
+                     base + ith*partial_size, nth*partial_size);
++            } else {
++                for (int64_t group = 0; group < nek2; ++group) {
++                    spine_k1_gqa_chunk(params, dst, group, first, last,
++                        base + ith*partial_size, nth*partial_size);
++                }
+             }
+             ggml_barrier(params->threadpool);
+             ggml_flash_attn_ext_reduce_partials(params, dst, nth, chunk_size);
+         } else {
+             for (int64_t group = ith; group < nek2; group += nth) {
+-                chunk_fn(params, dst, group, 0, nek1, nullptr, 0);
++                if (gqa_v2) {
++                    spine_k1_gqa_chunk_v2_groups(params, dst, group, group + 1, 0, nek1, nullptr, 0);
++                } else {
++                    spine_k1_gqa_chunk(params, dst, group, 0, nek1, nullptr, 0);
++                }
+             }
+         }
+         return;
+@@ -11093,6 +11101,36 @@
+ 
+     const float scale = 1.0f / sqrtf((float) S_v);
+ 
++#if defined(__riscv_v_intrinsic)
++    const char * env_gdn_rvv = getenv("SPINE_GDN_RVV");
++    const bool gdn_rvv_ok = !(env_gdn_rvv != nullptr && env_gdn_rvv[0] == '0');
++    const bool gdn_use_rvv = !kda && K == 1 && (n_tokens == 1 || spine_k1_flag("SPINE_GDN_PREFILL")) && gdn_rvv_ok;
++    const bool gdn_use_r2  = gdn_use_rvv && spine_k1_flag("SPINE_K1_GDN_REVISION") && S_v == 128 && __riscv_vsetvlmax_e32m8() == 64;
++    const char * env_trace = getenv("SPINE_K1_TRACE");
++    const bool gdn_trace   = env_trace != nullptr && strcmp(env_trace, "1") == 0;
++    if (gdn_use_rvv && n_tokens > 1) {
++        static const bool logged = [] {
++            fprintf(stderr, "SPINE_GDN_PREFILL: scalar-gate K1 RVV fusion enabled\n");
++            return true;
++        }();
++        (void) logged;
++    }
++    if (gdn_use_r2) {
++        if (gdn_trace) {
++            static thread_local bool worker_logged = false;
++            if (!worker_logged) {
++                fprintf(stderr, "K1_GDN_R2 worker=%d workers=%d state=128\n", params->ith, params->nth);
++                worker_logged = true;
++            }
++        }
++        static const bool r2_logged = [] {
++            fprintf(stderr, "SPINE_GDN_PREFILL_R2: retained two state segments; S=128; VLEN=256\n");
++            return true;
++        }();
++        (void) r2_logged;
++    }
++#endif
++
+     for (int64_t ir = ir0; ir < ir1; ++ir) {
+         const int64_t iv1 = ir % H; // head_index
+         const int64_t iv3 = ir / H; // sequence
+@@ -11138,30 +11176,11 @@
+             // so row j of s_out = column j of S (contiguous access)
+ 
+ #if defined(__riscv_v_intrinsic)
+-            if (!kda && K == 1 && (n_tokens == 1 || spine_k1_flag("SPINE_GDN_PREFILL")) && !(getenv("SPINE_GDN_RVV") != nullptr && getenv("SPINE_GDN_RVV")[0] == "0"[0])) {
+-                if (n_tokens > 1) {
+-                    static const bool logged = [] {
+-                        fprintf(stderr, "SPINE_GDN_PREFILL: scalar-gate K1 RVV fusion enabled\n");
+-                        return true;
+-                    }();
+-                    (void) logged;
+-                }
+-                if (spine_k1_flag("SPINE_K1_GDN_REVISION") && n_tokens > 1 && S_v == 128 && __riscv_vsetvlmax_e32m8() == 64) {
+-                    if (getenv("SPINE_K1_TRACE") != nullptr && strcmp(getenv("SPINE_K1_TRACE"), "1") == 0) {
+-                        static thread_local bool worker_logged = false;
+-                        if (!worker_logged) {
+-                            fprintf(stderr, "K1_GDN_R2 worker=%d workers=%d state=128\n", params->ith, params->nth);
+-                            worker_logged = true;
+-                        }
+-                    }
+-                    static const bool r2_logged = [] {
+-                        fprintf(stderr, "SPINE_GDN_PREFILL_R2: retained two state segments; S=128; VLEN=256\n");
+-                        return true;
+-                    }();
+-                    (void) r2_logged;
++            if (gdn_use_rvv) {
++                if (gdn_use_r2) {
+                     spine_k1_gdn_prefill128(s_out, k_d, v_d, q_d, expf(g_d[0]), beta_val, scale, attn_data);
+                 } else {
+-                ggml_gdn_decode_step_rvv(s_out, k_d, v_d, q_d, expf(g_d[0]), beta_val, scale, S_v, attn_data);
++                    ggml_gdn_decode_step_rvv(s_out, k_d, v_d, q_d, expf(g_d[0]), beta_val, scale, S_v, attn_data);
+                 }
+             } else
+ #endif
+diff -ruN a/ggml/src/ggml-cpu/spine-k1-local-attention.h b/ggml/src/ggml-cpu/spine-k1-local-attention.h
+--- a/ggml/src/ggml-cpu/spine-k1-local-attention.h	2026-12-21 23:47:04.704612244 +0800
++++ b/ggml/src/ggml-cpu/spine-k1-local-attention.h	2026-12-22 02:00:01.428772348 +0800
+@@ -199,15 +199,44 @@
+     }
+ }
+ 
+-struct alignas(64) spine_k1_group_scratch_v2 {
+-    ggml_fp16_t query[4][256];
+-    float       value_f32[4][256];
+-    float       maximum[4];
+-    float       total[4];
++static constexpr int   SPINE_K1_FA_TILE_T     = 16;
++static constexpr int   SPINE_K1_FA_MAX_GROUPS = 4;
++static constexpr float SPINE_K1_FA_EXP_MIN    = -87.33654f;
++
++#if defined(__riscv_v_intrinsic) && defined(__riscv_zvfh)
++struct alignas(64) spine_k1_multi_scratch {
++    _Float16 query_f16[SPINE_K1_FA_MAX_GROUPS][4][256];
++    float    value_f32[SPINE_K1_FA_MAX_GROUPS][4][256];
++    float    scores[SPINE_K1_FA_MAX_GROUPS][4][SPINE_K1_FA_TILE_T];
++    float    maximum[SPINE_K1_FA_MAX_GROUPS][4];
++    float    total[SPINE_K1_FA_MAX_GROUPS][4];
+ };
+ 
++// Evaluate exp(x) for non-positive scores. Zero lanes below SPINE_K1_FA_EXP_MIN.
++static inline vfloat32m2_t spine_k1_expf_nonpos_f32m2(vfloat32m2_t x, size_t vl) {
++    const vbool16_t    under = __riscv_vmflt_vf_f32m2_b16(x, SPINE_K1_FA_EXP_MIN, vl);
++    const vfloat32m2_t xc    = __riscv_vfmax_vf_f32m2(x, SPINE_K1_FA_EXP_MIN, vl);
++    const vfloat32m2_t r     = __riscv_vfmv_v_f_f32m2(0x1.8p23f, vl);
++    const vfloat32m2_t z     = __riscv_vfmacc_vf_f32m2(r, 0x1.715476p+0f, xc, vl);
++    const vfloat32m2_t n     = __riscv_vfsub_vv_f32m2(z, r, vl);
++    const vfloat32m2_t b     = __riscv_vfnmsac_vf_f32m2(
++        __riscv_vfnmsac_vf_f32m2(xc, 0x1.62e4p-1f, n, vl), 0x1.7f7d1cp-20f, n, vl);
++    const vuint32m2_t  e     = __riscv_vsll_vx_u32m2(__riscv_vreinterpret_v_f32m2_u32m2(z), 23, vl);
++    const vfloat32m2_t k     = __riscv_vreinterpret_v_u32m2_f32m2(__riscv_vadd_vx_u32m2(e, 0x3f800000, vl));
++    const vfloat32m2_t u     = __riscv_vfmul_vv_f32m2(b, b, vl);
++    const vfloat32m2_t j     = __riscv_vfmacc_vv_f32m2(
++        __riscv_vfmul_vf_f32m2(b, 0x1.ffffecp-1f, vl),
++        __riscv_vfmacc_vv_f32m2(
++            __riscv_vfmacc_vf_f32m2(__riscv_vfmv_v_f_f32m2(0x1.fffdb6p-2f, vl), 0x1.555e66p-3f, b, vl),
++            __riscv_vfmacc_vf_f32m2(__riscv_vfmv_v_f_f32m2(0x1.573e2ep-5f, vl), 0x1.0e4020p-7f, b, vl), u, vl),
++        u, vl);
++    const vfloat32m2_t w     = __riscv_vfmacc_vv_f32m2(k, j, k, vl);
++    return __riscv_vmerge_vvm_f32m2(w, __riscv_vfmv_v_f_f32m2(0.0f, vl), under, vl);
++}
++#endif
++
+ static inline void spine_k1_dot4_v2(const ggml_fp16_t * key,
+-        const ggml_fp16_t query[4][256], float result[4]) {
++        const _Float16 query[4][256], float result[4]) {
+ #if defined(__riscv_v_intrinsic) && defined(__riscv_zvfh)
+     const size_t vl16 = __riscv_vsetvl_e16m2(32);
+     const size_t vl32 = __riscv_vsetvlmax_e32m4();
+@@ -215,10 +244,10 @@
+     vfloat32m4_t s0 = zero, s1 = zero, s2 = zero, s3 = zero;
+     for (int i = 0; i < 256; i += 32) {
+         const vfloat16m2_t ax  = __riscv_vle16_v_f16m2((const _Float16 *) (key + i), vl16);
+-        const vfloat16m2_t ay0 = __riscv_vle16_v_f16m2((const _Float16 *) (query[0] + i), vl16);
+-        const vfloat16m2_t ay1 = __riscv_vle16_v_f16m2((const _Float16 *) (query[1] + i), vl16);
+-        const vfloat16m2_t ay2 = __riscv_vle16_v_f16m2((const _Float16 *) (query[2] + i), vl16);
+-        const vfloat16m2_t ay3 = __riscv_vle16_v_f16m2((const _Float16 *) (query[3] + i), vl16);
++        const vfloat16m2_t ay0 = __riscv_vle16_v_f16m2(query[0] + i, vl16);
++        const vfloat16m2_t ay1 = __riscv_vle16_v_f16m2(query[1] + i, vl16);
++        const vfloat16m2_t ay2 = __riscv_vle16_v_f16m2(query[2] + i, vl16);
++        const vfloat16m2_t ay3 = __riscv_vle16_v_f16m2(query[3] + i, vl16);
+         s0 = __riscv_vfwmacc_vv_f32m4(s0, ax, ay0, vl16);
+         s1 = __riscv_vfwmacc_vv_f32m4(s1, ax, ay1, vl16);
+         s2 = __riscv_vfwmacc_vv_f32m4(s2, ax, ay2, vl16);
+@@ -226,11 +255,18 @@
+     }
+     const size_t vl1 = __riscv_vsetvlmax_e32m1();
+     const vfloat32m1_t vzero = __riscv_vfmv_v_f_f32m1(0.0f, vl1);
+-#define SPINE_REDUCE_V2(H) {         const vfloat32m1_t p01 = __riscv_vfadd_vv_f32m1(__riscv_vget_v_f32m4_f32m1(s##H, 0), __riscv_vget_v_f32m4_f32m1(s##H, 1), vl1);         const vfloat32m1_t p23 = __riscv_vfadd_vv_f32m1(__riscv_vget_v_f32m4_f32m1(s##H, 2), __riscv_vget_v_f32m4_f32m1(s##H, 3), vl1);         const vfloat32m1_t red = __riscv_vfredusum_vs_f32m1_f32m1(__riscv_vfadd_vv_f32m1(p01, p23, vl1), vzero, vl1);         result[H] = __riscv_vfmv_f_s_f32m1_f32(red); }
++#define SPINE_REDUCE_V2(H) { \
++        const vfloat32m1_t p01 = __riscv_vfadd_vv_f32m1(__riscv_vget_v_f32m4_f32m1(s##H, 0), __riscv_vget_v_f32m4_f32m1(s##H, 1), vl1); \
++        const vfloat32m1_t p23 = __riscv_vfadd_vv_f32m1(__riscv_vget_v_f32m4_f32m1(s##H, 2), __riscv_vget_v_f32m4_f32m1(s##H, 3), vl1); \
++        const vfloat32m1_t red = __riscv_vfredusum_vs_f32m1_f32m1(__riscv_vfadd_vv_f32m1(p01, p23, vl1), vzero, vl1); \
++        result[H] = __riscv_vfmv_f_s_f32m1_f32(red); }
+     SPINE_REDUCE_V2(0); SPINE_REDUCE_V2(1); SPINE_REDUCE_V2(2); SPINE_REDUCE_V2(3);
+ #undef SPINE_REDUCE_V2
+ #else
+-    spine_k1_dot4(key, query, result);
++    GGML_UNUSED(key);
++    GGML_UNUSED(query);
++    GGML_UNUSED(result);
++    GGML_ABORT("spine_k1_dot4_v2 requires RVV zvfh");
+ #endif
+ }
+ 
+@@ -246,91 +282,227 @@
+ #endif
+ }
+ 
+-static inline void spine_k1_mad4_f32(float acc[4][256], const ggml_fp16_t * value,
+-        const float weight[4], const bool active[4]) {
+ #if defined(__riscv_v_intrinsic) && defined(__riscv_zvfh)
++static inline void spine_k1_softmax_tile(spine_k1_multi_scratch & scratch,
++        int ng, int len, int64_t ic0, float scale,
++        const ggml_fp16_t * const masks[SPINE_K1_FA_MAX_GROUPS][4],
++        float rescale[SPINE_K1_FA_MAX_GROUPS][4]) {
++    const size_t vl = __riscv_vsetvl_e32m2(len);
++    const vfloat32m1_t vneg_inf = __riscv_vfmv_v_f_f32m1(-INFINITY, 1);
++    const vfloat32m1_t vzero1   = __riscv_vfmv_v_f_f32m1(0.0f, 1);
++    for (int g = 0; g < ng; ++g) {
++        for (int h = 0; h < 4; ++h) {
++            const vfloat32m2_t v_raw = __riscv_vle32_v_f32m2(scratch.scores[g][h], vl);
++            vfloat32m2_t v_scores;
++            if (masks[g][h]) {
++                const vfloat16m1_t v_m16 = __riscv_vle16_v_f16m1((const _Float16 *) (masks[g][h] + ic0), vl);
++                v_scores = __riscv_vfmacc_vf_f32m2(__riscv_vfwcvt_f_f_v_f32m2(v_m16, vl), scale, v_raw, vl);
++            } else {
++                v_scores = __riscv_vfmul_vf_f32m2(v_raw, scale, vl);
++            }
++            const float tile_max = __riscv_vfmv_f_s_f32m1_f32(
++                __riscv_vfredmax_vs_f32m2_f32m1(v_scores, vneg_inf, vl));
++            if (!(tile_max > -INFINITY)) {
++                rescale[g][h] = 1.0f;
++                __riscv_vse32_v_f32m2(scratch.scores[g][h], __riscv_vfmv_v_f_f32m2(0.0f, vl), vl);
++                continue;
++            }
++            const float m_old = scratch.maximum[g][h];
++            const float m_new = fmaxf(m_old, tile_max);
++            const float ms = (m_old == -INFINITY) ? 0.0f : (m_new > m_old ? expf(m_old - m_new) : 1.0f);
++            rescale[g][h] = ms;
++            const vfloat32m2_t v_w = spine_k1_expf_nonpos_f32m2(__riscv_vfsub_vf_f32m2(v_scores, m_new, vl), vl);
++            __riscv_vse32_v_f32m2(scratch.scores[g][h], v_w, vl);
++            const float tile_sum = __riscv_vfmv_f_s_f32m1_f32(
++                __riscv_vfredusum_vs_f32m2_f32m1(v_w, vzero1, vl));
++            scratch.maximum[g][h] = m_new;
++            scratch.total[g][h]   = scratch.total[g][h] * ms + tile_sum;
++        }
++    }
++}
++
++static inline void spine_k1_init_groups(spine_k1_multi_scratch & scratch,
++        const ggml_tensor * q, const ggml_tensor * mask, int64_t g0, int ng,
++        const ggml_fp16_t * masks[SPINE_K1_FA_MAX_GROUPS][4]) {
+     const size_t vl16 = __riscv_vsetvl_e16m2(32);
+     const size_t vl32 = __riscv_vsetvlmax_e32m4();
+-    for (int i = 0; i < 256; i += 32) {
+-        const vfloat16m2_t vx  = __riscv_vle16_v_f16m2((const _Float16 *) (value + i), vl16);
+-        const vfloat32m4_t vxf = __riscv_vfwcvt_f_f_v_f32m4(vx, vl16);
++    for (int g = 0; g < ng; ++g) {
+         for (int h = 0; h < 4; ++h) {
+-            if (active[h]) {
+-                vfloat32m4_t vy = __riscv_vle32_v_f32m4(acc[h] + i, vl32);
+-                vy = __riscv_vfmacc_vf_f32m4(vy, weight[h], vxf, vl32);
+-                __riscv_vse32_v_f32m4(acc[h] + i, vy, vl32);
++            const int64_t head = 4 * (g0 + g) + h;
++            const float * q_src = (const float *) ((const char *) q->data + (size_t) head * q->nb[2]);
++            for (int off = 0; off < 256; off += 32) {
++                const vfloat32m4_t vq = __riscv_vle32_v_f32m4(q_src + off, vl32);
++                __riscv_vse16_v_f16m2(scratch.query_f16[g][h] + off, __riscv_vfncvt_f_f_w_f16m2(vq, vl16), vl16);
+             }
++            memset(scratch.value_f32[g][h], 0, sizeof(scratch.value_f32[g][h]));
++            scratch.maximum[g][h] = -INFINITY;
++            scratch.total[g][h]   = 0.0f;
++            masks[g][h] = mask ? (const ggml_fp16_t *) ((const char *) mask->data +
++                (size_t) (head % mask->ne[2]) * mask->nb[2]) : nullptr;
+         }
+     }
+-#else
+-    for (int h = 0; h < 4; ++h) {
+-        if (active[h]) {
+-            for (int i = 0; i < 256; ++i) {
+-                acc[h][i] += weight[h] * GGML_CPU_FP16_TO_FP32(value[i]);
++}
++
++static inline void spine_k1_store_groups(spine_k1_multi_scratch & scratch,
++        ggml_tensor * dst, int64_t g0, int ng, float * partials, int64_t stride) {
++    for (int g = 0; g < ng; ++g) {
++        for (int h = 0; h < 4; ++h) {
++            const int64_t head = 4 * (g0 + g) + h;
++            if (partials) {
++                float * out = partials + head * stride;
++                out[0] = scratch.maximum[g][h];
++                out[1] = scratch.total[g][h];
++                memcpy(out + 2, scratch.value_f32[g][h], sizeof(scratch.value_f32[g][h]));
++            } else {
++                const float inv = scratch.total[g][h] == 0.0f ? 0.0f : 1.0f / scratch.total[g][h];
++                spine_k1_scale_f32_256(scratch.value_f32[g][h], inv);
++                memcpy((char *) dst->data + (size_t) head * dst->nb[1], scratch.value_f32[g][h], sizeof(scratch.value_f32[g][h]));
+             }
+         }
+     }
+-#endif
+ }
+ 
+-static void spine_k1_gqa_chunk_v2(const ggml_compute_params * p, ggml_tensor * dst,
+-        int64_t group, int64_t first, int64_t last, float * partials, int64_t stride) {
++static inline int spine_k1_compact_active(const spine_k1_multi_scratch & scratch,
++        int g, int len, int active_t[SPINE_K1_FA_TILE_T],
++        float w0[SPINE_K1_FA_TILE_T], float w1[SPINE_K1_FA_TILE_T],
++        float w2[SPINE_K1_FA_TILE_T], float w3[SPINE_K1_FA_TILE_T]) {
++    int n_active = 0;
++    for (int t = 0; t < len; ++t) {
++        const float sw0 = scratch.scores[g][0][t];
++        const float sw1 = scratch.scores[g][1][t];
++        const float sw2 = scratch.scores[g][2][t];
++        const float sw3 = scratch.scores[g][3][t];
++        if ((sw0 + sw1 + sw2 + sw3) > 0.0f) {
++            active_t[n_active] = t;
++            w0[n_active] = sw0;
++            w1[n_active] = sw1;
++            w2[n_active] = sw2;
++            w3[n_active] = sw3;
++            ++n_active;
++        }
++    }
++    return n_active;
++}
++
++static void spine_k1_gqa_chunk_v2_groups(const ggml_compute_params * p, ggml_tensor * dst,
++        int64_t g_begin, int64_t g_end, int64_t first, int64_t last, float * partials, int64_t stride) {
+     GGML_UNUSED(p);
+-    spine_k1_group_scratch_v2 scratch;
+-    const auto * q = dst->src[0];
+-    const auto * k = dst->src[1];
+-    const auto * v = dst->src[2];
++    spine_k1_multi_scratch scratch;
++    const auto * q    = dst->src[0];
++    const auto * k    = dst->src[1];
++    const auto * v    = dst->src[2];
+     const auto * mask = dst->src[3];
+-    const ggml_fp16_t * masks[4];
+     float scale;
+     memcpy(&scale, dst->op_params, sizeof(scale));
+-    const auto convert = ggml_get_type_traits_cpu(GGML_TYPE_F16)->from_float;
+-    for (int h = 0; h < 4; ++h) {
+-        const int64_t head = 4*group + h;
+-        convert((const float *) ((const char *) q->data + head*q->nb[2]), scratch.query[h], 256);
+-        memset(scratch.value_f32[h], 0, sizeof(scratch.value_f32[h]));
+-        scratch.maximum[h] = -INFINITY;
+-        scratch.total[h] = 0.0f;
+-        masks[h] = mask ? (const ggml_fp16_t *) ((const char *) mask->data +
+-            (head % mask->ne[2])*mask->nb[2]) : nullptr;
+-    }
+-    for (int64_t ic = first; ic < last; ++ic) {
+-        float score[4], weight[4] = {1, 1, 1, 1};
+-        bool active[4];
+-        const auto * key = (const ggml_fp16_t *) ((const char *) k->data + ic*k->nb[1] + group*k->nb[2]);
+-        const auto * value = (const ggml_fp16_t *) ((const char *) v->data + ic*v->nb[1] + group*v->nb[2]);
+-        spine_k1_dot4_v2(key, scratch.query, score);
+-        for (int h = 0; h < 4; ++h) {
+-            const float mv = masks[h] ? GGML_CPU_FP16_TO_FP32(masks[h][ic]) : 0.0f;
+-            active[h] = mv != -INFINITY;
+-            if (!active[h]) continue;
+-            const float s = score[h]*scale + mv;
+-            float ms = 1.0f;
+-            if (s > scratch.maximum[h]) {
+-                ms = expf(scratch.maximum[h] - s);
+-                scratch.maximum[h] = s;
+-                spine_k1_scale_f32_256(scratch.value_f32[h], ms);
+-            } else {
+-                weight[h] = expf(s - scratch.maximum[h]);
++    const size_t vl16  = __riscv_vsetvl_e16m2(32);
++    const size_t vl32  = __riscv_vsetvlmax_e32m4();
++    const size_t k_nb1 = k->nb[1];
++    const size_t k_nb2 = k->nb[2];
++    const size_t v_nb1 = v->nb[1];
++    const size_t v_nb2 = v->nb[2];
++
++    for (int64_t g0 = g_begin; g0 < g_end; g0 += SPINE_K1_FA_MAX_GROUPS) {
++        const int ng = (int) std::min<int64_t>(SPINE_K1_FA_MAX_GROUPS, g_end - g0);
++        const ggml_fp16_t * masks[SPINE_K1_FA_MAX_GROUPS][4];
++        spine_k1_init_groups(scratch, q, mask, g0, ng, masks);
++
++        for (int64_t ic0 = first; ic0 < last; ic0 += SPINE_K1_FA_TILE_T) {
++            const int len = (int) std::min<int64_t>(SPINE_K1_FA_TILE_T, last - ic0);
++
++            // Phase A: contiguous F16 K scan across all active groups.
++            for (int t = 0; t < len; ++t) {
++                const char * k_row = (const char *) k->data + (size_t) (ic0 + t) * k_nb1 + (size_t) g0 * k_nb2;
++                if (ic0 + t + 2 < last) {
++                    const char * next_k = k_row + 2 * k_nb1;
++                    __builtin_prefetch(next_k, 0, 0);
++                    __builtin_prefetch(next_k + 256, 0, 0);
++                    if (ng >= 2) {
++                        __builtin_prefetch(next_k + 512, 0, 0);
++                        __builtin_prefetch(next_k + 768, 0, 0);
++                    }
++                }
++                for (int g = 0; g < ng; ++g) {
++                    const ggml_fp16_t * key = (const ggml_fp16_t *) (k_row + (size_t) g * k_nb2);
++                    float s[4];
++                    spine_k1_dot4_v2(key, scratch.query_f16[g], s);
++                    scratch.scores[g][0][t] = s[0];
++                    scratch.scores[g][1][t] = s[1];
++                    scratch.scores[g][2][t] = s[2];
++                    scratch.scores[g][3][t] = s[3];
++                }
++            }
++
++            // Phase B: vectorized online softmax over the token tile.
++            float rescale[SPINE_K1_FA_MAX_GROUPS][4];
++            spine_k1_softmax_tile(scratch, ng, len, ic0, scale, masks, rescale);
++
++            // Phase C: register-tiled F16 V accumulation over active tokens only.
++            for (int g = 0; g < ng; ++g) {
++                int   active_t[SPINE_K1_FA_TILE_T];
++                float w0[SPINE_K1_FA_TILE_T], w1[SPINE_K1_FA_TILE_T];
++                float w2[SPINE_K1_FA_TILE_T], w3[SPINE_K1_FA_TILE_T];
++                const int n_active = spine_k1_compact_active(scratch, g, len, active_t, w0, w1, w2, w3);
++                const float r0 = rescale[g][0];
++                const float r1 = rescale[g][1];
++                const float r2 = rescale[g][2];
++                const float r3 = rescale[g][3];
++                if (n_active == 0 && r0 == 1.0f && r1 == 1.0f && r2 == 1.0f && r3 == 1.0f) {
++                    continue;
++                }
++                const char * v_gbase = (const char *) v->data + (size_t) ic0 * v_nb1 + (size_t) (g0 + g) * v_nb2;
++                for (int b = 0; b < 8; ++b) {
++                    const int off = b * 32;
++                    vfloat32m4_t acc0 = (r0 == 0.0f) ? __riscv_vfmv_v_f_f32m4(0.0f, vl32)
++                                                     : __riscv_vle32_v_f32m4(scratch.value_f32[g][0] + off, vl32);
++                    vfloat32m4_t acc1 = (r1 == 0.0f) ? __riscv_vfmv_v_f_f32m4(0.0f, vl32)
++                                                     : __riscv_vle32_v_f32m4(scratch.value_f32[g][1] + off, vl32);
++                    vfloat32m4_t acc2 = (r2 == 0.0f) ? __riscv_vfmv_v_f_f32m4(0.0f, vl32)
++                                                     : __riscv_vle32_v_f32m4(scratch.value_f32[g][2] + off, vl32);
++                    vfloat32m4_t acc3 = (r3 == 0.0f) ? __riscv_vfmv_v_f_f32m4(0.0f, vl32)
++                                                     : __riscv_vle32_v_f32m4(scratch.value_f32[g][3] + off, vl32);
++                    if (r0 != 0.0f && r0 != 1.0f) acc0 = __riscv_vfmul_vf_f32m4(acc0, r0, vl32);
++                    if (r1 != 0.0f && r1 != 1.0f) acc1 = __riscv_vfmul_vf_f32m4(acc1, r1, vl32);
++                    if (r2 != 0.0f && r2 != 1.0f) acc2 = __riscv_vfmul_vf_f32m4(acc2, r2, vl32);
++                    if (r3 != 0.0f && r3 != 1.0f) acc3 = __riscv_vfmul_vf_f32m4(acc3, r3, vl32);
++                    for (int ai = 0; ai < n_active; ++ai) {
++                        const _Float16 * vp = (const _Float16 *) (v_gbase + (size_t) active_t[ai] * v_nb1) + off;
++                        if (b == 0 && ai + 2 < n_active) {
++                            const char * next_v = v_gbase + (size_t) active_t[ai + 2] * v_nb1;
++                            __builtin_prefetch(next_v, 0, 0);
++                            __builtin_prefetch(next_v + 256, 0, 0);
++                        }
++                        const vfloat16m2_t vx  = __riscv_vle16_v_f16m2(vp, vl16);
++                        const vfloat32m4_t vxf = __riscv_vfwcvt_f_f_v_f32m4(vx, vl16);
++                        acc0 = __riscv_vfmacc_vf_f32m4(acc0, w0[ai], vxf, vl32);
++                        acc1 = __riscv_vfmacc_vf_f32m4(acc1, w1[ai], vxf, vl32);
++                        acc2 = __riscv_vfmacc_vf_f32m4(acc2, w2[ai], vxf, vl32);
++                        acc3 = __riscv_vfmacc_vf_f32m4(acc3, w3[ai], vxf, vl32);
++                    }
++                    __riscv_vse32_v_f32m4(scratch.value_f32[g][0] + off, acc0, vl32);
++                    __riscv_vse32_v_f32m4(scratch.value_f32[g][1] + off, acc1, vl32);
++                    __riscv_vse32_v_f32m4(scratch.value_f32[g][2] + off, acc2, vl32);
++                    __riscv_vse32_v_f32m4(scratch.value_f32[g][3] + off, acc3, vl32);
++                }
+             }
+-            scratch.total[h] = scratch.total[h]*ms + weight[h];
+-        }
+-        spine_k1_mad4_f32(scratch.value_f32, value, weight, active);
+-    }
+-    for (int h = 0; h < 4; ++h) {
+-        const int64_t head = 4*group + h;
+-        if (partials) {
+-            float * out = partials + head*stride;
+-            out[0] = scratch.maximum[h];
+-            out[1] = scratch.total[h];
+-            memcpy(out + 2, scratch.value_f32[h], sizeof(scratch.value_f32[h]));
+-        } else {
+-            const float inv = scratch.total[h] == 0.0f ? 0.0f : 1.0f/scratch.total[h];
+-            spine_k1_scale_f32_256(scratch.value_f32[h], inv);
+-            memcpy((char *) dst->data + head*dst->nb[1], scratch.value_f32[h], sizeof(scratch.value_f32[h]));
+         }
++
++        spine_k1_store_groups(scratch, dst, g0, ng, partials, stride);
+     }
+ }
++#else
++static void spine_k1_gqa_chunk_v2_groups(const ggml_compute_params * p, ggml_tensor * dst,
++        int64_t g_begin, int64_t g_end, int64_t first, int64_t last, float * partials, int64_t stride) {
++    GGML_UNUSED(p);
++    GGML_UNUSED(dst);
++    GGML_UNUSED(g_begin);
++    GGML_UNUSED(g_end);
++    GGML_UNUSED(first);
++    GGML_UNUSED(last);
++    GGML_UNUSED(partials);
++    GGML_UNUSED(stride);
++    GGML_ABORT("spine_k1_gqa_chunk_v2_groups requires RVV zvfh");
++}
++#endif
+ 
+ static bool spine_k1_fa_q8_shape(const ggml_compute_params * p, const ggml_tensor * dst) {
+ #if defined(__riscv_v_intrinsic) && defined(__riscv_zvfh)
+@@ -355,41 +527,7 @@
+         bias == 0.0f && cap == 0.0f && dst->src[4] == nullptr;
+ }
+ 
+-static constexpr int   SPINE_K1_Q8_TILE_T     = 16;
+-static constexpr int   SPINE_K1_Q8_MAX_GROUPS = 4;
+-static constexpr float SPINE_K1_Q8_EXP_MIN    = -87.33654f;
+-
+ #if defined(__riscv_v_intrinsic) && defined(__riscv_zvfh)
+-struct alignas(64) spine_k1_multi_scratch_q8 {
+-    _Float16 query_f16[SPINE_K1_Q8_MAX_GROUPS][4][256];
+-    float    value_f32[SPINE_K1_Q8_MAX_GROUPS][4][256];
+-    float    scores[SPINE_K1_Q8_MAX_GROUPS][4][SPINE_K1_Q8_TILE_T];
+-    float    maximum[SPINE_K1_Q8_MAX_GROUPS][4];
+-    float    total[SPINE_K1_Q8_MAX_GROUPS][4];
+-};
+-
+-// Evaluate exp(x) for non-positive scores. Zero lanes below SPINE_K1_Q8_EXP_MIN.
+-static inline vfloat32m2_t spine_k1_expf_nonpos_f32m2(vfloat32m2_t x, size_t vl) {
+-    const vbool16_t    under = __riscv_vmflt_vf_f32m2_b16(x, SPINE_K1_Q8_EXP_MIN, vl);
+-    const vfloat32m2_t xc    = __riscv_vfmax_vf_f32m2(x, SPINE_K1_Q8_EXP_MIN, vl);
+-    const vfloat32m2_t r     = __riscv_vfmv_v_f_f32m2(0x1.8p23f, vl);
+-    const vfloat32m2_t z     = __riscv_vfmacc_vf_f32m2(r, 0x1.715476p+0f, xc, vl);
+-    const vfloat32m2_t n     = __riscv_vfsub_vv_f32m2(z, r, vl);
+-    const vfloat32m2_t b     = __riscv_vfnmsac_vf_f32m2(
+-        __riscv_vfnmsac_vf_f32m2(xc, 0x1.62e4p-1f, n, vl), 0x1.7f7d1cp-20f, n, vl);
+-    const vuint32m2_t  e     = __riscv_vsll_vx_u32m2(__riscv_vreinterpret_v_f32m2_u32m2(z), 23, vl);
+-    const vfloat32m2_t k     = __riscv_vreinterpret_v_u32m2_f32m2(__riscv_vadd_vx_u32m2(e, 0x3f800000, vl));
+-    const vfloat32m2_t u     = __riscv_vfmul_vv_f32m2(b, b, vl);
+-    const vfloat32m2_t j     = __riscv_vfmacc_vv_f32m2(
+-        __riscv_vfmul_vf_f32m2(b, 0x1.ffffecp-1f, vl),
+-        __riscv_vfmacc_vv_f32m2(
+-            __riscv_vfmacc_vf_f32m2(__riscv_vfmv_v_f_f32m2(0x1.fffdb6p-2f, vl), 0x1.555e66p-3f, b, vl),
+-            __riscv_vfmacc_vf_f32m2(__riscv_vfmv_v_f_f32m2(0x1.573e2ep-5f, vl), 0x1.0e4020p-7f, b, vl), u, vl),
+-        u, vl);
+-    const vfloat32m2_t w     = __riscv_vfmacc_vv_f32m2(k, j, k, vl);
+-    return __riscv_vmerge_vvm_f32m2(w, __riscv_vfmv_v_f_f32m2(0.0f, vl), under, vl);
+-}
+-
+ static inline void spine_k1_dot4_q8_f16q(const block_q8_0 * kb,
+         const _Float16 query[4][256], float result[4]) {
+     const size_t vl8  = __riscv_vsetvl_e8m1(32);
+@@ -423,42 +561,28 @@
+ static void spine_k1_gqa_chunk_q8_0_groups(const ggml_compute_params * p, ggml_tensor * dst,
+         int64_t g_begin, int64_t g_end, int64_t first, int64_t last, float * partials, int64_t stride) {
+     GGML_UNUSED(p);
+-    spine_k1_multi_scratch_q8 scratch;
++    spine_k1_multi_scratch scratch;
+     const auto * q    = dst->src[0];
+     const auto * k    = dst->src[1];
+     const auto * v    = dst->src[2];
+     const auto * mask = dst->src[3];
+     float scale;
+     memcpy(&scale, dst->op_params, sizeof(scale));
+-    const size_t vl8  = __riscv_vsetvl_e8m1(32);
+-    const size_t vl16 = __riscv_vsetvl_e16m2(32);
+-    const size_t vl32 = __riscv_vsetvlmax_e32m4();
++    const size_t vl8   = __riscv_vsetvl_e8m1(32);
++    const size_t vl16  = __riscv_vsetvl_e16m2(32);
++    const size_t vl32  = __riscv_vsetvlmax_e32m4();
+     const size_t k_nb1 = k->nb[1];
+     const size_t k_nb2 = k->nb[2];
+     const size_t v_nb1 = v->nb[1];
+     const size_t v_nb2 = v->nb[2];
+ 
+-    for (int64_t g0 = g_begin; g0 < g_end; g0 += SPINE_K1_Q8_MAX_GROUPS) {
+-        const int ng = (int) std::min<int64_t>(SPINE_K1_Q8_MAX_GROUPS, g_end - g0);
+-        const ggml_fp16_t * masks[SPINE_K1_Q8_MAX_GROUPS][4];
+-        for (int g = 0; g < ng; ++g) {
+-            for (int h = 0; h < 4; ++h) {
+-                const int64_t head = 4 * (g0 + g) + h;
+-                const float * q_src = (const float *) ((const char *) q->data + (size_t) head * q->nb[2]);
+-                for (int off = 0; off < 256; off += 32) {
+-                    const vfloat32m4_t vq = __riscv_vle32_v_f32m4(q_src + off, vl32);
+-                    __riscv_vse16_v_f16m2(scratch.query_f16[g][h] + off, __riscv_vfncvt_f_f_w_f16m2(vq, vl16), vl16);
+-                }
+-                memset(scratch.value_f32[g][h], 0, sizeof(scratch.value_f32[g][h]));
+-                scratch.maximum[g][h] = -INFINITY;
+-                scratch.total[g][h]   = 0.0f;
+-                masks[g][h] = mask ? (const ggml_fp16_t *) ((const char *) mask->data +
+-                    (size_t) (head % mask->ne[2]) * mask->nb[2]) : nullptr;
+-            }
+-        }
++    for (int64_t g0 = g_begin; g0 < g_end; g0 += SPINE_K1_FA_MAX_GROUPS) {
++        const int ng = (int) std::min<int64_t>(SPINE_K1_FA_MAX_GROUPS, g_end - g0);
++        const ggml_fp16_t * masks[SPINE_K1_FA_MAX_GROUPS][4];
++        spine_k1_init_groups(scratch, q, mask, g0, ng, masks);
+ 
+-        for (int64_t ic0 = first; ic0 < last; ic0 += SPINE_K1_Q8_TILE_T) {
+-            const int len = (int) std::min<int64_t>(SPINE_K1_Q8_TILE_T, last - ic0);
++        for (int64_t ic0 = first; ic0 < last; ic0 += SPINE_K1_FA_TILE_T) {
++            const int len = (int) std::min<int64_t>(SPINE_K1_FA_TILE_T, last - ic0);
+ 
+             // Phase A: contiguous K scan across all active groups in the batch.
+             for (int t = 0; t < len; ++t) {
+@@ -481,60 +605,15 @@
+             }
+ 
+             // Phase B: vectorized online softmax over the token tile.
+-            float rescale[SPINE_K1_Q8_MAX_GROUPS][4];
+-            const size_t vl = __riscv_vsetvl_e32m2(len);
+-            const vfloat32m1_t vneg_inf = __riscv_vfmv_v_f_f32m1(-INFINITY, 1);
+-            const vfloat32m1_t vzero1   = __riscv_vfmv_v_f_f32m1(0.0f, 1);
+-            for (int g = 0; g < ng; ++g) {
+-                for (int h = 0; h < 4; ++h) {
+-                    const vfloat32m2_t v_raw = __riscv_vle32_v_f32m2(scratch.scores[g][h], vl);
+-                    vfloat32m2_t v_scores;
+-                    if (masks[g][h]) {
+-                        const vfloat16m1_t v_m16 = __riscv_vle16_v_f16m1((const _Float16 *) (masks[g][h] + ic0), vl);
+-                        v_scores = __riscv_vfmacc_vf_f32m2(__riscv_vfwcvt_f_f_v_f32m2(v_m16, vl), scale, v_raw, vl);
+-                    } else {
+-                        v_scores = __riscv_vfmul_vf_f32m2(v_raw, scale, vl);
+-                    }
+-                    const float tile_max = __riscv_vfmv_f_s_f32m1_f32(
+-                        __riscv_vfredmax_vs_f32m2_f32m1(v_scores, vneg_inf, vl));
+-                    if (!(tile_max > -INFINITY)) {
+-                        rescale[g][h] = 1.0f;
+-                        __riscv_vse32_v_f32m2(scratch.scores[g][h], __riscv_vfmv_v_f_f32m2(0.0f, vl), vl);
+-                        continue;
+-                    }
+-                    const float m_old = scratch.maximum[g][h];
+-                    const float m_new = fmaxf(m_old, tile_max);
+-                    const float ms = (m_old == -INFINITY) ? 0.0f : (m_new > m_old ? expf(m_old - m_new) : 1.0f);
+-                    rescale[g][h] = ms;
+-                    const vfloat32m2_t v_w = spine_k1_expf_nonpos_f32m2(__riscv_vfsub_vf_f32m2(v_scores, m_new, vl), vl);
+-                    __riscv_vse32_v_f32m2(scratch.scores[g][h], v_w, vl);
+-                    const float tile_sum = __riscv_vfmv_f_s_f32m1_f32(
+-                        __riscv_vfredusum_vs_f32m2_f32m1(v_w, vzero1, vl));
+-                    scratch.maximum[g][h] = m_new;
+-                    scratch.total[g][h]   = scratch.total[g][h] * ms + tile_sum;
+-                }
+-            }
++            float rescale[SPINE_K1_FA_MAX_GROUPS][4];
++            spine_k1_softmax_tile(scratch, ng, len, ic0, scale, masks, rescale);
+ 
+             // Phase C: register-tiled V accumulation over active tokens only.
+             for (int g = 0; g < ng; ++g) {
+-                int   active_t[SPINE_K1_Q8_TILE_T];
+-                float w0[SPINE_K1_Q8_TILE_T], w1[SPINE_K1_Q8_TILE_T];
+-                float w2[SPINE_K1_Q8_TILE_T], w3[SPINE_K1_Q8_TILE_T];
+-                int n_active = 0;
+-                for (int t = 0; t < len; ++t) {
+-                    const float sw0 = scratch.scores[g][0][t];
+-                    const float sw1 = scratch.scores[g][1][t];
+-                    const float sw2 = scratch.scores[g][2][t];
+-                    const float sw3 = scratch.scores[g][3][t];
+-                    if ((sw0 + sw1 + sw2 + sw3) > 0.0f) {
+-                        active_t[n_active] = t;
+-                        w0[n_active] = sw0;
+-                        w1[n_active] = sw1;
+-                        w2[n_active] = sw2;
+-                        w3[n_active] = sw3;
+-                        ++n_active;
+-                    }
+-                }
++                int   active_t[SPINE_K1_FA_TILE_T];
++                float w0[SPINE_K1_FA_TILE_T], w1[SPINE_K1_FA_TILE_T];
++                float w2[SPINE_K1_FA_TILE_T], w3[SPINE_K1_FA_TILE_T];
++                const int n_active = spine_k1_compact_active(scratch, g, len, active_t, w0, w1, w2, w3);
+                 const float r0 = rescale[g][0];
+                 const float r1 = rescale[g][1];
+                 const float r2 = rescale[g][2];
+@@ -581,21 +660,7 @@
+             }
+         }
+ 
+-        for (int g = 0; g < ng; ++g) {
+-            for (int h = 0; h < 4; ++h) {
+-                const int64_t head = 4 * (g0 + g) + h;
+-                if (partials) {
+-                    float * out = partials + head * stride;
+-                    out[0] = scratch.maximum[g][h];
+-                    out[1] = scratch.total[g][h];
+-                    memcpy(out + 2, scratch.value_f32[g][h], sizeof(scratch.value_f32[g][h]));
+-                } else {
+-                    const float inv = scratch.total[g][h] == 0.0f ? 0.0f : 1.0f / scratch.total[g][h];
+-                    spine_k1_scale_f32_256(scratch.value_f32[g][h], inv);
+-                    memcpy((char *) dst->data + (size_t) head * dst->nb[1], scratch.value_f32[g][h], sizeof(scratch.value_f32[g][h]));
+-                }
+-            }
+-        }
++        spine_k1_store_groups(scratch, dst, g0, ng, partials, stride);
+     }
+ }
+ #else

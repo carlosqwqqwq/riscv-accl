@@ -1,0 +1,47 @@
+{
+  "cell_id": "04-2B-python-base",
+  "status": "passed",
+  "failure_reason": null,
+  "memory": {
+    "scope_limit": 6999998464,
+    "swap_limit": 0,
+    "idle": 804900864,
+    "poll_s": 0.05,
+    "scope_sample_peak": 1574891520,
+    "hwm": 2686296064,
+    "used_peak": 2371149824,
+    "scope_kernel_peak": 1574891520,
+    "scope_peak": 1574891520,
+    "packed": 96436224
+  },
+  "client_exit": 0,
+  "server_exit": 0,
+  "metrics": {
+    "peak_vmhwm_kib": 2623336,
+    "server_lifetime_ms": 13589.895511977375
+  },
+  "quality": {
+    "turns": [
+      {
+        "reply": "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")",
+        "correct": true,
+        "metrics": {
+          "cache_n": 0,
+          "prompt_n": 68,
+          "prompt_ms": 2092.361,
+          "prompt_per_token_ms": 30.77001470588235,
+          "prompt_per_second": 32.49917198800781,
+          "predicted_n": 20,
+          "predicted_ms": 3711.648,
+          "predicted_per_token_ms": 185.5824,
+          "predicted_per_second": 5.388442007431738
+        },
+        "client_ttft_ms": 2096.331332984846,
+        "client_total_ms": 5809.132883994607
+      }
+    ],
+    "correct": true
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-sprint-20261222-r53/main/build/bin/libggml-cpu.so.0.16.0",
+  "split_calls_layer0": 114
+}

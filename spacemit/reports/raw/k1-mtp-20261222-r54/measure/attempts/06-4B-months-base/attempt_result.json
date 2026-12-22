@@ -1,0 +1,47 @@
+{
+  "cell_id": "06-4B-months-base",
+  "status": "passed",
+  "failure_reason": null,
+  "memory": {
+    "scope_limit": 6999998464,
+    "swap_limit": 0,
+    "idle": 806330368,
+    "poll_s": 0.05,
+    "scope_sample_peak": 3487981568,
+    "hwm": 5851566080,
+    "used_peak": 4274692096,
+    "scope_kernel_peak": 3487981568,
+    "scope_peak": 3487981568,
+    "packed": 250675200
+  },
+  "client_exit": 0,
+  "server_exit": 0,
+  "metrics": {
+    "peak_vmhwm_kib": 5714420,
+    "server_lifetime_ms": 26291.015392984264
+  },
+  "quality": {
+    "turns": [
+      {
+        "reply": "January, February, March, April, May, June, July, August, September, October, November, December",
+        "correct": true,
+        "metrics": {
+          "cache_n": 0,
+          "prompt_n": 45,
+          "prompt_ms": 4708.989,
+          "prompt_per_token_ms": 104.64419999999998,
+          "prompt_per_second": 9.556191360820762,
+          "predicted_n": 24,
+          "predicted_ms": 9610.162,
+          "predicted_per_token_ms": 400.4234166666667,
+          "predicted_per_second": 2.4973564441473517
+        },
+        "client_ttft_ms": 4712.748525023926,
+        "client_total_ms": 14324.501895025605
+      }
+    ],
+    "correct": true
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-sprint-20261222-r53/main/build/bin/libggml-cpu.so.0.16.0",
+  "split_calls_layer0": 138
+}

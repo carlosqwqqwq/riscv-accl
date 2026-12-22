@@ -1,0 +1,267 @@
+{
+  "planned": 6,
+  "completed": 6,
+  "counts": {
+    "passed": 6,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "records": [
+    {
+      "cell_id": "01-2B-months-base",
+      "group": "months",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2622828,
+        "server_lifetime_ms": 14360.960505990079
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "January, February, March, April, May, June, July, August, September, October, November, December",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 45,
+              "prompt_ms": 1691.599,
+              "prompt_per_token_ms": 37.59108888888889,
+              "prompt_per_second": 26.602049303647025,
+              "predicted_n": 24,
+              "predicted_ms": 4669.754,
+              "predicted_per_token_ms": 194.57308333333333,
+              "predicted_per_second": 5.139457024931078
+            },
+            "client_ttft_ms": 1695.5759300035425,
+            "client_total_ms": 6366.844172007404
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "02-2B-months-cp3",
+      "group": "months",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "cp3",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2698088,
+        "server_lifetime_ms": 15440.17936201999
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "January, February, March, April, May, June, July, August, September, October, November, December",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 45,
+              "prompt_ms": 1763.77,
+              "prompt_per_token_ms": 39.19488888888889,
+              "prompt_per_second": 25.513530675768383,
+              "predicted_n": 24,
+              "predicted_ms": 5406.123,
+              "predicted_per_token_ms": 225.255125,
+              "predicted_per_second": 4.439410646039685,
+              "draft_n": 18,
+              "draft_n_accepted": 17,
+              "first_accepted": 12,
+              "target_rows": 43,
+              "target_batches": 11
+            },
+            "client_ttft_ms": 1767.8473530104384,
+            "client_total_ms": 7175.45019602403
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "03-2B-months-rs3",
+      "group": "months",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "rs3",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2742904,
+        "server_lifetime_ms": 14288.616097997874
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "January, February, March, April, May, June, July, August, September, October, November, December",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 45,
+              "prompt_ms": 1931.512,
+              "prompt_per_token_ms": 42.922488888888886,
+              "prompt_per_second": 23.29781021293163,
+              "predicted_n": 24,
+              "predicted_ms": 4019.996,
+              "predicted_per_token_ms": 167.49983333333333,
+              "predicted_per_second": 5.970155194184273,
+              "draft_n": 21,
+              "draft_n_accepted": 16,
+              "first_accepted": 16,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 1935.367228987161,
+            "client_total_ms": 5957.643736997852
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "04-4B-months-rs3",
+      "group": "months",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "rs3",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 5961204,
+        "server_lifetime_ms": 25967.136492021382
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "January, February, March, April, May, June, July, August, September, October, November, December",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 45,
+              "prompt_ms": 4940.037,
+              "prompt_per_token_ms": 109.77860000000001,
+              "prompt_per_second": 9.109243513763156,
+              "predicted_n": 24,
+              "predicted_ms": 8443.048,
+              "predicted_per_token_ms": 351.7936666666667,
+              "predicted_per_second": 2.842575335352825,
+              "draft_n": 21,
+              "draft_n_accepted": 16,
+              "first_accepted": 16,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 4943.804196023848,
+            "client_total_ms": 13388.33383101155
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "05-4B-months-cp3",
+      "group": "months",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "cp3",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 5851764,
+        "server_lifetime_ms": 24386.703762982506
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "January, February, March, April, May, June, July, August, September, October, November, December",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 45,
+              "prompt_ms": 4538.852,
+              "prompt_per_token_ms": 100.86337777777777,
+              "prompt_per_second": 9.914401262698146,
+              "predicted_n": 24,
+              "predicted_ms": 7560.695,
+              "predicted_per_token_ms": 315.0289583333333,
+              "predicted_per_second": 3.174311356297272,
+              "draft_n": 18,
+              "draft_n_accepted": 17,
+              "first_accepted": 16,
+              "target_rows": 27,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 4543.140142981429,
+            "client_total_ms": 12110.469231003663
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "06-4B-months-base",
+      "group": "months",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 5714420,
+        "server_lifetime_ms": 26291.015392984264
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "January, February, March, April, May, June, July, August, September, October, November, December",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 45,
+              "prompt_ms": 4708.989,
+              "prompt_per_token_ms": 104.64419999999998,
+              "prompt_per_second": 9.556191360820762,
+              "predicted_n": 24,
+              "predicted_ms": 9610.162,
+              "predicted_per_token_ms": 400.4234166666667,
+              "predicted_per_second": 2.4973564441473517
+            },
+            "client_ttft_ms": 4712.748525023926,
+            "client_total_ms": 14324.501895025605
+          }
+        ],
+        "correct": true
+      }
+    }
+  ]
+}

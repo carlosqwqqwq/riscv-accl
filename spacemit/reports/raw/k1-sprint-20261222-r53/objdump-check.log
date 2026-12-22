@@ -1,0 +1,9 @@
+vector_group4_half lines=124
+vector_group4_half tls=0
+vector_group4_half spills=0
+vector_group4_half prefetch=5
+spine_k1_split_ffn lines=1213
+spine_k1_split_ffn tls=6
+spacemit_spert_grid_sync pause=2
+spacemit_spert_grid_sync syscall=2
+spacemit_spert_grid_sync futex_98=2

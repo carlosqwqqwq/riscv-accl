@@ -1,0 +1,2 @@
+049ca9e85f43bba94e89ef343d473f7b363c48d4044de0ccd56ac84d0c85d001  /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-sprint-20261222-r53/main-def/build/bin/libggml-cpu.so.0.16.0
+f254f174919c0a97ef34366f116705f6d22574cab4c2bfc39928c0d315b5bfbd  /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-sprint-20261222-r53/main-def/build/bin/llama-server

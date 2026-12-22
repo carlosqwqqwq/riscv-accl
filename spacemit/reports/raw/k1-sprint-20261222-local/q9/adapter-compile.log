@@ -1,0 +1,16 @@
+In file included from /home/moyamryia/Projects/riscv/riscv-accl/lab/k1-sprint-20261222/src/ggml/src/ggml-cpu/spacemit/spacemit_spert_adapter.cpp:37:
+/home/moyamryia/Projects/riscv/riscv-accl/lab/finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/spacemit/spine_tcm.h: In function 'spine_tcm_handle_t* spine_tcm_default_handle()':
+/home/moyamryia/Projects/riscv/riscv-accl/lab/finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/spacemit/spine_tcm.h:151:44: warning: missing initializer for member 'spine_tcm_handle::use_global_scope' [-Wmissing-field-initializers]
+  151 |     static spine_tcm_handle_t handle = { 0 };
+      |                                            ^
+/home/moyamryia/Projects/riscv/riscv-accl/lab/finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/spacemit/spine_tcm.h:151:44: warning: missing initializer for member 'spine_tcm_handle::owns_module_handle' [-Wmissing-field-initializers]
+/home/moyamryia/Projects/riscv/riscv-accl/lab/finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/spacemit/spine_tcm.h:151:44: warning: missing initializer for member 'spine_tcm_handle::runtime_version' [-Wmissing-field-initializers]
+/home/moyamryia/Projects/riscv/riscv-accl/lab/finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/spacemit/spine_tcm.h:151:44: warning: missing initializer for member 'spine_tcm_handle::runtime_is_available' [-Wmissing-field-initializers]
+/home/moyamryia/Projects/riscv/riscv-accl/lab/finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/spacemit/spine_tcm.h:151:44: warning: missing initializer for member 'spine_tcm_handle::runtime_layout_info' [-Wmissing-field-initializers]
+/home/moyamryia/Projects/riscv/riscv-accl/lab/finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/spacemit/spine_tcm.h:151:44: warning: missing initializer for member 'spine_tcm_handle::runtime_mem_info' [-Wmissing-field-initializers]
+/home/moyamryia/Projects/riscv/riscv-accl/lab/finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/spacemit/spine_tcm.h:151:44: warning: missing initializer for member 'spine_tcm_handle::runtime_mem_get' [-Wmissing-field-initializers]
+/home/moyamryia/Projects/riscv/riscv-accl/lab/finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/spacemit/spine_tcm.h:151:44: warning: missing initializer for member 'spine_tcm_handle::runtime_mem_free' [-Wmissing-field-initializers]
+/home/moyamryia/Projects/riscv/riscv-accl/lab/finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/spacemit/spine_tcm.h:151:44: warning: missing initializer for member 'spine_tcm_handle::runtime_mem_try_wait' [-Wmissing-field-initializers]
+/home/moyamryia/Projects/riscv/riscv-accl/lab/finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/spacemit/spine_tcm.h:151:44: warning: missing initializer for member 'spine_tcm_handle::runtime_mem_release' [-Wmissing-field-initializers]
+/home/moyamryia/Projects/riscv/riscv-accl/lab/finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/spacemit/spine_tcm.h:151:44: warning: missing initializer for member 'spine_tcm_handle::runtime_mem_force_release' [-Wmissing-field-initializers]
+/home/moyamryia/Projects/riscv/riscv-accl/lab/finals-merge-20261218-tcm/source/ggml/src/ggml-cpu/spacemit/spine_tcm.h:151:44: warning: missing initializer for member 'spine_tcm_handle::runtime_mem_query' [-Wmissing-field-initializers]

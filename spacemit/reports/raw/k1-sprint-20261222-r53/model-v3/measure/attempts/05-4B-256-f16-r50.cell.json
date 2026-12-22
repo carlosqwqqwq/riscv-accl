@@ -1,0 +1,21 @@
+{
+  "cell_id": "05-4B-256-f16-r50",
+  "group": "4B-256-f16-r50",
+  "kind": "timing_recall",
+  "model": "4B",
+  "model_path": "/home/moyamryia/Projects/spacemit-llama/models/Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf",
+  "arm": "r50",
+  "threads": 8,
+  "context": 12288,
+  "kv_type": "f16",
+  "prompt_tokens": 256,
+  "n_predict": 32,
+  "port": 18619,
+  "deadline_s": 300,
+  "split_defaults": true,
+  "compact_defaults": true,
+  "default_prefill_share": 3,
+  "build_bin": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-q8kv-20261221-r50/main/build/bin",
+  "env_extra": {},
+  "expected_cpu_sha256": "96f1a0f17e70a470791e5670de6b6b87ffbc4854f9ad57c13d784b5e7fb0a03c"
+}
