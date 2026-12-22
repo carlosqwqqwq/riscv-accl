@@ -1,0 +1,1298 @@
+--- lab/k1-opt-20261222-r62/orig/ime.cpp	2026-12-22 18:34:37.090087594 +0800
++++ lab/k1-opt-20261222-r62b/src/ime.cpp	2026-12-22 19:04:23.242362394 +0800
+@@ -535,6 +535,27 @@
+                     return;
+                 }
+             }
++            if constexpr (std::is_same_v<BLOC_TYPE, block_q4_0> && INTER_SIZE == 256 && NB_COLS == 32) {
++                static const bool direct_m4 = [] {
++                    const char * value = std::getenv("SPINE_K1_IME_DIRECT_M4");
++                    if (!value) {
++                        return false;
++                    }
++                    GGML_ASSERT((value[0] == '0' || value[0] == '1') && value[1] == '\0');
++                    return value[0] == '1';
++                }();
++                if (direct_m4 && gemm_m == 4 && gemm_workspace_size <= tcm_buffer_size) {
++                    uint8_t * a_tcm = reinterpret_cast<uint8_t *>(tcm_buffer);
++                    spacemit_kernels::rvv::memcpy1d(a_tcm, quant_a_buffer, gemm_workspace_size);
++                    const int64_t tile_cols = 4 * NB_COLS;
++                    for (int64_t ni = (int64_t) ith * tile_cols; ni < gemm_n; ni += tile_cols * nth) {
++                        const int64_t nb_real = std::min(gemm_n - ni, tile_cols);
++                        uint8_t *     b_row   = reinterpret_cast<uint8_t *>(w_data) + ni * row_stride_b;
++                        gemm_kernel(b_blk_len, a_tcm, b_row, nullptr, output + ni, 4, nb_real, b_k_blks, ldc);
++                    }
++                    return;
++                }
++            }
+ 
+             static const int tcm_tile_mult = [] {
+                 const char * value = std::getenv("SPINE_K1_TCM_TILE_MULT");
+@@ -1697,6 +1718,18 @@
+     return value;
+ }
+ 
++static bool split_mtp() {
++    static const bool enabled = [] {
++        const char * value = std::getenv("SPINE_K1_SPLIT_MTP");
++        if (!value) {
++            return false;
++        }
++        GGML_ASSERT((value[0] == '0' || value[0] == '1') && value[1] == '\0');
++        return value[0] == '1';
++    }();
++    return enabled;
++}
++
+ static bool eligible(const ggml_tensor * w) {
+     const int split = mode();
+     if (split == 0 || w->type != GGML_TYPE_Q4_0 || w->view_src || !ggml_is_matrix(w) || !ggml_is_contiguous(w)) {
+@@ -1736,11 +1769,30 @@
+                        std::strcmp(op, "ssm_out.weight") == 0 || std::strcmp(op, "attn_q.weight") == 0 ||
+                        std::strcmp(op, "attn_k.weight") == 0 || std::strcmp(op, "attn_v.weight") == 0 ||
+                        std::strcmp(op, "attn_output.weight") == 0;
+-    if (!ffn && (split < 2 || !extra)) {
++    const bool nextn_eh = std::strcmp(op, "nextn.eh_proj.weight") == 0;
++    const bool nextn_head = std::strcmp(op, "nextn.shared_head_head.weight") == 0;
++    const bool nextn = nextn_eh || nextn_head;
++    if (!ffn && (split < 2 || (!extra && !nextn))) {
+         return false;
+     }
++    const bool allow_mtp = (split == 2) && split_mtp();
+     for (const auto & m : models) {
+-        if (layer >= m.layers) {
++        if (layer > m.layers) {
++            continue;
++        }
++        if (layer == m.layers && !allow_mtp) {
++            continue;
++        }
++        if (nextn_eh) {
++            if (layer == m.layers && w->ne[0] == 2 * m.hidden && w->ne[1] == m.hidden) {
++                return true;
++            }
++            continue;
++        }
++        if (nextn_head) {
++            if (layer == m.layers && w->ne[0] == m.hidden) {
++                return true;
++            }
+             continue;
+         }
+         if (ffn) {
+@@ -1755,10 +1807,32 @@
+     return false;
+ }
+ 
++static int parse_share(const char * env_name, int def_val);
+ static int prefill_share();
+-constexpr int parts = 8;
+-static int prefill_tiles(int tiles) {
+-    return tiles * prefill_share() / parts;
++static int decode_share();
++static int head_decode_share();
++static int verify_share();
++constexpr int split_den = 16;
++
++static int prefill_rvv_tiles(int n) {
++    return (n / width) * prefill_share() / split_den;
++}
++
++static int decode_rvv_tiles(int n, bool output) {
++    return (n / width) * (output ? head_decode_share() : decode_share()) / split_den;
++}
++
++static int verify_rvv_tiles(int n) {
++    return (n / width) * verify_share() / split_den;
++}
++
++static int pack_rvv_tiles(int n, bool output) {
++    return output ? decode_rvv_tiles(n, true)
++                  : std::max({decode_rvv_tiles(n, false), prefill_rvv_tiles(n), verify_rvv_tiles(n)});
++}
++
++static int rvv_first_col(int n, bool output) {
++    return n - pack_rvv_tiles(n, output) * width;
+ }
+ 
+ static bool compact_layers() {
+@@ -1773,17 +1847,20 @@
+     return enabled;
+ }
+ 
+-// Decode uses the first half of the matrix. Prefill can use more IME columns.
++// Decode uses decode_rvv_tiles; verify uses verify_rvv_tiles; prefill uses prefill_rvv_tiles.
+ static int ime_columns(int n, bool output) {
+     if (output) {
+-        return n / 2;
++        return n - decode_rvv_tiles(n, true) * width;
+     }
+-    return compact_layers() ? n - width * prefill_tiles(n / (2 * width)) : n;
++    return compact_layers()
++        ? n - std::min({decode_rvv_tiles(n, false), prefill_rvv_tiles(n), verify_rvv_tiles(n)}) * width
++        : n;
+ }
+ 
+ static size_t overlap_bytes(const ggml_tensor * w, bool output) {
+-    const int overlap = ime_columns(w->ne[1], output) - w->ne[1] / 2;
+-    return overlap * ggml_row_size(w->type, w->ne[0]);
++    const int overlap = ime_columns(w->ne[1], output) + pack_rvv_tiles(w->ne[1], output) * width - w->ne[1];
++    GGML_ASSERT(overlap >= 0);
++    return size_t(overlap) * ggml_row_size(w->type, w->ne[0]);
+ }
+ 
+ static Tile * tail(const ggml_tensor * w) {
+@@ -1792,7 +1869,7 @@
+     return reinterpret_cast<Tile *>(static_cast<uint8_t *>(w->data) + offset);
+ }
+ 
+-// The RVV layout always contains the last half of the columns.
++// The RVV layout contains the tail pack_rvv_tiles columns.
+ static void pack(ggml_tensor * w, const block_q4_0 * raw) {
+     static const bool parallel = [] {
+         const char * value = std::getenv("SPINE_K1_SPLIT_PACK");
+@@ -1806,17 +1883,19 @@
+         GGML_ASSERT(std::strcmp(value, "1") == 0 && native);
+         return true;
+     }();
++    const bool is_head = w->extra == &projection;
+     const int blocks = w->ne[0] / block;
+-    const int first = w->ne[1] / 2;
+-    auto * tiles = new (tail(w)) Tile[(first / width) * blocks];
++    const int first = rvv_first_col(w->ne[1], is_head);
++    const int rvv_cols = w->ne[1] - first;
++    auto * tiles = new (tail(w)) Tile[(rvv_cols / width) * blocks];
+     struct Work {
+         const ggml_tensor * w;
+         const block_q4_0 * raw;
+         Tile * tiles;
+-        int first, blocks;
+-    } work{w, raw, tiles, first, blocks};
++        int first, rvv_cols, blocks;
++    } work{w, raw, tiles, first, rvv_cols, blocks};
+     auto fill = [](int rank, int nth, void * data) {
+-        const auto & [w, raw, tiles, first, blocks] = *static_cast<Work *>(data);
++        const auto & [w, raw, tiles, first, rvv_cols, blocks] = *static_cast<Work *>(data);
+         // Each worker owns complete IME groups and complete RVV tiles.
+         ggml_tensor slice = *w;
+         const int groups_ime = ime_columns(w->ne[1], w->extra == &projection) / ime_group;
+@@ -1827,7 +1906,7 @@
+         auto * traits = static_cast<ggml::cpu::riscv64_spacemit::tensor_traits_base *>(w->extra);
+         GGML_ASSERT(traits->repack(&slice, raw + offset, ggml_nbytes(&slice)) == 0);
+ 
+-        const int groups = first / width;
++        const int groups = rvv_cols / width;
+         for (int i = rank * groups / nth; i < (rank + 1) * groups / nth; ++i) {
+             for (int b = 0; b < blocks; ++b) {
+                 auto * tile = &tiles[i * blocks + b];
+@@ -1849,19 +1928,37 @@
+     if (parallel && std::strncmp(w->name, "blk.0.", 6) == 0) {
+         std::fprintf(stderr, "split-pack-threads %s %d\n", w->name, threads);
+     }
+-    std::fprintf(stderr, "split-pack %s %zu\n", w->name, overlap_bytes(w, w->extra == &projection));
++    std::fprintf(stderr, "split-pack %s %zu\n", w->name, overlap_bytes(w, is_head));
++}
++
++static int parse_share(const char * env_name, int def_val) {
++    const char * s = std::getenv(env_name);
++    if (!s) {
++        return def_val;
++    }
++    char * end = nullptr;
++    const long parsed = std::strtol(s, &end, 10);
++    GGML_ASSERT(end != s && *end == '\0' && parsed >= 0 && parsed < split_den);
++    return static_cast<int>(parsed);
+ }
+ 
+ static int prefill_share() {
+-    static const int value = [] {
+-        const char * s = std::getenv("SPINE_K1_SPLIT_PREFILL");
+-        if (!s) {
+-            return 3;
+-        }
+-        const int share = s[0] - '0';
+-        GGML_ASSERT(share >= 0 && share <= parts && !s[1]);
+-        return share;
+-    }();
++    static const int value = parse_share("SPINE_K1_SPLIT_PREFILL", 6);
++    return value;
++}
++
++static int decode_share() {
++    static const int value = parse_share("SPINE_K1_SPLIT_DECODE", 8);
++    return value;
++}
++
++static int head_decode_share() {
++    static const int value = parse_share("SPINE_K1_SPLIT_HEAD_DECODE", decode_share());
++    return value;
++}
++
++static int verify_share() {
++    static const int value = parse_share("SPINE_K1_SPLIT_VERIFY", prefill_share());
+     return value;
+ }
+ 
+@@ -2013,10 +2110,254 @@
+           "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23",
+           "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31");
+ }
++
++__attribute__((noinline))
++static void vector_group2_half(const uint8_t * q_ptr, const uint8_t * s_ptr, const A * a0,
++                               size_t stride_a, size_t blocks, float * const outs[2]) {
++    const uint8_t * a1 = nullptr;
++    const uint8_t * p0 = reinterpret_cast<const uint8_t *>(a0);
++    asm volatile(
++        "li t0, 32\n\t"
++        "vsetvli zero, t0, e32, m4, ta, ma\n\t"
++        "vmv.v.i v0, 0\n\t"
++        "vmv.v.i v4, 0\n\t"
++        "beqz %[blocks], 3f\n\t"
++        "add %[a1], %[p0], %[stride_a]\n\t"
++        "1:\n\t"
++        "flw ft0, 0(%[p0])\n\t"
++        "flw ft1, 0(%[a1])\n\t"
++        "addi %[p0], %[p0], 4\n\t"
++        "addi %[a1], %[a1], 4\n\t"
++        "vsetvli zero, t0, e16, m2, ta, ma\n\t"
++        "vmv.v.i v16, 0\n\t"
++        "vmv.v.i v18, 0\n\t"
++        "vsetvli zero, t0, e8, m1, ta, ma\n\t"
++        "li t6, 8\n\t"
++        "2:\n\t"
++        "vle8.v v24, (%[q_ptr])\n\t"
++        "addi t5, %[q_ptr], 64\n\t"
++        "vle8.v v25, (t5)\n\t"
++        "lb t1, 0(%[p0])\n\t"
++        "lb t2, 0(%[a1])\n\t"
++        "vsll.vi v26, v24, 4\n\t"
++        "vsra.vi v27, v24, 4\n\t"
++        "vsra.vi v26, v26, 4\n\t"
++        "vsll.vi v28, v25, 4\n\t"
++        "vsra.vi v29, v25, 4\n\t"
++        "vsra.vi v28, v28, 4\n\t"
++        "vwmacc.vx v16, t1, v26\n\t"
++        "vwmacc.vx v18, t2, v26\n\t"
++        "lb t1, 16(%[p0])\n\t"
++        "lb t2, 16(%[a1])\n\t"
++        "vwmacc.vx v16, t1, v27\n\t"
++        "vwmacc.vx v18, t2, v27\n\t"
++        "lb t1, 1(%[p0])\n\t"
++        "lb t2, 1(%[a1])\n\t"
++        "vwmacc.vx v16, t1, v28\n\t"
++        "vwmacc.vx v18, t2, v28\n\t"
++        "lb t1, 17(%[p0])\n\t"
++        "lb t2, 17(%[a1])\n\t"
++        "vwmacc.vx v16, t1, v29\n\t"
++        "vwmacc.vx v18, t2, v29\n\t"
++        "addi %[q_ptr], %[q_ptr], 128\n\t"
++        "addi %[p0], %[p0], 2\n\t"
++        "addi %[a1], %[a1], 2\n\t"
++        "addi t6, t6, -1\n\t"
++        "bnez t6, 2b\n\t"
++        "vsetvli zero, t0, e16, m2, ta, ma\n\t"
++        "vle16.v v28, (%[s_ptr])\n\t"
++        "vfwcvt.f.f.v v24, v28\n\t"
++        "vfwcvt.f.x.v v28, v16\n\t"
++        "vsetvli zero, t0, e32, m4, ta, ma\n\t"
++        "vfmul.vf v28, v28, ft0\n\t"
++        "vfmacc.vv v0, v28, v24\n\t"
++        "vsetvli zero, t0, e16, m2, ta, ma\n\t"
++        "vfwcvt.f.x.v v28, v18\n\t"
++        "vsetvli zero, t0, e32, m4, ta, ma\n\t"
++        "vfmul.vf v28, v28, ft1\n\t"
++        "vfmacc.vv v4, v28, v24\n\t"
++        "addi %[q_ptr], %[q_ptr], 128\n\t"
++        "addi %[s_ptr], %[s_ptr], 1152\n\t"
++        "addi %[p0], %[p0], 16\n\t"
++        "addi %[a1], %[a1], 16\n\t"
++        "addi %[blocks], %[blocks], -1\n\t"
++        "beqz %[blocks], 3f\n\t"
++#if defined(__riscv_zicbop)
++        "li t5, 1\n\t"
++        "ble %[blocks], t5, 1b\n\t"
++        "prefetch.r 1152(%[s_ptr])\n\t"
++        "prefetch.r 1152(%[q_ptr])\n\t"
++        "prefetch.r 1408(%[q_ptr])\n\t"
++        "prefetch.r 1664(%[q_ptr])\n\t"
++        "prefetch.r 1920(%[q_ptr])\n\t"
++#endif
++        "j 1b\n\t"
++        "3:\n\t"
++        "vsetvli zero, t0, e32, m4, ta, ma\n\t"
++        "ld t1, 0(%[outs])\n\t"
++        "vse32.v v0, (t1)\n\t"
++        "ld t1, 8(%[outs])\n\t"
++        "vse32.v v4, (t1)\n\t"
++        : [q_ptr] "+&r" (q_ptr), [s_ptr] "+&r" (s_ptr), [p0] "+&r" (p0),
++          [blocks] "+&r" (blocks), [a1] "=&r" (a1)
++        : [stride_a] "r" (stride_a), [outs] "r" (outs)
++        : "t0", "t1", "t2", "t5", "t6",
++          "ft0", "ft1", "memory",
++          "v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7",
++          "v16", "v17", "v18", "v19",
++          "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31");
++}
++
++template<bool Output>
++__attribute__((noinline))
++static void vector_part_tile(const uint8_t * q_ptr, const uint8_t * s_ptr, const A * a0,
++                             size_t blocks, float * out) {
++    const uint8_t * p0 = reinterpret_cast<const uint8_t *>(a0);
++    if constexpr (Output) {
++        asm volatile(
++            "li t0, 64\n\t"
++            "vsetvli zero, t0, e32, m8, ta, ma\n\t"
++            "vmv.v.i v0, 0\n\t"
++            "beqz %[blocks], 3f\n\t"
++            "1:\n\t"
++            "flw ft0, 0(%[p0])\n\t"
++            "addi %[p0], %[p0], 4\n\t"
++            "vsetvli zero, t0, e16, m4, ta, ma\n\t"
++            "vmv.v.i v8, 0\n\t"
++            "vsetvli zero, t0, e8, m2, ta, ma\n\t"
++            "li t6, 8\n\t"
++            "2:\n\t"
++            "vle8.v v12, (%[q_ptr])\n\t"
++            "addi t5, %[q_ptr], 64\n\t"
++            "vle8.v v14, (t5)\n\t"
++            "lb t1, 0(%[p0])\n\t"
++            "lb t2, 16(%[p0])\n\t"
++            "lb t3, 1(%[p0])\n\t"
++            "lb t4, 17(%[p0])\n\t"
++            "vsll.vi v16, v12, 4\n\t"
++            "vsra.vi v18, v12, 4\n\t"
++            "vsra.vi v16, v16, 4\n\t"
++            "vsll.vi v20, v14, 4\n\t"
++            "vsra.vi v22, v14, 4\n\t"
++            "vsra.vi v20, v20, 4\n\t"
++            "vwmacc.vx v8, t1, v16\n\t"
++            "vwmacc.vx v8, t2, v18\n\t"
++            "vwmacc.vx v8, t3, v20\n\t"
++            "vwmacc.vx v8, t4, v22\n\t"
++            "addi %[q_ptr], %[q_ptr], 128\n\t"
++            "addi %[p0], %[p0], 2\n\t"
++            "addi t6, t6, -1\n\t"
++            "bnez t6, 2b\n\t"
++            "vsetvli zero, t0, e16, m4, ta, ma\n\t"
++            "vle16.v v12, (%[s_ptr])\n\t"
++            "vfwcvt.f.f.v v16, v12\n\t"
++            "vneg.v v8, v8\n\t"
++            "vfwcvt.f.x.v v24, v8\n\t"
++            "vsetvli zero, t0, e32, m8, ta, ma\n\t"
++            "vfmul.vf v16, v16, ft0\n\t"
++            "vfnmsac.vv v0, v24, v16\n\t"
++            "addi %[q_ptr], %[q_ptr], 128\n\t"
++            "addi %[s_ptr], %[s_ptr], 1152\n\t"
++            "addi %[p0], %[p0], 16\n\t"
++            "addi %[blocks], %[blocks], -1\n\t"
++            "beqz %[blocks], 3f\n\t"
++#if defined(__riscv_zicbop)
++            "li t5, 1\n\t"
++            "ble %[blocks], t5, 1b\n\t"
++            "prefetch.r 1152(%[s_ptr])\n\t"
++            "prefetch.r 1216(%[s_ptr])\n\t"
++            "prefetch.r 1152(%[q_ptr])\n\t"
++            "prefetch.r 1408(%[q_ptr])\n\t"
++            "prefetch.r 1664(%[q_ptr])\n\t"
++            "prefetch.r 1920(%[q_ptr])\n\t"
++#endif
++            "j 1b\n\t"
++            "3:\n\t"
++            "vsetvli zero, t0, e32, m8, ta, ma\n\t"
++            "vse32.v v0, (%[out])\n\t"
++            : [q_ptr] "+&r" (q_ptr), [s_ptr] "+&r" (s_ptr), [p0] "+&r" (p0),
++              [blocks] "+&r" (blocks)
++            : [out] "r" (out)
++            : "t0", "t1", "t2", "t3", "t4", "t5", "t6", "ft0", "memory",
++              "v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7",
++              "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15",
++              "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23",
++              "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31");
++    } else {
++        asm volatile(
++            "li t0, 64\n\t"
++            "vsetvli zero, t0, e32, m8, ta, ma\n\t"
++            "vmv.v.i v0, 0\n\t"
++            "beqz %[blocks], 3f\n\t"
++            "1:\n\t"
++            "flw ft0, 0(%[p0])\n\t"
++            "addi %[p0], %[p0], 4\n\t"
++            "vsetvli zero, t0, e16, m4, ta, ma\n\t"
++            "vmv.v.i v8, 0\n\t"
++            "vsetvli zero, t0, e8, m2, ta, ma\n\t"
++            "li t6, 8\n\t"
++            "2:\n\t"
++            "vle8.v v12, (%[q_ptr])\n\t"
++            "addi t5, %[q_ptr], 64\n\t"
++            "vle8.v v14, (t5)\n\t"
++            "lb t1, 0(%[p0])\n\t"
++            "lb t2, 16(%[p0])\n\t"
++            "lb t3, 1(%[p0])\n\t"
++            "lb t4, 17(%[p0])\n\t"
++            "vsll.vi v16, v12, 4\n\t"
++            "vsra.vi v18, v12, 4\n\t"
++            "vsra.vi v16, v16, 4\n\t"
++            "vsll.vi v20, v14, 4\n\t"
++            "vsra.vi v22, v14, 4\n\t"
++            "vsra.vi v20, v20, 4\n\t"
++            "vwmacc.vx v8, t1, v16\n\t"
++            "vwmacc.vx v8, t2, v18\n\t"
++            "vwmacc.vx v8, t3, v20\n\t"
++            "vwmacc.vx v8, t4, v22\n\t"
++            "addi %[q_ptr], %[q_ptr], 128\n\t"
++            "addi %[p0], %[p0], 2\n\t"
++            "addi t6, t6, -1\n\t"
++            "bnez t6, 2b\n\t"
++            "vsetvli zero, t0, e16, m4, ta, ma\n\t"
++            "vle16.v v12, (%[s_ptr])\n\t"
++            "vfwcvt.f.f.v v16, v12\n\t"
++            "vfwcvt.f.x.v v24, v8\n\t"
++            "vsetvli zero, t0, e32, m8, ta, ma\n\t"
++            "vfmul.vf v16, v16, ft0\n\t"
++            "vfmacc.vv v0, v24, v16\n\t"
++            "addi %[q_ptr], %[q_ptr], 128\n\t"
++            "addi %[s_ptr], %[s_ptr], 1152\n\t"
++            "addi %[p0], %[p0], 16\n\t"
++            "addi %[blocks], %[blocks], -1\n\t"
++            "beqz %[blocks], 3f\n\t"
++#if defined(__riscv_zicbop)
++            "li t5, 1\n\t"
++            "ble %[blocks], t5, 1b\n\t"
++            "prefetch.r 1152(%[s_ptr])\n\t"
++            "prefetch.r 1216(%[s_ptr])\n\t"
++            "prefetch.r 1152(%[q_ptr])\n\t"
++            "prefetch.r 1408(%[q_ptr])\n\t"
++            "prefetch.r 1664(%[q_ptr])\n\t"
++            "prefetch.r 1920(%[q_ptr])\n\t"
++#endif
++            "j 1b\n\t"
++            "3:\n\t"
++            "vsetvli zero, t0, e32, m8, ta, ma\n\t"
++            "vse32.v v0, (%[out])\n\t"
++            : [q_ptr] "+&r" (q_ptr), [s_ptr] "+&r" (s_ptr), [p0] "+&r" (p0),
++              [blocks] "+&r" (blocks)
++            : [out] "r" (out)
++            : "t0", "t1", "t2", "t3", "t4", "t5", "t6", "ft0", "memory",
++              "v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7",
++              "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15",
++              "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23",
++              "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31");
++    }
++}
+ #endif
+ 
+ // Each group uses one weight load for each pair of 4-bit values.
+-template<int Rows>
++template<int Rows, int RowStep = cores>
+ static void vector_group(int start, int count, const ggml_tensor * w, const float * x, float * result) {
+     constexpr int lanes = width / 2;
+     const int k = w->ne[0], n = w->ne[1], blocks = k / block;
+@@ -2026,13 +2367,14 @@
+     const Tile * tiles = tail(w);
+     for (int r = 0; r < Rows; ++r) {
+         auto * dst = reinterpret_cast<uint8_t *>(rp + r * blocks);
+-        spacemit_kernels::ime1::quantize_a_row_i8(block, x + r * cores * k, k, dst);
++        spacemit_kernels::ime1::quantize_a_row_i8(block, x + r * RowStep * k, k, dst);
+     }
++    const int first_col = rvv_first_col(n, false);
+     for (int i = start; i < start + count; ++i) {
+         if constexpr (Rows == four_rows) {
+             for (int off = 0; off < width; off += lanes) {
+-                float * out = result + n / 2 + i * width + off;
+-                float * const outs[4] = { out, out + cores * n, out + 2 * cores * n, out + 3 * cores * n };
++                float * out = result + first_col + i * width + off;
++                float * const outs[4] = { out, out + RowStep * n, out + 2 * RowStep * n, out + 3 * RowStep * n };
+                 const Tile & first = tiles[i * blocks];
+                 vector_group4_half(reinterpret_cast<const uint8_t *>(first.q[0] + off),
+                                    reinterpret_cast<const uint8_t *>(first.scale + off),
+@@ -2040,6 +2382,14 @@
+             }
+         } else {
+             for (int off = 0; off < width; off += lanes) {
++                float * out = result + first_col + i * width + off;
++#if defined(__riscv_v_intrinsic)
++                float * const outs[2] = { out, out + RowStep * n };
++                const Tile & first = tiles[i * blocks];
++                vector_group2_half(reinterpret_cast<const uint8_t *>(first.q[0] + off),
++                                   reinterpret_cast<const uint8_t *>(first.scale + off),
++                                   rp, size_t(blocks) * sizeof(A), size_t(blocks), outs);
++#else
+                 auto y0 = __riscv_vfmv_v_f_f32m4(0.f, lanes);
+                 auto y1 = y0;
+                 for (int b = 0; b < blocks; ++b) {
+@@ -2061,9 +2411,9 @@
+                     y0 = __riscv_vfmacc_vv_f32m4(y0, __riscv_vfmul_vf_f32m4(__riscv_vfwcvt_f_x_v_f32m4(d0, lanes), a0.scale, lanes), scale, lanes);
+                     y1 = __riscv_vfmacc_vv_f32m4(y1, __riscv_vfmul_vf_f32m4(__riscv_vfwcvt_f_x_v_f32m4(d1, lanes), a1.scale, lanes), scale, lanes);
+                 }
+-                float * out = result + n / 2 + i * width + off;
+                 __riscv_vse32_v_f32m4(out, y0, lanes);
+-                __riscv_vse32_v_f32m4(out + cores * n, y1, lanes);
++                __riscv_vse32_v_f32m4(out + RowStep * n, y1, lanes);
++#endif
+             }
+         }
+     }
+@@ -2078,7 +2428,7 @@
+ 
+ template<bool Output = false>
+ static void vector_part(int start, int count, const ggml_tensor * w, const float * x, float * result) {
+-    const int k = w->ne[0], first = w->ne[1] / 2;
++    const int k = w->ne[0], first = rvv_first_col(w->ne[1], Output);
+     const int blocks = k / block;
+     const Tile * tiles = tail(w);
+     static thread_local std::vector<A> storage;
+@@ -2088,6 +2438,12 @@
+     A * local = storage.data();
+     spacemit_kernels::ime1::quantize_a_row_i8(block, x, k, reinterpret_cast<uint8_t *>(local));
+     for (int i = start; i < start + count; ++i) {
++#if defined(__riscv_v_intrinsic)
++        const Tile & first_tile = tiles[i * blocks];
++        vector_part_tile<Output>(reinterpret_cast<const uint8_t *>(first_tile.q[0]),
++                                 reinterpret_cast<const uint8_t *>(first_tile.scale),
++                                 local, size_t(blocks), result + first + i * width);
++#else
+         auto y = __riscv_vfmv_v_f_f32m8(0.f, width);
+         for (int b = 0; b < blocks; ++b) {
+             const Tile &w = tiles[i * blocks + b];
+@@ -2109,11 +2465,12 @@
+             }
+         }
+         __riscv_vse32_v_f32m8(result + first + i*width, y, width);
++#endif
+     }
+ }
+ 
+ static void head_columns(int rank, int nth, const ggml_tensor * w, const ggml_tensor * x, ggml_tensor * out) {
+-    const int tiles = w->ne[1] / (2 * width);
++    const int tiles = decode_rvv_tiles(w->ne[1], true);
+     const int start = tiles * rank / nth;
+     const int count = tiles * (rank + 1) / nth - start;
+     const float * input = static_cast<const float *>(x->data);
+@@ -2148,7 +2505,7 @@
+         }
+     }
+     out.src[1] = &input;
+-    left.ne[1] /= 2;
++    left.ne[1] = rvv_first_col(w->ne[1], true);
+     left.extra = &packed;
+     out.src[0] = &left;
+     GGML_ASSERT(ggml_cpu_extra_compute_forward(params, &out));
+@@ -2175,11 +2532,15 @@
+ 
+     const int64_t rows = x->ne[1];
+     const int n = w->ne[1];
+-    const int tiles = n / (2 * width);
+-    const int count = (is_head || rows == 1) ? tiles : prefill_tiles(tiles);
++    constexpr int short_batch_max = four_rows * cores - 1;
++    const int d_tiles = decode_rvv_tiles(n, is_head);
++    const int p_tiles = is_head ? d_tiles : prefill_rvv_tiles(n);
++    const int v_tiles = is_head ? d_tiles : verify_rvv_tiles(n);
++    const int count = (is_head || rows == 1) ? d_tiles : (rows <= short_batch_max ? v_tiles : p_tiles);
+     if (!count) {
+         return false;
+     }
++    const int packed_tiles = pack_rvv_tiles(n, is_head);
+ 
+     if (params->ith < cores) {
+         ggml_tensor head = *w, out = *node;
+@@ -2207,7 +2568,28 @@
+         const float * input = static_cast<const float *>(x->data);
+         float * output = static_cast<float *>(node->data);
+         if (rows == 1) {
+-            vector_part(rank * (tiles / cores), tiles / cores, w, input, output);
++            const int base = packed_tiles - d_tiles;
++            const int s = d_tiles * rank / cores;
++            const int c = d_tiles * (rank + 1) / cores - s;
++            if (c > 0) {
++                vector_part<false>(base + s, c, w, input, output);
++            }
++        } else if (rows <= short_batch_max) {
++            const int v_base = packed_tiles - v_tiles;
++            const int s = v_tiles * rank / cores;
++            const int c = v_tiles * (rank + 1) / cores - s;
++            if (c > 0) {
++                int64_t r = 0;
++                for (; r + four_rows <= rows; r += four_rows) {
++                    vector_group<four_rows, 1>(v_base + s, c, w, input + r * x->ne[0], output + r * n);
++                }
++                for (; r + two_rows <= rows; r += two_rows) {
++                    vector_group<two_rows, 1>(v_base + s, c, w, input + r * x->ne[0], output + r * n);
++                }
++                if (r < rows) {
++                    vector_part<false>(v_base + s, c, w, input + r * x->ne[0], output + r * n);
++                }
++            }
+         } else {
+             static const bool duo = [] {
+                 const char * value = std::getenv("SPINE_K1_SPLIT_DUO");
+@@ -2217,6 +2599,7 @@
+                 GGML_ASSERT(std::strcmp(value, "0") == 0 || std::strcmp(value, "1") == 0);
+                 return value[0] == '1';
+             }();
++            const int p_base = packed_tiles - p_tiles;
+             int64_t r = rank;
+             if (duo) {
+                 if (rank == 0 && rows > cores) {
+@@ -2236,15 +2619,15 @@
+                 }();
+                 if (four && rows >= four_rows * cores) {
+                     for (; r + (four_rows - 1) * cores < rows; r += four_rows * cores) {
+-                        vector_group<four_rows>(tiles - count, count, w, input + r * x->ne[0], output + r * n);
++                        vector_group<four_rows>(p_base, p_tiles, w, input + r * x->ne[0], output + r * n);
+                     }
+                 }
+                 for (; r + cores < rows; r += two_rows * cores) {
+-                    vector_group<two_rows>(tiles - count, count, w, input + r * x->ne[0], output + r * n);
++                    vector_group<two_rows>(p_base, p_tiles, w, input + r * x->ne[0], output + r * n);
+                 }
+             }
+             for (; r < rows; r += cores) {
+-                vector_part(tiles - count, count, w, input + r * x->ne[0], output + r * n);
++                vector_part<false>(p_base, p_tiles, w, input + r * x->ne[0], output + r * n);
+             }
+         }
+     }
+--- lab/k1-opt-20261222-r62/orig/spacemit_spert_adapter.h	2026-12-22 18:34:37.128086318 +0800
++++ lab/k1-opt-20261222-r62b/src/spacemit_spert_adapter.h	2026-12-22 18:35:00.846296826 +0800
+@@ -21,6 +21,7 @@
+ // Sync primitives — callable from inside a tile (after launch_graph_kernel).
+ // No-op when called outside a tile.
+ void  spacemit_spert_grid_sync(void);           // whole-grid barrier (replaces ggml_barrier)
++void  spacemit_spert_grid_sync_prefill(void);   // phased two-stage barrier for multi-row prefill
+ void *spacemit_spert_shared_buffer(long *size); // per-tile TCM scratch
+ int   spacemit_spert_native_pool_enabled(void);
+ int   spacemit_spert_max_native_cores(void);
+--- lab/k1-opt-20261222-r62/orig/spacemit_spert_adapter.cpp	2026-12-22 18:34:37.168084976 +0800
++++ lab/k1-opt-20261222-r62b/src/spacemit_spert_adapter.cpp	2026-12-22 18:35:00.860296364 +0800
+@@ -50,23 +50,36 @@
+ 
+ static_assert(sizeof(std::atomic<uint32_t>) == sizeof(uint32_t) && std::atomic<uint32_t>::is_always_lock_free);
+ 
+-inline int k1_barrier_spin_iters() {
+-    static const int spin = [] {
+-        const char * value = std::getenv("SPINE_K1_BARRIER_SPIN");
+-        if (!value || value[0] == '\0') {
+-            return 0;
+-        }
+-        char * end = nullptr;
+-        const long parsed = std::strtol(value, &end, 10);
+-        if (end == value || *end != '\0' || parsed < 0 || parsed > INT_MAX) {
+-            fprintf(stderr, "[spert_adapter] invalid SPINE_K1_BARRIER_SPIN: %s\n", value);
+-            std::abort();
+-        }
+-        return static_cast<int>(parsed);
+-    }();
++inline int parse_barrier_spin_env(const char * env_name, int default_val) {
++    const char * value = std::getenv(env_name);
++    if (!value || value[0] == '\0') {
++        return default_val;
++    }
++    char * end = nullptr;
++    const long parsed = std::strtol(value, &end, 10);
++    if (end == value || *end != '\0' || parsed < 0 || parsed > INT_MAX) {
++        fprintf(stderr, "[spert_adapter] invalid %s: %s\n", env_name, value);
++        std::abort();
++    }
++    return static_cast<int>(parsed);
++}
++
++inline int k1_barrier_spin_override() {
++    static const int spin = parse_barrier_spin_env("SPINE_K1_BARRIER_SPIN", -1);
+     return spin;
+ }
+ 
++inline int k1_barrier_spin_decode() {
++    const int ov = k1_barrier_spin_override();
++    return ov >= 0 ? ov : 0;
++}
++
++inline int k1_barrier_spin_prefill() {
++    const int ov = k1_barrier_spin_override();
++    static const int prefill_spin = parse_barrier_spin_env("SPINE_K1_BARRIER_PREFILL_SPIN", 2000);
++    return ov >= 0 ? ov : prefill_spin;
++}
++
+ inline void k1_fast_barrier_init(k1_fast_barrier_t * b, uint32_t total) {
+     b->arrived.store(0, std::memory_order_relaxed);
+     b->phase.store(0, std::memory_order_relaxed);
+@@ -74,7 +87,7 @@
+     b->total = total;
+ }
+ 
+-inline void k1_fast_barrier_wait(k1_fast_barrier_t * b) {
++inline void k1_fast_barrier_wait(k1_fast_barrier_t * b, int spin) {
+     if (!b || b->total <= 1) {
+         return;
+     }
+@@ -83,15 +96,16 @@
+         b->arrived.store(0, std::memory_order_relaxed);
+         b->phase.store(p + 1, std::memory_order_release);
+ #if defined(__linux__)
+-        // Pair with the waiter store below so no sleeper misses a wake call.
+-        std::atomic_thread_fence(std::memory_order_seq_cst);
+-        if (b->waiters.load(std::memory_order_relaxed) != 0) {
+-            (void) syscall(SYS_futex, reinterpret_cast<uint32_t *>(&b->phase),
+-                           FUTEX_WAKE_PRIVATE, INT_MAX, nullptr, nullptr, 0);
++        if (spin > 0) {
++            // Pair with the waiter store below so no sleeper misses a wake call.
++            std::atomic_thread_fence(std::memory_order_seq_cst);
++            if (b->waiters.load(std::memory_order_relaxed) != 0) {
++                (void) syscall(SYS_futex, reinterpret_cast<uint32_t *>(&b->phase),
++                               FUTEX_WAKE_PRIVATE, INT_MAX, nullptr, nullptr, 0);
++            }
+         }
+ #endif
+     } else {
+-        const int spin = k1_barrier_spin_iters();
+ #if defined(__linux__)
+         if (spin > 0) {
+             for (int i = 0; i < spin; ++i) {
+@@ -406,7 +420,7 @@
+ 
+ void spacemit_spert_grid_sync(void) {
+     if (t_fast_barrier != nullptr) {
+-        k1_fast_barrier_wait(t_fast_barrier);
++        k1_fast_barrier_wait(t_fast_barrier, k1_barrier_spin_decode());
+         return;
+     }
+     if (t_ctx) {
+@@ -415,6 +429,16 @@
+         spine_ctx_sync(t_ctx);
+     }
+ }
++
++void spacemit_spert_grid_sync_prefill(void) {
++    if (t_fast_barrier != nullptr) {
++        k1_fast_barrier_wait(t_fast_barrier, k1_barrier_spin_prefill());
++        return;
++    }
++    if (t_ctx) {
++        spine_ctx_sync(t_ctx);
++    }
++}
+ 
+ void * spacemit_spert_shared_buffer(long * out_size) {
+     if (t_native_active) {
+--- lab/k1-opt-20261222-r62/orig/ggml-cpu.c	2026-12-22 18:34:37.234082760 +0800
++++ lab/k1-opt-20261222-r62b/src/ggml-cpu.c	2026-12-22 18:35:00.874295902 +0800
+@@ -3354,7 +3354,12 @@
+         }
+ 
+         if (!can_elide) {
+-            spacemit_spert_grid_sync();
++            const int64_t prefill_barrier_min_rows = 8;
++            if (is_ime && node->op == GGML_OP_MUL_MAT && node->ne[1] >= prefill_barrier_min_rows) {
++                spacemit_spert_grid_sync_prefill();
++            } else {
++                spacemit_spert_grid_sync();
++            }
+             n_written = 0;
+             n_read    = 0;
+         }
+diff -ruN lab/k1-dspark-20261222-r63/orig/common/speculative.cpp lab/k1-dspark-20261222-r63/src/common/speculative.cpp
+--- lab/k1-dspark-20261222-r63/orig/common/speculative.cpp	2026-12-22 19:11:49.844203971 +0800
++++ lab/k1-dspark-20261222-r63/src/common/speculative.cpp	2026-12-22 20:19:14.740006602 +0800
+@@ -1217,9 +1217,12 @@
+     //   is_mem_shared (gemma4): shares the target KV, runs all heads in one graph.
+     //   chain_heads (step35): n_mtp_layers trained heads, one per draft step.
+     //   neither (qwen35 / qwen35moe): a single trained MTP head.
+-    int32_t n_mtp_layers  = 1;
+-    bool    is_mem_shared = false;   // gemma4
+-    bool    chain_heads   = false;   // derived in the ctor: n_mtp_layers > 1 && !is_mem_shared
++    int32_t n_mtp_layers      = 1;
++    bool    is_mem_shared     = false;   // gemma4
++    bool    chain_heads       = false;   // derived in the ctor: n_mtp_layers > 1 && !is_mem_shared
++    int32_t dspark_block_size = 0;
++    bool    use_dspark        = false;
++    float   dspark_conf_min   = 0.0f;
+ 
+     // Per-sequence cross-batch carryover: pair (h_p, x_{p+1}) at MTP pos p+1.
+     // The last h-row of one process() call needs the first token of the NEXT
+@@ -1249,6 +1252,28 @@
+         GGML_ASSERT(n_embd == llama_model_n_embd(llama_get_model(ctx_tgt)) &&
+                 "MTP input row width must match the target h_nextn width");
+         n_mtp_layers = std::max(1, (int) llama_model_n_layer_nextn(llama_get_model(ctx_dft)));
++        dspark_block_size = llama_model_nextn_dspark_block_size(llama_get_model(ctx_dft));
++        {
++            const char * env_ds = std::getenv("SPINE_SPEC_DSPARK");
++            bool dspark_enabled = (dspark_block_size > 1);
++            if (env_ds != nullptr && env_ds[0] != '\0') {
++                GGML_ASSERT((env_ds[0] == '0' || env_ds[0] == '1') && env_ds[1] == '\0');
++                dspark_enabled = (env_ds[0] == '1');
++            }
++            use_dspark = (dspark_block_size > 1) && dspark_enabled;
++
++            const char * env_cm = std::getenv("SPINE_SPEC_DSPARK_CONF_MIN");
++            if (env_cm != nullptr && env_cm[0] != '\0') {
++                char * end = nullptr;
++                const float parsed = std::strtof(env_cm, &end);
++                GGML_ASSERT(end != env_cm && *end == '\0' && parsed >= 0.0f && parsed <= 1.0f);
++                dspark_conf_min = parsed;
++            }
++        }
++        if (use_dspark) {
++            SPC_TRC("- dspark-warmstart enabled: block_size=%d, conf_min=%.3f\n",
++                    dspark_block_size, dspark_conf_min);
++        }
+ 
+         SPC_TRC("%s", "adding speculative implementation 'draft-mtp'\n");
+         SPC_TRC("- n_max=%d, n_min=%d, p_min=%.2f, n_embd=%d, backend_sampling=%d\n", this->params.n_max, this->params.n_min, this->params.p_min, n_embd, (int) this->params.backend_sampling);
+@@ -1275,9 +1300,9 @@
+             s.reset(common_sampler_init(llama_get_model(ctx_dft), sparams));
+         }
+ 
+-        // offload draft sampling to the backend
++        // offload draft sampling to the backend (disabled for DSpark, which reads full logits on CPU)
+         backend_chains.assign(n_seq, nullptr);
+-        if (this->params.backend_sampling) {
++        if (this->params.backend_sampling && !use_dspark) {
+             for (llama_seq_id seq_id = 0; seq_id < (llama_seq_id) n_seq; ++seq_id) {
+                 llama_sampler * chain = llama_sampler_chain_init(llama_sampler_chain_default_params());
+                 llama_sampler_chain_add(chain, llama_sampler_init_top_k(10));
+@@ -1475,14 +1500,50 @@
+     void draft(common_speculative_draft_params_vec & dparams) override {
+         auto & ctx_dft = params.ctx_dft;
+ 
++        const size_t row_bytes = (size_t) n_embd * sizeof(float);
++
++        if (use_dspark) {
++            const int32_t k_slots = std::min<int32_t>(params.n_max, dspark_block_size);
++            if (k_slots <= 0) {
++                return;
++            }
++            std::vector<llama_token> draft_toks((size_t) k_slots);
++            for (llama_seq_id seq_id = 0; seq_id < (llama_seq_id) n_seq; ++seq_id) {
++                auto & dp = dparams[seq_id];
++                if (!dp.drafting) {
++                    continue;
++                }
++                common_batch_clear(batch);
++                for (int32_t k = 0; k < k_slots; ++k) {
++                    common_batch_add(batch, dp.id_last, dp.n_past + k, { seq_id }, true);
++                    std::memcpy(batch.embd + (size_t) k * n_embd, pending_h[seq_id].data(), row_bytes);
++                }
++                llama_set_nextn_dspark_draft(ctx_dft, true);
++                const int ret = llama_decode(ctx_dft, batch);
++                llama_set_nextn_dspark_draft(ctx_dft, false);
++                if (ret != 0) {
++                    SPC_ERR("dspark llama_decode failed rc=%d (seq=%d, k=%d)\n", ret, (int) seq_id, (int) k_slots);
++                    continue;
++                }
++                const int32_t emitted = llama_nextn_dspark_sample_block(
++                        ctx_dft, 0, k_slots, dspark_conf_min, draft_toks.data());
++                auto & result = *dp.result;
++                for (int32_t k = 0; k < emitted; ++k) {
++                    result.push_back(draft_toks[(size_t) k]);
++                }
++                if (result.size() < (size_t) params.n_min) {
++                    result.clear();
++                }
++            }
++            return;
++        }
++
+         common_batch_clear(batch);
+ 
+         // keep track of which sequences are still drafting
+         int n_drafting = 0;
+         std::vector<bool> drafting(n_seq);
+ 
+-        const size_t row_bytes = (size_t) n_embd * sizeof(float);
+-
+         for (llama_seq_id seq_id = 0; seq_id < (llama_seq_id) n_seq; ++seq_id) {
+             auto & dp = dparams[seq_id];
+ 
+@@ -2274,6 +2335,11 @@
+ 
+     if (spec_mtp) {
+         cparams.ctx_type = LLAMA_CONTEXT_TYPE_MTP;
++        const int32_t dspark_k = llama_model_nextn_dspark_block_size(model_tgt);
++        if (dspark_k > 1) {
++            const uint32_t need = (uint32_t) std::max(1, std::min(params.speculative.draft.n_max, dspark_k));
++            cparams.n_outputs_max = std::max(cparams.n_outputs_max, need);
++        }
+     }
+ 
+     // note: for small models maybe we can set this to the maximum possible draft from all speculative types
+diff -ruN lab/k1-dspark-20261222-r63/orig/include/llama.h lab/k1-dspark-20261222-r63/src/include/llama.h
+--- lab/k1-dspark-20261222-r63/orig/include/llama.h	2026-12-22 19:11:49.192207872 +0800
++++ lab/k1-dspark-20261222-r63/src/include/llama.h	2026-12-22 19:13:59.702340209 +0800
+@@ -986,6 +986,16 @@
+     // If set to true, the model will only attend to the past tokens
+     LLAMA_API void llama_set_causal_attn(struct llama_context * ctx, bool causal_attn);
+ 
++    // Warm-start semi-AR DSpark MTP draft head helpers.
++    LLAMA_API int32_t llama_model_nextn_dspark_block_size(const struct llama_model * model);
++    LLAMA_API void llama_set_nextn_dspark_draft(struct llama_context * ctx, bool value);
++    LLAMA_API int32_t llama_nextn_dspark_sample_block(
++            struct llama_context * ctx,
++            int32_t i_batch_start,
++            int32_t n_slots,
++            float conf_min,
++            llama_token * out_tokens);
++
+     // Set whether the model is in warmup mode or not
+     // If true, all model tensors are activated during llama_decode() to load and cache their weights.
+     //
+diff -ruN lab/k1-dspark-20261222-r63/orig/src/llama-arch.cpp lab/k1-dspark-20261222-r63/src/src/llama-arch.cpp
+--- lab/k1-dspark-20261222-r63/orig/src/llama-arch.cpp	2026-12-22 19:11:49.362206856 +0800
++++ lab/k1-dspark-20261222-r63/src/src/llama-arch.cpp	2026-12-22 19:13:59.655340550 +0800
+@@ -498,6 +498,11 @@
+     { LLM_TENSOR_NEXTN_HNORM,                            "blk.%d.nextn.hnorm" },
+     { LLM_TENSOR_NEXTN_SHARED_HEAD_HEAD,                 "blk.%d.nextn.shared_head_head" },
+     { LLM_TENSOR_NEXTN_SHARED_HEAD_NORM,                 "blk.%d.nextn.shared_head_norm" },
++    { LLM_TENSOR_NEXTN_DSPARK_SLOT_EMB,                  "blk.%d.nextn.dspark_slot_emb" },
++    { LLM_TENSOR_NEXTN_DSPARK_MARKOV_W1,                 "blk.%d.nextn.dspark_markov_w1" },
++    { LLM_TENSOR_NEXTN_DSPARK_MARKOV_GATE,               "blk.%d.nextn.dspark_markov_gate" },
++    { LLM_TENSOR_NEXTN_DSPARK_MARKOV_W2,                 "blk.%d.nextn.dspark_markov_w2" },
++    { LLM_TENSOR_NEXTN_DSPARK_CONF,                      "blk.%d.nextn.dspark_conf" },
+     { LLM_TENSOR_ATTN_SUB_NORM,                          "blk.%d.attn_sub_norm" },
+     { LLM_TENSOR_FFN_SUB_NORM,                           "blk.%d.ffn_sub_norm" },
+     { LLM_TENSOR_DEC_OUTPUT_NORM,                        "dec.output_norm" },
+@@ -846,6 +851,11 @@
+     {LLM_TENSOR_NEXTN_HNORM,                {LLM_TENSOR_LAYER_REPEATING, GGML_OP_MUL}},
+     {LLM_TENSOR_NEXTN_SHARED_HEAD_HEAD,     {LLM_TENSOR_LAYER_REPEATING, GGML_OP_MUL_MAT}},
+     {LLM_TENSOR_NEXTN_SHARED_HEAD_NORM,     {LLM_TENSOR_LAYER_REPEATING, GGML_OP_MUL}},
++    {LLM_TENSOR_NEXTN_DSPARK_SLOT_EMB,      {LLM_TENSOR_LAYER_REPEATING, GGML_OP_ADD}},
++    {LLM_TENSOR_NEXTN_DSPARK_MARKOV_W1,     {LLM_TENSOR_LAYER_REPEATING, GGML_OP_GET_ROWS}},
++    {LLM_TENSOR_NEXTN_DSPARK_MARKOV_GATE,   {LLM_TENSOR_LAYER_REPEATING, GGML_OP_MUL_MAT}},
++    {LLM_TENSOR_NEXTN_DSPARK_MARKOV_W2,     {LLM_TENSOR_LAYER_REPEATING, GGML_OP_MUL_MAT}},
++    {LLM_TENSOR_NEXTN_DSPARK_CONF,          {LLM_TENSOR_LAYER_REPEATING, GGML_OP_MUL_MAT}},
+     // Nemotron 3 Super
+     // latent projections feed ggml_mul_mat, the buft probe must use MUL_MAT to keep them on GPU
+     {LLM_TENSOR_FFN_LATENT_DOWN,            {LLM_TENSOR_LAYER_REPEATING, GGML_OP_MUL_MAT}},
+diff -ruN lab/k1-dspark-20261222-r63/orig/src/llama-arch.h lab/k1-dspark-20261222-r63/src/src/llama-arch.h
+--- lab/k1-dspark-20261222-r63/orig/src/llama-arch.h	2026-12-22 19:11:49.271207400 +0800
++++ lab/k1-dspark-20261222-r63/src/src/llama-arch.h	2026-12-22 19:13:59.645340623 +0800
+@@ -608,6 +608,11 @@
+     LLM_TENSOR_NEXTN_HNORM,
+     LLM_TENSOR_NEXTN_SHARED_HEAD_HEAD,
+     LLM_TENSOR_NEXTN_SHARED_HEAD_NORM,
++    LLM_TENSOR_NEXTN_DSPARK_SLOT_EMB,
++    LLM_TENSOR_NEXTN_DSPARK_MARKOV_W1,
++    LLM_TENSOR_NEXTN_DSPARK_MARKOV_GATE,
++    LLM_TENSOR_NEXTN_DSPARK_MARKOV_W2,
++    LLM_TENSOR_NEXTN_DSPARK_CONF,
+     LLM_TENSOR_MASKED_EMBD_CENTROIDS,
+     LLM_TENSOR_MASKED_EMBD_ORDERING,
+     LLM_TENSOR_FC,
+diff -ruN lab/k1-dspark-20261222-r63/orig/src/llama-context.cpp lab/k1-dspark-20261222-r63/src/src/llama-context.cpp
+--- lab/k1-dspark-20261222-r63/orig/src/llama-context.cpp	2026-12-22 19:11:49.679204959 +0800
++++ lab/k1-dspark-20261222-r63/src/src/llama-context.cpp	2026-12-22 20:07:29.621278498 +0800
+@@ -21,6 +21,10 @@
+ #include <stdexcept>
+ #include <string>
+ 
++#if defined(__riscv_v_intrinsic)
++#include <riscv_vector.h>
++#endif
++
+ //
+ // llama_context
+ //
+@@ -3726,6 +3730,212 @@
+     ctx->set_nextn_layer_offset(offset);
+ }
+ 
++static inline float dspark_f16_to_f32(uint16_t h) {
++#if defined(__FLT16_MAX__)
++    _Float16 f;
++    std::memcpy(&f, &h, sizeof(f));
++    return static_cast<float>(f);
++#else
++    return ggml_fp16_to_fp32(h);
++#endif
++}
++
++static inline float dspark_dot_f32_f32(const float * a, const float * b, int64_t n) {
++#if defined(__riscv_v_intrinsic)
++    vfloat32m4_t acc = __riscv_vfmv_v_f_f32m4(0.0f, __riscv_vsetvlmax_e32m4());
++    int64_t i = 0;
++    while (i < n) {
++        const size_t vl = __riscv_vsetvl_e32m4(n - i);
++        vfloat32m4_t va = __riscv_vle32_v_f32m4(a + i, vl);
++        vfloat32m4_t vb = __riscv_vle32_v_f32m4(b + i, vl);
++        acc = __riscv_vfmacc_vv_f32m4(acc, va, vb, vl);
++        i += (int64_t) vl;
++    }
++    vfloat32m1_t sum = __riscv_vfmv_v_f_f32m1(0.0f, 1);
++    sum = __riscv_vfredusum_vs_f32m4_f32m1(acc, sum, __riscv_vsetvlmax_e32m4());
++    return __riscv_vfmv_f_s_f32m1_f32(sum);
++#else
++    float sum = 0.0f;
++    for (int64_t i = 0; i < n; ++i) {
++        sum += a[i] * b[i];
++    }
++    return sum;
++#endif
++}
++
++static inline float dspark_dot_f16_f32(const uint16_t * a, const float * b, int64_t n) {
++#if defined(__riscv_v_intrinsic) && defined(__riscv_zvfh)
++    vfloat32m4_t acc = __riscv_vfmv_v_f_f32m4(0.0f, __riscv_vsetvlmax_e32m4());
++    int64_t i = 0;
++    while (i < n) {
++        const size_t vl = __riscv_vsetvl_e16m2(n - i);
++        vfloat16m2_t va16 = __riscv_vle16_v_f16m2(reinterpret_cast<const _Float16 *>(a + i), vl);
++        vfloat32m4_t va = __riscv_vfwcvt_f_f_v_f32m4(va16, vl);
++        vfloat32m4_t vb = __riscv_vle32_v_f32m4(b + i, vl);
++        acc = __riscv_vfmacc_vv_f32m4(acc, va, vb, vl);
++        i += (int64_t) vl;
++    }
++    vfloat32m1_t sum = __riscv_vfmv_v_f_f32m1(0.0f, 1);
++    sum = __riscv_vfredusum_vs_f32m4_f32m1(acc, sum, __riscv_vsetvlmax_e32m4());
++    return __riscv_vfmv_f_s_f32m1_f32(sum);
++#else
++    float sum = 0.0f;
++    for (int64_t i = 0; i < n; ++i) {
++        sum += dspark_f16_to_f32(a[i]) * b[i];
++    }
++    return sum;
++#endif
++}
++
++void llama_context::set_nextn_dspark_draft(bool value) {
++    cparams.nextn_dspark_draft = value;
++}
++
++int32_t llama_context::nextn_dspark_sample_block(
++        int32_t i_batch_start,
++        int32_t n_slots,
++        float conf_min,
++        llama_token * out_tokens) {
++    GGML_ASSERT(out_tokens != nullptr);
++    const auto & hparams = model.hparams;
++    GGML_ASSERT(hparams.n_layer_nextn > 0);
++    const uint32_t il = hparams.n_layer() + (uint32_t) cparams.nextn_layer_offset;
++    GGML_ASSERT(il < model.layers.size());
++    const auto & nextn = model.layers[il].nextn;
++    GGML_ASSERT(nextn.dspark_slot_emb != nullptr && nextn.dspark_markov_w1 != nullptr &&
++                nextn.dspark_markov_gate != nullptr && nextn.dspark_markov_gate_b != nullptr &&
++                nextn.dspark_markov_w2 != nullptr && model.d2t != nullptr);
++    GGML_ASSERT(n_slots >= 1 && n_slots <= nextn.dspark_slot_emb->ne[1]);
++    GGML_ASSERT(nextn.dspark_markov_w1->type == GGML_TYPE_F16 &&
++                nextn.dspark_markov_gate->type == GGML_TYPE_F16 &&
++                nextn.dspark_markov_w2->type == GGML_TYPE_F16);
++    GGML_ASSERT(nextn.dspark_slot_emb->type == GGML_TYPE_F32 &&
++                nextn.dspark_markov_gate_b->type == GGML_TYPE_F32);
++    GGML_ASSERT(model.d2t->type == GGML_TYPE_I64);
++
++    static const bool trace = [] {
++        const char * e = std::getenv("SPINE_SPEC_DSPARK_TRACE");
++        return e != nullptr && e[0] == '1' && e[1] == '\0';
++    }();
++    const int64_t t0 = trace ? ggml_time_us() : 0;
++
++    const int64_t v_dft = model.d2t->ne[0];
++    const int64_t rank = nextn.dspark_markov_w1->ne[0];
++    const int64_t n_embd = hparams.n_embd;
++    GGML_ASSERT((rank % 32) == 0 && (n_embd % 32) == 0);
++    const int64_t * d2t = static_cast<const int64_t *>(model.d2t->data);
++    const uint16_t * w1 = static_cast<const uint16_t *>(nextn.dspark_markov_w1->data);
++    const uint16_t * gate_w = static_cast<const uint16_t *>(nextn.dspark_markov_gate->data);
++    const float * gate_b = static_cast<const float *>(nextn.dspark_markov_gate_b->data);
++    const uint16_t * w2 = static_cast<const uint16_t *>(nextn.dspark_markov_w2->data);
++    const bool has_conf = (nextn.dspark_conf != nullptr && nextn.dspark_conf_b != nullptr);
++    const float * conf_w = has_conf ? static_cast<const float *>(nextn.dspark_conf->data) : nullptr;
++    const float * conf_b = has_conf ? static_cast<const float *>(nextn.dspark_conf_b->data) : nullptr;
++
++    auto check_conf = [&](int32_t row_idx, float * p_out) -> bool {
++        if (!has_conf) {
++            if (p_out) *p_out = 1.0f;
++            return true;
++        }
++        const float * h = get_embeddings_nextn_ith(row_idx);
++        GGML_ASSERT(h != nullptr);
++        const float logit = dspark_dot_f32_f32(conf_w, h, n_embd) + conf_b[0];
++        const float p = 1.0f / (1.0f + std::exp(-logit));
++        if (p_out) *p_out = p;
++        return conf_min <= 0.0f || p >= conf_min;
++    };
++
++    int32_t emitted = 0;
++    float p_conf = 1.0f;
++    // Slot 0 is always emitted so conf_min gates only slots k >= 1.
++    const float * logits0 = get_logits_ith(i_batch_start);
++    GGML_ASSERT(logits0 != nullptr);
++    int64_t best_j = 0;
++    float best_v = logits0[d2t[0]];
++    for (int64_t j = 1; j < v_dft; ++j) {
++        const float v = logits0[d2t[j]];
++        if (v > best_v) {
++            best_v = v;
++            best_j = j;
++        }
++    }
++    out_tokens[emitted++] = (llama_token) d2t[best_j];
++    int64_t prev_j = best_j;
++
++    std::vector<float> z((size_t) rank);
++    for (int32_t k = 1; k < n_slots; ++k) {
++        const int32_t row_idx = i_batch_start + k;
++        if (!check_conf(row_idx, &p_conf)) {
++            if (trace) {
++                std::fprintf(stderr, "dspark_conf_stop k=%d p=%.4f min=%.4f\n", k, p_conf, conf_min);
++            }
++            break;
++        }
++        const float * h_k = get_embeddings_nextn_ith(row_idx);
++        GGML_ASSERT(h_k != nullptr);
++        const uint16_t * w1_row = w1 + prev_j * rank;
++        for (int64_t r = 0; r < rank; ++r) {
++            const float g_logit = dspark_dot_f16_f32(gate_w + r * n_embd, h_k, n_embd) + gate_b[r];
++            const float g = 1.0f / (1.0f + std::exp(-g_logit));
++            z[(size_t) r] = dspark_f16_to_f32(w1_row[r]) * g;
++        }
++        const float * logits_k = get_logits_ith(row_idx);
++        GGML_ASSERT(logits_k != nullptr);
++        best_j = 0;
++        best_v = logits_k[d2t[0]] + dspark_dot_f16_f32(w2, z.data(), rank);
++        for (int64_t j = 1; j < v_dft; ++j) {
++            const float v = logits_k[d2t[j]] + dspark_dot_f16_f32(w2 + j * rank, z.data(), rank);
++            if (v > best_v) {
++                best_v = v;
++                best_j = j;
++            }
++        }
++        out_tokens[emitted++] = (llama_token) d2t[best_j];
++        prev_j = best_j;
++    }
++
++    if (trace) {
++        const int64_t dt = ggml_time_us() - t0;
++        std::fprintf(stderr, "dspark_markov emitted=%d/%d markov_us=%lld last_conf=%.4f\n",
++                     emitted, n_slots, (long long) dt, p_conf);
++    }
++    return emitted;
++}
++
++int32_t llama_model_nextn_dspark_block_size(const llama_model * model) {
++    if (!model || model->hparams.n_layer_nextn == 0) {
++        return 0;
++    }
++    const uint32_t il = model->hparams.n_layer();
++    if (il >= model->layers.size()) {
++        return 0;
++    }
++    const auto & nextn = model->layers[il].nextn;
++    if (nextn.dspark_slot_emb != nullptr &&
++        nextn.dspark_markov_w1 != nullptr &&
++        nextn.dspark_markov_gate != nullptr &&
++        nextn.dspark_markov_gate_b != nullptr &&
++        nextn.dspark_markov_w2 != nullptr &&
++        model->d2t != nullptr) {
++        return (int32_t) nextn.dspark_slot_emb->ne[1];
++    }
++    return 0;
++}
++
++void llama_set_nextn_dspark_draft(llama_context * ctx, bool value) {
++    ctx->set_nextn_dspark_draft(value);
++}
++
++int32_t llama_nextn_dspark_sample_block(
++        llama_context * ctx,
++        int32_t i_batch_start,
++        int32_t n_slots,
++        float conf_min,
++        llama_token * out_tokens) {
++    ctx->synchronize();
++    return ctx->nextn_dspark_sample_block(i_batch_start, n_slots, conf_min, out_tokens);
++}
++
+ llama_memory_t llama_get_memory(const struct llama_context * ctx) {
+     if (!ctx) {
+         return nullptr;
+diff -ruN lab/k1-dspark-20261222-r63/orig/src/llama-context.h lab/k1-dspark-20261222-r63/src/src/llama-context.h
+--- lab/k1-dspark-20261222-r63/orig/src/llama-context.h	2026-12-22 19:11:49.573205593 +0800
++++ lab/k1-dspark-20261222-r63/src/src/llama-context.h	2026-12-22 19:13:59.691340289 +0800
+@@ -116,6 +116,12 @@
+     void set_embeddings_nextn(bool value, bool masked);
+     void set_embeddings_layer_inp(uint32_t lid, bool enable);
+     void set_nextn_layer_offset(int32_t offset);
++    void set_nextn_dspark_draft(bool value);
++    int32_t nextn_dspark_sample_block(
++            int32_t i_batch_start,
++            int32_t n_slots,
++            float conf_min,
++            llama_token * out_tokens);
+     void set_causal_attn(bool value);
+     void set_warmup(bool value);
+ 
+diff -ruN lab/k1-dspark-20261222-r63/orig/src/llama-cparams.h lab/k1-dspark-20261222-r63/src/src/llama-cparams.h
+--- lab/k1-dspark-20261222-r63/orig/src/llama-cparams.h	2026-12-22 19:11:49.509205976 +0800
++++ lab/k1-dspark-20261222-r63/src/src/llama-cparams.h	2026-12-22 19:13:59.679340376 +0800
+@@ -19,6 +19,7 @@
+     int32_t  n_threads_batch; // number of threads to use for batch processing
+ 
+     int32_t  nextn_layer_offset = 0;
++    bool     nextn_dspark_draft = false;
+ 
+     float rope_freq_base;
+     float rope_freq_scale;
+diff -ruN lab/k1-dspark-20261222-r63/orig/src/llama-model.h lab/k1-dspark-20261222-r63/src/src/llama-model.h
+--- lab/k1-dspark-20261222-r63/orig/src/llama-model.h	2026-12-22 19:11:49.433206430 +0800
++++ lab/k1-dspark-20261222-r63/src/src/llama-model.h	2026-12-22 19:13:59.665340478 +0800
+@@ -219,6 +219,13 @@
+     struct ggml_tensor * shared_head_head_s    = nullptr;
+     struct ggml_tensor * shared_head_head_in_s = nullptr;
+     struct ggml_tensor * shared_head_norm      = nullptr;
++    struct ggml_tensor * dspark_slot_emb       = nullptr;
++    struct ggml_tensor * dspark_markov_w1      = nullptr;
++    struct ggml_tensor * dspark_markov_gate    = nullptr;
++    struct ggml_tensor * dspark_markov_gate_b  = nullptr;
++    struct ggml_tensor * dspark_markov_w2      = nullptr;
++    struct ggml_tensor * dspark_conf           = nullptr;
++    struct ggml_tensor * dspark_conf_b         = nullptr;
+ };
+ 
+ struct llama_layer {
+diff -ruN lab/k1-dspark-20261222-r63/orig/src/models/qwen35.cpp lab/k1-dspark-20261222-r63/src/src/models/qwen35.cpp
+--- lab/k1-dspark-20261222-r63/orig/src/models/qwen35.cpp	2026-12-22 19:11:49.752204522 +0800
++++ lab/k1-dspark-20261222-r63/src/src/models/qwen35.cpp	2026-12-22 19:14:22.491172514 +0800
+@@ -129,6 +129,26 @@
+         const int64_t n_vocab_shh = shh_meta ? shh_meta->ne[1] : n_vocab;
+         layer.nextn.shared_head_head = create_tensor(tn(LLM_TENSOR_NEXTN_SHARED_HEAD_HEAD, "weight", il), { n_embd, n_vocab_shh }, TENSOR_NOT_REQUIRED);
+         layer.nextn.shared_head_norm = create_tensor(tn(LLM_TENSOR_NEXTN_SHARED_HEAD_NORM, "weight", il), { n_embd },              TENSOR_NOT_REQUIRED);
++
++        const std::string slot_name = tn(LLM_TENSOR_NEXTN_DSPARK_SLOT_EMB, "weight", il).str();
++        const ggml_tensor * slot_meta = ml.get_tensor_meta(slot_name.c_str());
++        if (slot_meta != nullptr) {
++            GGML_ASSERT(d2t != nullptr && "DSpark warm-start MTP requires d2t tensor");
++            GGML_ASSERT(slot_meta->ne[0] == n_embd && slot_meta->ne[1] >= 2);
++            const std::string w1_name = tn(LLM_TENSOR_NEXTN_DSPARK_MARKOV_W1, "weight", il).str();
++            const ggml_tensor * w1_meta = ml.get_tensor_meta(w1_name.c_str());
++            GGML_ASSERT(w1_meta != nullptr && w1_meta->ne[0] > 0);
++            const int64_t block_size = slot_meta->ne[1];
++            const int64_t rank = w1_meta->ne[0];
++            const int64_t n_vocab_dft = d2t->ne[0];
++            layer.nextn.dspark_slot_emb      = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_SLOT_EMB,    "weight", il), { n_embd, block_size },  0);
++            layer.nextn.dspark_markov_w1     = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_MARKOV_W1,   "weight", il), { rank, n_vocab_dft },   0);
++            layer.nextn.dspark_markov_gate   = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_MARKOV_GATE, "weight", il), { n_embd, rank },        0);
++            layer.nextn.dspark_markov_gate_b = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_MARKOV_GATE, "bias",   il), { rank },                0);
++            layer.nextn.dspark_markov_w2     = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_MARKOV_W2,   "weight", il), { rank, n_vocab_dft },   0);
++            layer.nextn.dspark_conf          = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_CONF,        "weight", il), { n_embd, 1 },           0);
++            layer.nextn.dspark_conf_b        = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_CONF,        "bias",   il), { 1 },                   0);
++        }
+     };
+ 
+     for (int i = 0; i < n_layer; ++i) {
+@@ -599,6 +619,16 @@
+     ggml_tensor * cur = build_lora_mm(layer.nextn.eh_proj, concat, layer.nextn.eh_proj_s);
+     cb(cur, "mtp_eh_proj", il);
+ 
++    if (cparams.nextn_dspark_draft && layer.nextn.dspark_slot_emb != nullptr) {
++        GGML_ASSERT(n_tokens <= layer.nextn.dspark_slot_emb->ne[1]);
++        ggml_tensor * slot_view = ggml_view_2d(
++                ctx0, layer.nextn.dspark_slot_emb,
++                n_embd, n_tokens,
++                layer.nextn.dspark_slot_emb->nb[1], 0);
++        cur = ggml_add(ctx0, cur, slot_view);
++        cb(cur, "mtp_dspark_slot_emb", il);
++    }
++
+     ggml_tensor * inpSA = cur;
+ 
+     cur = build_norm(cur, layer.attn_norm, nullptr, LLM_NORM_RMS, il);
