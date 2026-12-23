@@ -1,0 +1,28 @@
+{
+  "metrics": {},
+  "quality": {
+    "turns": [
+      {
+        "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+        "correct": true,
+        "metrics": {
+          "cache_n": 0,
+          "prompt_n": 54,
+          "prompt_ms": 5094.333,
+          "prompt_per_token_ms": 94.33949999999999,
+          "prompt_per_second": 10.600013780017916,
+          "predicted_n": 19,
+          "predicted_ms": 6053.715,
+          "predicted_per_token_ms": 318.61657894736845,
+          "predicted_per_second": 3.13856863099766,
+          "draft_n": 21,
+          "draft_n_accepted": 12
+        },
+        "client_ttft_ms": 5098.7800330040045,
+        "client_total_ms": 11156.356280989712
+      }
+    ],
+    "correct": true
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-defaults-20261223-r68/main/build/bin/libggml-cpu.so.0.16.0"
+}

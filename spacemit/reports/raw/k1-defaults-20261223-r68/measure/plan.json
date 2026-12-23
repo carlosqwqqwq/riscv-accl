@@ -1,0 +1,423 @@
+{
+  "retry_count": 1,
+  "cells": [
+    {
+      "cell_id": "01-4B-zh-newdefault-r1",
+      "group": "D-4B-zh-newdefault",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 8911,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "请将下列通知中的“星期一”改为“星期三”。只输出修改后的通知，保留原文的其他内容和标点。\n\n图书馆将于星期一上午九点开放。请读者从东门进入，携带有效证件。",
+          "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "02-4B-zh-newdefault-r2",
+      "group": "D-4B-zh-newdefault",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 8912,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "请将下列通知中的“星期一”改为“星期三”。只输出修改后的通知，保留原文的其他内容和标点。\n\n图书馆将于星期一上午九点开放。请读者从东门进入，携带有效证件。",
+          "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "03-4B-zh-newdefault-r3",
+      "group": "D-4B-zh-newdefault",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 8913,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "请将下列通知中的“星期一”改为“星期三”。只输出修改后的通知，保留原文的其他内容和标点。\n\n图书馆将于星期一上午九点开放。请读者从东门进入，携带有效证件。",
+          "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "04-4B-zh-oldoverride-r1",
+      "group": "D-4B-zh-oldoverride",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 8914,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_VERIFY": "6",
+        "SPINE_K1_SPLIT_MTP": "0"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "请将下列通知中的“星期一”改为“星期三”。只输出修改后的通知，保留原文的其他内容和标点。\n\n图书馆将于星期一上午九点开放。请读者从东门进入，携带有效证件。",
+          "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "05-4B-py-newdefault-r1",
+      "group": "D-4B-py-newdefault",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t32k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 8915,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "Convert the following Python calls to use double quotes instead of single quotes. Keep the same indentation and line breaks. Output only the four lines of Python code. Do not use Markdown.\n\nprint('start')\nprint('read')\nprint('write')\nprint('done')",
+          "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "06-4B-py-newdefault-r2",
+      "group": "D-4B-py-newdefault",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t32k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 8916,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "Convert the following Python calls to use double quotes instead of single quotes. Keep the same indentation and line breaks. Output only the four lines of Python code. Do not use Markdown.\n\nprint('start')\nprint('read')\nprint('write')\nprint('done')",
+          "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "07-4B-py-newdefault-r3",
+      "group": "D-4B-py-newdefault",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t32k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 8917,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "Convert the following Python calls to use double quotes instead of single quotes. Keep the same indentation and line breaks. Output only the four lines of Python code. Do not use Markdown.\n\nprint('start')\nprint('read')\nprint('write')\nprint('done')",
+          "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "08-4B-py-oldoverride-r1",
+      "group": "D-4B-py-oldoverride",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t32k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 8918,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_VERIFY": "6",
+        "SPINE_K1_SPLIT_MTP": "0"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "Convert the following Python calls to use double quotes instead of single quotes. Keep the same indentation and line breaks. Output only the four lines of Python code. Do not use Markdown.\n\nprint('start')\nprint('read')\nprint('write')\nprint('done')",
+          "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "09-2B-zh-newdefault-r1",
+      "group": "D-2B-zh-newdefault",
+      "kind": "chat",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r61/models/2B-orig-d2t64k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 8919,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_DECODE": "9"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "请将下列通知中的“星期一”改为“星期三”。只输出修改后的通知，保留原文的其他内容和标点。\n\n图书馆将于星期一上午九点开放。请读者从东门进入，携带有效证件。",
+          "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "10-2B-zh-newdefault-r2",
+      "group": "D-2B-zh-newdefault",
+      "kind": "chat",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r61/models/2B-orig-d2t64k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 8920,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_DECODE": "9"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "请将下列通知中的“星期一”改为“星期三”。只输出修改后的通知，保留原文的其他内容和标点。\n\n图书馆将于星期一上午九点开放。请读者从东门进入，携带有效证件。",
+          "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "11-2B-zh-newdefault-r3",
+      "group": "D-2B-zh-newdefault",
+      "kind": "chat",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r61/models/2B-orig-d2t64k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 8921,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_DECODE": "9"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "请将下列通知中的“星期一”改为“星期三”。只输出修改后的通知，保留原文的其他内容和标点。\n\n图书馆将于星期一上午九点开放。请读者从东门进入，携带有效证件。",
+          "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "12-2B-zh-oldoverride-r1",
+      "group": "D-2B-zh-oldoverride",
+      "kind": "chat",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r61/models/2B-orig-d2t64k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 8922,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_DECODE": "9",
+        "SPINE_K1_SPLIT_VERIFY": "6",
+        "SPINE_K1_SPLIT_MTP": "0"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "请将下列通知中的“星期一”改为“星期三”。只输出修改后的通知，保留原文的其他内容和标点。\n\n图书馆将于星期一上午九点开放。请读者从东门进入，携带有效证件。",
+          "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    }
+  ]
+}

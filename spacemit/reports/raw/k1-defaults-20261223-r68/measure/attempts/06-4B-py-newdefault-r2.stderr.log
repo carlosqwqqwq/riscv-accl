@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-defaults-20261223-r68/worker.py", line 622, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-defaults-20261223-r68/worker.py", line 612, in main
+    trial(cell, args, result)
+  File "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-defaults-20261223-r68/worker.py", line 565, in trial
+    memory['packed'], result['split_calls_layer0'] = check_split(cell, lines, turns)
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-defaults-20261223-r68/worker.py", line 359, in check_split
+    raise RuntimeError('split_pack')
+RuntimeError: split_pack

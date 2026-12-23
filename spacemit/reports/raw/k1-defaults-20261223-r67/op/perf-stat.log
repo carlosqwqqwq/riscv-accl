@@ -1,0 +1,69 @@
+=== r64 2B tg16 ===
+
+build: unknown (0)
+
+ Performance counter stats for '/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-cache-20261222-r64/main/build/bin/llama-bench -m /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r61/models/2B-orig-d2t64k.gguf -p 0 -n 16 -t 8 -r 1':
+
+    65,919,338,983      cycles:u                                                              
+    14,582,274,436      instructions:u                   #    0.22  insn per cycle            
+     4,192,468,765      L1-dcache-loads                                                       
+        62,569,791      L1-dcache-load-misses            #    1.49% of all L1-dcache accesses 
+
+       9.812154482 seconds time elapsed
+
+      36.498034000 seconds user
+       4.661792000 seconds sys
+
+
+=== r64 4B tg16 ===
+
+build: unknown (0)
+
+ Performance counter stats for '/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-cache-20261222-r64/main/build/bin/llama-bench -m /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf -p 0 -n 16 -t 8 -r 1':
+
+   143,506,751,768      cycles:u                                                              
+    31,103,665,921      instructions:u                   #    0.22  insn per cycle            
+     8,502,803,610      L1-dcache-loads                                                       
+       138,403,751      L1-dcache-load-misses            #    1.63% of all L1-dcache accesses 
+
+      17.489507629 seconds time elapsed
+
+      79.363718000 seconds user
+      10.273620000 seconds sys
+
+
+=== r65 2B tg16 ===
+
+build: unknown (0)
+
+ Performance counter stats for '/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-leftover-20261223-r66/main/build/bin/llama-bench -m /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r61/models/2B-orig-d2t64k.gguf -p 0 -n 16 -t 8 -r 1':
+
+    65,708,076,143      cycles:u                                                              
+    14,672,785,804      instructions:u                   #    0.22  insn per cycle            
+     4,190,991,242      L1-dcache-loads                                                       
+        63,131,362      L1-dcache-load-misses            #    1.51% of all L1-dcache accesses 
+
+       9.815013525 seconds time elapsed
+
+      36.333741000 seconds user
+       4.696469000 seconds sys
+
+
+=== r65 4B tg16 ===
+
+build: unknown (0)
+
+ Performance counter stats for '/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-leftover-20261223-r66/main/build/bin/llama-bench -m /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf -p 0 -n 16 -t 8 -r 1':
+
+   136,524,362,988      cycles:u                                                              
+    28,542,177,191      instructions:u                   #    0.21  insn per cycle            
+     8,382,375,723      L1-dcache-loads                                                       
+       139,756,978      L1-dcache-load-misses            #    1.67% of all L1-dcache accesses 
+
+      16.581203549 seconds time elapsed
+
+      77.765056000 seconds user
+       7.514976000 seconds sys
+
+
+PERF_STAT_DONE

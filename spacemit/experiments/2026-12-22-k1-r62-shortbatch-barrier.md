@@ -8,7 +8,7 @@
   3. 在 `spacemit_spert_adapter.cpp` 与 `ggml-cpu.c` 中实现分阶段两段式屏障 `spacemit_spert_grid_sync_prefill()`：仅当 `is_ime && node->op == GGML_OP_MUL_MAT && node->ne[1] >= 8` 时启用 `SPINE_K1_BARRIER_PREFILL_SPIN`（默认 `2000`）与 `futex` 休眠唤醒；解码与短批次（`rows < 8`）保留纯 `pause` 自旋，不包含 `seq_cst` 栅栏与 `futex` 系统调用。
   4. 在 `r62b` 中新增 `SPINE_K1_SPLIT_MTP`，支持将 Qwen3.5 MTP（Multi-Token Prediction，多词元预测）层（`blk.24` / `blk.32`）的注意力、前馈、`nextn.eh_proj` 与 `nextn.shared_head_head` 纳入双簇切分。
   5. 新增 `SPINE_K1_IME_DIRECT_M4`（跳过 `gemm_m == 4` Q4_0 的 TCM 权重拷贝与等待）。
-- 未实现：未将 `SPINE_K1_SPLIT_MTP=1`、`SPINE_K1_SPLIT_VERIFY=8` 与 `SPINE_K1_IME_DIRECT_M4=1` 设为编译期默认值。
+- 默认值：`SPINE_K1_IME_DIRECT_M4` 已由 `r64` 默认设为 `1`；`SPINE_K1_SPLIT_MTP=1` 与 `SPINE_K1_SPLIT_VERIFY=8` 已由 K1 主干 `083dc13` 设为默认值（`r67` 测量收益，`r68b` 验证），见 [默认值报告](2026-12-23-k1-split-defaults.md)。
 - 任务：将 `r62b` 合并后的 K1 主干（`~/Projects/spacemit-llama-k1-main/source`，提交 `1adefdb`）执行完整 8K/16K/32K 长上下文回归与多轮质量门禁。
 
 ## 平台、构建与门禁

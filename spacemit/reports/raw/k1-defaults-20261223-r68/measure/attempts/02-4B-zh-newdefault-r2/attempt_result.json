@@ -1,0 +1,47 @@
+{
+  "cell_id": "02-4B-zh-newdefault-r2",
+  "status": "failed",
+  "failure_reason": "split_pack",
+  "memory": {
+    "scope_limit": 6999998464,
+    "swap_limit": 0,
+    "idle": 805728256,
+    "poll_s": 0.05,
+    "scope_sample_peak": 3764985856,
+    "hwm": 6268153856,
+    "used_peak": 4554715136,
+    "scope_kernel_peak": 3764985856,
+    "scope_peak": 3764985856
+  },
+  "client_exit": 0,
+  "server_exit": 0,
+  "metrics": {
+    "peak_vmhwm_kib": 6121244,
+    "server_lifetime_ms": 23705.49952701549
+  },
+  "quality": {
+    "turns": [
+      {
+        "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+        "correct": true,
+        "metrics": {
+          "cache_n": 0,
+          "prompt_n": 54,
+          "prompt_ms": 5004.963,
+          "prompt_per_token_ms": 92.6845,
+          "prompt_per_second": 10.789290550199873,
+          "predicted_n": 19,
+          "predicted_ms": 6391.522,
+          "predicted_per_token_ms": 336.3958947368421,
+          "predicted_per_second": 2.9726878824793217,
+          "draft_n": 21,
+          "draft_n_accepted": 12
+        },
+        "client_ttft_ms": 5009.3862600042485,
+        "client_total_ms": 11402.755282004364
+      }
+    ],
+    "correct": true
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-defaults-20261223-r68/main/build/bin/libggml-cpu.so.0.16.0"
+}

@@ -105,6 +105,7 @@ VOCAB = 248320
 
 
 SPLIT_DEN = 16
+SPLIT_MTP_DEFAULT = '1'
 
 
 def _share_cols(n, share):
@@ -131,13 +132,13 @@ def split_settings(cell):
         prefill = _parse_share(env, 'SPINE_K1_SPLIT_PREFILL', 6)
         decode = _parse_share(env, 'SPINE_K1_SPLIT_DECODE', 8)
         head_decode = _parse_share(env, 'SPINE_K1_SPLIT_HEAD_DECODE', decode)
-        verify = _parse_share(env, 'SPINE_K1_SPLIT_VERIFY', prefill)
+        verify = _parse_share(env, 'SPINE_K1_SPLIT_VERIFY', 8)
         pack = env.get('SPINE_K1_SPLIT_PACK', '1' if native else '0')
-        split_mtp = env.get('SPINE_K1_SPLIT_MTP', '0')
+        split_mtp = env.get('SPINE_K1_SPLIT_MTP', SPLIT_MTP_DEFAULT)
         return mode, prefill, decode, head_decode, verify, pack, split_mtp
     return (env.get('SPINE_K1_SPLIT_FFN', '0'), 0, 0, 0, 0,
             env.get('SPINE_K1_SPLIT_PACK', '0'),
-            env.get('SPINE_K1_SPLIT_MTP', '0'))
+            env.get('SPINE_K1_SPLIT_MTP', SPLIT_MTP_DEFAULT))
 
 
 def compact_settings(cell, mode=None):
@@ -201,7 +202,7 @@ def _read_gguf_tensor_shape(path, target_name):
     return None
 
 
-def split_shapes(cell, *, include_head=False, mode=None, head=None, split_mtp='0'):
+def split_shapes(cell, *, include_head=False, mode=None, head=None, split_mtp=SPLIT_MTP_DEFAULT):
     """Return the input and output widths of each split matrix."""
     layers, hidden, intermediate, qkv, gate, key = MODELS[cell['model']]
     ffn = dict(ffn_gate=(hidden, intermediate), ffn_down=(intermediate, hidden), ffn_up=(hidden, intermediate))
@@ -338,7 +339,7 @@ def mtp_rows(lines, metrics, limit, snapshots, allow_early_stop=False):
 
 def check_split(cell, lines, turns):
     """Check the weights and the layer 0 calls for each phase."""
-    mode, prefill_s, decode_s, head_decode_s, verify_s, pack, split_mtp = settings = split_settings(cell)
+    mode, prefill_s, decode_s, head_decode_s, verify_s, pack, _split_mtp = settings = split_settings(cell)
     compact = compact_settings(cell, mode)
     packs = Counter(line for line in lines if line.startswith('split-pack '))
     parallel = Counter(line for line in lines if line.startswith('split-pack-threads '))

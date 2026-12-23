@@ -1,0 +1,47 @@
+{
+  "cell_id": "06-4B-py-newdefault-r2",
+  "status": "failed",
+  "failure_reason": "split_pack",
+  "memory": {
+    "scope_limit": 6999998464,
+    "swap_limit": 0,
+    "idle": 812822528,
+    "poll_s": 0.05,
+    "scope_sample_peak": 3713138688,
+    "hwm": 6168080384,
+    "used_peak": 4499255296,
+    "scope_kernel_peak": 3713138688,
+    "scope_peak": 3713138688
+  },
+  "client_exit": 0,
+  "server_exit": 0,
+  "metrics": {
+    "peak_vmhwm_kib": 6023516,
+    "server_lifetime_ms": 22523.786269011907
+  },
+  "quality": {
+    "turns": [
+      {
+        "reply": "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")",
+        "correct": true,
+        "metrics": {
+          "cache_n": 0,
+          "prompt_n": 68,
+          "prompt_ms": 5740.017,
+          "prompt_per_token_ms": 84.41201470588236,
+          "prompt_per_second": 11.846654809558927,
+          "predicted_n": 20,
+          "predicted_ms": 4491.59,
+          "predicted_per_token_ms": 224.5795,
+          "predicted_per_second": 4.452766169663749,
+          "draft_n": 15,
+          "draft_n_accepted": 15
+        },
+        "client_ttft_ms": 5744.801038992591,
+        "client_total_ms": 10241.888617980294
+      }
+    ],
+    "correct": true
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-defaults-20261223-r68/main/build/bin/libggml-cpu.so.0.16.0"
+}

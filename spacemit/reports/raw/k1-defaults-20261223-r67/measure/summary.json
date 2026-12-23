@@ -1,0 +1,1634 @@
+{
+  "planned": 36,
+  "counts": {
+    "passed": 36,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "gate_passed": true,
+  "arm_summaries": [],
+  "records": [
+    {
+      "cell_id": "01-4B-zh-default-r1",
+      "group": "C-4B-zh-default",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6100700,
+        "server_lifetime_ms": 24933.985828014556
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 5162.965,
+              "prompt_per_token_ms": 95.61046296296297,
+              "prompt_per_second": 10.459106346837524,
+              "predicted_n": 19,
+              "predicted_ms": 6863.266,
+              "predicted_per_token_ms": 361.22452631578943,
+              "predicted_per_second": 2.768361302039,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 5167.312673002016,
+            "client_total_ms": 12034.468094992917
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "02-4B-zh-default-r2",
+      "group": "C-4B-zh-default",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6100444,
+        "server_lifetime_ms": 25124.41824900452
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 5073.879,
+              "prompt_per_token_ms": 93.96072222222222,
+              "prompt_per_second": 10.642744929471121,
+              "predicted_n": 19,
+              "predicted_ms": 7198.538,
+              "predicted_per_token_ms": 378.87042105263157,
+              "predicted_per_second": 2.639424838765872,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 5077.762694010744,
+            "client_total_ms": 12277.748051012168
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "03-4B-zh-default-r3",
+      "group": "C-4B-zh-default",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6100700,
+        "server_lifetime_ms": 25661.83210298186
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 5140.452,
+              "prompt_per_token_ms": 95.19355555555556,
+              "prompt_per_second": 10.504912797551654,
+              "predicted_n": 19,
+              "predicted_ms": 7406.181,
+              "predicted_per_token_ms": 389.799,
+              "predicted_per_second": 2.565424744547831,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 5144.412528985413,
+            "client_total_ms": 12554.010970983654
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "04-4B-zh-v8-r1",
+      "group": "C-4B-zh-v8",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6100444,
+        "server_lifetime_ms": 25171.81069700746
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 5213.966,
+              "prompt_per_token_ms": 96.55492592592593,
+              "prompt_per_second": 10.356799411426923,
+              "predicted_n": 19,
+              "predicted_ms": 7162.702,
+              "predicted_per_token_ms": 376.98431578947367,
+              "predicted_per_second": 2.6526302504278414,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 5218.035236001015,
+            "client_total_ms": 12382.116385007976
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "05-4B-zh-v8-r2",
+      "group": "C-4B-zh-v8",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6100572,
+        "server_lifetime_ms": 25111.414184997557
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 5038.879,
+              "prompt_per_token_ms": 93.31257407407408,
+              "prompt_per_second": 10.7166693226807,
+              "predicted_n": 19,
+              "predicted_ms": 7232.983,
+              "predicted_per_token_ms": 380.6833157894737,
+              "predicted_per_second": 2.6268553375557495,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 5043.285399005981,
+            "client_total_ms": 12278.383295983076
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "06-4B-zh-v8-r3",
+      "group": "C-4B-zh-v8",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6100380,
+        "server_lifetime_ms": 24509.780128020793
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 5090.462,
+              "prompt_per_token_ms": 94.26781481481483,
+              "prompt_per_second": 10.608074473397503,
+              "predicted_n": 19,
+              "predicted_ms": 6554.537,
+              "predicted_per_token_ms": 344.9756315789474,
+              "predicted_per_second": 2.898755472735908,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 5094.652542000404,
+            "client_total_ms": 11653.521245985758
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "07-4B-zh-mtp1-r1",
+      "group": "C-4B-zh-mtp1",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6121180,
+        "server_lifetime_ms": 25096.68519598199
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 5112.027,
+              "prompt_per_token_ms": 94.66716666666667,
+              "prompt_per_second": 10.56332448948333,
+              "predicted_n": 19,
+              "predicted_ms": 7412.947,
+              "predicted_per_token_ms": 390.1551052631579,
+              "predicted_per_second": 2.5630832110360426,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 5115.958684007637,
+            "client_total_ms": 12531.963131012162
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "08-4B-zh-mtp1-r2",
+      "group": "C-4B-zh-mtp1",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6121308,
+        "server_lifetime_ms": 24610.214506014017
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 5114.784,
+              "prompt_per_token_ms": 94.71822222222221,
+              "prompt_per_second": 10.557630586159652,
+              "predicted_n": 19,
+              "predicted_ms": 6853.755,
+              "predicted_per_token_ms": 360.7239473684211,
+              "predicted_per_second": 2.7722029748656025,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 5120.65663098474,
+            "client_total_ms": 11976.394691999303
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "09-4B-zh-mtp1-r3",
+      "group": "C-4B-zh-mtp1",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6121052,
+        "server_lifetime_ms": 24835.0068340078
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 5252.148,
+              "prompt_per_token_ms": 97.262,
+              "prompt_per_second": 10.281507680286236,
+              "predicted_n": 19,
+              "predicted_ms": 7218.543,
+              "predicted_per_token_ms": 379.9233157894737,
+              "predicted_per_second": 2.632110108646579,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 5256.402402999811,
+            "client_total_ms": 12476.314729021396
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "10-4B-zh-v8-mtp1-r1",
+      "group": "C-4B-zh-v8-mtp1",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6120924,
+        "server_lifetime_ms": 23917.565962008666
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 4976.802,
+              "prompt_per_token_ms": 92.163,
+              "prompt_per_second": 10.8503412432321,
+              "predicted_n": 19,
+              "predicted_ms": 6626.29,
+              "predicted_per_token_ms": 348.7521052631579,
+              "predicted_per_second": 2.867366203410959,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 4980.6372100138105,
+            "client_total_ms": 11608.894034987316
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "11-4B-zh-v8-mtp1-r2",
+      "group": "C-4B-zh-v8-mtp1",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6121180,
+        "server_lifetime_ms": 23828.60948398593
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 4983.653,
+              "prompt_per_token_ms": 92.28987037037038,
+              "prompt_per_second": 10.835425339605306,
+              "predicted_n": 19,
+              "predicted_ms": 6282.936,
+              "predicted_per_token_ms": 330.68084210526314,
+              "predicted_per_second": 3.02406390897504,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 4987.642686988693,
+            "client_total_ms": 11273.529580998002
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "12-4B-zh-v8-mtp1-r3",
+      "group": "C-4B-zh-v8-mtp1",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6120924,
+        "server_lifetime_ms": 24099.80105998693
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 5155.885,
+              "prompt_per_token_ms": 95.47935185185186,
+              "prompt_per_second": 10.473468667357785,
+              "predicted_n": 19,
+              "predicted_ms": 6551.402,
+              "predicted_per_token_ms": 344.8106315789474,
+              "predicted_per_second": 2.900142595432245,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 5159.737606998533,
+            "client_total_ms": 11715.59331199387
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "13-4B-py-default-r1",
+      "group": "C-4B-py-default",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6008796,
+        "server_lifetime_ms": 23329.800642997725
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 68,
+              "prompt_ms": 5753.414,
+              "prompt_per_token_ms": 84.60902941176471,
+              "prompt_per_second": 11.819069512466859,
+              "predicted_n": 20,
+              "predicted_ms": 4991.536,
+              "predicted_per_token_ms": 249.5768,
+              "predicted_per_second": 4.006782681723622,
+              "draft_n": 15,
+              "draft_n_accepted": 15,
+              "first_accepted": 15,
+              "replay_batches": 0,
+              "target_rows": 20,
+              "target_batches": 5
+            },
+            "client_ttft_ms": 5757.355188019574,
+            "client_total_ms": 10750.051901006373
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "14-4B-py-default-r2",
+      "group": "C-4B-py-default",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6008924,
+        "server_lifetime_ms": 23621.113698987756
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 68,
+              "prompt_ms": 5842.785,
+              "prompt_per_token_ms": 85.92330882352941,
+              "prompt_per_second": 11.638285509393208,
+              "predicted_n": 20,
+              "predicted_ms": 5154.196,
+              "predicted_per_token_ms": 257.7098,
+              "predicted_per_second": 3.8803336155629315,
+              "draft_n": 15,
+              "draft_n_accepted": 15,
+              "first_accepted": 15,
+              "replay_batches": 0,
+              "target_rows": 20,
+              "target_batches": 5
+            },
+            "client_ttft_ms": 5846.613233006792,
+            "client_total_ms": 11002.336561999982
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "15-4B-py-default-r3",
+      "group": "C-4B-py-default",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6008860,
+        "server_lifetime_ms": 23471.800780011108
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 68,
+              "prompt_ms": 5832.668,
+              "prompt_per_token_ms": 85.7745294117647,
+              "prompt_per_second": 11.658472589216462,
+              "predicted_n": 20,
+              "predicted_ms": 5032.88,
+              "predicted_per_token_ms": 251.644,
+              "predicted_per_second": 3.973867845050945,
+              "draft_n": 15,
+              "draft_n_accepted": 15,
+              "first_accepted": 15,
+              "replay_batches": 0,
+              "target_rows": 20,
+              "target_batches": 5
+            },
+            "client_ttft_ms": 5837.203150993446,
+            "client_total_ms": 10871.779809007421
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "16-4B-py-v8-r1",
+      "group": "C-4B-py-v8",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6009052,
+        "server_lifetime_ms": 23377.426010003546
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 68,
+              "prompt_ms": 5795.156,
+              "prompt_per_token_ms": 85.22288235294117,
+              "prompt_per_second": 11.733937792183678,
+              "predicted_n": 20,
+              "predicted_ms": 4940.133,
+              "predicted_per_token_ms": 247.00664999999998,
+              "predicted_per_second": 4.048473998574533,
+              "draft_n": 15,
+              "draft_n_accepted": 15,
+              "first_accepted": 15,
+              "replay_batches": 0,
+              "target_rows": 20,
+              "target_batches": 5
+            },
+            "client_ttft_ms": 5799.671790999128,
+            "client_total_ms": 10741.102594998665
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "17-4B-py-v8-r2",
+      "group": "C-4B-py-v8",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6008796,
+        "server_lifetime_ms": 23359.403259993996
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 68,
+              "prompt_ms": 5867.631,
+              "prompt_per_token_ms": 86.28869117647059,
+              "prompt_per_second": 11.589004148352204,
+              "predicted_n": 20,
+              "predicted_ms": 4882.215,
+              "predicted_per_token_ms": 244.11075,
+              "predicted_per_second": 4.096501280668713,
+              "draft_n": 15,
+              "draft_n_accepted": 15,
+              "first_accepted": 15,
+              "replay_batches": 0,
+              "target_rows": 20,
+              "target_batches": 5
+            },
+            "client_ttft_ms": 5871.70025301748,
+            "client_total_ms": 10755.477446014993
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "18-4B-py-v8-r3",
+      "group": "C-4B-py-v8",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6009112,
+        "server_lifetime_ms": 23408.028414996807
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 68,
+              "prompt_ms": 5839.151,
+              "prompt_per_token_ms": 85.86986764705883,
+              "prompt_per_second": 11.645528605100298,
+              "predicted_n": 20,
+              "predicted_ms": 4936.633,
+              "predicted_per_token_ms": 246.83165,
+              "predicted_per_second": 4.051344306939568,
+              "draft_n": 15,
+              "draft_n_accepted": 15,
+              "first_accepted": 15,
+              "replay_batches": 0,
+              "target_rows": 20,
+              "target_batches": 5
+            },
+            "client_ttft_ms": 5843.082572013373,
+            "client_total_ms": 10782.048738008598
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "19-4B-py-mtp1-r1",
+      "group": "C-4B-py-mtp1",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6023396,
+        "server_lifetime_ms": 23198.247913998784
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 68,
+              "prompt_ms": 5841.458,
+              "prompt_per_token_ms": 85.90379411764705,
+              "prompt_per_second": 11.640929370715327,
+              "predicted_n": 20,
+              "predicted_ms": 4978.92,
+              "predicted_per_token_ms": 248.946,
+              "predicted_per_second": 4.016935399644903,
+              "draft_n": 15,
+              "draft_n_accepted": 15,
+              "first_accepted": 15,
+              "replay_batches": 0,
+              "target_rows": 20,
+              "target_batches": 5
+            },
+            "client_ttft_ms": 5845.613673998741,
+            "client_total_ms": 10826.379798993003
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "20-4B-py-mtp1-r2",
+      "group": "C-4B-py-mtp1",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6023388,
+        "server_lifetime_ms": 23340.98947898019
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 68,
+              "prompt_ms": 5859.251,
+              "prompt_per_token_ms": 86.16545588235294,
+              "prompt_per_second": 11.605578938331877,
+              "predicted_n": 20,
+              "predicted_ms": 4891.134,
+              "predicted_per_token_ms": 244.5567,
+              "predicted_per_second": 4.089031296218832,
+              "draft_n": 15,
+              "draft_n_accepted": 15,
+              "first_accepted": 15,
+              "replay_batches": 0,
+              "target_rows": 20,
+              "target_batches": 5
+            },
+            "client_ttft_ms": 5863.196007005172,
+            "client_total_ms": 10757.93277900084
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "21-4B-py-mtp1-r3",
+      "group": "C-4B-py-mtp1",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6023260,
+        "server_lifetime_ms": 23111.31069000112
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 68,
+              "prompt_ms": 5849.588,
+              "prompt_per_token_ms": 86.02335294117647,
+              "prompt_per_second": 11.624750324296345,
+              "predicted_n": 20,
+              "predicted_ms": 4885.889,
+              "predicted_per_token_ms": 244.29445,
+              "predicted_per_second": 4.093420869774159,
+              "draft_n": 15,
+              "draft_n_accepted": 15,
+              "first_accepted": 15,
+              "replay_batches": 0,
+              "target_rows": 20,
+              "target_batches": 5
+            },
+            "client_ttft_ms": 5853.4471669991035,
+            "client_total_ms": 10741.024011018453
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "22-4B-py-v8-mtp1-r1",
+      "group": "C-4B-py-v8-mtp1",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6023856,
+        "server_lifetime_ms": 22564.79033699725
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 68,
+              "prompt_ms": 5732.016,
+              "prompt_per_token_ms": 84.29435294117647,
+              "prompt_per_second": 11.863190891302468,
+              "predicted_n": 20,
+              "predicted_ms": 4453.568,
+              "predicted_per_token_ms": 222.6784,
+              "predicted_per_second": 4.490781324097892,
+              "draft_n": 15,
+              "draft_n_accepted": 15,
+              "first_accepted": 15,
+              "replay_batches": 0,
+              "target_rows": 20,
+              "target_batches": 5
+            },
+            "client_ttft_ms": 5736.671627004398,
+            "client_total_ms": 10193.162604002282
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "23-4B-py-v8-mtp1-r2",
+      "group": "C-4B-py-v8-mtp1",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6023388,
+        "server_lifetime_ms": 22710.061068995856
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 68,
+              "prompt_ms": 5772.196,
+              "prompt_per_token_ms": 84.88523529411765,
+              "prompt_per_second": 11.780611746378675,
+              "predicted_n": 20,
+              "predicted_ms": 4518.582,
+              "predicted_per_token_ms": 225.9291,
+              "predicted_per_second": 4.426167324173822,
+              "draft_n": 15,
+              "draft_n_accepted": 15,
+              "first_accepted": 15,
+              "replay_batches": 0,
+              "target_rows": 20,
+              "target_batches": 5
+            },
+            "client_ttft_ms": 5776.183934009168,
+            "client_total_ms": 10298.465862026205
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "24-4B-py-v8-mtp1-r3",
+      "group": "C-4B-py-v8-mtp1",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6023260,
+        "server_lifetime_ms": 22932.231501996284
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 68,
+              "prompt_ms": 5900.202,
+              "prompt_per_token_ms": 86.76767647058824,
+              "prompt_per_second": 11.525029143070016,
+              "predicted_n": 20,
+              "predicted_ms": 4626.188,
+              "predicted_per_token_ms": 231.3094,
+              "predicted_per_second": 4.323213842584867,
+              "draft_n": 15,
+              "draft_n_accepted": 15,
+              "first_accepted": 15,
+              "replay_batches": 0,
+              "target_rows": 20,
+              "target_batches": 5
+            },
+            "client_ttft_ms": 5904.078900988679,
+            "client_total_ms": 10531.584470008966
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "25-2B-zh-default-r1",
+      "group": "C-2B-zh-default",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2862580,
+        "server_lifetime_ms": 14250.732593005523
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 2063.543,
+              "prompt_per_token_ms": 38.21375925925926,
+              "prompt_per_second": 26.168584807779627,
+              "predicted_n": 19,
+              "predicted_ms": 3614.015,
+              "predicted_per_token_ms": 190.21131578947367,
+              "predicted_per_second": 5.257310774858433,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 2067.436749988701,
+            "client_total_ms": 5682.907028996851
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "26-2B-zh-default-r2",
+      "group": "C-2B-zh-default",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2862580,
+        "server_lifetime_ms": 13792.829776008148
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 2068.525,
+              "prompt_per_token_ms": 38.30601851851852,
+              "prompt_per_second": 26.105558308456505,
+              "predicted_n": 19,
+              "predicted_ms": 3381.849,
+              "predicted_per_token_ms": 177.99205263157896,
+              "predicted_per_second": 5.618228371521022,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 2072.4754779948853,
+            "client_total_ms": 5457.116903009592
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "27-2B-zh-default-r3",
+      "group": "C-2B-zh-default",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2862836,
+        "server_lifetime_ms": 14020.885242003715
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 2058.999,
+              "prompt_per_token_ms": 38.12961111111111,
+              "prompt_per_second": 26.22633619540369,
+              "predicted_n": 19,
+              "predicted_ms": 3602.994,
+              "predicted_per_token_ms": 189.63126315789475,
+              "predicted_per_second": 5.273392073370092,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 2062.982074014144,
+            "client_total_ms": 5669.517794012791
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "28-2B-zh-v8-r1",
+      "group": "C-2B-zh-v8",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2862452,
+        "server_lifetime_ms": 13563.052512996364
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 2037.823,
+              "prompt_per_token_ms": 37.737462962962965,
+              "prompt_per_second": 26.49886668272956,
+              "predicted_n": 19,
+              "predicted_ms": 3188.707,
+              "predicted_per_token_ms": 167.8266842105263,
+              "predicted_per_second": 5.958528017782757,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 2042.2160089947283,
+            "client_total_ms": 5234.8324570048135
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "29-2B-zh-v8-r2",
+      "group": "C-2B-zh-v8",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2862324,
+        "server_lifetime_ms": 13800.938141997904
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 2064.49,
+              "prompt_per_token_ms": 38.23129629629629,
+              "prompt_per_second": 26.156581044228844,
+              "predicted_n": 19,
+              "predicted_ms": 3411.397,
+              "predicted_per_token_ms": 179.54721052631578,
+              "predicted_per_second": 5.569565781994884,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 2068.5539830010384,
+            "client_total_ms": 5481.341469014296
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "30-2B-zh-v8-r3",
+      "group": "C-2B-zh-v8",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2862452,
+        "server_lifetime_ms": 13722.113750001881
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 2047.253,
+              "prompt_per_token_ms": 37.91209259259259,
+              "prompt_per_second": 26.376808337806807,
+              "predicted_n": 19,
+              "predicted_ms": 3392.373,
+              "predicted_per_token_ms": 178.54594736842105,
+              "predicted_per_second": 5.600799204568601,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 2051.0466379928403,
+            "client_total_ms": 5447.354431002168
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "31-2B-zh-mtp1-r1",
+      "group": "C-2B-zh-mtp1",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2883060,
+        "server_lifetime_ms": 13761.875647003762
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 2065.801,
+              "prompt_per_token_ms": 38.255574074074076,
+              "prompt_per_second": 26.139981537427857,
+              "predicted_n": 19,
+              "predicted_ms": 3347.472,
+              "predicted_per_token_ms": 176.18273684210527,
+              "predicted_per_second": 5.675924996534698,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 2069.6861799806356,
+            "client_total_ms": 5420.702192990575
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "32-2B-zh-mtp1-r2",
+      "group": "C-2B-zh-mtp1",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2883060,
+        "server_lifetime_ms": 13772.895955014974
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 2049.579,
+              "prompt_per_token_ms": 37.95516666666667,
+              "prompt_per_second": 26.346874162937848,
+              "predicted_n": 19,
+              "predicted_ms": 3352.435,
+              "predicted_per_token_ms": 176.44394736842105,
+              "predicted_per_second": 5.667522263668051,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 2053.5304560035,
+            "client_total_ms": 5409.795451996615
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "33-2B-zh-mtp1-r3",
+      "group": "C-2B-zh-mtp1",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2882932,
+        "server_lifetime_ms": 13652.540144015802
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 2048.391,
+              "prompt_per_token_ms": 37.933166666666665,
+              "prompt_per_second": 26.3621544910127,
+              "predicted_n": 19,
+              "predicted_ms": 3316.732,
+              "predicted_per_token_ms": 174.56484210526315,
+              "predicted_per_second": 5.728530372668036,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 2052.451715018833,
+            "client_total_ms": 5373.002209002152
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "34-2B-zh-v8-mtp1-r1",
+      "group": "C-2B-zh-v8-mtp1",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2882932,
+        "server_lifetime_ms": 13328.719740005909
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 2035.844,
+              "prompt_per_token_ms": 37.70081481481481,
+              "prompt_per_second": 26.52462565894047,
+              "predicted_n": 19,
+              "predicted_ms": 3204.651,
+              "predicted_per_token_ms": 168.66584210526315,
+              "predicted_per_second": 5.928882739493318,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 2039.7120920242742,
+            "client_total_ms": 5247.474672010867
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "35-2B-zh-v8-mtp1-r2",
+      "group": "C-2B-zh-v8-mtp1",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2882932,
+        "server_lifetime_ms": 13537.272346002283
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 2023.632,
+              "prompt_per_token_ms": 37.47466666666667,
+              "prompt_per_second": 26.684693659716785,
+              "predicted_n": 19,
+              "predicted_ms": 3247.971,
+              "predicted_per_token_ms": 170.94584210526315,
+              "predicted_per_second": 5.849805924991325,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 2027.4678589776158,
+            "client_total_ms": 5276.901108998572
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "36-2B-zh-v8-mtp1-r3",
+      "group": "C-2B-zh-v8-mtp1",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2883068,
+        "server_lifetime_ms": 13514.210746012395
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 2031.251,
+              "prompt_per_token_ms": 37.61575925925926,
+              "prompt_per_second": 26.584602296811177,
+              "predicted_n": 19,
+              "predicted_ms": 3140.729,
+              "predicted_per_token_ms": 165.30152631578946,
+              "predicted_per_second": 6.049550916363685,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 2035.2901269798167,
+            "client_total_ms": 5177.068945980864
+          }
+        ],
+        "correct": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+[
+  {
+    "key": "rvv::quantize_a_4row_i8(",
+    "level": "hot",
+    "found": true,
+    "symbol": "spacemit_kernels::rvv::quantize_a_4row_i8(unsigned long, float const*, unsigned long, unsigned char*)",
+    "insns": 382,
+    "tls": 0,
+    "spills": 0,
+    "prefetch": 0
+  },
+  {
+    "key": "rvv::quantize_a_4row_i8k(",
+    "level": "hot",
+    "found": true,
+    "symbol": "spacemit_kernels::rvv::quantize_a_4row_i8k(unsigned long, float const*, unsigned long, unsigned char*)",
+    "insns": 692,
+    "tls": 0,
+    "spills": 0,
+    "prefetch": 0
+  },
+  {
+    "key": "rvv::quantize_a_4row_i8_hp(",
+    "level": "info",
+    "found": true,
+    "symbol": "spacemit_kernels::rvv::quantize_a_4row_i8_hp(unsigned long, float const*, unsigned long, unsigned char*)",
+    "insns": 783,
+    "tls": 0,
+    "spills": 1,
+    "prefetch": 0
+  },
+  {
+    "key": "ime1::quantize_a_4row_i8(",
+    "level": "hot",
+    "found": true,
+    "symbol": "spacemit_kernels::ime1::quantize_a_4row_i8(unsigned long, float const*, unsigned long, unsigned char*)",
+    "insns": 20,
+    "tls": 0,
+    "spills": 0,
+    "prefetch": 0
+  },
+  {
+    "key": "spine_k1_ssm_conv_cpu(",
+    "level": "hot",
+    "found": true,
+    "symbol": "spine_k1_ssm_conv_cpu(ggml_compute_params const*, ggml_tensor*)",
+    "insns": 484,
+    "tls": 0,
+    "spills": 0,
+    "prefetch": 0
+  },
+  {
+    "key": "ggml_compute_forward_ssm_conv",
+    "level": "hot",
+    "found": true,
+    "symbol": "ggml_compute_forward_ssm_conv",
+    "insns": 229,
+    "tls": 0,
+    "spills": 0,
+    "prefetch": 0
+  },
+  {
+    "key": "rvv::forward_rms_norm_f32(",
+    "level": "hot",
+    "found": true,
+    "symbol": "spacemit_kernels::rvv::forward_rms_norm_f32(ggml_compute_params*, ggml_tensor*)",
+    "insns": 203,
+    "tls": 0,
+    "spills": 0,
+    "prefetch": 0
+  },
+  {
+    "key": "ggml_compute_forward_rms_norm_mul_fused",
+    "level": "hot",
+    "found": true,
+    "symbol": "ggml_compute_forward_rms_norm_mul_fused",
+    "insns": 512,
+    "tls": 0,
+    "spills": 0,
+    "prefetch": 0
+  },
+  {
+    "key": "ggml_compute_forward_add_rms_norm_mul_fused",
+    "level": "info",
+    "found": true,
+    "symbol": "ggml_compute_forward_add_rms_norm_mul_fused",
+    "insns": 438,
+    "tls": 0,
+    "spills": 0,
+    "prefetch": 0
+  },
+  {
+    "key": "ggml_compute_forward_rms_norm",
+    "level": "hot",
+    "found": true,
+    "symbol": "ggml_compute_forward_rms_norm",
+    "insns": 395,
+    "tls": 0,
+    "spills": 0,
+    "prefetch": 0
+  },
+  {
+    "key": "ggml_compute_forward_rope",
+    "level": "hot",
+    "found": true,
+    "symbol": "ggml_compute_forward_rope",
+    "insns": 17,
+    "tls": 0,
+    "spills": 0,
+    "prefetch": 0
+  },
+  {
+    "key": "spine_k1_gdn_prefill128(",
+    "level": "hot",
+    "found": true,
+    "symbol": "spine_k1_gdn_prefill128(float*, float const*, float const*, float const*, float, float, float, float*)",
+    "insns": 44,
+    "tls": 0,
+    "spills": 0,
+    "prefetch": 0
+  },
+  {
+    "key": "ggml_gdn_decode_step_rvv(",
+    "level": "hot",
+    "found": true,
+    "symbol": "ggml_gdn_decode_step_rvv(float*, float const*, float const*, float const*, float, float, float, long, float*)",
+    "insns": 153,
+    "tls": 0,
+    "spills": 0,
+    "prefetch": 8
+  },
+  {
+    "key": "ggml_gdn_decode_step_rvv_generic(",
+    "level": "info",
+    "found": true,
+    "symbol": "ggml_gdn_decode_step_rvv_generic(float*, float const*, float const*, float const*, float, float, float, long, float*, unsigned long)",
+    "insns": 59,
+    "tls": 0,
+    "spills": 1,
+    "prefetch": 0
+  }
+]

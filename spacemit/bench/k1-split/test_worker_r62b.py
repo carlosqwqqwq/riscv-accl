@@ -46,6 +46,12 @@ class WorkerR62bMtpTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, 'mtp_settings'):
                     w.mtp_flags(self._cell(mtp_p_min=bad))
 
+    def test_split_default_values(self):
+        cell = {'split_defaults': True, 'env_extra': {}}
+        mode, prefill, decode, head_decode, verify, pack, split_mtp = w.split_settings(cell)
+        self.assertEqual((mode, prefill, decode, verify), ('2', 6, 8, 8))
+        self.assertEqual(split_mtp, '1')
+
     def test_mtp_rows_early_stop_empty_and_multi(self):
         metrics = {'draft_n': 0, 'draft_n_accepted': 0, 'predicted_n': 5}
         with self.assertRaisesRegex(RuntimeError, 'mtp_totals'):
