@@ -1,0 +1,22 @@
+Spine TCM runtime initializing. Detected driver version: 1, Block size: 131072, Block num: 4
+Spine TCM runtime initialized successfully.
+version=3.0.1 available=1
+layout: blk_size=131072 blk_num=4 is_fake=0
+block[0] before get: rc=0 va=(nil) size=131072 phys=0x0 aff=0x0 owner_tid=0 acquired=-1
+block[1] before get: rc=0 va=(nil) size=131072 phys=0x0 aff=0x0 owner_tid=0 acquired=-1
+block[2] before get: rc=0 va=(nil) size=131072 phys=0x0 aff=0x0 owner_tid=0 acquired=-1
+block[3] before get: rc=0 va=(nil) size=131072 phys=0x0 aff=0x0 owner_tid=0 acquired=-1
+MakeDriverBuffer (v1): id=0, va=0x3fa8e80000, size=131072
+block[0] after get: ptr=0x3fa8e80000 size=131072 phys=0x0 aff=0x0 owner_tid=0 acquired=-1
+MakeDriverBuffer (v1): id=1, va=0x3fa8e60000, size=131072
+block[1] after get: ptr=0x3fa8e60000 size=131072 phys=0x0 aff=0x0 owner_tid=0 acquired=-1
+MakeDriverBuffer (v1): id=2, va=0x3fa8be0000, size=131072
+block[2] after get: ptr=0x3fa8be0000 size=131072 phys=0x0 aff=0x0 owner_tid=0 acquired=-1
+MakeDriverBuffer (v1): id=3, va=0x3fa8bc0000, size=131072
+block[3] after get: ptr=0x3fa8bc0000 size=131072 phys=0x0 aff=0x0 owner_tid=0 acquired=-1
+MAP 3fa8bc0000-3fa8be0000 rw-s 00000000 00:05 110                            /dev/tcm
+MAP 3fa8be0000-3fa8c00000 rw-s 00000000 00:05 110                            /dev/tcm
+MAP 3fa8e60000-3fa8e80000 rw-s 00000000 00:05 110                            /dev/tcm
+MAP 3fa8e80000-3fa8ea0000 rw-s 00000000 00:05 110                            /dev/tcm
+Spine TCM runtime deinitializing. Driver version: 1
+Spine TCM runtime deinitialized.

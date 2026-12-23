@@ -1,0 +1,460 @@
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| qwen35 4B Q4_0                 |   2.36 GiB |     4.49 B | CPU        |       8 |            tg16 |          2.52 ± 0.00 |
+
+build: unknown (0)
+
+--- STDERR ---
+CPU_RISCV64_SPACEMIT: tcm is available, blk_size: 131072, blk_num: 4, is_fake_tcm: 0
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+split-pack token_embd.weight 0
+split-pack-threads blk.0.attn_qkv.weight 8
+split-pack blk.0.attn_qkv.weight 1474560
+split-pack-threads blk.0.attn_gate.weight 8
+split-pack blk.0.attn_gate.weight 737280
+split-pack-threads blk.0.ssm_out.weight 8
+split-pack blk.0.ssm_out.weight 737280
+split-pack-threads blk.0.ffn_gate.weight 8
+split-pack blk.0.ffn_gate.weight 1658880
+split-pack-threads blk.0.ffn_down.weight 8
+split-pack blk.0.ffn_down.weight 1658880
+split-pack-threads blk.0.ffn_up.weight 8
+split-pack blk.0.ffn_up.weight 1658880
+split-pack blk.1.attn_qkv.weight 1474560
+split-pack blk.1.attn_gate.weight 737280
+split-pack blk.1.ssm_out.weight 737280
+split-pack blk.1.ffn_gate.weight 1658880
+split-pack blk.1.ffn_down.weight 1658880
+split-pack blk.1.ffn_up.weight 1658880
+split-pack blk.2.attn_qkv.weight 1474560
+split-pack blk.2.attn_gate.weight 737280
+split-pack blk.2.ssm_out.weight 737280
+split-pack blk.2.ffn_gate.weight 1658880
+split-pack blk.2.ffn_down.weight 1658880
+split-pack blk.2.ffn_up.weight 1658880
+split-pack blk.3.attn_q.weight 1474560
+split-pack blk.3.attn_k.weight 184320
+split-pack blk.3.attn_v.weight 184320
+split-pack blk.3.attn_output.weight 737280
+split-pack blk.3.ffn_gate.weight 1658880
+split-pack blk.3.ffn_down.weight 1658880
+split-pack blk.3.ffn_up.weight 1658880
+split-pack blk.4.attn_qkv.weight 1474560
+split-pack blk.4.attn_gate.weight 737280
+split-pack blk.4.ssm_out.weight 737280
+split-pack blk.4.ffn_gate.weight 1658880
+split-pack blk.4.ffn_down.weight 1658880
+split-pack blk.4.ffn_up.weight 1658880
+split-pack blk.5.attn_qkv.weight 1474560
+split-pack blk.5.attn_gate.weight 737280
+split-pack blk.5.ssm_out.weight 737280
+split-pack blk.5.ffn_gate.weight 1658880
+split-pack blk.5.ffn_down.weight 1658880
+split-pack blk.5.ffn_up.weight 1658880
+split-pack blk.6.attn_qkv.weight 1474560
+split-pack blk.6.attn_gate.weight 737280
+split-pack blk.6.ssm_out.weight 737280
+split-pack blk.6.ffn_gate.weight 1658880
+split-pack blk.6.ffn_down.weight 1658880
+split-pack blk.6.ffn_up.weight 1658880
+split-pack blk.7.attn_q.weight 1474560
+split-pack blk.7.attn_k.weight 184320
+split-pack blk.7.attn_v.weight 184320
+split-pack blk.7.attn_output.weight 737280
+split-pack blk.7.ffn_gate.weight 1658880
+split-pack blk.7.ffn_down.weight 1658880
+split-pack blk.7.ffn_up.weight 1658880
+split-pack blk.8.attn_qkv.weight 1474560
+split-pack blk.8.attn_gate.weight 737280
+split-pack blk.8.ssm_out.weight 737280
+split-pack blk.8.ffn_gate.weight 1658880
+split-pack blk.8.ffn_down.weight 1658880
+split-pack blk.8.ffn_up.weight 1658880
+split-pack blk.9.attn_qkv.weight 1474560
+split-pack blk.9.attn_gate.weight 737280
+split-pack blk.9.ssm_out.weight 737280
+split-pack blk.9.ffn_gate.weight 1658880
+split-pack blk.9.ffn_down.weight 1658880
+split-pack blk.9.ffn_up.weight 1658880
+split-pack blk.10.attn_qkv.weight 1474560
+split-pack blk.10.attn_gate.weight 737280
+split-pack blk.10.ssm_out.weight 737280
+split-pack blk.10.ffn_gate.weight 1658880
+split-pack blk.10.ffn_down.weight 1658880
+split-pack blk.10.ffn_up.weight 1658880
+split-pack blk.11.attn_q.weight 1474560
+split-pack blk.11.attn_k.weight 184320
+split-pack blk.11.attn_v.weight 184320
+split-pack blk.11.attn_output.weight 737280
+split-pack blk.11.ffn_gate.weight 1658880
+split-pack blk.11.ffn_down.weight 1658880
+split-pack blk.11.ffn_up.weight 1658880
+split-pack blk.12.attn_qkv.weight 1474560
+split-pack blk.12.attn_gate.weight 737280
+split-pack blk.12.ssm_out.weight 737280
+split-pack blk.12.ffn_gate.weight 1658880
+split-pack blk.12.ffn_down.weight 1658880
+split-pack blk.12.ffn_up.weight 1658880
+split-pack blk.13.attn_qkv.weight 1474560
+split-pack blk.13.attn_gate.weight 737280
+split-pack blk.13.ssm_out.weight 737280
+split-pack blk.13.ffn_gate.weight 1658880
+split-pack blk.13.ffn_down.weight 1658880
+split-pack blk.13.ffn_up.weight 1658880
+split-pack blk.14.attn_qkv.weight 1474560
+split-pack blk.14.attn_gate.weight 737280
+split-pack blk.14.ssm_out.weight 737280
+split-pack blk.14.ffn_gate.weight 1658880
+split-pack blk.14.ffn_down.weight 1658880
+split-pack blk.14.ffn_up.weight 1658880
+split-pack blk.15.attn_q.weight 1474560
+split-pack blk.15.attn_k.weight 184320
+split-pack blk.15.attn_v.weight 184320
+split-pack blk.15.attn_output.weight 737280
+split-pack blk.15.ffn_gate.weight 1658880
+split-pack blk.15.ffn_down.weight 1658880
+split-pack blk.15.ffn_up.weight 1658880
+split-pack blk.16.attn_qkv.weight 1474560
+split-pack blk.16.attn_gate.weight 737280
+split-pack blk.16.ssm_out.weight 737280
+split-pack blk.16.ffn_gate.weight 1658880
+split-pack blk.16.ffn_down.weight 1658880
+split-pack blk.16.ffn_up.weight 1658880
+split-pack blk.17.attn_qkv.weight 1474560
+split-pack blk.17.attn_gate.weight 737280
+split-pack blk.17.ssm_out.weight 737280
+split-pack blk.17.ffn_gate.weight 1658880
+split-pack blk.17.ffn_down.weight 1658880
+split-pack blk.17.ffn_up.weight 1658880
+split-pack blk.18.attn_qkv.weight 1474560
+split-pack blk.18.attn_gate.weight 737280
+split-pack blk.18.ssm_out.weight 737280
+split-pack blk.18.ffn_gate.weight 1658880
+split-pack blk.18.ffn_down.weight 1658880
+split-pack blk.18.ffn_up.weight 1658880
+split-pack blk.19.attn_q.weight 1474560
+split-pack blk.19.attn_k.weight 184320
+split-pack blk.19.attn_v.weight 184320
+split-pack blk.19.attn_output.weight 737280
+split-pack blk.19.ffn_gate.weight 1658880
+split-pack blk.19.ffn_down.weight 1658880
+split-pack blk.19.ffn_up.weight 1658880
+split-pack blk.20.attn_qkv.weight 1474560
+split-pack blk.20.attn_gate.weight 737280
+split-pack blk.20.ssm_out.weight 737280
+split-pack blk.20.ffn_gate.weight 1658880
+split-pack blk.20.ffn_down.weight 1658880
+split-pack blk.20.ffn_up.weight 1658880
+split-pack blk.21.attn_qkv.weight 1474560
+split-pack blk.21.attn_gate.weight 737280
+split-pack blk.21.ssm_out.weight 737280
+split-pack blk.21.ffn_gate.weight 1658880
+split-pack blk.21.ffn_down.weight 1658880
+split-pack blk.21.ffn_up.weight 1658880
+split-pack blk.22.attn_qkv.weight 1474560
+split-pack blk.22.attn_gate.weight 737280
+split-pack blk.22.ssm_out.weight 737280
+split-pack blk.22.ffn_gate.weight 1658880
+split-pack blk.22.ffn_down.weight 1658880
+split-pack blk.22.ffn_up.weight 1658880
+split-pack blk.23.attn_q.weight 1474560
+split-pack blk.23.attn_k.weight 184320
+split-pack blk.23.attn_v.weight 184320
+split-pack blk.23.attn_output.weight 737280
+split-pack blk.23.ffn_gate.weight 1658880
+split-pack blk.23.ffn_down.weight 1658880
+split-pack blk.23.ffn_up.weight 1658880
+split-pack blk.24.attn_qkv.weight 1474560
+split-pack blk.24.attn_gate.weight 737280
+split-pack blk.24.ssm_out.weight 737280
+split-pack blk.24.ffn_gate.weight 1658880
+split-pack blk.24.ffn_down.weight 1658880
+split-pack blk.24.ffn_up.weight 1658880
+split-pack blk.25.attn_qkv.weight 1474560
+split-pack blk.25.attn_gate.weight 737280
+split-pack blk.25.ssm_out.weight 737280
+split-pack blk.25.ffn_gate.weight 1658880
+split-pack blk.25.ffn_down.weight 1658880
+split-pack blk.25.ffn_up.weight 1658880
+split-pack blk.26.attn_qkv.weight 1474560
+split-pack blk.26.attn_gate.weight 737280
+split-pack blk.26.ssm_out.weight 737280
+split-pack blk.26.ffn_gate.weight 1658880
+split-pack blk.26.ffn_down.weight 1658880
+split-pack blk.26.ffn_up.weight 1658880
+split-pack blk.27.attn_q.weight 1474560
+split-pack blk.27.attn_k.weight 184320
+split-pack blk.27.attn_v.weight 184320
+split-pack blk.27.attn_output.weight 737280
+split-pack blk.27.ffn_gate.weight 1658880
+split-pack blk.27.ffn_down.weight 1658880
+split-pack blk.27.ffn_up.weight 1658880
+split-pack blk.28.attn_qkv.weight 1474560
+split-pack blk.28.attn_gate.weight 737280
+split-pack blk.28.ssm_out.weight 737280
+split-pack blk.28.ffn_gate.weight 1658880
+split-pack blk.28.ffn_down.weight 1658880
+split-pack blk.28.ffn_up.weight 1658880
+split-pack blk.29.attn_qkv.weight 1474560
+split-pack blk.29.attn_gate.weight 737280
+split-pack blk.29.ssm_out.weight 737280
+split-pack blk.29.ffn_gate.weight 1658880
+split-pack blk.29.ffn_down.weight 1658880
+split-pack blk.29.ffn_up.weight 1658880
+split-pack blk.30.attn_qkv.weight 1474560
+split-pack blk.30.attn_gate.weight 737280
+split-pack blk.30.ssm_out.weight 737280
+split-pack blk.30.ffn_gate.weight 1658880
+split-pack blk.30.ffn_down.weight 1658880
+split-pack blk.30.ffn_up.weight 1658880
+split-pack blk.31.attn_q.weight 1474560
+split-pack blk.31.attn_k.weight 184320
+split-pack blk.31.attn_v.weight 184320
+split-pack blk.31.attn_output.weight 737280
+split-pack blk.31.ffn_gate.weight 1658880
+split-pack blk.31.ffn_down.weight 1658880
+split-pack blk.31.ffn_up.weight 1658880
+split-pack blk.32.attn_q.weight 1474560
+split-pack blk.32.attn_k.weight 184320
+split-pack blk.32.attn_v.weight 184320
+split-pack blk.32.attn_output.weight 737280
+split-pack blk.32.ffn_gate.weight 1658880
+split-pack blk.32.ffn_down.weight 1658880
+split-pack blk.32.ffn_up.weight 1658880
+split-pack blk.32.nextn.eh_proj.weight 921600
+split-pack blk.32.nextn.shared_head_head.weight 11796480
+K1_GEMM_ROUTE mode=3 phase=single eligible=1 bypass=1 buffer_size=131072
+split-run blk.0.attn_qkv.weight
+SPINE_GDN_PREFILL_R2: retained two state segments; S=128; VLEN=256
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+split-head token_embd.weight 124160

@@ -1,0 +1,11 @@
+2B base       rc=0 tg=5.26 ± 0.04 wall=15.82s
+2B pf1        rc=0 tg=4.72 ± 0.02 wall=16.77s
+2B pf2        rc=0 tg=4.71 ± 0.01 wall=16.84s
+2B pair0      rc=0 tg=5.23 ± 0.02 wall=15.82s
+2B pf1_pair0  rc=0 tg=4.89 ± 0.02 wall=16.47s
+4B base       rc=0 tg=2.5 ± 0.01 wall=28.96s
+4B pf1        rc=0 tg=2.1 ± 0.07 wall=32.37s
+4B pf2        rc=0 tg=1.95 ± 0.07 wall=34.25s
+4B pair0      rc=0 tg=2.43 ± 0.04 wall=29.31s
+4B pf1_pair0  rc=0 tg=2.17 ± 0.06 wall=31.68s
+DONE

@@ -1,0 +1,13 @@
+2B base    rc=0 tg=5.25 ± 0.06 wall=12.72s
+2B tm1     rc=0 tg=5.26 ± 0.03 wall=12.69s
+2B tm4     rc=0 tg=4.1 ± 1.52 wall=15.08s
+2B fbar0   rc=0 tg=5.28 ± 0.02 wall=12.73s
+2B notcm   rc=0 tg=3.96 ± 0.04 wall=14.77s
+2B route3  rc=0 tg=5.32 ± 0.01 wall=12.64s
+4B base    rc=0 tg=2.47 ± 0.04 wall=22.56s
+4B tm1     rc=0 tg=2.48 ± 0.05 wall=22.47s
+4B tm4     rc=0 tg=2.5 ± 0.0 wall=22.26s
+4B fbar0   rc=0 tg=2.5 ± 0.01 wall=22.65s
+4B notcm   rc=0 tg=1.71 ± 0.03 wall=28.45s
+4B route3  rc=0 tg=2.52 ± 0.0 wall=22.15s
+DONE

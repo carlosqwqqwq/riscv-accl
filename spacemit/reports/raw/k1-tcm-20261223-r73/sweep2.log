@@ -1,0 +1,9 @@
+2B base       rc=0 tg=4.72 ± 0.95 wall=17.08s
+2B glibc      rc=0 tg=5.28 ± 0.01 wall=15.76s
+2B tm4        rc=0 tg=5.31 ± 0.03 wall=15.64s
+2B tm1        rc=0 tg=5.27 ± 0.02 wall=15.75s
+4B base       rc=0 tg=2.49 ± 0.01 wall=28.99s
+4B glibc      rc=0 tg=2.44 ± 0.09 wall=29.28s
+4B tm4        rc=0 tg=2.44 ± 0.09 wall=29.2s
+4B tm1        rc=0 tg=2.44 ± 0.08 wall=29.2s
+DONE

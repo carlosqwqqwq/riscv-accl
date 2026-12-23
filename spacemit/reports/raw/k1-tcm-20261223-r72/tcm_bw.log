@@ -1,0 +1,9 @@
+start
+acquired blocks
+vec_sum  ddr=  16332 ns (  8.0 GB/s) tcm=   6016 ns ( 21.8 GB/s) [sink 1638400]
+vec_fill ddr=   8673 ns ( 15.1 GB/s) tcm=   6420 ns ( 20.4 GB/s)
+vec_copy hot->tcm=  17659 ns (  7.4 GB/s) tcm->hot=  12879 ns ( 10.2 GB/s)
+bw done
+cold stream 1 core(s): wall=3363964 ns total=5.0 GB/s
+cold stream 2 core(s): wall=6490005 ns total=5.2 GB/s
+cold stream 4 core(s): wall=11960150 ns total=5.6 GB/s

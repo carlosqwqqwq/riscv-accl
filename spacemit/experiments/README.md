@@ -14,6 +14,7 @@ the base and the patch-order instructions of each experiment.
 
 | Experiment | Present interpretation |
 | --- | --- |
+| [K1 TCM usage and decode double-buffer prototype (r71-r73)](2026-12-23-k1-tcm-double-buffer-audit.md) | 4x128 KiB TCM is accessible only from cluster-0 cores 0-3; cluster-1 access faults. Decode TCM staging is 51-59% copy and 30-32% GEMM; disabling TCM cuts tg16 by 24.6-30.8%. Prefetch, pair removal, tile-size and copy variants give no gain. |
 | [K1 q8_0 KV decode attention retest (r70)](2026-12-23-k1-q8-regression-retest.md) | 16 interleaved repeats pass the error gates. All q8_0 medians are lower than the r53 recorded values (-1.88% to -17.92%). A same-day A/B against the restored r50 inline kernel shows a median difference of -1.51% to -0.19% over six shapes, below the smaller IQR. |
 | [K1 split defaults: SPLIT_MTP=1 and SPLIT_VERIFY=8 (r67 / r68b)](2026-12-23-k1-split-defaults.md) | 36/36 and 12/12 cells pass. The new defaults raise 4B zh decode 10.6%, 4B python 14.2%, and 2B zh 12.2% against the old defaults. |
 | [K1 leftover audit: repeat variance, static audit, and q8_0 retest (r66c)](2026-12-23-k1-r66c-repeat-variance-audit.md) | 15/15 cells pass (`batch.exit=0`). The phased barrier raises 4B 8192/32 prefill 5.92%. The static audit finds zero TLS calls. The q8_0 retest shows large run variance. |

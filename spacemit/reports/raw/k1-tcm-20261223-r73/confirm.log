@@ -1,0 +1,9 @@
+r1 2B base    tg=5.29 ± 0.03 wall=12.67s
+r1 2B route3  tg=5.31 ± 0.01 wall=12.62s
+r1 4B base    tg=2.49 ± 0.0 wall=22.64s
+r1 4B route3  tg=2.43 ± 0.14 wall=22.68s
+r2 2B route3  tg=5.31 ± 0.02 wall=12.64s
+r2 2B base    tg=5.29 ± 0.04 wall=12.72s
+r2 4B route3  tg=2.52 ± 0.01 wall=22.37s
+r2 4B base    tg=2.41 ± 0.13 wall=22.83s
+DONE

@@ -1,0 +1,5 @@
+threads=1 cores: 0 wall=2849115 ns total=5.9 GB/s
+threads=2 cores: 0 1 wall=5266093 ns total=6.4 GB/s
+threads=4 cores: 0 1 2 3 wall=10298346 ns total=6.5 GB/s
+threads=4 cores: 4 5 6 7 wall=10094883 ns total=6.6 GB/s
+threads=8 cores: 0 1 2 3 4 5 6 7 wall=16113620 ns total=8.3 GB/s

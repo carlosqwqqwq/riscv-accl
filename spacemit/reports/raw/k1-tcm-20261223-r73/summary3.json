@@ -1,0 +1,74 @@
+[
+  {
+    "round": 1,
+    "model": "2B",
+    "variant": "base",
+    "rc": 0,
+    "tg_tok_s": 5.29,
+    "tg_sd": 0.03,
+    "wall_s": 12.67
+  },
+  {
+    "round": 1,
+    "model": "2B",
+    "variant": "route3",
+    "rc": 0,
+    "tg_tok_s": 5.31,
+    "tg_sd": 0.01,
+    "wall_s": 12.62
+  },
+  {
+    "round": 1,
+    "model": "4B",
+    "variant": "base",
+    "rc": 0,
+    "tg_tok_s": 2.49,
+    "tg_sd": 0.0,
+    "wall_s": 22.64
+  },
+  {
+    "round": 1,
+    "model": "4B",
+    "variant": "route3",
+    "rc": 0,
+    "tg_tok_s": 2.43,
+    "tg_sd": 0.14,
+    "wall_s": 22.68
+  },
+  {
+    "round": 2,
+    "model": "2B",
+    "variant": "route3",
+    "rc": 0,
+    "tg_tok_s": 5.31,
+    "tg_sd": 0.02,
+    "wall_s": 12.64
+  },
+  {
+    "round": 2,
+    "model": "2B",
+    "variant": "base",
+    "rc": 0,
+    "tg_tok_s": 5.29,
+    "tg_sd": 0.04,
+    "wall_s": 12.72
+  },
+  {
+    "round": 2,
+    "model": "4B",
+    "variant": "route3",
+    "rc": 0,
+    "tg_tok_s": 2.52,
+    "tg_sd": 0.01,
+    "wall_s": 22.37
+  },
+  {
+    "round": 2,
+    "model": "4B",
+    "variant": "base",
+    "rc": 0,
+    "tg_tok_s": 2.41,
+    "tg_sd": 0.13,
+    "wall_s": 22.83
+  }
+]

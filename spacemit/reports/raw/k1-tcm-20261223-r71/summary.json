@@ -1,0 +1,166 @@
+[
+  {
+    "model": "2B",
+    "variant": "base",
+    "extra": {},
+    "rc": 0,
+    "tg_tok_s": 5.25,
+    "tg_sd": 0.06,
+    "wall_s": 12.72,
+    "route_lines": [
+      "K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072"
+    ]
+  },
+  {
+    "model": "2B",
+    "variant": "tm1",
+    "extra": {
+      "SPINE_K1_TCM_TILE_MULT": "1"
+    },
+    "rc": 0,
+    "tg_tok_s": 5.26,
+    "tg_sd": 0.03,
+    "wall_s": 12.69,
+    "route_lines": [
+      "K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072"
+    ]
+  },
+  {
+    "model": "2B",
+    "variant": "tm4",
+    "extra": {
+      "SPINE_K1_TCM_TILE_MULT": "4"
+    },
+    "rc": 0,
+    "tg_tok_s": 4.1,
+    "tg_sd": 1.52,
+    "wall_s": 15.08,
+    "route_lines": [
+      "K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072"
+    ]
+  },
+  {
+    "model": "2B",
+    "variant": "fbar0",
+    "extra": {
+      "SPINE_K1_TCM_FAST_BARRIER": "0"
+    },
+    "rc": 0,
+    "tg_tok_s": 5.28,
+    "tg_sd": 0.02,
+    "wall_s": 12.73,
+    "route_lines": [
+      "K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072"
+    ]
+  },
+  {
+    "model": "2B",
+    "variant": "notcm",
+    "extra": {
+      "SPINE_K1_NATIVE_TCM": "0"
+    },
+    "rc": 0,
+    "tg_tok_s": 3.96,
+    "tg_sd": 0.04,
+    "wall_s": 14.77,
+    "route_lines": [
+      "K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072"
+    ]
+  },
+  {
+    "model": "2B",
+    "variant": "route3",
+    "extra": {
+      "SPINE_K1_GEMM_ROUTE": "3"
+    },
+    "rc": 0,
+    "tg_tok_s": 5.32,
+    "tg_sd": 0.01,
+    "wall_s": 12.64,
+    "route_lines": [
+      "K1_GEMM_ROUTE mode=3 phase=single eligible=1 bypass=1 buffer_size=131072"
+    ]
+  },
+  {
+    "model": "4B",
+    "variant": "base",
+    "extra": {},
+    "rc": 0,
+    "tg_tok_s": 2.47,
+    "tg_sd": 0.04,
+    "wall_s": 22.56,
+    "route_lines": [
+      "K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072"
+    ]
+  },
+  {
+    "model": "4B",
+    "variant": "tm1",
+    "extra": {
+      "SPINE_K1_TCM_TILE_MULT": "1"
+    },
+    "rc": 0,
+    "tg_tok_s": 2.48,
+    "tg_sd": 0.05,
+    "wall_s": 22.47,
+    "route_lines": [
+      "K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072"
+    ]
+  },
+  {
+    "model": "4B",
+    "variant": "tm4",
+    "extra": {
+      "SPINE_K1_TCM_TILE_MULT": "4"
+    },
+    "rc": 0,
+    "tg_tok_s": 2.5,
+    "tg_sd": 0.0,
+    "wall_s": 22.26,
+    "route_lines": [
+      "K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072"
+    ]
+  },
+  {
+    "model": "4B",
+    "variant": "fbar0",
+    "extra": {
+      "SPINE_K1_TCM_FAST_BARRIER": "0"
+    },
+    "rc": 0,
+    "tg_tok_s": 2.5,
+    "tg_sd": 0.01,
+    "wall_s": 22.65,
+    "route_lines": [
+      "K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072"
+    ]
+  },
+  {
+    "model": "4B",
+    "variant": "notcm",
+    "extra": {
+      "SPINE_K1_NATIVE_TCM": "0"
+    },
+    "rc": 0,
+    "tg_tok_s": 1.71,
+    "tg_sd": 0.03,
+    "wall_s": 28.45,
+    "route_lines": [
+      "K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072"
+    ]
+  },
+  {
+    "model": "4B",
+    "variant": "route3",
+    "extra": {
+      "SPINE_K1_GEMM_ROUTE": "3"
+    },
+    "rc": 0,
+    "tg_tok_s": 2.52,
+    "tg_sd": 0.0,
+    "wall_s": 22.15,
+    "route_lines": [
+      "K1_GEMM_ROUTE mode=3 phase=single eligible=1 bypass=1 buffer_size=131072"
+    ]
+  }
+]

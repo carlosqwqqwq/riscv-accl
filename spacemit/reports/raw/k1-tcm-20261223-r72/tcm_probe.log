@@ -1,0 +1,46 @@
+version=3.0.1 available=1
+layout: blk_size=131072 blk_num=4 is_fake=0
+block[0] before get: rc=0 va=(nil) size=131072 phys=0x0 aff=0x0 owner_tid=0 acquired=-1
+block[1] before get: rc=0 va=(nil) size=131072 phys=0x0 aff=0x0 owner_tid=0 acquired=-1
+block[2] before get: rc=0 va=(nil) size=131072 phys=0x0 aff=0x0 owner_tid=0 acquired=-1
+block[3] before get: rc=0 va=(nil) size=131072 phys=0x0 aff=0x0 owner_tid=0 acquired=-1
+block[0] after get: ptr=0x3fb714c000 size=131072 phys=0x0 aff=0x0 owner_tid=0 acquired=-1
+block[1] after get: ptr=0x3fb712c000 size=131072 phys=0x0 aff=0x0 owner_tid=0 acquired=-1
+block[2] after get: ptr=0x3fb710c000 size=131072 phys=0x0 aff=0x0 owner_tid=0 acquired=-1
+block[3] after get: ptr=0x3fb70ec000 size=131072 phys=0x0 aff=0x0 owner_tid=0 acquired=-1
+MAP 3fb70ec000-3fb710c000 rw-s 00000000 00:05 110                            /dev/tcm
+MAP 3fb710c000-3fb712c000 rw-s 00000000 00:05 110                            /dev/tcm
+MAP 3fb712c000-3fb714c000 rw-s 00000000 00:05 110                            /dev/tcm
+MAP 3fb714c000-3fb716c000 rw-s 00000000 00:05 110                            /dev/tcm
+blk0 core0 copy_in=  17425 ns (  7.5 GB/s) copy_out=  11760 ns ( 11.1 GB/s) sum_tcm=  18071 sum_ddr=  21395 checksum=5425512962865233920
+blk0 core1 copy_in=  17330 ns (  7.6 GB/s) copy_out=  12189 ns ( 10.8 GB/s) sum_tcm=  18090 sum_ddr=  21042 checksum=5425512962865233920
+blk0 core2 copy_in=  17305 ns (  7.6 GB/s) copy_out=  11994 ns ( 10.9 GB/s) sum_tcm=  18077 sum_ddr=  21179 checksum=5425512962865233920
+blk0 core3 copy_in=  17193 ns (  7.6 GB/s) copy_out=  11848 ns ( 11.1 GB/s) sum_tcm=  18185 sum_ddr=  20949 checksum=5425512962865233920
+blk0 core4 FAILED status=-1 sig=11 n=0
+blk0 core5 FAILED status=-1 sig=11 n=0
+blk0 core6 FAILED status=-1 sig=11 n=0
+blk0 core7 FAILED status=-1 sig=11 n=0
+blk1 core0 copy_in=  17408 ns (  7.5 GB/s) copy_out=  11772 ns ( 11.1 GB/s) sum_tcm=  18072 sum_ddr=  21349 checksum=5425512962865233920
+blk1 core1 copy_in=  17471 ns (  7.5 GB/s) copy_out=  12218 ns ( 10.7 GB/s) sum_tcm=  18034 sum_ddr=  21562 checksum=5425512962865233920
+blk1 core2 copy_in=  17176 ns (  7.6 GB/s) copy_out=  12067 ns ( 10.9 GB/s) sum_tcm=  18072 sum_ddr=  21150 checksum=5425512962865233920
+blk1 core3 copy_in=  17600 ns (  7.4 GB/s) copy_out=  11886 ns ( 11.0 GB/s) sum_tcm=  18063 sum_ddr=  21268 checksum=5425512962865233920
+blk1 core4 FAILED status=-1 sig=11 n=0
+blk1 core5 FAILED status=-1 sig=11 n=0
+blk1 core6 FAILED status=-1 sig=11 n=0
+blk1 core7 FAILED status=-1 sig=11 n=0
+blk2 core0 copy_in=  17206 ns (  7.6 GB/s) copy_out=  12203 ns ( 10.7 GB/s) sum_tcm=  18111 sum_ddr=  21115 checksum=5425512962865233920
+blk2 core1 copy_in=  17165 ns (  7.6 GB/s) copy_out=  12018 ns ( 10.9 GB/s) sum_tcm=  23241 sum_ddr=  21064 checksum=5425512962865233920
+blk2 core2 copy_in=  17453 ns (  7.5 GB/s) copy_out=  11490 ns ( 11.4 GB/s) sum_tcm=  18105 sum_ddr=  21178 checksum=5425512962865233920
+blk2 core3 copy_in=  17246 ns (  7.6 GB/s) copy_out=  12183 ns ( 10.8 GB/s) sum_tcm=  18068 sum_ddr=  21091 checksum=5425512962865233920
+blk2 core4 FAILED status=-1 sig=11 n=0
+blk2 core5 FAILED status=-1 sig=11 n=0
+blk2 core6 FAILED status=-1 sig=11 n=0
+blk2 core7 FAILED status=-1 sig=11 n=0
+blk3 core0 copy_in=  17263 ns (  7.6 GB/s) copy_out=  12116 ns ( 10.8 GB/s) sum_tcm=  18276 sum_ddr=  20908 checksum=5425512962865233920
+blk3 core1 copy_in=  17198 ns (  7.6 GB/s) copy_out=  11896 ns ( 11.0 GB/s) sum_tcm=  18064 sum_ddr=  20829 checksum=5425512962865233920
+blk3 core2 copy_in=  17145 ns (  7.6 GB/s) copy_out=  11764 ns ( 11.1 GB/s) sum_tcm=  18066 sum_ddr=  20806 checksum=5425512962865233920
+blk3 core3 copy_in=  17136 ns (  7.6 GB/s) copy_out=  11735 ns ( 11.2 GB/s) sum_tcm=  18267 sum_ddr=  21167 checksum=5425512962865233920
+blk3 core4 FAILED status=-1 sig=11 n=0
+blk3 core5 FAILED status=-1 sig=11 n=0
+blk3 core6 FAILED status=-1 sig=11 n=0
+blk3 core7 FAILED status=-1 sig=11 n=0

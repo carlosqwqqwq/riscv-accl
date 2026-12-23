@@ -1,0 +1,615 @@
+CPU_RISCV64_SPACEMIT: tcm is available, blk_size: 131072, blk_num: 4, is_fake_tcm: 0
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+split-pack token_embd.weight 0
+split-pack-threads blk.0.attn_qkv.weight 8
+split-pack blk.0.attn_qkv.weight 884736
+split-pack-threads blk.0.attn_gate.weight 8
+split-pack blk.0.attn_gate.weight 294912
+split-pack-threads blk.0.ssm_out.weight 8
+split-pack blk.0.ssm_out.weight 294912
+split-pack-threads blk.0.ffn_gate.weight 8
+split-pack blk.0.ffn_gate.weight 884736
+split-pack-threads blk.0.ffn_down.weight 8
+split-pack blk.0.ffn_down.weight 884736
+split-pack-threads blk.0.ffn_up.weight 8
+split-pack blk.0.ffn_up.weight 884736
+split-pack blk.1.attn_qkv.weight 884736
+split-pack blk.1.attn_gate.weight 294912
+split-pack blk.1.ssm_out.weight 294912
+split-pack blk.1.ffn_gate.weight 884736
+split-pack blk.1.ffn_down.weight 884736
+split-pack blk.1.ffn_up.weight 884736
+split-pack blk.2.attn_qkv.weight 884736
+split-pack blk.2.attn_gate.weight 294912
+split-pack blk.2.ssm_out.weight 294912
+split-pack blk.2.ffn_gate.weight 884736
+split-pack blk.2.ffn_down.weight 884736
+split-pack blk.2.ffn_up.weight 884736
+split-pack blk.3.attn_q.weight 589824
+split-pack blk.3.attn_k.weight 73728
+split-pack blk.3.attn_v.weight 73728
+split-pack blk.3.attn_output.weight 294912
+split-pack blk.3.ffn_gate.weight 884736
+split-pack blk.3.ffn_down.weight 884736
+split-pack blk.3.ffn_up.weight 884736
+split-pack blk.4.attn_qkv.weight 884736
+split-pack blk.4.attn_gate.weight 294912
+split-pack blk.4.ssm_out.weight 294912
+split-pack blk.4.ffn_gate.weight 884736
+split-pack blk.4.ffn_down.weight 884736
+split-pack blk.4.ffn_up.weight 884736
+split-pack blk.5.attn_qkv.weight 884736
+split-pack blk.5.attn_gate.weight 294912
+split-pack blk.5.ssm_out.weight 294912
+split-pack blk.5.ffn_gate.weight 884736
+split-pack blk.5.ffn_down.weight 884736
+split-pack blk.5.ffn_up.weight 884736
+split-pack blk.6.attn_qkv.weight 884736
+split-pack blk.6.attn_gate.weight 294912
+split-pack blk.6.ssm_out.weight 294912
+split-pack blk.6.ffn_gate.weight 884736
+split-pack blk.6.ffn_down.weight 884736
+split-pack blk.6.ffn_up.weight 884736
+split-pack blk.7.attn_q.weight 589824
+split-pack blk.7.attn_k.weight 73728
+split-pack blk.7.attn_v.weight 73728
+split-pack blk.7.attn_output.weight 294912
+split-pack blk.7.ffn_gate.weight 884736
+split-pack blk.7.ffn_down.weight 884736
+split-pack blk.7.ffn_up.weight 884736
+split-pack blk.8.attn_qkv.weight 884736
+split-pack blk.8.attn_gate.weight 294912
+split-pack blk.8.ssm_out.weight 294912
+split-pack blk.8.ffn_gate.weight 884736
+split-pack blk.8.ffn_down.weight 884736
+split-pack blk.8.ffn_up.weight 884736
+split-pack blk.9.attn_qkv.weight 884736
+split-pack blk.9.attn_gate.weight 294912
+split-pack blk.9.ssm_out.weight 294912
+split-pack blk.9.ffn_gate.weight 884736
+split-pack blk.9.ffn_down.weight 884736
+split-pack blk.9.ffn_up.weight 884736
+split-pack blk.10.attn_qkv.weight 884736
+split-pack blk.10.attn_gate.weight 294912
+split-pack blk.10.ssm_out.weight 294912
+split-pack blk.10.ffn_gate.weight 884736
+split-pack blk.10.ffn_down.weight 884736
+split-pack blk.10.ffn_up.weight 884736
+split-pack blk.11.attn_q.weight 589824
+split-pack blk.11.attn_k.weight 73728
+split-pack blk.11.attn_v.weight 73728
+split-pack blk.11.attn_output.weight 294912
+split-pack blk.11.ffn_gate.weight 884736
+split-pack blk.11.ffn_down.weight 884736
+split-pack blk.11.ffn_up.weight 884736
+split-pack blk.12.attn_qkv.weight 884736
+split-pack blk.12.attn_gate.weight 294912
+split-pack blk.12.ssm_out.weight 294912
+split-pack blk.12.ffn_gate.weight 884736
+split-pack blk.12.ffn_down.weight 884736
+split-pack blk.12.ffn_up.weight 884736
+split-pack blk.13.attn_qkv.weight 884736
+split-pack blk.13.attn_gate.weight 294912
+split-pack blk.13.ssm_out.weight 294912
+split-pack blk.13.ffn_gate.weight 884736
+split-pack blk.13.ffn_down.weight 884736
+split-pack blk.13.ffn_up.weight 884736
+split-pack blk.14.attn_qkv.weight 884736
+split-pack blk.14.attn_gate.weight 294912
+split-pack blk.14.ssm_out.weight 294912
+split-pack blk.14.ffn_gate.weight 884736
+split-pack blk.14.ffn_down.weight 884736
+split-pack blk.14.ffn_up.weight 884736
+split-pack blk.15.attn_q.weight 589824
+split-pack blk.15.attn_k.weight 73728
+split-pack blk.15.attn_v.weight 73728
+split-pack blk.15.attn_output.weight 294912
+split-pack blk.15.ffn_gate.weight 884736
+split-pack blk.15.ffn_down.weight 884736
+split-pack blk.15.ffn_up.weight 884736
+split-pack blk.16.attn_qkv.weight 884736
+split-pack blk.16.attn_gate.weight 294912
+split-pack blk.16.ssm_out.weight 294912
+split-pack blk.16.ffn_gate.weight 884736
+split-pack blk.16.ffn_down.weight 884736
+split-pack blk.16.ffn_up.weight 884736
+split-pack blk.17.attn_qkv.weight 884736
+split-pack blk.17.attn_gate.weight 294912
+split-pack blk.17.ssm_out.weight 294912
+split-pack blk.17.ffn_gate.weight 884736
+split-pack blk.17.ffn_down.weight 884736
+split-pack blk.17.ffn_up.weight 884736
+split-pack blk.18.attn_qkv.weight 884736
+split-pack blk.18.attn_gate.weight 294912
+split-pack blk.18.ssm_out.weight 294912
+split-pack blk.18.ffn_gate.weight 884736
+split-pack blk.18.ffn_down.weight 884736
+split-pack blk.18.ffn_up.weight 884736
+split-pack blk.19.attn_q.weight 589824
+split-pack blk.19.attn_k.weight 73728
+split-pack blk.19.attn_v.weight 73728
+split-pack blk.19.attn_output.weight 294912
+split-pack blk.19.ffn_gate.weight 884736
+split-pack blk.19.ffn_down.weight 884736
+split-pack blk.19.ffn_up.weight 884736
+split-pack blk.20.attn_qkv.weight 884736
+split-pack blk.20.attn_gate.weight 294912
+split-pack blk.20.ssm_out.weight 294912
+split-pack blk.20.ffn_gate.weight 884736
+split-pack blk.20.ffn_down.weight 884736
+split-pack blk.20.ffn_up.weight 884736
+split-pack blk.21.attn_qkv.weight 884736
+split-pack blk.21.attn_gate.weight 294912
+split-pack blk.21.ssm_out.weight 294912
+split-pack blk.21.ffn_gate.weight 884736
+split-pack blk.21.ffn_down.weight 884736
+split-pack blk.21.ffn_up.weight 884736
+split-pack blk.22.attn_qkv.weight 884736
+split-pack blk.22.attn_gate.weight 294912
+split-pack blk.22.ssm_out.weight 294912
+split-pack blk.22.ffn_gate.weight 884736
+split-pack blk.22.ffn_down.weight 884736
+split-pack blk.22.ffn_up.weight 884736
+split-pack blk.23.attn_q.weight 589824
+split-pack blk.23.attn_k.weight 73728
+split-pack blk.23.attn_v.weight 73728
+split-pack blk.23.attn_output.weight 294912
+split-pack blk.23.ffn_gate.weight 884736
+split-pack blk.23.ffn_down.weight 884736
+split-pack blk.23.ffn_up.weight 884736
+split-pack blk.24.attn_q.weight 589824
+split-pack blk.24.attn_k.weight 73728
+split-pack blk.24.attn_v.weight 73728
+split-pack blk.24.attn_output.weight 294912
+split-pack blk.24.ffn_gate.weight 884736
+split-pack blk.24.ffn_down.weight 884736
+split-pack blk.24.ffn_up.weight 884736
+split-pack blk.24.nextn.eh_proj.weight 589824
+split-pack blk.24.nextn.shared_head_head.weight 9437184
+K1_GEMM_ROUTE mode=1 phase=single eligible=1 bypass=0 buffer_size=131072
+[tcmprof-entry] ith=3 nth=4 m=1 n=3072 k=2048 tile=32 ws=2304 per_nb=18432 bufsz=131072 a_row_tcm=1
+[tcmprof-entry] ith=0 nth=4 m=1 n=3072 k=2048 tile=32 ws=2304 per_nb=18432 bufsz=131072 a_row_tcm=1
+[tcmprof-entry] ith=2 nth=4 m=1 n=3072 k=2048 tile=32 ws=2304 per_nb=18432 bufsz=131072 a_row_tcm=1
+[tcmprof-entry] ith=1 nth=4 m=1 n=3072 k=2048 tile=32 ws=2304 per_nb=18432 bufsz=131072 a_row_tcm=1
+split-run blk.0.attn_qkv.weight
+SPINE_GDN_PREFILL_R2: retained two state segments; S=128; VLEN=256
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+[tcmprof] ith=0 calls=32 m=1 n=3072 k=2048 tile=32 copy=325727 gemm=213501 wait=99738 total=673418 copy_pct=48.4 gemm_pct=31.7 wait_pct=14.8 other_pct=5.1 bytes_avg=661968
+[tcmprof] ith=2 calls=32 m=1 n=3072 k=2048 tile=32 copy=370808 gemm=213080 wait=40931 total=675045 copy_pct=54.9 gemm_pct=31.6 wait_pct=6.1 other_pct=7.4 bytes_avg=661968
+[tcmprof] ith=1 calls=32 m=1 n=3072 k=2048 tile=32 copy=375879 gemm=212058 wait=47466 total=688179 copy_pct=54.6 gemm_pct=30.8 wait_pct=6.9 other_pct=7.7 bytes_avg=661968
+[tcmprof] ith=3 calls=32 m=1 n=3072 k=2048 tile=32 copy=360050 gemm=211237 wait=103133 total=704529 copy_pct=51.1 gemm_pct=30.0 wait_pct=14.6 other_pct=4.3 bytes_avg=661968
+[tcmprof] ith=0 calls=64 m=1 n=1024 k=2048 tile=32 copy=321922 gemm=207852 wait=93895 total=658070 copy_pct=48.9 gemm_pct=31.6 wait_pct=14.3 other_pct=5.2 bytes_avg=652752
+[tcmprof] ith=2 calls=64 m=1 n=1024 k=2048 tile=32 copy=365623 gemm=208307 wait=39354 total=652819 copy_pct=56.0 gemm_pct=31.9 wait_pct=6.0 other_pct=6.1 bytes_avg=652752
+[tcmprof] ith=1 calls=64 m=1 n=1024 k=2048 tile=32 copy=367743 gemm=214283 wait=50268 total=672795 copy_pct=54.7 gemm_pct=31.8 wait_pct=7.5 other_pct=6.0 bytes_avg=652752
+[tcmprof] ith=3 calls=64 m=1 n=1024 k=2048 tile=32 copy=356882 gemm=206127 wait=83850 total=675029 copy_pct=52.9 gemm_pct=30.5 wait_pct=12.4 other_pct=4.2 bytes_avg=652752
+[tcmprof] ith=2 calls=96 m=1 n=256 k=2048 tile=32 copy=357522 gemm=204363 wait=41783 total=639313 copy_pct=55.9 gemm_pct=32.0 wait_pct=6.5 other_pct=5.6 bytes_avg=642000
+[tcmprof] ith=0 calls=96 m=1 n=256 k=2048 tile=32 copy=317679 gemm=204857 wait=86644 total=642193 copy_pct=49.5 gemm_pct=31.9 wait_pct=13.5 other_pct=5.1 bytes_avg=642000
+[tcmprof] ith=1 calls=96 m=1 n=256 k=2048 tile=32 copy=361351 gemm=207580 wait=52160 total=656975 copy_pct=55.0 gemm_pct=31.6 wait_pct=7.9 other_pct=5.5 bytes_avg=642000
+[tcmprof] ith=3 calls=96 m=1 n=256 k=2048 tile=32 copy=350892 gemm=202810 wait=78682 total=659547 copy_pct=53.2 gemm_pct=30.7 wait_pct=11.9 other_pct=4.1 bytes_avg=642000
+[tcmprof] ith=0 calls=128 m=1 n=1024 k=2048 tile=32 copy=319974 gemm=205576 wait=82979 total=641750 copy_pct=49.9 gemm_pct=32.0 wait_pct=12.9 other_pct=5.2 bytes_avg=642384
+[tcmprof] ith=2 calls=128 m=1 n=1024 k=2048 tile=32 copy=360303 gemm=204749 wait=42225 total=642090 copy_pct=56.1 gemm_pct=31.9 wait_pct=6.6 other_pct=5.4 bytes_avg=642384
+[tcmprof] ith=1 calls=128 m=1 n=1024 k=2048 tile=32 copy=364961 gemm=205775 wait=52166 total=656875 copy_pct=55.6 gemm_pct=31.3 wait_pct=7.9 other_pct=5.2 bytes_avg=642384
+[tcmprof] ith=3 calls=128 m=1 n=1024 k=2048 tile=32 copy=355595 gemm=202059 wait=75653 total=660999 copy_pct=53.8 gemm_pct=30.6 wait_pct=11.4 other_pct=4.2 bytes_avg=642384
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+[tcmprof] ith=2 calls=160 m=1 n=1024 k=2048 tile=32 copy=475614 gemm=276702 wait=62853 total=858415 copy_pct=55.4 gemm_pct=32.2 wait_pct=7.3 other_pct=5.0 bytes_avg=864259
+[tcmprof] ith=0 calls=160 m=1 n=1024 k=2048 tile=32 copy=435552 gemm=276682 wait=103562 total=858898 copy_pct=50.7 gemm_pct=32.2 wait_pct=12.1 other_pct=5.0 bytes_avg=864259
+[tcmprof] ith=1 calls=160 m=1 n=1024 k=2048 tile=32 copy=490135 gemm=276378 wait=65033 total=874613 copy_pct=56.0 gemm_pct=31.6 wait_pct=7.4 other_pct=4.9 bytes_avg=864259
+[tcmprof] ith=3 calls=160 m=1 n=1024 k=2048 tile=32 copy=481621 gemm=272352 wait=85029 total=876542 copy_pct=54.9 gemm_pct=31.1 wait_pct=9.7 other_pct=4.3 bytes_avg=864259
+[tcmprof] ith=0 calls=192 m=1 n=3072 k=2048 tile=32 copy=418318 gemm=266016 wait=99938 total=825674 copy_pct=50.7 gemm_pct=32.2 wait_pct=12.1 other_pct=5.0 bytes_avg=830544
+[tcmprof] ith=1 calls=192 m=1 n=3072 k=2048 tile=32 copy=473288 gemm=264700 wait=62471 total=841226 copy_pct=56.3 gemm_pct=31.5 wait_pct=7.4 other_pct=4.8 bytes_avg=830544
+[tcmprof] ith=2 calls=192 m=1 n=3072 k=2048 tile=32 copy=460456 gemm=265261 wait=60081 total=826649 copy_pct=55.7 gemm_pct=32.1 wait_pct=7.3 other_pct=4.9 bytes_avg=830544
+[tcmprof] ith=3 calls=192 m=1 n=3072 k=2048 tile=32 copy=463966 gemm=262250 wait=82265 total=844256 copy_pct=55.0 gemm_pct=31.1 wait_pct=9.7 other_pct=4.2 bytes_avg=830544
+[tcmprof] ith=0 calls=224 m=1 n=3072 k=2048 tile=32 copy=403299 gemm=256824 wait=95525 total=795521 copy_pct=50.7 gemm_pct=32.3 wait_pct=12.0 other_pct=5.0 bytes_avg=800537
+[tcmprof] ith=2 calls=224 m=1 n=3072 k=2048 tile=32 copy=444349 gemm=255685 wait=57673 total=796509 copy_pct=55.8 gemm_pct=32.1 wait_pct=7.2 other_pct=4.9 bytes_avg=800537
+[tcmprof] ith=1 calls=224 m=1 n=3072 k=2048 tile=32 copy=456262 gemm=254569 wait=61384 total=810957 copy_pct=56.3 gemm_pct=31.4 wait_pct=7.6 other_pct=4.8 bytes_avg=800537
+[tcmprof] ith=3 calls=224 m=1 n=3072 k=2048 tile=32 copy=447613 gemm=252936 wait=78929 total=813757 copy_pct=55.0 gemm_pct=31.1 wait_pct=9.7 other_pct=4.2 bytes_avg=800537
+[tcmprof] ith=2 calls=256 m=1 n=3072 k=2048 tile=32 copy=436258 gemm=250128 wait=55913 total=780188 copy_pct=55.9 gemm_pct=32.1 wait_pct=7.2 other_pct=4.9 bytes_avg=783216
+[tcmprof] ith=0 calls=256 m=1 n=3072 k=2048 tile=32 copy=395068 gemm=251260 wait=92260 total=777636 copy_pct=50.8 gemm_pct=32.3 wait_pct=11.9 other_pct=5.0 bytes_avg=783216
+[tcmprof] ith=3 calls=256 m=1 n=3072 k=2048 tile=32 copy=437917 gemm=248146 wait=77594 total=797146 copy_pct=54.9 gemm_pct=31.1 wait_pct=9.7 other_pct=4.2 bytes_avg=783216
+[tcmprof] ith=1 calls=256 m=1 n=3072 k=2048 tile=32 copy=446700 gemm=249168 wait=59625 total=792986 copy_pct=56.3 gemm_pct=31.4 wait_pct=7.5 other_pct=4.7 bytes_avg=783216
+[tcmprof] ith=0 calls=288 m=1 n=1024 k=6144 tile=32 copy=387014 gemm=246643 wait=90902 total=762744 copy_pct=50.7 gemm_pct=32.3 wait_pct=11.9 other_pct=5.0 bytes_avg=769760
+[tcmprof] ith=2 calls=288 m=1 n=1024 k=6144 tile=32 copy=429417 gemm=245366 wait=54231 total=765892 copy_pct=56.1 gemm_pct=32.0 wait_pct=7.1 other_pct=4.8 bytes_avg=769760
+[tcmprof] ith=1 calls=288 m=1 n=1024 k=6144 tile=32 copy=438979 gemm=244556 wait=58130 total=778122 copy_pct=56.4 gemm_pct=31.4 wait_pct=7.5 other_pct=4.7 bytes_avg=769760
+[tcmprof] ith=3 calls=288 m=1 n=1024 k=6144 tile=32 copy=429972 gemm=243476 wait=76338 total=782707 copy_pct=54.9 gemm_pct=31.1 wait_pct=9.8 other_pct=4.2 bytes_avg=769760
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+[tcmprof] ith=0 calls=320 m=1 n=1024 k=6144 tile=32 copy=442961 gemm=278988 wait=97879 total=862795 copy_pct=51.3 gemm_pct=32.3 wait_pct=11.3 other_pct=5.0 bytes_avg=867960
+[tcmprof] ith=2 calls=320 m=1 n=1024 k=6144 tile=32 copy=484414 gemm=277169 wait=61865 total=864611 copy_pct=56.0 gemm_pct=32.1 wait_pct=7.2 other_pct=4.8 bytes_avg=867960
+[tcmprof] ith=1 calls=320 m=1 n=1024 k=6144 tile=32 copy=496168 gemm=275733 wait=65164 total=878101 copy_pct=56.5 gemm_pct=31.4 wait_pct=7.4 other_pct=4.7 bytes_avg=867960
+[tcmprof] ith=3 calls=320 m=1 n=1024 k=6144 tile=32 copy=487814 gemm=275073 wait=81005 total=881237 copy_pct=55.4 gemm_pct=31.2 wait_pct=9.2 other_pct=4.2 bytes_avg=867960
+[tcmprof] ith=0 calls=352 m=1 n=1024 k=6144 tile=32 copy=434143 gemm=271454 wait=102159 total=849842 copy_pct=51.1 gemm_pct=31.9 wait_pct=12.0 other_pct=5.0 bytes_avg=845463
+[tcmprof] ith=2 calls=352 m=1 n=1024 k=6144 tile=32 copy=475327 gemm=270034 wait=62056 total=847636 copy_pct=56.1 gemm_pct=31.9 wait_pct=7.3 other_pct=4.7 bytes_avg=845463
+[tcmprof] ith=1 calls=352 m=1 n=1024 k=6144 tile=32 copy=490597 gemm=268424 wait=65069 total=863991 copy_pct=56.8 gemm_pct=31.1 wait_pct=7.5 other_pct=4.6 bytes_avg=845463
+[tcmprof] ith=3 calls=352 m=1 n=1024 k=6144 tile=32 copy=479531 gemm=268675 wait=79558 total=864127 copy_pct=55.5 gemm_pct=31.1 wait_pct=9.2 other_pct=4.2 bytes_avg=845463
+[tcmprof] ith=0 calls=384 m=1 n=3072 k=2048 tile=32 copy=424866 gemm=266933 wait=101757 total=834938 copy_pct=50.9 gemm_pct=32.0 wait_pct=12.2 other_pct=5.0 bytes_avg=830172
+[tcmprof] ith=2 calls=384 m=1 n=3072 k=2048 tile=32 copy=467862 gemm=264863 wait=60301 total=832369 copy_pct=56.2 gemm_pct=31.8 wait_pct=7.2 other_pct=4.7 bytes_avg=830172
+[tcmprof] ith=3 calls=384 m=1 n=3072 k=2048 tile=32 copy=470004 gemm=264535 wait=79259 total=849428 copy_pct=55.3 gemm_pct=31.1 wait_pct=9.3 other_pct=4.2 bytes_avg=830172
+[tcmprof] ith=1 calls=384 m=1 n=3072 k=2048 tile=32 copy=482289 gemm=263341 wait=64506 total=849147 copy_pct=56.8 gemm_pct=31.0 wait_pct=7.6 other_pct=4.6 bytes_avg=830172
+[tcmprof] ith=0 calls=416 m=1 n=1024 k=2048 tile=32 copy=417937 gemm=262363 wait=100028 total=821182 copy_pct=50.9 gemm_pct=31.9 wait_pct=12.2 other_pct=5.0 bytes_avg=815815
+[tcmprof] ith=2 calls=416 m=1 n=1024 k=2048 tile=32 copy=461575 gemm=260149 wait=59356 total=819665 copy_pct=56.3 gemm_pct=31.7 wait_pct=7.2 other_pct=4.7 bytes_avg=815815
+[tcmprof] ith=1 calls=416 m=1 n=1024 k=2048 tile=32 copy=474996 gemm=258855 wait=63536 total=835640 copy_pct=56.8 gemm_pct=31.0 wait_pct=7.6 other_pct=4.6 bytes_avg=815815
+[tcmprof] ith=3 calls=416 m=1 n=1024 k=2048 tile=32 copy=462693 gemm=260628 wait=78380 total=836709 copy_pct=55.3 gemm_pct=31.1 wait_pct=9.4 other_pct=4.2 bytes_avg=815815
+[tcmprof] ith=2 calls=448 m=1 n=256 k=2048 tile=32 copy=453342 gemm=255621 wait=57290 total=803963 copy_pct=56.4 gemm_pct=31.8 wait_pct=7.1 other_pct=4.7 bytes_avg=801864
+[tcmprof] ith=0 calls=448 m=1 n=256 k=2048 tile=32 copy=409799 gemm=257619 wait=98622 total=806181 copy_pct=50.8 gemm_pct=32.0 wait_pct=12.2 other_pct=5.0 bytes_avg=801864
+[tcmprof] ith=1 calls=448 m=1 n=256 k=2048 tile=32 copy=465710 gemm=255017 wait=62510 total=820664 copy_pct=56.7 gemm_pct=31.1 wait_pct=7.6 other_pct=4.6 bytes_avg=801864
+[tcmprof] ith=3 calls=448 m=1 n=256 k=2048 tile=32 copy=453622 gemm=255822 wait=77178 total=820854 copy_pct=55.3 gemm_pct=31.2 wait_pct=9.4 other_pct=4.2 bytes_avg=801864
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+[tcmprof] ith=0 calls=480 m=1 n=1024 k=2048 tile=32 copy=445029 gemm=278009 wait=103457 total=869460 copy_pct=51.2 gemm_pct=32.0 wait_pct=11.9 other_pct=4.9 bytes_avg=865190
+[tcmprof] ith=2 calls=480 m=1 n=1024 k=2048 tile=32 copy=487331 gemm=276183 wait=63968 total=867960 copy_pct=56.1 gemm_pct=31.8 wait_pct=7.4 other_pct=4.7 bytes_avg=865190
+[tcmprof] ith=1 calls=480 m=1 n=1024 k=2048 tile=32 copy=502273 gemm=275160 wait=66265 total=883974 copy_pct=56.8 gemm_pct=31.1 wait_pct=7.5 other_pct=4.6 bytes_avg=865190
+[tcmprof] ith=3 calls=480 m=1 n=1024 k=2048 tile=32 copy=491352 gemm=275831 wait=80142 total=884728 copy_pct=55.5 gemm_pct=31.2 wait_pct=9.1 other_pct=4.2 bytes_avg=865190
+[tcmprof] ith=0 calls=512 m=1 n=1024 k=2048 tile=32 copy=439035 gemm=273577 wait=101591 total=856651 copy_pct=51.3 gemm_pct=31.9 wait_pct=11.9 other_pct=5.0 bytes_avg=851337
+[tcmprof] ith=2 calls=512 m=1 n=1024 k=2048 tile=32 copy=481079 gemm=271813 wait=62724 total=855392 copy_pct=56.2 gemm_pct=31.8 wait_pct=7.3 other_pct=4.7 bytes_avg=851337
+[tcmprof] ith=3 calls=512 m=1 n=1024 k=2048 tile=32 copy=484735 gemm=271340 wait=79210 total=872041 copy_pct=55.6 gemm_pct=31.1 wait_pct=9.1 other_pct=4.2 bytes_avg=851337
+[tcmprof] ith=1 calls=512 m=1 n=1024 k=2048 tile=32 copy=495326 gemm=270849 wait=65479 total=871197 copy_pct=56.9 gemm_pct=31.1 wait_pct=7.5 other_pct=4.5 bytes_avg=851337
+[tcmprof] ith=0 calls=544 m=1 n=3072 k=2048 tile=32 copy=433602 gemm=270095 wait=100091 total=845684 copy_pct=51.3 gemm_pct=31.9 wait_pct=11.8 other_pct=5.0 bytes_avg=840198
+[tcmprof] ith=2 calls=544 m=1 n=3072 k=2048 tile=32 copy=475763 gemm=268159 wait=61483 total=844716 copy_pct=56.3 gemm_pct=31.7 wait_pct=7.3 other_pct=4.7 bytes_avg=840198
+[tcmprof] ith=1 calls=544 m=1 n=3072 k=2048 tile=32 copy=489227 gemm=267167 wait=64843 total=860254 copy_pct=56.9 gemm_pct=31.1 wait_pct=7.5 other_pct=4.5 bytes_avg=840198
+[tcmprof] ith=3 calls=544 m=1 n=3072 k=2048 tile=32 copy=478763 gemm=267718 wait=78523 total=861263 copy_pct=55.6 gemm_pct=31.1 wait_pct=9.1 other_pct=4.2 bytes_avg=840198
+[tcmprof] ith=0 calls=576 m=1 n=3072 k=2048 tile=32 copy=426988 gemm=266141 wait=98959 total=833404 copy_pct=51.2 gemm_pct=31.9 wait_pct=11.9 other_pct=5.0 bytes_avg=827992
+[tcmprof] ith=1 calls=576 m=1 n=3072 k=2048 tile=32 copy=482904 gemm=263001 wait=63743 total=847991 copy_pct=56.9 gemm_pct=31.0 wait_pct=7.5 other_pct=4.5 bytes_avg=827992
+[tcmprof] ith=2 calls=576 m=1 n=3072 k=2048 tile=32 copy=469912 gemm=264160 wait=60262 total=833006 copy_pct=56.4 gemm_pct=31.7 wait_pct=7.2 other_pct=4.6 bytes_avg=827992
+[tcmprof] ith=3 calls=576 m=1 n=3072 k=2048 tile=32 copy=472388 gemm=263622 wait=77786 total=849465 copy_pct=55.6 gemm_pct=31.0 wait_pct=9.2 other_pct=4.2 bytes_avg=827992
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+[tcmprof] ith=0 calls=608 m=1 n=3072 k=2048 tile=32 copy=452769 gemm=281648 wait=102765 total=880740 copy_pct=51.4 gemm_pct=32.0 wait_pct=11.7 other_pct=4.9 bytes_avg=876611
+split-run blk.0.ffn_gate.weight
+[tcmprof] ith=2 calls=608 m=1 n=3072 k=2048 tile=32 copy=494329 gemm=280003 wait=65820 total=880869 copy_pct=56.1 gemm_pct=31.8 wait_pct=7.5 other_pct=4.6 bytes_avg=876611
+[tcmprof] ith=1 calls=608 m=1 n=3072 k=2048 tile=32 copy=510198 gemm=278190 wait=66439 total=895349 copy_pct=57.0 gemm_pct=31.1 wait_pct=7.4 other_pct=4.5 bytes_avg=876611
+[tcmprof] ith=3 calls=608 m=1 n=3072 k=2048 tile=32 copy=500716 gemm=278819 wait=79859 total=897254 copy_pct=55.8 gemm_pct=31.1 wait_pct=8.9 other_pct=4.2 bytes_avg=876611
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+[tcmprof] ith=0 calls=640 m=1 n=3072 k=2048 tile=32 copy=447494 gemm=278094 wait=101487 total=870184 copy_pct=51.4 gemm_pct=32.0 wait_pct=11.7 other_pct=5.0 bytes_avg=865879
+[tcmprof] ith=1 calls=640 m=1 n=3072 k=2048 tile=32 copy=504317 gemm=274689 wait=65757 total=884807 copy_pct=57.0 gemm_pct=31.0 wait_pct=7.4 other_pct=4.5 bytes_avg=865879
+[tcmprof] ith=2 calls=640 m=1 n=3072 k=2048 tile=32 copy=488823 gemm=276458 wait=65111 total=870559 copy_pct=56.2 gemm_pct=31.8 wait_pct=7.5 other_pct=4.6 bytes_avg=865879
+[tcmprof] ith=3 calls=640 m=1 n=3072 k=2048 tile=32 copy=495065 gemm=275355 wait=79230 total=886966 copy_pct=55.8 gemm_pct=31.0 wait_pct=8.9 other_pct=4.2 bytes_avg=865879
+[tcmprof] ith=2 calls=672 m=1 n=1024 k=6144 tile=32 copy=484281 gemm=273258 wait=63830 total=861088 copy_pct=56.2 gemm_pct=31.7 wait_pct=7.4 other_pct=4.6 bytes_avg=856176
+[tcmprof] ith=0 calls=672 m=1 n=1024 k=6144 tile=32 copy=442633 gemm=275042 wait=100115 total=860555 copy_pct=51.4 gemm_pct=32.0 wait_pct=11.6 other_pct=5.0 bytes_avg=856176
+[tcmprof] ith=3 calls=672 m=1 n=1024 k=6144 tile=32 copy=489735 gemm=272336 wait=78490 total=877460 copy_pct=55.8 gemm_pct=31.0 wait_pct=8.9 other_pct=4.2 bytes_avg=856176
+[tcmprof] ith=1 calls=672 m=1 n=1024 k=6144 tile=32 copy=499143 gemm=271462 wait=65103 total=875220 copy_pct=57.0 gemm_pct=31.0 wait_pct=7.4 other_pct=4.5 bytes_avg=856176
+[tcmprof] ith=0 calls=704 m=1 n=1024 k=6144 tile=32 copy=436810 gemm=271707 wait=98912 total=849714 copy_pct=51.4 gemm_pct=32.0 wait_pct=11.6 other_pct=5.0 bytes_avg=845463
+[tcmprof] ith=1 calls=704 m=1 n=1024 k=6144 tile=32 copy=493302 gemm=267910 wait=64229 total=864387 copy_pct=57.1 gemm_pct=31.0 wait_pct=7.4 other_pct=4.5 bytes_avg=845463
+[tcmprof] ith=2 calls=704 m=1 n=1024 k=6144 tile=32 copy=478826 gemm=269868 wait=62776 total=850667 copy_pct=56.3 gemm_pct=31.7 wait_pct=7.4 other_pct=4.6 bytes_avg=845463
+[tcmprof] ith=3 calls=704 m=1 n=1024 k=6144 tile=32 copy=483838 gemm=268886 wait=77888 total=866973 copy_pct=55.8 gemm_pct=31.0 wait_pct=9.0 other_pct=4.2 bytes_avg=845463
+[tcmprof] ith=0 calls=736 m=1 n=3072 k=2048 tile=32 copy=432314 gemm=268969 wait=98110 total=841293 copy_pct=51.4 gemm_pct=32.0 wait_pct=11.7 other_pct=5.0 bytes_avg=837485
+[tcmprof] ith=2 calls=736 m=1 n=3072 k=2048 tile=32 copy=474350 gemm=267303 wait=61913 total=842314 copy_pct=56.3 gemm_pct=31.7 wait_pct=7.4 other_pct=4.6 bytes_avg=837485
+[tcmprof] ith=1 calls=736 m=1 n=3072 k=2048 tile=32 copy=488522 gemm=265344 wait=63572 total=855974 copy_pct=57.1 gemm_pct=31.0 wait_pct=7.4 other_pct=4.5 bytes_avg=837485
+[tcmprof] ith=3 calls=736 m=1 n=3072 k=2048 tile=32 copy=478890 gemm=266207 wait=77412 total=858555 copy_pct=55.8 gemm_pct=31.0 wait_pct=9.0 other_pct=4.2 bytes_avg=837485
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+[tcmprof] ith=0 calls=768 m=1 n=3072 k=2048 tile=32 copy=452571 gemm=281266 wait=108740 total=886502 copy_pct=51.1 gemm_pct=31.7 wait_pct=12.3 other_pct=5.0 bytes_avg=875580
+[tcmprof] ith=2 calls=768 m=1 n=3072 k=2048 tile=32 copy=494494 gemm=292636 wait=65003 total=892697 copy_pct=55.4 gemm_pct=32.8 wait_pct=7.3 other_pct=4.5 bytes_avg=875580
+[tcmprof] ith=3 calls=768 m=1 n=3072 k=2048 tile=32 copy=499600 gemm=278209 wait=93272 total=908949 copy_pct=55.0 gemm_pct=30.6 wait_pct=10.3 other_pct=4.2 bytes_avg=875580
+[tcmprof] ith=1 calls=768 m=1 n=3072 k=2048 tile=32 copy=514823 gemm=279570 wait=66473 total=901364 copy_pct=57.1 gemm_pct=31.0 wait_pct=7.4 other_pct=4.5 bytes_avg=875580
+[tcmprof] ith=0 calls=800 m=1 n=256 k=2048 tile=32 copy=447287 gemm=278017 wait=107253 total=875995 copy_pct=51.1 gemm_pct=31.7 wait_pct=12.2 other_pct=5.0 bytes_avg=865653
+[tcmprof] ith=2 calls=800 m=1 n=256 k=2048 tile=32 copy=489485 gemm=288857 wait=63903 total=882313 copy_pct=55.5 gemm_pct=32.7 wait_pct=7.2 other_pct=4.5 bytes_avg=865653
+[tcmprof] ith=1 calls=800 m=1 n=256 k=2048 tile=32 copy=509115 gemm=276266 wait=65638 total=890975 copy_pct=57.1 gemm_pct=31.0 wait_pct=7.4 other_pct=4.5 bytes_avg=865653
+[tcmprof] ith=3 calls=800 m=1 n=256 k=2048 tile=32 copy=494060 gemm=274944 wait=92124 total=898516 copy_pct=55.0 gemm_pct=30.6 wait_pct=10.3 other_pct=4.2 bytes_avg=865653
+[tcmprof] ith=0 calls=832 m=1 n=1024 k=2048 tile=32 copy=442447 gemm=275043 wait=106363 total=866860 copy_pct=51.0 gemm_pct=31.7 wait_pct=12.3 other_pct=5.0 bytes_avg=856844
+[tcmprof] ith=1 calls=832 m=1 n=1024 k=2048 tile=32 copy=503350 gemm=273355 wait=64989 total=881179 copy_pct=57.1 gemm_pct=31.0 wait_pct=7.4 other_pct=4.5 bytes_avg=856844
+[tcmprof] ith=2 calls=832 m=1 n=1024 k=2048 tile=32 copy=484365 gemm=285611 wait=63212 total=872813 copy_pct=55.5 gemm_pct=32.7 wait_pct=7.2 other_pct=4.5 bytes_avg=856844
+[tcmprof] ith=3 calls=832 m=1 n=1024 k=2048 tile=32 copy=488652 gemm=272294 wait=91054 total=888968 copy_pct=55.0 gemm_pct=30.6 wait_pct=10.2 other_pct=4.2 bytes_avg=856844
+[tcmprof] ith=0 calls=864 m=1 n=1024 k=2048 tile=32 copy=438242 gemm=272468 wait=105174 total=858462 copy_pct=51.0 gemm_pct=31.7 wait_pct=12.3 other_pct=5.0 bytes_avg=848944
+[tcmprof] ith=2 calls=864 m=1 n=1024 k=2048 tile=32 copy=480155 gemm=282498 wait=62523 total=864361 copy_pct=55.6 gemm_pct=32.7 wait_pct=7.2 other_pct=4.5 bytes_avg=848944
+[tcmprof] ith=1 calls=864 m=1 n=1024 k=2048 tile=32 copy=498406 gemm=270746 wait=64593 total=872796 copy_pct=57.1 gemm_pct=31.0 wait_pct=7.4 other_pct=4.5 bytes_avg=848944
+[tcmprof] ith=3 calls=864 m=1 n=1024 k=2048 tile=32 copy=484089 gemm=269679 wait=90130 total=880470 copy_pct=55.0 gemm_pct=30.6 wait_pct=10.2 other_pct=4.2 bytes_avg=848944
+[tcmprof] ith=0 calls=896 m=1 n=3072 k=2048 tile=32 copy=434404 gemm=270382 wait=104246 total=851293 copy_pct=51.0 gemm_pct=31.8 wait_pct=12.2 other_pct=5.0 bytes_avg=842266
+[tcmprof] ith=2 calls=896 m=1 n=3072 k=2048 tile=32 copy=476716 gemm=279843 wait=61947 total=857329 copy_pct=55.6 gemm_pct=32.6 wait_pct=7.2 other_pct=4.5 bytes_avg=842266
+[tcmprof] ith=1 calls=896 m=1 n=3072 k=2048 tile=32 copy=494432 gemm=268453 wait=64075 total=865645 copy_pct=57.1 gemm_pct=31.0 wait_pct=7.4 other_pct=4.5 bytes_avg=842266
+[tcmprof] ith=3 calls=896 m=1 n=3072 k=2048 tile=32 copy=480418 gemm=267428 wait=89290 total=873395 copy_pct=55.0 gemm_pct=30.6 wait_pct=10.2 other_pct=4.2 bytes_avg=842266
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+[tcmprof] ith=0 calls=928 m=1 n=1024 k=2048 tile=32 copy=450528 gemm=280084 wait=106363 total=880649 copy_pct=51.2 gemm_pct=31.8 wait_pct=12.1 other_pct=5.0 bytes_avg=872198
+[tcmprof] ith=1 calls=928 m=1 n=1024 k=2048 tile=32 copy=511369 gemm=277845 wait=65785 total=895016 copy_pct=57.1 gemm_pct=31.0 wait_pct=7.4 other_pct=4.5 bytes_avg=872198
+[tcmprof] ith=2 calls=928 m=1 n=1024 k=2048 tile=32 copy=492531 gemm=289084 wait=64883 total=886695 copy_pct=55.5 gemm_pct=32.6 wait_pct=7.3 other_pct=4.5 bytes_avg=872198
+[tcmprof] ith=3 calls=928 m=1 n=1024 k=2048 tile=32 copy=497700 gemm=277160 wait=90193 total=902722 copy_pct=55.1 gemm_pct=30.7 wait_pct=10.0 other_pct=4.2 bytes_avg=872198
+[tcmprof] ith=0 calls=960 m=1 n=3072 k=2048 tile=32 copy=446734 gemm=277750 wait=105642 total=873529 copy_pct=51.1 gemm_pct=31.8 wait_pct=12.1 other_pct=5.0 bytes_avg=865190
+[tcmprof] ith=2 calls=960 m=1 n=3072 k=2048 tile=32 copy=488836 gemm=286536 wait=64090 total=879307 copy_pct=55.6 gemm_pct=32.6 wait_pct=7.3 other_pct=4.5 bytes_avg=865190
+[tcmprof] ith=1 calls=960 m=1 n=3072 k=2048 tile=32 copy=507410 gemm=275672 wait=65141 total=887917 copy_pct=57.1 gemm_pct=31.0 wait_pct=7.3 other_pct=4.5 bytes_avg=865190
+[tcmprof] ith=3 calls=960 m=1 n=3072 k=2048 tile=32 copy=493795 gemm=274840 wait=89314 total=895296 copy_pct=55.2 gemm_pct=30.7 wait_pct=10.0 other_pct=4.2 bytes_avg=865190
+[tcmprof] ith=0 calls=992 m=1 n=3072 k=2048 tile=32 copy=443182 gemm=275647 wait=104765 total=866731 copy_pct=51.1 gemm_pct=31.8 wait_pct=12.1 other_pct=5.0 bytes_avg=858635
+[tcmprof] ith=2 calls=992 m=1 n=3072 k=2048 tile=32 copy=485360 gemm=284139 wait=63416 total=872404 copy_pct=55.6 gemm_pct=32.6 wait_pct=7.3 other_pct=4.5 bytes_avg=858635
+[tcmprof] ith=1 calls=992 m=1 n=3072 k=2048 tile=32 copy=503632 gemm=273495 wait=64647 total=881133 copy_pct=57.2 gemm_pct=31.0 wait_pct=7.3 other_pct=4.5 bytes_avg=858635
+[tcmprof] ith=3 calls=992 m=1 n=3072 k=2048 tile=32 copy=489965 gemm=272739 wait=88584 total=888360 copy_pct=55.2 gemm_pct=30.7 wait_pct=10.0 other_pct=4.2 bytes_avg=858635
+[tcmprof] ith=0 calls=1024 m=1 n=1024 k=6144 tile=32 copy=439663 gemm=273526 wait=103942 total=859968 copy_pct=51.1 gemm_pct=31.8 wait_pct=12.1 other_pct=5.0 bytes_avg=852494
+[tcmprof] ith=2 calls=1024 m=1 n=1024 k=6144 tile=32 copy=482068 gemm=281725 wait=62856 total=865804 copy_pct=55.7 gemm_pct=32.5 wait_pct=7.3 other_pct=4.5 bytes_avg=852494
+[tcmprof] ith=1 calls=1024 m=1 n=1024 k=6144 tile=32 copy=499874 gemm=271527 wait=64017 total=874441 copy_pct=57.2 gemm_pct=31.1 wait_pct=7.3 other_pct=4.5 bytes_avg=852494
+[tcmprof] ith=3 calls=1024 m=1 n=1024 k=6144 tile=32 copy=486268 gemm=270901 wait=87836 total=881745 copy_pct=55.1 gemm_pct=30.7 wait_pct=10.0 other_pct=4.2 bytes_avg=852494
+[tcmprof] ith=2 calls=1056 m=1 n=1024 k=6144 tile=32 copy=478195 gemm=279166 wait=62463 total=858632 copy_pct=55.7 gemm_pct=32.5 wait_pct=7.3 other_pct=4.5 bytes_avg=845463
+[tcmprof] ith=0 calls=1056 m=1 n=1024 k=6144 tile=32 copy=436219 gemm=271260 wait=102899 total=852889 copy_pct=51.1 gemm_pct=31.8 wait_pct=12.1 other_pct=5.0 bytes_avg=845463
+[tcmprof] ith=3 calls=1056 m=1 n=1024 k=6144 tile=32 copy=482393 gemm=268660 wait=87073 total=874540 copy_pct=55.2 gemm_pct=30.7 wait_pct=10.0 other_pct=4.2 bytes_avg=845463
+[tcmprof] ith=1 calls=1056 m=1 n=1024 k=6144 tile=32 copy=495764 gemm=269245 wait=63723 total=867368 copy_pct=57.2 gemm_pct=31.0 wait_pct=7.3 other_pct=4.5 bytes_avg=845463
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+[tcmprof] ith=0 calls=1088 m=1 n=1024 k=6144 tile=32 copy=451601 gemm=279925 wait=104928 total=880171 copy_pct=51.3 gemm_pct=31.8 wait_pct=11.9 other_pct=5.0 bytes_avg=872119
+[tcmprof] ith=2 calls=1088 m=1 n=1024 k=6144 tile=32 copy=492452 gemm=287491 wait=65858 total=885867 copy_pct=55.6 gemm_pct=32.5 wait_pct=7.4 other_pct=4.5 bytes_avg=872119
+[tcmprof] ith=1 calls=1088 m=1 n=1024 k=6144 tile=32 copy=511469 gemm=277647 wait=65623 total=894662 copy_pct=57.2 gemm_pct=31.0 wait_pct=7.3 other_pct=4.5 bytes_avg=872119
+[tcmprof] ith=3 calls=1088 m=1 n=1024 k=6144 tile=32 copy=498709 gemm=277293 wait=88045 total=901743 copy_pct=55.3 gemm_pct=30.8 wait_pct=9.8 other_pct=4.2 bytes_avg=872119
+[tcmprof] ith=0 calls=1120 m=1 n=3072 k=2048 tile=32 copy=448513 gemm=277928 wait=104123 total=873962 copy_pct=51.3 gemm_pct=31.8 wait_pct=11.9 other_pct=5.0 bytes_avg=866115
+[tcmprof] ith=1 calls=1120 m=1 n=3072 k=2048 tile=32 copy=507791 gemm=275658 wait=65432 total=888463 copy_pct=57.2 gemm_pct=31.0 wait_pct=7.4 other_pct=4.5 bytes_avg=866115
+[tcmprof] ith=2 calls=1120 m=1 n=3072 k=2048 tile=32 copy=489216 gemm=285349 wait=65335 total=879671 copy_pct=55.6 gemm_pct=32.4 wait_pct=7.4 other_pct=4.5 bytes_avg=866115
+[tcmprof] ith=3 calls=1120 m=1 n=3072 k=2048 tile=32 copy=495308 gemm=275237 wait=87565 total=895519 copy_pct=55.3 gemm_pct=30.7 wait_pct=9.8 other_pct=4.2 bytes_avg=866115
+[tcmprof] ith=0 calls=1152 m=1 n=256 k=2048 tile=32 copy=445162 gemm=275722 wait=103936 total=867972 copy_pct=51.3 gemm_pct=31.8 wait_pct=12.0 other_pct=5.0 bytes_avg=859484
+[tcmprof] ith=2 calls=1152 m=1 n=256 k=2048 tile=32 copy=486264 gemm=283390 wait=64610 total=873729 copy_pct=55.7 gemm_pct=32.4 wait_pct=7.4 other_pct=4.5 bytes_avg=859484
+[tcmprof] ith=1 calls=1152 m=1 n=256 k=2048 tile=32 copy=504371 gemm=273446 wait=65030 total=882123 copy_pct=57.2 gemm_pct=31.0 wait_pct=7.4 other_pct=4.5 bytes_avg=859484
+[tcmprof] ith=3 calls=1152 m=1 n=256 k=2048 tile=32 copy=491939 gemm=273058 wait=90067 total=892180 copy_pct=55.1 gemm_pct=30.6 wait_pct=10.1 other_pct=4.2 bytes_avg=859484
+[tcmprof] ith=0 calls=1184 m=1 n=1024 k=2048 tile=32 copy=443247 gemm=274769 wait=103338 total=864329 copy_pct=51.3 gemm_pct=31.8 wait_pct=12.0 other_pct=5.0 bytes_avg=853461
+[tcmprof] ith=1 calls=1184 m=1 n=1024 k=2048 tile=32 copy=501232 gemm=271628 wait=66622 total=878499 copy_pct=57.1 gemm_pct=30.9 wait_pct=7.6 other_pct=4.4 bytes_avg=853461
+[tcmprof] ith=2 calls=1184 m=1 n=1024 k=2048 tile=32 copy=483596 gemm=281259 wait=64141 total=868182 copy_pct=55.7 gemm_pct=32.4 wait_pct=7.4 other_pct=4.5 bytes_avg=853461
+[tcmprof] ith=3 calls=1184 m=1 n=1024 k=2048 tile=32 copy=488883 gemm=271212 wait=89547 total=886540 copy_pct=55.1 gemm_pct=30.6 wait_pct=10.1 other_pct=4.2 bytes_avg=853461
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+[tcmprof] ith=2 calls=1216 m=1 n=1024 k=2048 tile=32 copy=495476 gemm=288736 wait=66831 total=891357 copy_pct=55.6 gemm_pct=32.4 wait_pct=7.5 other_pct=4.5 bytes_avg=877100
+[tcmprof] ith=3 calls=1216 m=1 n=1024 k=2048 tile=32 copy=502480 gemm=278625 wait=90534 total=909621 copy_pct=55.2 gemm_pct=30.6 wait_pct=10.0 other_pct=4.2 bytes_avg=877100
+[tcmprof] ith=0 calls=1216 m=1 n=1024 k=2048 tile=32 copy=456107 gemm=282199 wait=105169 total=887620 copy_pct=51.4 gemm_pct=31.8 wait_pct=11.8 other_pct=5.0 bytes_avg=877100
+[tcmprof] ith=1 calls=1216 m=1 n=1024 k=2048 tile=32 copy=514355 gemm=279001 wait=68367 total=901807 copy_pct=57.0 gemm_pct=30.9 wait_pct=7.6 other_pct=4.4 bytes_avg=877100
+[tcmprof] ith=0 calls=1248 m=1 n=1024 k=2048 tile=32 copy=452842 gemm=280223 wait=104460 total=881358 copy_pct=51.4 gemm_pct=31.8 wait_pct=11.9 other_pct=5.0 bytes_avg=871111
+[tcmprof] ith=2 calls=1248 m=1 n=1024 k=2048 tile=32 copy=492128 gemm=286583 wait=66307 total=885017 copy_pct=55.6 gemm_pct=32.4 wait_pct=7.5 other_pct=4.5 bytes_avg=871111
+[tcmprof] ith=1 calls=1248 m=1 n=1024 k=2048 tile=32 copy=510608 gemm=277058 wait=68145 total=895562 copy_pct=57.0 gemm_pct=30.9 wait_pct=7.6 other_pct=4.4 bytes_avg=871111
+[tcmprof] ith=3 calls=1248 m=1 n=1024 k=2048 tile=32 copy=498772 gemm=276596 wait=90151 total=903199 copy_pct=55.2 gemm_pct=30.6 wait_pct=10.0 other_pct=4.2 bytes_avg=871111
+[tcmprof] ith=0 calls=1280 m=1 n=1024 k=2048 tile=32 copy=449505 gemm=278162 wait=103463 total=874616 copy_pct=51.4 gemm_pct=31.8 wait_pct=11.8 other_pct=5.0 bytes_avg=864846
+[tcmprof] ith=2 calls=1280 m=1 n=1024 k=2048 tile=32 copy=488332 gemm=284277 wait=65762 total=878083 copy_pct=55.6 gemm_pct=32.4 wait_pct=7.5 other_pct=4.5 bytes_avg=864846
+[tcmprof] ith=1 calls=1280 m=1 n=1024 k=2048 tile=32 copy=506458 gemm=275043 wait=67930 total=888834 copy_pct=57.0 gemm_pct=30.9 wait_pct=7.6 other_pct=4.4 bytes_avg=864846
+[tcmprof] ith=3 calls=1280 m=1 n=1024 k=2048 tile=32 copy=494817 gemm=274537 wait=89421 total=896182 copy_pct=55.2 gemm_pct=30.6 wait_pct=10.0 other_pct=4.2 bytes_avg=864846
+[tcmprof] ith=0 calls=1312 m=1 n=3072 k=2048 tile=32 copy=446769 gemm=276537 wait=102815 total=869347 copy_pct=51.4 gemm_pct=31.8 wait_pct=11.8 other_pct=5.0 bytes_avg=859898
+[tcmprof] ith=1 calls=1312 m=1 n=3072 k=2048 tile=32 copy=503447 gemm=273429 wait=67579 total=883577 copy_pct=57.0 gemm_pct=30.9 wait_pct=7.6 other_pct=4.4 bytes_avg=859898
+[tcmprof] ith=2 calls=1312 m=1 n=3072 k=2048 tile=32 copy=485710 gemm=282404 wait=65320 total=872915 copy_pct=55.6 gemm_pct=32.4 wait_pct=7.5 other_pct=4.5 bytes_avg=859898
+[tcmprof] ith=3 calls=1312 m=1 n=3072 k=2048 tile=32 copy=491943 gemm=272963 wait=88845 total=890935 copy_pct=55.2 gemm_pct=30.6 wait_pct=10.0 other_pct=4.2 bytes_avg=859898
+[tcmprof] ith=2 calls=1344 m=1 n=3072 k=2048 tile=32 copy=483012 gemm=280663 wait=64976 total=867909 copy_pct=55.7 gemm_pct=32.3 wait_pct=7.5 other_pct=4.5 bytes_avg=855185
+[tcmprof] ith=0 calls=1344 m=1 n=3072 k=2048 tile=32 copy=444306 gemm=275060 wait=102096 total=864445 copy_pct=51.4 gemm_pct=31.8 wait_pct=11.8 other_pct=5.0 bytes_avg=855185
+[tcmprof] ith=3 calls=1344 m=1 n=3072 k=2048 tile=32 copy=489224 gemm=271353 wait=88339 total=885853 copy_pct=55.2 gemm_pct=30.6 wait_pct=10.0 other_pct=4.2 bytes_avg=855185
+[tcmprof] ith=1 calls=1344 m=1 n=3072 k=2048 tile=32 copy=500398 gemm=271801 wait=67608 total=878687 copy_pct=56.9 gemm_pct=30.9 wait_pct=7.7 other_pct=4.4 bytes_avg=855185
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+[tcmprof] ith=0 calls=1376 m=1 n=3072 k=2048 tile=32 copy=456452 gemm=281929 wait=103515 total=885884 copy_pct=51.5 gemm_pct=31.8 wait_pct=11.7 other_pct=5.0 bytes_avg=876036
+[tcmprof] ith=2 calls=1376 m=1 n=3072 k=2048 tile=32 copy=494406 gemm=287260 wait=67302 total=889204 copy_pct=55.6 gemm_pct=32.3 wait_pct=7.6 other_pct=4.5 bytes_avg=876036
+[tcmprof] ith=1 calls=1376 m=1 n=3072 k=2048 tile=32 copy=512825 gemm=278377 wait=69087 total=900113 copy_pct=57.0 gemm_pct=30.9 wait_pct=7.7 other_pct=4.4 bytes_avg=876036
+[tcmprof] ith=3 calls=1376 m=1 n=3072 k=2048 tile=32 copy=501990 gemm=277984 wait=89159 total=907082 copy_pct=55.3 gemm_pct=30.6 wait_pct=9.8 other_pct=4.2 bytes_avg=876036
+[tcmprof] ith=0 calls=1408 m=1 n=3072 k=2048 tile=32 copy=453261 gemm=280045 wait=102810 total=879829 copy_pct=51.5 gemm_pct=31.8 wait_pct=11.7 other_pct=5.0 bytes_avg=870228
+[tcmprof] ith=1 calls=1408 m=1 n=3072 k=2048 tile=32 copy=509408 gemm=276441 wait=68695 total=894071 copy_pct=57.0 gemm_pct=30.9 wait_pct=7.7 other_pct=4.4 bytes_avg=870228
+[tcmprof] ith=2 calls=1408 m=1 n=3072 k=2048 tile=32 copy=491322 gemm=285155 wait=66677 total=883102 copy_pct=55.6 gemm_pct=32.3 wait_pct=7.6 other_pct=4.5 bytes_avg=870228
+[tcmprof] ith=3 calls=1408 m=1 n=3072 k=2048 tile=32 copy=498657 gemm=276062 wait=88527 total=900915 copy_pct=55.4 gemm_pct=30.6 wait_pct=9.8 other_pct=4.2 bytes_avg=870228
+[tcmprof] ith=0 calls=1440 m=1 n=1024 k=6144 tile=32 copy=450671 gemm=278439 wait=102243 total=874834 copy_pct=51.5 gemm_pct=31.8 wait_pct=11.7 other_pct=5.0 bytes_avg=865603
+[tcmprof] ith=2 calls=1440 m=1 n=1024 k=6144 tile=32 copy=488875 gemm=283447 wait=66275 total=878282 copy_pct=55.7 gemm_pct=32.3 wait_pct=7.5 other_pct=4.5 bytes_avg=865603
+[tcmprof] ith=1 calls=1440 m=1 n=1024 k=6144 tile=32 copy=506776 gemm=274850 wait=68223 total=889107 copy_pct=57.0 gemm_pct=30.9 wait_pct=7.7 other_pct=4.4 bytes_avg=865603
+[tcmprof] ith=3 calls=1440 m=1 n=1024 k=6144 tile=32 copy=496083 gemm=274534 wait=87979 total=896047 copy_pct=55.4 gemm_pct=30.6 wait_pct=9.8 other_pct=4.2 bytes_avg=865603
+[tcmprof] ith=2 calls=1472 m=1 n=3072 k=2048 tile=32 copy=486450 gemm=281840 wait=65731 total=873504 copy_pct=55.7 gemm_pct=32.3 wait_pct=7.5 other_pct=4.5 bytes_avg=861176
+[tcmprof] ith=3 calls=1472 m=1 n=3072 k=2048 tile=32 copy=493433 gemm=273071 wait=87471 total=891237 copy_pct=55.4 gemm_pct=30.6 wait_pct=9.8 other_pct=4.2 bytes_avg=861176
+[tcmprof] ith=0 calls=1472 m=1 n=3072 k=2048 tile=32 copy=448219 gemm=277033 wait=101595 total=870101 copy_pct=51.5 gemm_pct=31.8 wait_pct=11.7 other_pct=5.0 bytes_avg=861176
+[tcmprof] ith=1 calls=1472 m=1 n=3072 k=2048 tile=32 copy=504057 gemm=273367 wait=67925 total=884382 copy_pct=57.0 gemm_pct=30.9 wait_pct=7.7 other_pct=4.4 bytes_avg=861176
+[tcmprof] ith=2 calls=1504 m=1 n=256 k=2048 tile=32 copy=483867 gemm=280101 wait=65367 total=868574 copy_pct=55.7 gemm_pct=32.2 wait_pct=7.5 other_pct=4.5 bytes_avg=856203
+[tcmprof] ith=0 calls=1504 m=1 n=256 k=2048 tile=32 copy=445801 gemm=275451 wait=100856 total=865134 copy_pct=51.5 gemm_pct=31.8 wait_pct=11.7 other_pct=5.0 bytes_avg=856203
+[tcmprof] ith=1 calls=1504 m=1 n=256 k=2048 tile=32 copy=501206 gemm=271745 wait=67688 total=879432 copy_pct=57.0 gemm_pct=30.9 wait_pct=7.7 other_pct=4.4 bytes_avg=856203
+[tcmprof] ith=3 calls=1504 m=1 n=256 k=2048 tile=32 copy=490747 gemm=271416 wait=87022 total=886247 copy_pct=55.4 gemm_pct=30.6 wait_pct=9.8 other_pct=4.2 bytes_avg=856203
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+[tcmprof] ith=0 calls=1536 m=1 n=3072 k=2048 tile=32 copy=456574 gemm=281338 wait=101943 total=883770 copy_pct=51.7 gemm_pct=31.8 wait_pct=11.5 other_pct=5.0 bytes_avg=874716
+[tcmprof] ith=2 calls=1536 m=1 n=3072 k=2048 tile=32 copy=493156 gemm=285943 wait=67904 total=887157 copy_pct=55.6 gemm_pct=32.2 wait_pct=7.7 other_pct=4.5 bytes_avg=874716
+[tcmprof] ith=1 calls=1536 m=1 n=3072 k=2048 tile=32 copy=511737 gemm=278128 wait=69090 total=898565 copy_pct=57.0 gemm_pct=31.0 wait_pct=7.7 other_pct=4.4 bytes_avg=874716
+[tcmprof] ith=3 calls=1536 m=1 n=3072 k=2048 tile=32 copy=501967 gemm=277374 wait=87561 total=904871 copy_pct=55.5 gemm_pct=30.7 wait_pct=9.7 other_pct=4.2 bytes_avg=874716
+[tcmprof] ith=0 calls=1568 m=1 n=1024 k=2048 tile=32 copy=454889 gemm=279766 wait=101978 total=880356 copy_pct=51.7 gemm_pct=31.8 wait_pct=11.6 other_pct=5.0 bytes_avg=869998
+[tcmprof] ith=2 calls=1568 m=1 n=1024 k=2048 tile=32 copy=491481 gemm=284282 wait=67462 total=883232 copy_pct=55.6 gemm_pct=32.2 wait_pct=7.6 other_pct=4.5 bytes_avg=869998
+[tcmprof] ith=1 calls=1568 m=1 n=1024 k=2048 tile=32 copy=509831 gemm=276803 wait=69119 total=895184 copy_pct=57.0 gemm_pct=30.9 wait_pct=7.7 other_pct=4.4 bytes_avg=869998
+[tcmprof] ith=3 calls=1568 m=1 n=1024 k=2048 tile=32 copy=500041 gemm=275930 wait=87175 total=900936 copy_pct=55.5 gemm_pct=30.6 wait_pct=9.7 other_pct=4.2 bytes_avg=869998
+[tcmprof] ith=0 calls=1600 m=1 n=1024 k=2048 tile=32 copy=452347 gemm=278210 wait=101486 total=875567 copy_pct=51.7 gemm_pct=31.8 wait_pct=11.6 other_pct=5.0 bytes_avg=865469
+[tcmprof] ith=1 calls=1600 m=1 n=1024 k=2048 tile=32 copy=507132 gemm=275374 wait=68715 total=890423 copy_pct=57.0 gemm_pct=30.9 wait_pct=7.7 other_pct=4.4 bytes_avg=865469
+[tcmprof] ith=2 calls=1600 m=1 n=1024 k=2048 tile=32 copy=489104 gemm=282684 wait=66949 total=878514 copy_pct=55.7 gemm_pct=32.2 wait_pct=7.6 other_pct=4.5 bytes_avg=865469
+[tcmprof] ith=3 calls=1600 m=1 n=1024 k=2048 tile=32 copy=497425 gemm=274461 wait=86708 total=896162 copy_pct=55.5 gemm_pct=30.6 wait_pct=9.7 other_pct=4.2 bytes_avg=865469
+[tcmprof] ith=2 calls=1632 m=1 n=1024 k=2048 tile=32 copy=486423 gemm=280994 wait=66635 total=873590 copy_pct=55.7 gemm_pct=32.2 wait_pct=7.6 other_pct=4.5 bytes_avg=860665
+[tcmprof] ith=0 calls=1632 m=1 n=1024 k=2048 tile=32 copy=449665 gemm=276645 wait=100990 total=870578 copy_pct=51.7 gemm_pct=31.8 wait_pct=11.6 other_pct=5.0 bytes_avg=860665
+[tcmprof] ith=1 calls=1632 m=1 n=1024 k=2048 tile=32 copy=504340 gemm=273779 wait=68357 total=885436 copy_pct=57.0 gemm_pct=30.9 wait_pct=7.7 other_pct=4.4 bytes_avg=860665
+[tcmprof] ith=3 calls=1632 m=1 n=1024 k=2048 tile=32 copy=494858 gemm=272886 wait=86111 total=891185 copy_pct=55.5 gemm_pct=30.6 wait_pct=9.7 other_pct=4.2 bytes_avg=860665
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+[tcmprof] ith=2 calls=1664 m=1 n=1024 k=2048 tile=32 copy=495811 gemm=286344 wait=68051 total=890523 copy_pct=55.7 gemm_pct=32.2 wait_pct=7.6 other_pct=4.5 bytes_avg=877802
+[tcmprof] ith=0 calls=1664 m=1 n=1024 k=2048 tile=32 copy=458912 gemm=282109 wait=102846 total=887930 copy_pct=51.7 gemm_pct=31.8 wait_pct=11.6 other_pct=5.0 bytes_avg=877802
+split-run blk.0.ssm_out.weight
+[tcmprof] ith=3 calls=1664 m=1 n=1024 k=2048 tile=32 copy=504741 gemm=278385 wait=86842 total=908068 copy_pct=55.6 gemm_pct=30.7 wait_pct=9.6 other_pct=4.2 bytes_avg=877802
+[tcmprof] ith=1 calls=1664 m=1 n=1024 k=2048 tile=32 copy=514522 gemm=279215 wait=69280 total=902788 copy_pct=57.0 gemm_pct=30.9 wait_pct=7.7 other_pct=4.4 bytes_avg=877802
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+[tcmprof] ith=0 calls=1696 m=1 n=3072 k=2048 tile=32 copy=456524 gemm=280731 wait=102624 total=883808 copy_pct=51.7 gemm_pct=31.8 wait_pct=11.6 other_pct=5.0 bytes_avg=873730
+[tcmprof] ith=2 calls=1696 m=1 n=3072 k=2048 tile=32 copy=493951 gemm=284984 wait=67473 total=886533 copy_pct=55.7 gemm_pct=32.1 wait_pct=7.6 other_pct=4.5 bytes_avg=873730
+[tcmprof] ith=1 calls=1696 m=1 n=3072 k=2048 tile=32 copy=512308 gemm=277868 wait=68861 total=898667 copy_pct=57.0 gemm_pct=30.9 wait_pct=7.7 other_pct=4.4 bytes_avg=873730
+[tcmprof] ith=3 calls=1696 m=1 n=3072 k=2048 tile=32 copy=502494 gemm=277044 wait=86565 total=904031 copy_pct=55.6 gemm_pct=30.6 wait_pct=9.6 other_pct=4.2 bytes_avg=873730
+[tcmprof] ith=0 calls=1728 m=1 n=3072 k=2048 tile=32 copy=454218 gemm=279489 wait=102266 total=879722 copy_pct=51.6 gemm_pct=31.8 wait_pct=11.6 other_pct=5.0 bytes_avg=869808
+[tcmprof] ith=2 calls=1728 m=1 n=3072 k=2048 tile=32 copy=491993 gemm=283668 wait=66941 total=882524 copy_pct=55.7 gemm_pct=32.1 wait_pct=7.6 other_pct=4.5 bytes_avg=869808
+[tcmprof] ith=1 calls=1728 m=1 n=3072 k=2048 tile=32 copy=510068 gemm=276634 wait=68449 total=894578 copy_pct=57.0 gemm_pct=30.9 wait_pct=7.7 other_pct=4.4 bytes_avg=869808
+[tcmprof] ith=3 calls=1728 m=1 n=3072 k=2048 tile=32 copy=500280 gemm=275783 wait=86186 total=899975 copy_pct=55.6 gemm_pct=30.6 wait_pct=9.6 other_pct=4.2 bytes_avg=869808
+[tcmprof] ith=0 calls=1760 m=1 n=3072 k=2048 tile=32 copy=451786 gemm=277966 wait=101677 total=874971 copy_pct=51.6 gemm_pct=31.8 wait_pct=11.6 other_pct=5.0 bytes_avg=865275
+[tcmprof] ith=1 calls=1760 m=1 n=3072 k=2048 tile=32 copy=507449 gemm=275110 wait=68086 total=889829 copy_pct=57.0 gemm_pct=30.9 wait_pct=7.7 other_pct=4.4 bytes_avg=865275
+[tcmprof] ith=2 calls=1760 m=1 n=3072 k=2048 tile=32 copy=489529 gemm=282034 wait=66581 total=877834 copy_pct=55.8 gemm_pct=32.1 wait_pct=7.6 other_pct=4.5 bytes_avg=865275
+[tcmprof] ith=3 calls=1760 m=1 n=3072 k=2048 tile=32 copy=497785 gemm=274271 wait=85682 total=895238 copy_pct=55.6 gemm_pct=30.6 wait_pct=9.6 other_pct=4.2 bytes_avg=865275
+[tcmprof] ith=2 calls=1792 m=1 n=1024 k=6144 tile=32 copy=487886 gemm=280699 wait=66144 total=874217 copy_pct=55.8 gemm_pct=32.1 wait_pct=7.6 other_pct=4.5 bytes_avg=861647
+[tcmprof] ith=3 calls=1792 m=1 n=1024 k=6144 tile=32 copy=495807 gemm=273066 wait=85419 total=891590 copy_pct=55.6 gemm_pct=30.6 wait_pct=9.6 other_pct=4.2 bytes_avg=861647
+[tcmprof] ith=0 calls=1792 m=1 n=1024 k=6144 tile=32 copy=449678 gemm=276776 wait=101411 total=871217 copy_pct=51.6 gemm_pct=31.8 wait_pct=11.6 other_pct=5.0 bytes_avg=861647
+[tcmprof] ith=1 calls=1792 m=1 n=1024 k=6144 tile=32 copy=505509 gemm=273859 wait=67721 total=886087 copy_pct=57.0 gemm_pct=30.9 wait_pct=7.6 other_pct=4.4 bytes_avg=861647
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+[tcmprof] ith=2 calls=1824 m=1 n=1024 k=6144 tile=32 copy=496334 gemm=285646 wait=67647 total=889847 copy_pct=55.8 gemm_pct=32.1 wait_pct=7.6 other_pct=4.5 bytes_avg=877263
+[tcmprof] ith=0 calls=1824 m=1 n=1024 k=6144 tile=32 copy=458856 gemm=281821 wait=102307 total=887145 copy_pct=51.7 gemm_pct=31.8 wait_pct=11.5 other_pct=5.0 bytes_avg=877263
+[tcmprof] ith=3 calls=1824 m=1 n=1024 k=6144 tile=32 copy=505092 gemm=278165 wait=85876 total=907175 copy_pct=55.7 gemm_pct=30.7 wait_pct=9.5 other_pct=4.2 bytes_avg=877263
+[tcmprof] ith=1 calls=1824 m=1 n=1024 k=6144 tile=32 copy=514534 gemm=278914 wait=68856 total=902014 copy_pct=57.0 gemm_pct=30.9 wait_pct=7.6 other_pct=4.4 bytes_avg=877263
+[tcmprof] ith=0 calls=1856 m=1 n=2048 k=2048 tile=32 copy=456745 gemm=280612 wait=101917 total=883240 copy_pct=51.7 gemm_pct=31.8 wait_pct=11.5 other_pct=5.0 bytes_avg=873392
+[tcmprof] ith=1 calls=1856 m=1 n=2048 k=2048 tile=32 copy=512392 gemm=277670 wait=68532 total=898111 copy_pct=57.1 gemm_pct=30.9 wait_pct=7.6 other_pct=4.4 bytes_avg=873392
+[tcmprof] ith=2 calls=1856 m=1 n=2048 k=2048 tile=32 copy=494328 gemm=284316 wait=67343 total=886055 copy_pct=55.8 gemm_pct=32.1 wait_pct=7.6 other_pct=4.5 bytes_avg=873392
+[tcmprof] ith=3 calls=1856 m=1 n=2048 k=2048 tile=32 copy=503044 gemm=276897 wait=85546 total=903342 copy_pct=55.7 gemm_pct=30.7 wait_pct=9.5 other_pct=4.2 bytes_avg=873392
+[tcmprof] ith=0 calls=1888 m=1 n=3072 k=2048 tile=32 copy=454348 gemm=279345 wait=101425 total=878885 copy_pct=51.7 gemm_pct=31.8 wait_pct=11.5 other_pct=5.0 bytes_avg=869262
+[tcmprof] ith=2 calls=1888 m=1 n=3072 k=2048 tile=32 copy=492220 gemm=282860 wait=66845 total=881780 copy_pct=55.8 gemm_pct=32.1 wait_pct=7.6 other_pct=4.5 bytes_avg=869262
+[tcmprof] ith=1 calls=1888 m=1 n=3072 k=2048 tile=32 copy=510006 gemm=276297 wait=68135 total=893783 copy_pct=57.1 gemm_pct=30.9 wait_pct=7.6 other_pct=4.4 bytes_avg=869262
+[tcmprof] ith=3 calls=1888 m=1 n=3072 k=2048 tile=32 copy=500557 gemm=275657 wait=85182 total=899049 copy_pct=55.7 gemm_pct=30.7 wait_pct=9.5 other_pct=4.2 bytes_avg=869262
+[tcmprof] ith=0 calls=1920 m=1 n=1024 k=2048 tile=32 copy=452212 gemm=278102 wait=101203 total=875099 copy_pct=51.7 gemm_pct=31.8 wait_pct=11.6 other_pct=5.0 bytes_avg=865500
+[tcmprof] ith=2 calls=1920 m=1 n=1024 k=2048 tile=32 copy=490344 gemm=281625 wait=66475 total=878133 copy_pct=55.8 gemm_pct=32.1 wait_pct=7.6 other_pct=4.5 bytes_avg=865500
+[tcmprof] ith=1 calls=1920 m=1 n=1024 k=2048 tile=32 copy=508019 gemm=275075 wait=67760 total=890017 copy_pct=57.1 gemm_pct=30.9 wait_pct=7.6 other_pct=4.4 bytes_avg=865500
+[tcmprof] ith=3 calls=1920 m=1 n=1024 k=2048 tile=32 copy=498564 gemm=274416 wait=84914 total=895364 copy_pct=55.7 gemm_pct=30.6 wait_pct=9.5 other_pct=4.2 bytes_avg=865500
+[tcmprof] ith=2 calls=1952 m=1 n=1024 k=2048 tile=32 copy=488268 gemm=280330 wait=66081 total=874188 copy_pct=55.9 gemm_pct=32.1 wait_pct=7.6 other_pct=4.5 bytes_avg=861861
+[tcmprof] ith=0 calls=1952 m=1 n=1024 k=2048 tile=32 copy=449996 gemm=276913 wait=100819 total=871142 copy_pct=51.7 gemm_pct=31.8 wait_pct=11.6 other_pct=5.0 bytes_avg=861861
+[tcmprof] ith=3 calls=1952 m=1 n=1024 k=2048 tile=32 copy=496236 gemm=273332 wait=84557 total=891456 copy_pct=55.7 gemm_pct=30.7 wait_pct=9.5 other_pct=4.2 bytes_avg=861861
+[tcmprof] ith=1 calls=1952 m=1 n=1024 k=2048 tile=32 copy=505741 gemm=273915 wait=67419 total=886060 copy_pct=57.1 gemm_pct=30.9 wait_pct=7.6 other_pct=4.4 bytes_avg=861861
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+[tcmprof] ith=0 calls=1984 m=1 n=256 k=2048 tile=32 copy=456696 gemm=281577 wait=105743 total=888192 copy_pct=51.4 gemm_pct=31.7 wait_pct=11.9 other_pct=5.0 bytes_avg=875843
+[tcmprof] ith=2 calls=1984 m=1 n=256 k=2048 tile=32 copy=494893 gemm=290567 wait=67025 total=892644 copy_pct=55.4 gemm_pct=32.6 wait_pct=7.5 other_pct=4.5 bytes_avg=875843
+[tcmprof] ith=1 calls=1984 m=1 n=256 k=2048 tile=32 copy=514610 gemm=280408 wait=68382 total=903112 copy_pct=57.0 gemm_pct=31.0 wait_pct=7.6 other_pct=4.4 bytes_avg=875843
+[tcmprof] ith=3 calls=1984 m=1 n=256 k=2048 tile=32 copy=503017 gemm=278069 wait=90691 total=909874 copy_pct=55.3 gemm_pct=30.6 wait_pct=10.0 other_pct=4.2 bytes_avg=875843
+[tcmprof] ith=2 calls=2016 m=1 n=1024 k=2048 tile=32 copy=493010 gemm=289161 wait=66673 total=888820 copy_pct=55.5 gemm_pct=32.5 wait_pct=7.5 other_pct=4.5 bytes_avg=872155
+[tcmprof] ith=0 calls=2016 m=1 n=1024 k=2048 tile=32 copy=454637 gemm=280361 wait=105313 total=884300 copy_pct=51.4 gemm_pct=31.7 wait_pct=11.9 other_pct=5.0 bytes_avg=872155
+[tcmprof] ith=1 calls=2016 m=1 n=1024 k=2048 tile=32 copy=512518 gemm=279159 wait=68007 total=899220 copy_pct=57.0 gemm_pct=31.0 wait_pct=7.6 other_pct=4.4 bytes_avg=872155
+[tcmprof] ith=3 calls=2016 m=1 n=1024 k=2048 tile=32 copy=500954 gemm=276880 wait=90261 total=906011 copy_pct=55.3 gemm_pct=30.6 wait_pct=10.0 other_pct=4.2 bytes_avg=872155
+[tcmprof] ith=0 calls=2048 m=1 n=3072 k=2048 tile=32 copy=452931 gemm=279246 wait=105077 total=881091 copy_pct=51.4 gemm_pct=31.7 wait_pct=11.9 other_pct=5.0 bytes_avg=868871
+[tcmprof] ith=2 calls=2048 m=1 n=3072 k=2048 tile=32 copy=491289 gemm=287902 wait=66497 total=885513 copy_pct=55.5 gemm_pct=32.5 wait_pct=7.5 other_pct=4.5 bytes_avg=868871
+[tcmprof] ith=1 calls=2048 m=1 n=3072 k=2048 tile=32 copy=510514 gemm=278075 wait=68048 total=896011 copy_pct=57.0 gemm_pct=31.0 wait_pct=7.6 other_pct=4.4 bytes_avg=868871
+[tcmprof] ith=3 calls=2048 m=1 n=3072 k=2048 tile=32 copy=499139 gemm=275871 wait=89877 total=902667 copy_pct=55.3 gemm_pct=30.6 wait_pct=10.0 other_pct=4.2 bytes_avg=868871
+[tcmprof] ith=0 calls=2080 m=1 n=3072 k=2048 tile=32 copy=451386 gemm=278142 wait=104674 total=877887 copy_pct=51.4 gemm_pct=31.7 wait_pct=11.9 other_pct=5.0 bytes_avg=865688
+[tcmprof] ith=2 calls=2080 m=1 n=3072 k=2048 tile=32 copy=489655 gemm=286739 wait=66140 total=882202 copy_pct=55.5 gemm_pct=32.5 wait_pct=7.5 other_pct=4.5 bytes_avg=865688
+[tcmprof] ith=1 calls=2080 m=1 n=3072 k=2048 tile=32 copy=508619 gemm=277008 wait=67934 total=892806 copy_pct=57.0 gemm_pct=31.0 wait_pct=7.6 other_pct=4.4 bytes_avg=865688
+[tcmprof] ith=3 calls=2080 m=1 n=3072 k=2048 tile=32 copy=497339 gemm=274852 wait=89487 total=899321 copy_pct=55.3 gemm_pct=30.6 wait_pct=10.0 other_pct=4.2 bytes_avg=865688
+[tcmprof] ith=0 calls=2112 m=1 n=3072 k=2048 tile=32 copy=449407 gemm=276921 wait=104221 total=874036 copy_pct=51.4 gemm_pct=31.7 wait_pct=11.9 other_pct=5.0 bytes_avg=861973
+[tcmprof] ith=2 calls=2112 m=1 n=3072 k=2048 tile=32 copy=487754 gemm=285388 wait=65804 total=878444 copy_pct=55.5 gemm_pct=32.5 wait_pct=7.5 other_pct=4.5 bytes_avg=861973
+[tcmprof] ith=1 calls=2112 m=1 n=3072 k=2048 tile=32 copy=506532 gemm=275778 wait=67586 total=888954 copy_pct=57.0 gemm_pct=31.0 wait_pct=7.6 other_pct=4.4 bytes_avg=861973
+[tcmprof] ith=3 calls=2112 m=1 n=3072 k=2048 tile=32 copy=495261 gemm=273730 wait=89071 total=895527 copy_pct=55.3 gemm_pct=30.6 wait_pct=9.9 other_pct=4.2 bytes_avg=861973
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+[tcmprof] ith=2 calls=2144 m=1 n=3072 k=2048 tile=32 copy=495160 gemm=289526 wait=67186 total=891960 copy_pct=55.5 gemm_pct=32.5 wait_pct=7.5 other_pct=4.5 bytes_avg=875253
+[tcmprof] ith=0 calls=2144 m=1 n=3072 k=2048 tile=32 copy=456818 gemm=281389 wait=105422 total=887793 copy_pct=51.5 gemm_pct=31.7 wait_pct=11.9 other_pct=5.0 bytes_avg=875253
+[tcmprof] ith=1 calls=2144 m=1 n=3072 k=2048 tile=32 copy=514507 gemm=279956 wait=68573 total=902710 copy_pct=57.0 gemm_pct=31.0 wait_pct=7.6 other_pct=4.4 bytes_avg=875253
+[tcmprof] ith=3 calls=2144 m=1 n=3072 k=2048 tile=32 copy=503243 gemm=277977 wait=89614 total=909013 copy_pct=55.4 gemm_pct=30.6 wait_pct=9.9 other_pct=4.2 bytes_avg=875253
+[tcmprof] ith=0 calls=2176 m=1 n=1024 k=6144 tile=32 copy=454974 gemm=280307 wait=105060 total=884330 copy_pct=51.4 gemm_pct=31.7 wait_pct=11.9 other_pct=5.0 bytes_avg=872119
+[tcmprof] ith=2 calls=2176 m=1 n=1024 k=6144 tile=32 copy=493484 gemm=288317 wait=66848 total=888568 copy_pct=55.5 gemm_pct=32.4 wait_pct=7.5 other_pct=4.5 bytes_avg=872119
+[tcmprof] ith=1 calls=2176 m=1 n=1024 k=6144 tile=32 copy=512646 gemm=278869 wait=68238 total=899257 copy_pct=57.0 gemm_pct=31.0 wait_pct=7.6 other_pct=4.4 bytes_avg=872119
+[tcmprof] ith=3 calls=2176 m=1 n=1024 k=6144 tile=32 copy=501339 gemm=276949 wait=89249 total=905599 copy_pct=55.4 gemm_pct=30.6 wait_pct=9.9 other_pct=4.2 bytes_avg=872119
+[tcmprof] ith=0 calls=2208 m=1 n=2048 k=2048 tile=32 copy=453000 gemm=279313 wait=104892 total=881025 copy_pct=51.4 gemm_pct=31.7 wait_pct=11.9 other_pct=5.0 bytes_avg=868940
+[tcmprof] ith=1 calls=2208 m=1 n=2048 k=2048 tile=32 copy=510751 gemm=277806 wait=68062 total=895977 copy_pct=57.0 gemm_pct=31.0 wait_pct=7.6 other_pct=4.4 bytes_avg=868940
+[tcmprof] ith=2 calls=2208 m=1 n=2048 k=2048 tile=32 copy=491936 gemm=287139 wait=66346 total=885175 copy_pct=55.6 gemm_pct=32.4 wait_pct=7.5 other_pct=4.5 bytes_avg=868940
+[tcmprof] ith=3 calls=2208 m=1 n=2048 k=2048 tile=32 copy=499369 gemm=275989 wait=89008 total=902262 copy_pct=55.3 gemm_pct=30.6 wait_pct=9.9 other_pct=4.2 bytes_avg=868940
+[tcmprof] ith=0 calls=2240 m=1 n=3072 k=2048 tile=32 copy=450987 gemm=278210 wait=104363 total=877202 copy_pct=51.4 gemm_pct=31.7 wait_pct=11.9 other_pct=5.0 bytes_avg=865522
+[tcmprof] ith=1 calls=2240 m=1 n=3072 k=2048 tile=32 copy=508418 gemm=276657 wait=67878 total=892172 copy_pct=57.0 gemm_pct=31.0 wait_pct=7.6 other_pct=4.4 bytes_avg=865522
+[tcmprof] ith=2 calls=2240 m=1 n=3072 k=2048 tile=32 copy=489829 gemm=285904 wait=66086 total=881384 copy_pct=55.6 gemm_pct=32.4 wait_pct=7.5 other_pct=4.5 bytes_avg=865522
+[tcmprof] ith=3 calls=2240 m=1 n=3072 k=2048 tile=32 copy=497222 gemm=274875 wait=88647 total=898460 copy_pct=55.3 gemm_pct=30.6 wait_pct=9.9 other_pct=4.2 bytes_avg=865522
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+[tcmprof] ith=0 calls=2272 m=1 n=3072 k=2048 tile=32 copy=457697 gemm=282223 wait=105372 total=889593 copy_pct=51.5 gemm_pct=31.7 wait_pct=11.8 other_pct=5.0 bytes_avg=878005
+[tcmprof] ith=2 calls=2272 m=1 n=3072 k=2048 tile=32 copy=496590 gemm=289800 wait=67232 total=893755 copy_pct=55.6 gemm_pct=32.4 wait_pct=7.5 other_pct=4.5 bytes_avg=878005
+[tcmprof] ith=1 calls=2272 m=1 n=3072 k=2048 tile=32 copy=515684 gemm=280534 wait=68529 total=904560 copy_pct=57.0 gemm_pct=31.0 wait_pct=7.6 other_pct=4.4 bytes_avg=878005
+[tcmprof] ith=3 calls=2272 m=1 n=3072 k=2048 tile=32 copy=504554 gemm=278840 wait=89151 total=910822 copy_pct=55.4 gemm_pct=30.6 wait_pct=9.8 other_pct=4.2 bytes_avg=878005
+[tcmprof] ith=0 calls=2304 m=1 n=1024 k=2048 tile=32 copy=456104 gemm=281199 wait=104886 total=886318 copy_pct=51.5 gemm_pct=31.7 wait_pct=11.8 other_pct=5.0 bytes_avg=874748
+[tcmprof] ith=1 calls=2304 m=1 n=1024 k=2048 tile=32 copy=513787 gemm=279457 wait=68398 total=901284 copy_pct=57.0 gemm_pct=31.0 wait_pct=7.6 other_pct=4.4 bytes_avg=874748
+[tcmprof] ith=2 calls=2304 m=1 n=1024 k=2048 tile=32 copy=494820 gemm=288627 wait=67020 total=890447 copy_pct=55.6 gemm_pct=32.4 wait_pct=7.5 other_pct=4.5 bytes_avg=874748
+[tcmprof] ith=3 calls=2304 m=1 n=1024 k=2048 tile=32 copy=502735 gemm=277766 wait=88838 total=907485 copy_pct=55.4 gemm_pct=30.6 wait_pct=9.8 other_pct=4.2 bytes_avg=874748
+[tcmprof] ith=0 calls=2336 m=1 n=256 k=2048 tile=32 copy=454164 gemm=280050 wait=104450 total=882640 copy_pct=51.5 gemm_pct=31.7 wait_pct=11.8 other_pct=5.0 bytes_avg=871265
+[tcmprof] ith=2 calls=2336 m=1 n=256 k=2048 tile=32 copy=492921 gemm=287404 wait=66698 total=886849 copy_pct=55.6 gemm_pct=32.4 wait_pct=7.5 other_pct=4.5 bytes_avg=871265
+[tcmprof] ith=1 calls=2336 m=1 n=256 k=2048 tile=32 copy=511753 gemm=278262 wait=68127 total=897606 copy_pct=57.0 gemm_pct=31.0 wait_pct=7.6 other_pct=4.4 bytes_avg=871265
+[tcmprof] ith=3 calls=2336 m=1 n=256 k=2048 tile=32 copy=500781 gemm=276595 wait=88511 total=903857 copy_pct=55.4 gemm_pct=30.6 wait_pct=9.8 other_pct=4.2 bytes_avg=871265
+[tcmprof] ith=0 calls=2368 m=1 n=1024 k=2048 tile=32 copy=452523 gemm=279048 wait=104702 total=880100 copy_pct=51.4 gemm_pct=31.7 wait_pct=11.9 other_pct=5.0 bytes_avg=868188
+[tcmprof] ith=2 calls=2368 m=1 n=1024 k=2048 tile=32 copy=491264 gemm=286296 wait=66330 total=883565 copy_pct=55.6 gemm_pct=32.4 wait_pct=7.5 other_pct=4.5 bytes_avg=868188
+[tcmprof] ith=1 calls=2368 m=1 n=1024 k=2048 tile=32 copy=509904 gemm=277439 wait=68405 total=895067 copy_pct=57.0 gemm_pct=31.0 wait_pct=7.6 other_pct=4.4 bytes_avg=868188
+[tcmprof] ith=3 calls=2368 m=1 n=1024 k=2048 tile=32 copy=498972 gemm=275570 wait=88292 total=900647 copy_pct=55.4 gemm_pct=30.6 wait_pct=9.8 other_pct=4.2 bytes_avg=868188
+[tcmprof] ith=0 calls=2400 m=1 n=3072 k=2048 tile=32 copy=451774 gemm=278165 wait=104722 total=878397 copy_pct=51.4 gemm_pct=31.7 wait_pct=11.9 other_pct=5.0 bytes_avg=865438
+[tcmprof] ith=2 calls=2400 m=1 n=3072 k=2048 tile=32 copy=490413 gemm=285310 wait=66073 total=881353 copy_pct=55.6 gemm_pct=32.4 wait_pct=7.5 other_pct=4.5 bytes_avg=865438
+[tcmprof] ith=1 calls=2400 m=1 n=3072 k=2048 tile=32 copy=508843 gemm=276625 wait=68683 total=893383 copy_pct=57.0 gemm_pct=31.0 wait_pct=7.7 other_pct=4.4 bytes_avg=865438
+[tcmprof] ith=3 calls=2400 m=1 n=3072 k=2048 tile=32 copy=497906 gemm=274675 wait=88135 total=898426 copy_pct=55.4 gemm_pct=30.6 wait_pct=9.8 other_pct=4.2 bytes_avg=865438
+split-head token_embd.weight 124160
+split-run blk.0.attn_qkv.weight
+split-run blk.0.attn_gate.weight
+split-run blk.0.ssm_out.weight
+split-run blk.0.ffn_gate.weight
+split-run blk.0.ffn_up.weight
+split-run blk.0.ffn_down.weight
+[tcmprof] ith=0 calls=2432 m=1 n=3072 k=2048 tile=32 copy=458617 gemm=283018 wait=105383 total=891435 copy_pct=51.4 gemm_pct=31.7 wait_pct=11.8 other_pct=5.0 bytes_avg=877100
+[tcmprof] ith=1 calls=2432 m=1 n=3072 k=2048 tile=32 copy=514685 gemm=280256 wait=71690 total=906414 copy_pct=56.8 gemm_pct=30.9 wait_pct=7.9 other_pct=4.4 bytes_avg=877100
+[tcmprof] ith=2 calls=2432 m=1 n=3072 k=2048 tile=32 copy=496307 gemm=288940 wait=66768 total=892160 copy_pct=55.6 gemm_pct=32.4 wait_pct=7.5 other_pct=4.5 bytes_avg=877100
+[tcmprof] ith=3 calls=2432 m=1 n=3072 k=2048 tile=32 copy=504013 gemm=278327 wait=88621 total=909203 copy_pct=55.4 gemm_pct=30.6 wait_pct=9.7 other_pct=4.2 bytes_avg=877100
+[tcmprof] ith=0 calls=2464 m=1 n=3072 k=2048 tile=32 copy=456876 gemm=281892 wait=104996 total=888019 copy_pct=51.4 gemm_pct=31.7 wait_pct=11.8 other_pct=5.0 bytes_avg=873768
+[tcmprof] ith=2 calls=2464 m=1 n=3072 k=2048 tile=32 copy=494676 gemm=287775 wait=66401 total=888826 copy_pct=55.7 gemm_pct=32.4 wait_pct=7.5 other_pct=4.5 bytes_avg=873768
+[tcmprof] ith=1 calls=2464 m=1 n=3072 k=2048 tile=32 copy=512853 gemm=279157 wait=71383 total=903016 copy_pct=56.8 gemm_pct=30.9 wait_pct=7.9 other_pct=4.4 bytes_avg=873768
+[tcmprof] ith=3 calls=2464 m=1 n=3072 k=2048 tile=32 copy=502206 gemm=277214 wait=88335 total=905844 copy_pct=55.4 gemm_pct=30.6 wait_pct=9.8 other_pct=4.2 bytes_avg=873768
+[tcmprof] ith=0 calls=2496 m=1 n=3072 k=2048 tile=32 copy=455226 gemm=280978 wait=104754 total=885079 copy_pct=51.4 gemm_pct=31.7 wait_pct=11.8 other_pct=5.0 bytes_avg=871052
+[tcmprof] ith=1 calls=2496 m=1 n=3072 k=2048 tile=32 copy=511303 gemm=278264 wait=71026 total=900077 copy_pct=56.8 gemm_pct=30.9 wait_pct=7.9 other_pct=4.4 bytes_avg=871052
+[tcmprof] ith=2 calls=2496 m=1 n=3072 k=2048 tile=32 copy=493375 gemm=286774 wait=65961 total=885955 copy_pct=55.7 gemm_pct=32.4 wait_pct=7.4 other_pct=4.5 bytes_avg=871052
+[tcmprof] ith=3 calls=2496 m=1 n=3072 k=2048 tile=32 copy=500590 gemm=276333 wait=88075 total=902946 copy_pct=55.4 gemm_pct=30.6 wait_pct=9.8 other_pct=4.2 bytes_avg=871052
+[tcmprof] ith=0 calls=2528 m=1 n=1024 k=6144 tile=32 copy=453702 gemm=280121 wait=104474 total=882291 copy_pct=51.4 gemm_pct=31.7 wait_pct=11.8 other_pct=5.0 bytes_avg=868407
+[tcmprof] ith=2 calls=2528 m=1 n=1024 k=6144 tile=32 copy=491977 gemm=285787 wait=65699 total=883193 copy_pct=55.7 gemm_pct=32.4 wait_pct=7.4 other_pct=4.5 bytes_avg=868407
+[tcmprof] ith=1 calls=2528 m=1 n=1024 k=6144 tile=32 copy=509757 gemm=277372 wait=70828 total=897296 copy_pct=56.8 gemm_pct=30.9 wait_pct=7.9 other_pct=4.4 bytes_avg=868407
+[tcmprof] ith=3 calls=2528 m=1 n=1024 k=6144 tile=32 copy=499046 gemm=275514 wait=87813 total=900166 copy_pct=55.4 gemm_pct=30.6 wait_pct=9.8 other_pct=4.2 bytes_avg=868407
+[tcmprof] ith=2 calls=2560 m=1 n=2048 k=2048 tile=32 copy=490686 gemm=284794 wait=65485 total=880587 copy_pct=55.7 gemm_pct=32.3 wait_pct=7.4 other_pct=4.5 bytes_avg=865712
+[tcmprof] ith=0 calls=2560 m=1 n=2048 k=2048 tile=32 copy=452368 gemm=279244 wait=104161 total=879633 copy_pct=51.4 gemm_pct=31.7 wait_pct=11.8 other_pct=5.0 bytes_avg=865712
+[tcmprof] ith=1 calls=2560 m=1 n=2048 k=2048 tile=32 copy=508265 gemm=276489 wait=70669 total=894636 copy_pct=56.8 gemm_pct=30.9 wait_pct=7.9 other_pct=4.4 bytes_avg=865712
+[tcmprof] ith=3 calls=2560 m=1 n=2048 k=2048 tile=32 copy=497660 gemm=274649 wait=87565 total=897535 copy_pct=55.4 gemm_pct=30.6 wait_pct=9.8 other_pct=4.2 bytes_avg=865712
+split-head token_embd.weight 124160

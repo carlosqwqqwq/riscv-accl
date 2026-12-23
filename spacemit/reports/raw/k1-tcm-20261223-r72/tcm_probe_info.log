@@ -1,0 +1,14 @@
+version=3.0.1 available=1
+layout: blk_size=131072 blk_num=4 is_fake=0
+block[0] before get: rc=0 va=(nil) size=131072 phys=0x0 aff=0x0 owner_tid=0 acquired=-1
+block[1] before get: rc=0 va=(nil) size=131072 phys=0x0 aff=0x0 owner_tid=0 acquired=-1
+block[2] before get: rc=0 va=(nil) size=131072 phys=0x0 aff=0x0 owner_tid=0 acquired=-1
+block[3] before get: rc=0 va=(nil) size=131072 phys=0x0 aff=0x0 owner_tid=0 acquired=-1
+block[0] after get: ptr=0x3f893de000 size=131072 phys=0x0 aff=0x0 owner_tid=0 acquired=-1
+block[1] after get: ptr=0x3f893be000 size=131072 phys=0x0 aff=0x0 owner_tid=0 acquired=-1
+block[2] after get: ptr=0x3f8939e000 size=131072 phys=0x0 aff=0x0 owner_tid=0 acquired=-1
+block[3] after get: ptr=0x3f8937e000 size=131072 phys=0x0 aff=0x0 owner_tid=0 acquired=-1
+MAP 3f8937e000-3f8939e000 rw-s 00000000 00:05 110                            /dev/tcm
+MAP 3f8939e000-3f893be000 rw-s 00000000 00:05 110                            /dev/tcm
+MAP 3f893be000-3f893de000 rw-s 00000000 00:05 110                            /dev/tcm
+MAP 3f893de000-3f893fe000 rw-s 00000000 00:05 110                            /dev/tcm
