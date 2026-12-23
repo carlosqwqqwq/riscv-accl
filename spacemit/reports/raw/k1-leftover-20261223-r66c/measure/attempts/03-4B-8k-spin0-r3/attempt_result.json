@@ -1,0 +1,40 @@
+{
+  "cell_id": "03-4B-8k-spin0-r3",
+  "status": "passed",
+  "failure_reason": null,
+  "memory": {
+    "scope_limit": 6999998464,
+    "swap_limit": 0,
+    "idle": 810647552,
+    "poll_s": 0.05,
+    "scope_sample_peak": 3493416960,
+    "hwm": 5994803200,
+    "used_peak": 4290564096,
+    "scope_kernel_peak": 3493416960,
+    "scope_peak": 3493416960,
+    "packed": 250675200
+  },
+  "client_exit": 0,
+  "server_exit": 0,
+  "metrics": {
+    "cache_n": 0,
+    "prompt_n": 8192,
+    "prompt_ms": 657486.008,
+    "prompt_per_token_ms": 80.2595224609375,
+    "prompt_per_second": 12.459580736811665,
+    "predicted_n": 32,
+    "predicted_ms": 15730.861,
+    "predicted_per_token_ms": 491.58940625,
+    "predicted_per_second": 2.0342179617504725,
+    "client_ttft_ms": 657501.850872999,
+    "client_total_ms": 673237.6710349927,
+    "peak_vmhwm_kib": 5854300,
+    "server_lifetime_ms": 685558.9661530103
+  },
+  "quality": {
+    "recall_ok": true,
+    "reply": "739261\nThe archive holds reports about weather, shipping schedules and harbour maintenance. The archive holds reports about weather, shipping schedules and harbour maintenance"
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-leftover-20261223-r66/main/build/bin/libggml-cpu.so.0.16.0",
+  "split_calls_layer0": 186
+}

@@ -1,0 +1,93 @@
+rvv::quantize_a_4row_i8(                       insns= 382 tls=0 spills=0 prefetch=0 (spacemit_kernels::rvv::quantize_a_4row_i8(unsigned long, flo)
+rvv::quantize_a_4row_i8k(                      insns= 692 tls=0 spills=0 prefetch=0 (spacemit_kernels::rvv::quantize_a_4row_i8k(unsigned long, fl)
+rvv::quantize_a_4row_i8_hp(                    insns= 783 tls=0 spills=1 prefetch=0 (spacemit_kernels::rvv::quantize_a_4row_i8_hp(unsigned long, )
+ime1::quantize_a_4row_i8(                      insns=  20 tls=0 spills=0 prefetch=0 (spacemit_kernels::ime1::quantize_a_4row_i8(unsigned long, fl)
+spine_k1_ssm_conv_cpu(                         insns= 484 tls=0 spills=0 prefetch=0 (spine_k1_ssm_conv_cpu(ggml_compute_params const*, ggml_tenso)
+ggml_compute_forward_ssm_conv                  insns= 229 tls=0 spills=0 prefetch=0 (ggml_compute_forward_ssm_conv)
+rvv::forward_rms_norm_f32(                     insns= 203 tls=0 spills=0 prefetch=0 (spacemit_kernels::rvv::forward_rms_norm_f32(ggml_compute_par)
+ggml_compute_forward_rms_norm_mul_fused        insns= 512 tls=0 spills=0 prefetch=0 (ggml_compute_forward_rms_norm_mul_fused)
+ggml_compute_forward_add_rms_norm_mul_fused    insns= 438 tls=0 spills=0 prefetch=0 (ggml_compute_forward_add_rms_norm_mul_fused)
+ggml_compute_forward_rms_norm                  insns= 395 tls=0 spills=0 prefetch=0 (ggml_compute_forward_rms_norm)
+ggml_compute_forward_rope                      insns=  17 tls=0 spills=0 prefetch=0 (ggml_compute_forward_rope)
+spine_k1_gdn_prefill128(                       insns=  44 tls=0 spills=0 prefetch=0 (spine_k1_gdn_prefill128(float*, float const*, float const*, )
+ggml_gdn_decode_step_rvv(                      insns= 153 tls=0 spills=0 prefetch=8 (ggml_gdn_decode_step_rvv(float*, float const*, float const*,)
+ggml_gdn_decode_step_rvv_generic(              insns=  59 tls=0 spills=1 prefetch=0 (ggml_gdn_decode_step_rvv_generic(float*, float const*, float)
+STATIC_AUDIT_RECORDED
+f16   2B hist= 8192 r65=   6.251 ms r50=   6.428 (  -2.75%) r53=   5.142 ( +21.57%) err=4.608e-06 ok=True
+f16   2B hist=16384 r65=  10.085 ms r50=  12.591 ( -19.90%) r53=   9.724 (  +3.71%) err=4.804e-06 ok=True
+f16   4B hist= 8192 r65=  11.359 ms r50=  20.890 ( -45.62%) r53=  10.777 (  +5.40%) err=5.201e-06 ok=True
+f16   4B hist=16384 r65=  21.819 ms r50=  41.582 ( -47.53%) r53=  21.248 (  +2.69%) err=4.750e-06 ok=True
+q8_0  2B hist= 8192 r65=   3.835 ms r50=   3.166 ( +21.12%) r53=   3.361 ( +14.09%) err=5.197e-06 ok=True
+q8_0  2B hist=16384 r65=   6.900 ms r50=   6.477 (  +6.53%) r53=   7.426 (  -7.08%) err=4.856e-06 ok=True
+q8_0  4B hist= 8192 r65=   6.472 ms r50=   7.201 ( -10.12%) r53=   7.122 (  -9.12%) err=5.171e-06 ok=True
+q8_0  4B hist=16384 r65=  12.490 ms r50=  12.316 (  +1.41%) r53=  12.301 (  +1.53%) err=4.933e-06 ok=True
+DECODE_ABBA_OK
+=== r64 2B tg16 ===
+
+build: unknown (0)
+
+ Performance counter stats for '/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-cache-20261222-r64/main/build/bin/llama-bench -m /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r61/models/2B-orig-d2t64k.gguf -p 0 -n 16 -t 8 -r 1':
+
+    65,919,338,983      cycles:u                                                              
+    14,582,274,436      instructions:u                   #    0.22  insn per cycle            
+     4,192,468,765      L1-dcache-loads                                                       
+        62,569,791      L1-dcache-load-misses            #    1.49% of all L1-dcache accesses 
+
+       9.812154482 seconds time elapsed
+
+      36.498034000 seconds user
+       4.661792000 seconds sys
+
+
+=== r64 4B tg16 ===
+
+build: unknown (0)
+
+ Performance counter stats for '/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-cache-20261222-r64/main/build/bin/llama-bench -m /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf -p 0 -n 16 -t 8 -r 1':
+
+   143,506,751,768      cycles:u                                                              
+    31,103,665,921      instructions:u                   #    0.22  insn per cycle            
+     8,502,803,610      L1-dcache-loads                                                       
+       138,403,751      L1-dcache-load-misses            #    1.63% of all L1-dcache accesses 
+
+      17.489507629 seconds time elapsed
+
+      79.363718000 seconds user
+      10.273620000 seconds sys
+
+
+=== r65 2B tg16 ===
+
+build: unknown (0)
+
+ Performance counter stats for '/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-leftover-20261223-r66/main/build/bin/llama-bench -m /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r61/models/2B-orig-d2t64k.gguf -p 0 -n 16 -t 8 -r 1':
+
+    65,708,076,143      cycles:u                                                              
+    14,672,785,804      instructions:u                   #    0.22  insn per cycle            
+     4,190,991,242      L1-dcache-loads                                                       
+        63,131,362      L1-dcache-load-misses            #    1.51% of all L1-dcache accesses 
+
+       9.815013525 seconds time elapsed
+
+      36.333741000 seconds user
+       4.696469000 seconds sys
+
+
+=== r65 4B tg16 ===
+
+build: unknown (0)
+
+ Performance counter stats for '/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-leftover-20261223-r66/main/build/bin/llama-bench -m /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf -p 0 -n 16 -t 8 -r 1':
+
+   136,524,362,988      cycles:u                                                              
+    28,542,177,191      instructions:u                   #    0.21  insn per cycle            
+     8,382,375,723      L1-dcache-loads                                                       
+       139,756,978      L1-dcache-load-misses            #    1.67% of all L1-dcache accesses 
+
+      16.581203549 seconds time elapsed
+
+      77.765056000 seconds user
+       7.514976000 seconds sys
+
+
+PERF_STAT_DONE

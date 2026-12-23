@@ -14,6 +14,7 @@ the base and the patch-order instructions of each experiment.
 
 | Experiment | Present interpretation |
 | --- | --- |
+| [K1 leftover audit: repeat variance, static audit, and q8_0 retest (r66c)](2026-12-23-k1-r66c-repeat-variance-audit.md) | 15/15 cells pass (`batch.exit=0`). The phased barrier raises 4B 8192/32 prefill 5.92%. The static audit finds zero TLS calls. The q8_0 retest shows large run variance. |
 | [K1 warm-start semi-AR DSpark draft head (r63)](2026-12-22-k1-r63-dspark-warmstart.md) | 32/32 cells pass (`batch.exit=0`). On 4B `odd`, `dspark-K3` reaches 3.83 tok/s (`+4.4%` vs `native-rs3`, `+53.8%` vs `base`). Confidence stop (`0.35`) lifts 4B `zh` `dspark-K4` by `+25.8%` with zero lost accepted tokens. |
 | [K1 short-batch weight reuse, phased barrier, and MTP split (r62 / r62b)](2026-12-22-k1-r62-shortbatch-barrier.md) | 23/23 cells pass (`batch.exit=0`). Verify split optimum is `v=8`. `SPINE_K1_SPLIT_MTP=1` gains `+1.8%` to `+5.1%` at `v=10`. Phased barrier (`spin=2000`) lifts 4B `8192/32` prefill from 10.90 to 12.40 tok/s (`+13.76%`). |
 | [K1 lossless optimization and speculative decoding roadmap](2026-12-22-k1-roadmap.md) | Records verified `r58split`, `r62b` phased barrier, and `r62` to `r65` kernels. Records Colab `mtp-r2` runs for `native-mtp` and `dspark-v2`, and the remaining K1 tasks. |

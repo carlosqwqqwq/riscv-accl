@@ -1,0 +1,500 @@
+{
+  "retry_count": 0,
+  "cells": [
+    {
+      "cell_id": "01-4B-8k-spin0-r1",
+      "group": "V-8k-spin0",
+      "kind": "timing_recall",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "n_predict": 32,
+      "context": 12288,
+      "port": 8611,
+      "deadline_s": 1800,
+      "expected_cpu_sha256": "940e6b53a423b5aa72b38f7eaadc343a70e15482d6122c8df68e72cb94fcc0db",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "0",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "0",
+        "SPINE_K1_SPLIT_MTP": "0"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true
+    },
+    {
+      "cell_id": "02-4B-8k-spin0-r2",
+      "group": "V-8k-spin0",
+      "kind": "timing_recall",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "n_predict": 32,
+      "context": 12288,
+      "port": 8612,
+      "deadline_s": 1800,
+      "expected_cpu_sha256": "940e6b53a423b5aa72b38f7eaadc343a70e15482d6122c8df68e72cb94fcc0db",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "0",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "0",
+        "SPINE_K1_SPLIT_MTP": "0"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true
+    },
+    {
+      "cell_id": "03-4B-8k-spin0-r3",
+      "group": "V-8k-spin0",
+      "kind": "timing_recall",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "n_predict": 32,
+      "context": 12288,
+      "port": 8613,
+      "deadline_s": 1800,
+      "expected_cpu_sha256": "940e6b53a423b5aa72b38f7eaadc343a70e15482d6122c8df68e72cb94fcc0db",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "0",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "0",
+        "SPINE_K1_SPLIT_MTP": "0"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true
+    },
+    {
+      "cell_id": "04-4B-8k-spin2000-r1",
+      "group": "V-8k-spin2000",
+      "kind": "timing_recall",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "n_predict": 32,
+      "context": 12288,
+      "port": 8614,
+      "deadline_s": 1800,
+      "expected_cpu_sha256": "940e6b53a423b5aa72b38f7eaadc343a70e15482d6122c8df68e72cb94fcc0db",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "0",
+        "SPINE_K1_SPLIT_MTP": "0"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true
+    },
+    {
+      "cell_id": "05-4B-8k-spin2000-r2",
+      "group": "V-8k-spin2000",
+      "kind": "timing_recall",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "n_predict": 32,
+      "context": 12288,
+      "port": 8615,
+      "deadline_s": 1800,
+      "expected_cpu_sha256": "940e6b53a423b5aa72b38f7eaadc343a70e15482d6122c8df68e72cb94fcc0db",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "0",
+        "SPINE_K1_SPLIT_MTP": "0"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true
+    },
+    {
+      "cell_id": "06-4B-8k-spin2000-r3",
+      "group": "V-8k-spin2000",
+      "kind": "timing_recall",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "n_predict": 32,
+      "context": 12288,
+      "port": 8616,
+      "deadline_s": 1800,
+      "expected_cpu_sha256": "940e6b53a423b5aa72b38f7eaadc343a70e15482d6122c8df68e72cb94fcc0db",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "0",
+        "SPINE_K1_SPLIT_MTP": "0"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true
+    },
+    {
+      "cell_id": "07-4B-zh-native-rs3-r1",
+      "group": "C-chat-repeat",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 8617,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "940e6b53a423b5aa72b38f7eaadc343a70e15482d6122c8df68e72cb94fcc0db",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "请将下列通知中的“星期一”改为“星期三”。只输出修改后的通知，保留原文的其他内容和标点。\n\n图书馆将于星期一上午九点开放。请读者从东门进入，携带有效证件。",
+          "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "08-4B-zh-native-rs3-r2",
+      "group": "C-chat-repeat",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 8618,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "940e6b53a423b5aa72b38f7eaadc343a70e15482d6122c8df68e72cb94fcc0db",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "请将下列通知中的“星期一”改为“星期三”。只输出修改后的通知，保留原文的其他内容和标点。\n\n图书馆将于星期一上午九点开放。请读者从东门进入，携带有效证件。",
+          "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "09-4B-zh-native-rs3-r3",
+      "group": "C-chat-repeat",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 8619,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "940e6b53a423b5aa72b38f7eaadc343a70e15482d6122c8df68e72cb94fcc0db",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "请将下列通知中的“星期一”改为“星期三”。只输出修改后的通知，保留原文的其他内容和标点。\n\n图书馆将于星期一上午九点开放。请读者从东门进入，携带有效证件。",
+          "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "10-4B-py-native-rs3-r1",
+      "group": "C-chat-repeat",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t32k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 8620,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "940e6b53a423b5aa72b38f7eaadc343a70e15482d6122c8df68e72cb94fcc0db",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "Convert the following Python calls to use double quotes instead of single quotes. Keep the same indentation and line breaks. Output only the four lines of Python code. Do not use Markdown.\n\nprint('start')\nprint('read')\nprint('write')\nprint('done')",
+          "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "11-4B-py-native-rs3-r2",
+      "group": "C-chat-repeat",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t32k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 8621,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "940e6b53a423b5aa72b38f7eaadc343a70e15482d6122c8df68e72cb94fcc0db",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "Convert the following Python calls to use double quotes instead of single quotes. Keep the same indentation and line breaks. Output only the four lines of Python code. Do not use Markdown.\n\nprint('start')\nprint('read')\nprint('write')\nprint('done')",
+          "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "12-4B-py-native-rs3-r3",
+      "group": "C-chat-repeat",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t32k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 8622,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "940e6b53a423b5aa72b38f7eaadc343a70e15482d6122c8df68e72cb94fcc0db",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "Convert the following Python calls to use double quotes instead of single quotes. Keep the same indentation and line breaks. Output only the four lines of Python code. Do not use Markdown.\n\nprint('start')\nprint('read')\nprint('write')\nprint('done')",
+          "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "13-2B-zh-native-rs3-r1",
+      "group": "C-chat-repeat",
+      "kind": "chat",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r61/models/2B-orig-d2t64k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 8623,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "940e6b53a423b5aa72b38f7eaadc343a70e15482d6122c8df68e72cb94fcc0db",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1",
+        "SPINE_K1_SPLIT_DECODE": "9"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "请将下列通知中的“星期一”改为“星期三”。只输出修改后的通知，保留原文的其他内容和标点。\n\n图书馆将于星期一上午九点开放。请读者从东门进入，携带有效证件。",
+          "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "14-2B-zh-native-rs3-r2",
+      "group": "C-chat-repeat",
+      "kind": "chat",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r61/models/2B-orig-d2t64k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 8624,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "940e6b53a423b5aa72b38f7eaadc343a70e15482d6122c8df68e72cb94fcc0db",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1",
+        "SPINE_K1_SPLIT_DECODE": "9"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "请将下列通知中的“星期一”改为“星期三”。只输出修改后的通知，保留原文的其他内容和标点。\n\n图书馆将于星期一上午九点开放。请读者从东门进入，携带有效证件。",
+          "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "15-2B-zh-native-rs3-r3",
+      "group": "C-chat-repeat",
+      "kind": "chat",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r61/models/2B-orig-d2t64k.gguf",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 8625,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "940e6b53a423b5aa72b38f7eaadc343a70e15482d6122c8df68e72cb94fcc0db",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1",
+        "SPINE_K1_SPLIT_DECODE": "9"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "请将下列通知中的“星期一”改为“星期三”。只输出修改后的通知，保留原文的其他内容和标点。\n\n图书馆将于星期一上午九点开放。请读者从东门进入，携带有效证件。",
+          "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    }
+  ]
+}

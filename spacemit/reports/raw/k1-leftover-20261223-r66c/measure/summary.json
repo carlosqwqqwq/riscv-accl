@@ -1,0 +1,660 @@
+{
+  "planned": 15,
+  "counts": {
+    "passed": 15,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "gate_passed": true,
+  "arm_summaries": [
+    {
+      "group": "V-8k-spin0",
+      "model": "4B",
+      "prompt_tokens": 8192,
+      "kv_type": "f16",
+      "arm": "main",
+      "planned_samples": 3,
+      "passed_samples": 3,
+      "excluded_samples": 0,
+      "quality_passed": 3,
+      "quality_failed": 0,
+      "prompt_tps_median": 12.301290036976923,
+      "prompt_tps_min": 12.172900550897452,
+      "prompt_tps_max": 12.459580736811665,
+      "decode_tps_median": 2.024939406852218,
+      "decode_tps_min": 2.0026458706912837,
+      "decode_tps_max": 2.0342179617504725,
+      "prompt_ms_median": 665946.415,
+      "decode_ms_median": 15802.942,
+      "ttft_ms_median": 665962.208892015,
+      "peak_vmhwm_kib_max": 5854300,
+      "prompt_speedup_vs_base": null,
+      "decode_speedup_vs_base": null
+    },
+    {
+      "group": "V-8k-spin2000",
+      "model": "4B",
+      "prompt_tokens": 8192,
+      "kv_type": "f16",
+      "arm": "main",
+      "planned_samples": 3,
+      "passed_samples": 3,
+      "excluded_samples": 0,
+      "quality_passed": 3,
+      "quality_failed": 0,
+      "prompt_tps_median": 13.03550441287707,
+      "prompt_tps_min": 13.004107100860933,
+      "prompt_tps_max": 13.080011051906798,
+      "decode_tps_median": 2.0262041382940046,
+      "decode_tps_min": 2.009383443923728,
+      "decode_tps_max": 2.044218620749087,
+      "prompt_ms_median": 628437.515,
+      "decode_ms_median": 15793.078,
+      "ttft_ms_median": 628453.9255670097,
+      "peak_vmhwm_kib_max": 5854172,
+      "prompt_speedup_vs_base": null,
+      "decode_speedup_vs_base": null
+    }
+  ],
+  "records": [
+    {
+      "cell_id": "01-4B-8k-spin0-r1",
+      "group": "V-8k-spin0",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 8192,
+        "prompt_ms": 672970.256,
+        "prompt_per_token_ms": 82.149689453125,
+        "prompt_per_second": 12.172900550897452,
+        "predicted_n": 32,
+        "predicted_ms": 15802.942,
+        "predicted_per_token_ms": 493.8419375,
+        "predicted_per_second": 2.024939406852218,
+        "client_ttft_ms": 672986.7411199957,
+        "client_total_ms": 688795.003059,
+        "peak_vmhwm_kib": 5853404,
+        "server_lifetime_ms": 701429.3012020062
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\nThe archive holds reports about weather, shipping schedules and harbour maintenance. The archive holds reports about weather, shipping schedules and harbour maintenance"
+      }
+    },
+    {
+      "cell_id": "02-4B-8k-spin0-r2",
+      "group": "V-8k-spin0",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 8192,
+        "prompt_ms": 665946.415,
+        "prompt_per_token_ms": 81.29228698730469,
+        "prompt_per_second": 12.301290036976923,
+        "predicted_n": 32,
+        "predicted_ms": 15978.861,
+        "predicted_per_token_ms": 499.33940625,
+        "predicted_per_second": 2.0026458706912837,
+        "client_ttft_ms": 665962.208892015,
+        "client_total_ms": 681946.4691799949,
+        "peak_vmhwm_kib": 5854048,
+        "server_lifetime_ms": 694218.3303280035
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\nThe archive holds reports about weather, shipping schedules and harbour maintenance. The archive holds reports about weather, shipping schedules and harbour maintenance"
+      }
+    },
+    {
+      "cell_id": "03-4B-8k-spin0-r3",
+      "group": "V-8k-spin0",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 8192,
+        "prompt_ms": 657486.008,
+        "prompt_per_token_ms": 80.2595224609375,
+        "prompt_per_second": 12.459580736811665,
+        "predicted_n": 32,
+        "predicted_ms": 15730.861,
+        "predicted_per_token_ms": 491.58940625,
+        "predicted_per_second": 2.0342179617504725,
+        "client_ttft_ms": 657501.850872999,
+        "client_total_ms": 673237.6710349927,
+        "peak_vmhwm_kib": 5854300,
+        "server_lifetime_ms": 685558.9661530103
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\nThe archive holds reports about weather, shipping schedules and harbour maintenance. The archive holds reports about weather, shipping schedules and harbour maintenance"
+      }
+    },
+    {
+      "cell_id": "04-4B-8k-spin2000-r1",
+      "group": "V-8k-spin2000",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 8192,
+        "prompt_ms": 628437.515,
+        "prompt_per_token_ms": 76.71356384277344,
+        "prompt_per_second": 13.03550441287707,
+        "predicted_n": 32,
+        "predicted_ms": 15925.283,
+        "predicted_per_token_ms": 497.66509375,
+        "predicted_per_second": 2.009383443923728,
+        "client_ttft_ms": 628453.9255670097,
+        "client_total_ms": 644384.2851770169,
+        "peak_vmhwm_kib": 5854172,
+        "server_lifetime_ms": 656639.4928420195
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\nThe archive holds reports about weather, shipping schedules and harbour maintenance. The archive holds reports about weather, shipping schedules and harbour maintenance"
+      }
+    },
+    {
+      "cell_id": "05-4B-8k-spin2000-r2",
+      "group": "V-8k-spin2000",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 8192,
+        "prompt_ms": 626299.165,
+        "prompt_per_token_ms": 76.45253479003907,
+        "prompt_per_second": 13.080011051906798,
+        "predicted_n": 32,
+        "predicted_ms": 15793.078,
+        "predicted_per_token_ms": 493.5336875,
+        "predicted_per_second": 2.0262041382940046,
+        "client_ttft_ms": 626315.5050500063,
+        "client_total_ms": 642113.6090590153,
+        "peak_vmhwm_kib": 5854044,
+        "server_lifetime_ms": 654437.8892570094
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\nThe archive holds reports about weather, shipping schedules and harbour maintenance. The archive holds reports about weather, shipping schedules and harbour maintenance"
+      }
+    },
+    {
+      "cell_id": "06-4B-8k-spin2000-r3",
+      "group": "V-8k-spin2000",
+      "kind": "timing_recall",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 8192,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "cache_n": 0,
+        "prompt_n": 8192,
+        "prompt_ms": 629954.824,
+        "prompt_per_token_ms": 76.8987822265625,
+        "prompt_per_second": 13.004107100860933,
+        "predicted_n": 32,
+        "predicted_ms": 15653.903,
+        "predicted_per_token_ms": 489.18446875,
+        "predicted_per_second": 2.044218620749087,
+        "client_ttft_ms": 629970.7231929933,
+        "client_total_ms": 645629.961536004,
+        "peak_vmhwm_kib": 5853948,
+        "server_lifetime_ms": 657958.6279060168
+      },
+      "quality": {
+        "recall_ok": true,
+        "reply": "739261\nThe archive holds reports about weather, shipping schedules and harbour maintenance. The archive holds reports about weather, shipping schedules and harbour maintenance"
+      }
+    },
+    {
+      "cell_id": "07-4B-zh-native-rs3-r1",
+      "group": "C-chat-repeat",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6121056,
+        "server_lifetime_ms": 24540.314974001376
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 5112.482,
+              "prompt_per_token_ms": 94.6755925925926,
+              "prompt_per_second": 10.562384376121031,
+              "predicted_n": 19,
+              "predicted_ms": 6554.116,
+              "predicted_per_token_ms": 344.9534736842105,
+              "predicted_per_second": 2.898941672683242,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 5116.959322011098,
+            "client_total_ms": 11672.219490021234
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "08-4B-zh-native-rs3-r2",
+      "group": "C-chat-repeat",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6120924,
+        "server_lifetime_ms": 23767.936647986062
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 4947.522,
+              "prompt_per_token_ms": 91.62077777777777,
+              "prompt_per_second": 10.914554801373294,
+              "predicted_n": 19,
+              "predicted_ms": 6501.076,
+              "predicted_per_token_ms": 342.1618947368421,
+              "predicted_per_second": 2.9225931215078855,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 4951.723037025658,
+            "client_total_ms": 11454.079023009399
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "09-4B-zh-native-rs3-r3",
+      "group": "C-chat-repeat",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6121180,
+        "server_lifetime_ms": 24159.20047898544
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 5130.268,
+              "prompt_per_token_ms": 95.00496296296296,
+              "prompt_per_second": 10.52576590540689,
+              "predicted_n": 19,
+              "predicted_ms": 6612.295,
+              "predicted_per_token_ms": 348.0155263157895,
+              "predicted_per_second": 2.8734350176451597,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 5134.714907995658,
+            "client_total_ms": 11749.555196991423
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "10-4B-py-native-rs3-r1",
+      "group": "C-chat-repeat",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6023580,
+        "server_lifetime_ms": 22678.721880016383
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 68,
+              "prompt_ms": 5708.602,
+              "prompt_per_token_ms": 83.9500294117647,
+              "prompt_per_second": 11.91184811973229,
+              "predicted_n": 20,
+              "predicted_ms": 4617.367,
+              "predicted_per_token_ms": 230.86835000000002,
+              "predicted_per_second": 4.331472893534346,
+              "draft_n": 15,
+              "draft_n_accepted": 15,
+              "first_accepted": 15,
+              "replay_batches": 0,
+              "target_rows": 20,
+              "target_batches": 5
+            },
+            "client_ttft_ms": 5712.688437983161,
+            "client_total_ms": 10331.590649002464
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "11-4B-py-native-rs3-r2",
+      "group": "C-chat-repeat",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6023388,
+        "server_lifetime_ms": 22656.194861978292
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 68,
+              "prompt_ms": 5720.645,
+              "prompt_per_token_ms": 84.12713235294119,
+              "prompt_per_second": 11.886771509156747,
+              "predicted_n": 20,
+              "predicted_ms": 4616.827,
+              "predicted_per_token_ms": 230.84135,
+              "predicted_per_second": 4.331979517534445,
+              "draft_n": 15,
+              "draft_n_accepted": 15,
+              "first_accepted": 15,
+              "replay_batches": 0,
+              "target_rows": 20,
+              "target_batches": 5
+            },
+            "client_ttft_ms": 5724.955024023075,
+            "client_total_ms": 10343.125953018898
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "12-4B-py-native-rs3-r3",
+      "group": "C-chat-repeat",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6023132,
+        "server_lifetime_ms": 22893.327341997065
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 68,
+              "prompt_ms": 5768.286,
+              "prompt_per_token_ms": 84.82773529411764,
+              "prompt_per_second": 11.788597167338791,
+              "predicted_n": 20,
+              "predicted_ms": 4503.892,
+              "predicted_per_token_ms": 225.19459999999998,
+              "predicted_per_second": 4.4406038155444225,
+              "draft_n": 15,
+              "draft_n_accepted": 15,
+              "first_accepted": 15,
+              "replay_batches": 0,
+              "target_rows": 20,
+              "target_batches": 5
+            },
+            "client_ttft_ms": 5772.238090983592,
+            "client_total_ms": 10277.423708001152
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "13-2B-zh-native-rs3-r1",
+      "group": "C-chat-repeat",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2882932,
+        "server_lifetime_ms": 13644.598381011747
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 2022.575,
+              "prompt_per_token_ms": 37.45509259259259,
+              "prompt_per_second": 26.6986391110342,
+              "predicted_n": 19,
+              "predicted_ms": 3306.728,
+              "predicted_per_token_ms": 174.0383157894737,
+              "predicted_per_second": 5.745861165478383,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 2027.0889469829854,
+            "client_total_ms": 5335.052710986929
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "14-2B-zh-native-rs3-r2",
+      "group": "C-chat-repeat",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2882932,
+        "server_lifetime_ms": 13433.140343986452
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 2011.618,
+              "prompt_per_token_ms": 37.25218518518518,
+              "prompt_per_second": 26.844062838968433,
+              "predicted_n": 19,
+              "predicted_ms": 3095.79,
+              "predicted_per_token_ms": 162.9363157894737,
+              "predicted_per_second": 6.137367198679497,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 2015.7886669912841,
+            "client_total_ms": 5113.02979598986
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "15-2B-zh-native-rs3-r3",
+      "group": "C-chat-repeat",
+      "kind": "chat",
+      "model": "2B",
+      "arm": "main",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 2883264,
+        "server_lifetime_ms": 13488.807504996657
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 54,
+              "prompt_ms": 2011.601,
+              "prompt_per_token_ms": 37.25187037037037,
+              "prompt_per_second": 26.844289697609018,
+              "predicted_n": 19,
+              "predicted_ms": 3095.036,
+              "predicted_per_token_ms": 162.89663157894736,
+              "predicted_per_second": 6.13886235895156,
+              "draft_n": 21,
+              "draft_n_accepted": 12,
+              "first_accepted": 12,
+              "replay_batches": 0,
+              "target_rows": 28,
+              "target_batches": 7
+            },
+            "client_ttft_ms": 2016.2802010017913,
+            "client_total_ms": 5112.6802079961635
+          }
+        ],
+        "correct": true
+      }
+    }
+  ]
+}
