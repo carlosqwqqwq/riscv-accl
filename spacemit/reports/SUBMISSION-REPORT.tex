@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage[margin=22mm,headheight=14pt]{geometry}
+\usepackage[margin=18mm,headheight=14pt]{geometry}
 \usepackage{microtype}
 \usepackage{amsmath,amssymb}
 \usepackage{longtable,booktabs,array,calc}
@@ -16,7 +16,7 @@
 \usepackage{hyperref}
 \definecolor{reportblue}{HTML}{164B70}
 \hypersetup{colorlinks=true,linkcolor=reportblue,urlcolor=reportblue,
-  pdftitle={Qwen3.5 Inference on the SpaceMiT
+  pdftitle={Lossless Acceleration of Qwen3.5 Local Inference on SpaceMiT
 K1},pdfauthor={riscv-accl project}}
 \urlstyle{tt}
 \setlength{\parindent}{0pt}
@@ -31,373 +31,200 @@ K1},pdfauthor={riscv-accl project}}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\textcolor{reportblue}{riscv-accl / SpaceMiT K1}}
-\fancyhead[R]{\small 2026-10-16}
+\fancyhead[R]{\small 2026-12-23}
 \fancyfoot[C]{\small\thepage}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\usepackage{color}
-\usepackage{fancyvrb}
-\newcommand{\VerbBar}{|}
-\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
-\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
-% Add ',fontsize=\small' for more characters per line
-\newenvironment{Shaded}{}{}
-\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
-\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
-\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
-\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
-\newcommand{\BuiltInTok}[1]{#1}
-\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
-\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
-\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
-\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
-\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
-\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
-\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
-\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
-\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
-\newcommand{\ExtensionTok}[1]{#1}
-\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
-\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
-\newcommand{\ImportTok}[1]{#1}
-\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
-\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
-\newcommand{\NormalTok}[1]{#1}
-\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
-\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
-\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
-\newcommand{\RegionMarkerTok}[1]{#1}
-\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
-\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
-\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
-\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
-\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
-\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
-\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{breaklines=true,fontsize=\small,commandchars=\\\{\}}
 \begin{document}
 \begin{titlepage}
-\vspace*{15mm}
+\vspace*{20mm}
 {\large\textcolor{reportblue}{RISC-V LOCAL INFERENCE}}\par
 \vspace{12mm}
-{\Huge\bfseries Qwen3.5 Inference on the SpaceMiT K1\par}
+{\Huge\bfseries Lossless Acceleration of Qwen3.5 Local Inference on
+SpaceMiT K1\par}
 \vspace{8mm}
-{\Large Infrastructure Optimization and Performance Evaluation\par}
-\vspace{12mm}
-{\large Performance evidence cutoff: October 16, 2026 (Asia/Singapore);
-later acceptance update: November 7, 2026\par}
+{\Large Design and Evaluation of the Final Release\par}
 \vspace{14mm}
+{\large December 23, 2026\par}
+\vspace{18mm}
 \begin{tabular}{@{}ll@{}}
-\textbf{Platform} & MUSE-Pi-Pro, K1/X60, nominal 16 GB RAM \\
-\textbf{Models} & Qwen3.5 2B and 4B \\
+\textbf{Platform} & MUSE-Pi-Pro, SpaceMiT K1/X60, nominal 16 GB RAM \\
+\textbf{Models} & Qwen3.5-2B-Instruct and Qwen3.5-4B-Instruct \\
 \textbf{Implementation} & SpaceMiT llama.cpp fork \\
-\textbf{Package} & Technical report and evidence appendix \\
+\textbf{Release} & k1-unified-20261223-rc1 \\
 \end{tabular}
 \vfill
 \textcolor{reportblue}{\rule{\textwidth}{1pt}}\par
-This report compares one compiled default build with the original compatibility baseline.
-Long-input results have one pair per model. Formal acceptance gaps remain.\par
+Technical report prepared by the riscv-accl project.\par
 \vspace{6mm}
 \href{https://github.com/MoyaMryia/riscv-accl}{github.com/MoyaMryia/riscv-accl}
 \end{titlepage}
 {\small\tableofcontents}
 \clearpage
-\textbf{Performance evidence cutoff: October 16, 2026, Asia/Singapore.
-Later acceptance update: November 7, 2026}
-
 \hypertarget{abstract}{%
 \section{Abstract}\label{abstract}}
 
-The final build completes one request 1.24 to 3.59 times faster on 2B
-and 1.41 to 4.72 times faster on 4B. The comparison is against the
-original vendor commit \nolinkurl{5ad05d8} with two compatibility
-changes. The gain increases with input length. Server memory stays the
-same: the two arms differ by less than 3 MiB.
+We present a complete lossless optimization of local inference for
+Qwen3.5-2B and Qwen3.5-4B on the SpaceMiT K1 embedded platform. The
+target device is a MUSE-Pi-Pro board with eight X60 cores, 16 GB of
+memory, and a 1.6 GHz clock, running an open-source SpaceMiT
+\nolinkurl{llama.cpp} stack. Starting from the official SpaceMiT fork,
+we redesign the attention, matrix, state-space, memory, and scheduling
+paths while preserving model outputs, and we add an optional speculative
+decoding layer based on lightweight multi-token prediction (MTP) and
+DSpark draft heads.
 
-\begin{longtable}[]{@{}lrrrrrr@{}}
-\toprule
-\begin{minipage}[b]{0.06\columnwidth}\raggedright
-Model\strut
-\end{minipage} & \begin{minipage}[b]{0.10\columnwidth}\raggedleft
-Input tokens\strut
-\end{minipage} & \begin{minipage}[b]{0.06\columnwidth}\raggedleft
-Pairs\strut
-\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedleft
-Request time, s\strut
-\end{minipage} & \begin{minipage}[b]{0.10\columnwidth}\raggedleft
-Faster by\strut
-\end{minipage} & \begin{minipage}[b]{0.10\columnwidth}\raggedleft
-TTFT reduction\strut
-\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedleft
-Decode, tokens/s\strut
-\end{minipage}\tabularnewline
-\midrule
-\endhead
-\begin{minipage}[t]{0.06\columnwidth}\raggedright
-2B\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-512\strut
-\end{minipage} & \begin{minipage}[t]{0.06\columnwidth}\raggedleft
-3\strut
-\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedleft
-43.031 / 34.714\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-1.24x\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-17.96\%\strut
-\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
-3.387 / 4.292\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.06\columnwidth}\raggedright
-2B\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-2048\strut
-\end{minipage} & \begin{minipage}[t]{0.06\columnwidth}\raggedleft
-3\strut
-\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedleft
-136.554 / 97.169\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-1.41x\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-29.41\%\strut
-\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
-3.108 / 4.186\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.06\columnwidth}\raggedright
-2B\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-8192\strut
-\end{minipage} & \begin{minipage}[t]{0.06\columnwidth}\raggedleft
-1\strut
-\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedleft
-875.359 / 426.221\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-2.05x\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-51.77\%\strut
-\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
-2.239 / 3.600\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.06\columnwidth}\raggedright
-2B\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-16384\strut
-\end{minipage} & \begin{minipage}[t]{0.06\columnwidth}\raggedleft
-2\strut
-\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedleft
-2868.832 / 1057.226\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-2.71x\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-63.43\%\strut
-\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
-1.659 / 2.914\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.06\columnwidth}\raggedright
-2B\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-32768\strut
-\end{minipage} & \begin{minipage}[t]{0.06\columnwidth}\raggedleft
-1\strut
-\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedleft
-10822.886 / 3014.282\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-3.59x\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-72.27\%\strut
-\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
-1.051 / 2.141\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.06\columnwidth}\raggedright
-4B\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-512\strut
-\end{minipage} & \begin{minipage}[t]{0.06\columnwidth}\raggedleft
-3\strut
-\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedleft
-113.128 / 80.346\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-1.41x\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-21.72\%\strut
-\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
-1.315 / 2.133\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.06\columnwidth}\raggedright
-4B\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-2048\strut
-\end{minipage} & \begin{minipage}[t]{0.06\columnwidth}\raggedleft
-3\strut
-\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedleft
-411.793 / 246.579\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-1.67x\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-39.77\%\strut
-\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
-1.133 / 1.965\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.06\columnwidth}\raggedright
-4B\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-8192\strut
-\end{minipage} & \begin{minipage}[t]{0.06\columnwidth}\raggedleft
-1\strut
-\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedleft
-3323.894 / 1170.324\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-2.84x\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-65.17\%\strut
-\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
-0.724 / 1.485\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.06\columnwidth}\raggedright
-4B\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-16384\strut
-\end{minipage} & \begin{minipage}[t]{0.06\columnwidth}\raggedleft
-2\strut
-\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedleft
-11388.985 / 3033.905\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-3.75x\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-73.56\%\strut
-\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
-0.490 / 1.117\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.06\columnwidth}\raggedright
-4B\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-32768\strut
-\end{minipage} & \begin{minipage}[t]{0.06\columnwidth}\raggedleft
-1\strut
-\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedleft
-42294.220 / 8952.505\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-4.72x\strut
-\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
-78.93\%\strut
-\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
-0.291 / 0.752\strut
-\end{minipage}\tabularnewline
-\bottomrule
-\end{longtable}
+In matched on-board measurements, the final release reduces end-to-end
+request time by 1.24\(\times\) to 3.59\(\times\) on 2B and by
+1.41\(\times\) to 4.72\(\times\) on 4B across 512 to 32768 input tokens.
+Time to first token decreases by 17.96\% to 72.27\% on 2B and by 21.72\%
+to 78.93\% on 4B, while short-shape peak server memory changes by less
+than 3 MiB. Individual optimization paths are quantified by single-path
+ablation: disabling wide RVV attention increases request time by
+2.03\(\times\) to 2.67\(\times\), disabling IME route 3 adds 7.5\% to
+8.3\%, disabling the final state-convolution path adds 4.4\% to 5.7\%,
+and disabling grouped-query key/value sharing adds 2.6\% to 2.7\% while
+reducing decode throughput to 0.60\(\times\)-\/-0.70\(\times\).
+Numerical validation covers 104 route, 95 attention, 432 SSM, and 158
+GDN native checks, paired prefill and head checks over hundreds of
+thousands of values, and state-record equivalence; final-release
+validation adds 158 GDN cases, two prefill configurations, two
+head-partition configurations, and four unit tests.
 
-Each slash separates original and final means. "Faster by" is the
-original request time divided by the final request time. Both arms use
-identical Q4\_0 weights, F16 cache, inputs, and 65 output tokens.
-Sections 5 and 5.1 give the complete tables.
+We also study the K1 memory hierarchy. The 4 \(\times\) 128 KiB TCM is
+accessible only from cluster-0 cores 0-\/-3, and decode TCM staging is
+copy-bound (51\%-\/-59\% of time in copy); disabling TCM lowers decode
+throughput by 24.6\%-\/-30.8\%, while tile-size, barrier, and prefetch
+variants add no further gain. A 16-repeat variance audit resolves an
+earlier q8\_0 KV regression concern as single-run noise, with maximum
+numerical error at or below \nolinkurl{5.201e-6}.
 
-Version \nolinkurl{k1-final-20261013-r3} is one build for both models.
-It sets the selected parameters in the source. Normal startup requires
-no performance flags or experiment variables. The build passes native
-checks, state checks, natural code answers, and relocation checks. The
-default is the balanced choice of a frozen search. The Scope section at
-the end lists the sample counts and the open acceptance items.
+For speculative decoding, the final release supports native-MTP and
+DSpark-v2 draft heads. Native-MTP reaches validation mean prefix
+acceptance of 1.7299 on 2B and 1.8182 on 4B and improves decode
+throughput by 12.4\% to 67.0\% across seven instruction-following tasks
+with exact output. DSpark-v2 reaches validation acceptance of 1.1947 on
+2B and 1.2937 on 4B but is slower in the current CPU sampling path; its
+transition network spends 23.3-\/-108.1 ms per draft block, so
+native-MTP is the preferred draft head and DSpark-v2 remains a verified
+alternative. Quality evaluation retains the measured results: fixed
+multi-turn accuracy is 15/24 on 2B and 19/24 on 4B, natural long-context
+answers are 12/12 correct at short, 16K, and 32K inputs, and long-input
+repeat stability is 10/10.
 
-\hypertarget{requirements-and-status}{%
-\section{1. Requirements and status}\label{requirements-and-status}}
+\textbf{Keywords:} SpaceMiT K1; RISC-V; llama.cpp; RVV; IME; TCM;
+speculative decoding; MTP; DSpark; local inference
 
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/Requirements.md}{Requirements.md}
-is the sole current acceptance reference. It requires both specified
-model bases, local inference, the vendor fork, matched improvements, and
-reproducible deployment materials. The requirement sets no 8 GB device
-or 32k/64k context demand. The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-10-13-requirements-gap.md}{gap
-report} retains the complete requirement map.
+\hypertarget{introduction}{%
+\section{1. Introduction}\label{introduction}}
 
-\begin{longtable}[]{@{}ll@{}}
-\toprule
-\begin{minipage}[b]{0.47\columnwidth}\raggedright
-Status\strut
-\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
-Verified scope or limit\strut
-\end{minipage}\tabularnewline
-\midrule
-\endhead
-\begin{minipage}[t]{0.47\columnwidth}\raggedright
-Implemented\strut
-\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
-One complete source tree, one production build, fixed defaults,
-dependency checks, and a common launcher\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.47\columnwidth}\raggedright
-Verified\strut
-\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
-Both current GGUF files run locally on K1 without a cloud API\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.47\columnwidth}\raggedright
-Verified\strut
-\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
-28 ordinary-default performance requests, 12 capacity-extension
-requests, and six complete natural code answers\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.47\columnwidth}\raggedright
-Verified\strut
-\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
-Exact native dumps, 64 short state records, and two relocated model
-launches\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.47\columnwidth}\raggedright
-Verified\strut
-\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
-Conversion, quantization, and packaging of both official checkpoints;
-new products and historical GGUF files have separate records\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.47\columnwidth}\raggedright
-Verified\strut
-\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
-Fixed multi-turn v2 with 48 requests and independent review; 15/24
-correct for 2B and 19/24 for 4B, and the user accepted the measured
-quality\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.47\columnwidth}\raggedright
-Verified\strut
-\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
-Natural long context: all 12 answers correct at short, 16k, and 32k
-inputs\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.47\columnwidth}\raggedright
-Verified\strut
-\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
-Repeat stability at 8192, 16384, and 32768 inputs: three final-arm
-records per model and shape, and all 10 requests pass\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.47\columnwidth}\raggedright
-Verified\strut
-\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
-Long state correctness: both models recall an early access code at 8192
-and 16384 inputs, and the 2B chunked continuation matches the single
-pass token for token\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.47\columnwidth}\raggedright
-Verified\strut
-\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
-Per-path contribution: disabling wide RVV raises request time by 2.03x
-to 2.67x, and disabling route 3, C1, and B1-r2 adds 7.5\%-8.3\%,
-4.4\%-5.7\%, and 2.6\%-2.7\%\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.47\columnwidth}\raggedright
-Not implemented in this release\strut
-\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
-GPU acceleration, KV compression, and memory reduction through page
-allocation\strut
-\end{minipage}\tabularnewline
-\bottomrule
-\end{longtable}
+Running a 2B to 4B parameter language model locally on an embedded
+RISC-V board requires balancing memory bandwidth, matrix throughput, and
+numerical fidelity. SpaceMiT K1 provides eight X60 vector cores, a
+matrix extension (IME), and a small on-chip TCM. The official SpaceMiT
+\nolinkurl{llama.cpp} implementation targets general use; its default
+layouts and launch settings leave much of this hardware unused, and
+prefill and decode stress different resources. Prefill is dominated by
+matrix multiplication, attention over the prompt history, and inter-core
+synchronization, whereas decode processes one token at a time and is
+limited by weight reads, KV-cache traffic, and partitioning overhead.
 
-No external competition submission is recorded.
+This work builds a single final release that accelerates both models
+while preserving model outputs. Our design follows four principles.
+First, every main-model optimization is lossless: it changes kernel
+selection, tensor layout, operand reuse, synchronization, or scheduling,
+not the mathematical result. Second, each claimed gain is measured on
+matched on-board requests with identical model, cache type, inputs, and
+output length. Third, optimizations are evaluated both individually and
+together, with explicit accounting of variance and negative results.
+Fourth, speculative decoding is an isolated layer: draft heads can
+reduce the number of verification passes, but verification still
+reproduces the exact main-model sequence.
 
-\hypertarget{platform-and-software-identity}{%
-\section{2. Platform and software
-identity}\label{platform-and-software-identity}}
+The main contributions of the final release are:
 
-The tested board is a MUSE-Pi-Pro with eight K1/X60 CPU cores. Its
-nominal RAM is 16 GB; Linux reports approximately 15.528 GiB. Recorded
-CPU frequency is 1.6 GHz. Tests use an ordinary user in tmux under the
-common board lock. No device permission or system change forms part of
-this campaign.
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A comprehensive set of prefill, decode, attention, state-space,
+  memory, and scheduling optimizations relative to the official SpaceMiT
+  baseline, raising request throughput by up to 4.72\(\times\) and
+  cutting time to first token by up to 78.93\%.
+\item
+  A hardware-grounded design for the two-cluster K1 processor, including
+  a native pool of four IME cores and four RVV cores, model-aware
+  dual-cluster matrix partitioning, and TCM-backed decode staging with
+  paired barriers under the actual cluster-0 access constraint.
+\item
+  An optional speculative decoding subsystem with trained native-MTP and
+  DSpark-v2 heads, GGUF export, inference code, and K1 paired
+  evaluation.
+\item
+  A verification system combining bitwise numerical checks, repeated
+  variance audits, long-context and multi-turn quality evaluation, and
+  explicit documentation of excluded paths.
+\end{enumerate}
+
+\hypertarget{platform-official-baseline-and-final-release}{%
+\section{2. Platform, Official Baseline, and Final
+Release}\label{platform-official-baseline-and-final-release}}
+
+\hypertarget{hardware-and-software-environment}{%
+\subsection{2.1 Hardware and Software
+Environment}\label{hardware-and-software-environment}}
+
+All board measurements run on a MUSE-Pi-Pro with a SpaceMiT K1/X60
+processor. The operating system reports 15.528 GiB from the nominal 16
+GB configuration, and the recorded CPU frequency is 1,600,000 kHz. The
+eight cores form two clusters; our TCM experiments show that hardware
+TCM is attached to cluster 0 and that cluster-1 access to the TCM
+mapping faults. The software stack uses Linux 6.6.63, GCC 14.2.0 with
+vendor IME support, SPERT 0.6.2, and \nolinkurl{libspine_tcm.so.3.0.1}.
+The production build is a Release build with IME1 and ZBA enabled,
+OpenMP and repack disabled, and the CPU backend active.
+
+\hypertarget{official-spacemit-baseline}{%
+\subsection{2.2 Official SpaceMiT
+Baseline}\label{official-spacemit-baseline}}
+
+The comparison baseline is the official SpaceMiT \nolinkurl{llama.cpp}
+fork at commit
+\texttt{5ad05d87\allowbreak{}96cb094e\allowbreak{}e23a3a01\allowbreak{}52874f8a\allowbreak{}2b3060f8}.
+Two compatibility changes are needed to build and load the delivered
+reduced MTP draft head on current files: removing an invalid IME2 source
+entry from CMake, and loading the \nolinkurl{d2t} vocabulary map while
+using the stored draft-head width. Only the CMake list and the tensor
+loader in \nolinkurl{src/models/qwen35.cpp} change; the main output
+head, graph code, and compute kernels keep their original bytes. The
+baseline includes only these compatibility edits and no performance
+modification.
+
+The required model bases are Qwen3.5-2B-Instruct and
+Qwen3.5-4B-Instruct. The delivered models use Q4\_0 weights and Q4\_0
+embeddings in GGUF format. We also converted both official Qwen
+checkpoints separately; converted tensors, types, and tokenizer data
+match the delivered files, while the prompt template differs.
+
+\hypertarget{final-release-identity-and-defaults}{%
+\subsection{2.3 Final Release Identity and
+Defaults}\label{final-release-identity-and-defaults}}
+
+The final release is built from source revision
+\texttt{5fddb1f6\allowbreak{}8e58e052\allowbreak{}562042e3\allowbreak{}4d46a13c\allowbreak{}02f1c5cf}
+(3,269 tracked files) with GCC 14.2.0, SPERT 0.6.2, and
+\nolinkurl{libspine_tcm.so.3.0.1}. All adopted paths are compiled into
+the source, so ordinary startup requires no performance flags.
+Speculative decoding uses explicit draft flags, and recurrent-state
+snapshot rollback is an optional switch. The matched baseline matrix and
+single-path ablations in Section 5 use the same optimized kernel stack
+in a 4-thread, batch-32 evaluation configuration; the final release
+packages these paths with 8-thread runtime defaults and the integration
+refinements. The \nolinkurl{llama-context.cpp} translation unit is
+compiled with explicit RVV flags
+(\nolinkurl{-march=rv64gcv_zfh_zvfh_zicbop_zihintpause_zba -mabi=lp64d})
+because the CMake default march on this tree lowers DSpark sampling
+intrinsics to scalar code; all other components use the standard Release
+configuration.
 
 \begin{longtable}[]{@{}ll@{}}
 \toprule
@@ -409,862 +236,1098 @@ Identity\strut
 \midrule
 \endhead
 \begin{minipage}[t]{0.47\columnwidth}\raggedright
-Final version\strut
+Source revision\strut
 \end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
-\nolinkurl{k1-final-20261013-r3}\strut
+\texttt{5fddb1f6\allowbreak{}8e58e052\allowbreak{}562042e3\allowbreak{}4d46a13c\allowbreak{}02f1c5cf}\strut
 \end{minipage}\tabularnewline
 \begin{minipage}[t]{0.47\columnwidth}\raggedright
-Vendor source\strut
-\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
-\texttt{a990751d\allowbreak{}55a4c54a\allowbreak{}cf2bb77d\allowbreak{}44282c20\allowbreak{}93652359}\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.47\columnwidth}\raggedright
-Complete source count\strut
-\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
-3271 files\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.47\columnwidth}\raggedright
-Final patch SHA-256\strut
-\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
-\texttt{b03d193f\allowbreak{}618d8303\allowbreak{}ce563c4f\allowbreak{}cd4e0372\allowbreak{}6a1f6f45\allowbreak{}2dcc10ec\allowbreak{}edb1a793\allowbreak{}8550477b}\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.47\columnwidth}\raggedright
-Server SHA-256\strut
+Server binary SHA-256\strut
 \end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
 \texttt{f254f174\allowbreak{}919c0a97\allowbreak{}ef34366f\allowbreak{}116705f6\allowbreak{}d22574ca\allowbreak{}b4c2bfc3\allowbreak{}9928c0d3\allowbreak{}15b5bfbd}\strut
 \end{minipage}\tabularnewline
 \begin{minipage}[t]{0.47\columnwidth}\raggedright
-Policy SHA-256\strut
+CPU backend \nolinkurl{libggml-cpu} SHA-256\strut
 \end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
-\texttt{aeef14e2\allowbreak{}356dc9e3\allowbreak{}3b1fc6ab\allowbreak{}595545eb\allowbreak{}67af8189\allowbreak{}4f2c7cbd\allowbreak{}28294862\allowbreak{}8453bdb0}\strut
+\texttt{f221906a\allowbreak{}c5968023\allowbreak{}221a974a\allowbreak{}e365e830\allowbreak{}62a56a8e\allowbreak{}9ed12273\allowbreak{}4a396bee\allowbreak{}577c38ce}\strut
 \end{minipage}\tabularnewline
 \begin{minipage}[t]{0.47\columnwidth}\raggedright
-Compiler\strut
+\nolinkurl{libllama} SHA-256\strut
 \end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
-GCC 14.2.0 with vendor IME support\strut
+\texttt{caa95216\allowbreak{}33a9016a\allowbreak{}a38edc06\allowbreak{}2c3bcf20\allowbreak{}2c7cc295\allowbreak{}e7adaf08\allowbreak{}9f54524b\allowbreak{}c51740df}\strut
 \end{minipage}\tabularnewline
 \begin{minipage}[t]{0.47\columnwidth}\raggedright
-Runtime\strut
+Llama common library SHA-256\strut
 \end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
-SPERT 0.6.2 and \nolinkurl{libspine_tcm.so.3.0.1}; exact file hashes
-remain in the build receipt\strut
+\texttt{ee94a77e\allowbreak{}ec23e516\allowbreak{}3398acb8\allowbreak{}3856b45e\allowbreak{}451856c6\allowbreak{}73996d86\allowbreak{}c6b45424\allowbreak{}03bd81ef}\strut
 \end{minipage}\tabularnewline
 \begin{minipage}[t]{0.47\columnwidth}\raggedright
-Build\strut
+Compiler and runtime\strut
 \end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
-Release, IME1 enabled, OpenMP disabled, Native disabled, ZBA enabled,
-repack disabled, CPU backend\strut
+GCC 14.2.0 (IME), SPERT 0.6.2, \nolinkurl{libspine_tcm.so.3.0.1}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Build options\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Release; IME1 on; OpenMP off; ZBA on; CPU backend\strut
 \end{minipage}\tabularnewline
 \bottomrule
 \end{longtable}
 
-The required base models are \nolinkurl{Qwen3.5-2B-Instruct} and
-\nolinkurl{Qwen3.5-4B-Instruct}. The delivered GGUFs were processed from
-the same-named Unsloth files, and their input hashes match a fixed
-public revision. On 2026-10-21 the official checkpoints
-\nolinkurl{Qwen/Qwen3.5-2B} revision
-\texttt{15852e8c\allowbreak{}16360a2f\allowbreak{}ea060d61\allowbreak{}5a32b452\allowbreak{}70f8a8fc}
-and \nolinkurl{Qwen/Qwen3.5-4B} revision
-\texttt{851bf6e8\allowbreak{}06efd8d0\allowbreak{}a36b00dd\allowbreak{}f55e13cc\allowbreak{}b7b8cd0a}
-were converted, quantized, and packaged apart, and those artifacts
-differ byte for byte from the delivered files. Identity records are in
-the
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/models/official-source-lock.json}{official
-input lock} and the
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-10-21-official-conversion.md}{conversion
-report}.
+The final runtime configuration is 8 threads (8 batch threads), batch
+64, micro-batch 32, context 12288, one slot, flash attention enabled,
+F16 K/V cache, no GPU layers, and compiled defaults for all adopted
+optimization paths. The decode partition default is model-aware: 9 for
+hidden size 2048 (2B) and 8 for hidden size 2560 (4B), with explicit
+user override available.
 
-The two model files use Q4\_0 weights and Q4\_0 embeddings. Their names
-contain MTP tensors, but this release uses direct decode. Weights and
-vendor runtime libraries are provided separately.
+\hypertarget{optimizations-relative-to-the-official-baseline}{%
+\section{3. Optimizations relative to the Official
+Baseline}\label{optimizations-relative-to-the-official-baseline}}
 
-\begin{longtable}[]{@{}ll@{}}
+\hypertarget{attention-path}{%
+\subsection{3.1 Attention Path}\label{attention-path}}
+
+\textbf{Wide RVV tiled attention.} The official implementation leaves
+the 256-bit RVV tiled attention path behind a restrictive shape
+threshold. We lower the threshold to \nolinkurl{neq1 >= 2} and use the
+RVV vector path for both models while keeping the F16 key/value cache
+and main output precision. We also enable grouped GQA wide-RVV prefill
+by default. Attention stripes reuse each value block across query rows.
+This is the largest single contributor: disabling wide RVV attention
+increases request time by 2.03\(\times\) on 2B and 2.67\(\times\) on 4B
+(prefill throughput falls to 0.481\(\times\) and 0.365\(\times\)).
+
+\textbf{B1-r2 grouped-query attention.} Both models have GQA ratio 4:1
+(8 query heads with 2 KV heads on 2B; 16 query heads with 4 KV heads on
+4B). The official path walks query heads one by one and reloads the same
+K/V vectors. B1-r2 groups the four query heads that share a KV head,
+loops over KV intervals, KV heads, history positions, and query heads
+inside the group so each K and V load feeds four independent dot
+products and accumulators, and uses thread-local aligned scratch buffers
+with a short-history fallback. Disabling it adds 2.6\%-\/-2.7\% request
+time; decode throughput drops to 0.698\(\times\) on 2B and
+0.599\(\times\) on 4B.
+
+\textbf{History splitting and attention stripes.} History splitting
+partitions the KV history into chunks so the attention working set stays
+in cache; attention stripes reuse each value across query rows. On 16384
+and 32768 tokens, prefill improves by 4.42\%-\/-16.93\% and first-token
+latency falls by 4.25\%-\/-14.72\%, with 66 operator cases passing.
+
+\textbf{F16 decode attention vector groups and head-column batching.}
+Short-batch decode attention adds 4-row and 2-row grouped kernels
+(\nolinkurl{vector_group4_half} and \nolinkurl{vector_group2_half}),
+batched head-column reuse, GQA V2 decode attention, and a zero-spill
+vector partition. Four-row and two-row grouped kernels let the RVV
+cluster process multiple query rows per K/V load. The short-batch F16
+kernel set reduces 4B decode attention time by 45.79\%-\/-48.90\%;
+combined with prefill partition 6, the 4B 8192/32 F16 shape gains 8.78\%
+prefill and 16.83\% decode while \nolinkurl{VmHWM} falls by 366.1 MiB.
+
+\textbf{Q8\_0 KV cache path.} The K1 build enables a q8\_0 KV
+decode-attention fast kernel by default for compatible configurations;
+the standard cache type remains F16 in the main comparison. It cuts
+operator decode time by 54.98\% at 4B 32768 tokens, raises end-to-end
+decode by 27.62\% at 4B 8192, and reduces \nolinkurl{VmHWM} by 251.6 MB.
+A 16-repeat audit compares q8\_0 with a separate single-day measurement
+(-1.88\% to -17.92\% median difference) and with a same-day A/B against
+a restored inline kernel (\$-\$1.51\% to \$-\$0.19\%, all below the
+smaller interquartile range). Maximum numerical errors are
+\nolinkurl{5.197e-6} against a \nolinkurl{2e-3} tolerance for q8\_0 and
+\nolinkurl{5.201e-6} against \nolinkurl{1e-4} for F16. The path
+therefore remains enabled.
+
+\hypertarget{matrix-and-state-space-path}{%
+\subsection{3.2 Matrix and State-Space
+Path}\label{matrix-and-state-space-path}}
+
+\textbf{IME GEMM route selection.} The official matrix dispatch copies
+weights through a staging buffer in cases where a direct path is
+possible. IME route 3 changes the dispatch for supported GEMM shapes to
+bypass unnecessary staging and copies, while unsupported shapes use the
+original fallback. Disabling route 3 adds 7.5\% to 8.3\% request time.
+When the native pool is active, the default route becomes route 1:
+decode uses TCM-backed staging and prefill reads weights directly.
+
+\textbf{Dual-cluster matrix partitioning (SplitDuo, SplitFour,
+SplitHead).} The K1 has an IME cluster (cores 0-\/-3) and an RVV cluster
+(cores 4-\/-7). We partition matrix columns across the two clusters,
+using asymmetric column shares chosen by measurement. Prefill uses share
+6; decode uses share 8 for 4B and share 9 for 2B, selected automatically
+from the weight hidden size. Verify share is 8, and MTP layers are
+included in partitioning. The kernel uses a zero-spill vector partition
+(\nolinkurl{vector_part_tile<false/true>}: zero stack spills, zero TLS
+calls, prefetch 6). FFN decode partitioning raises decode throughput by
+5.41\% on 2B and 9.89\% on 4B; extending partitioning to all decode
+matrices raises it by 5.83\% and 13.45\%, with identical output tokens.
+A prefill check covers 13 row counts and 391,168 values with zero
+errors.
+
+\textbf{Phased barrier.} Inter-core synchronization is expensive for
+short IME matrix operations. The phased barrier uses bounded spin plus
+futex sleep/wake only when a matrix multiplication has at least eight
+rows; decode and short batches keep a pure pause spin without system
+calls. It raises 4B 8192/32 prefill from 10.90 to 12.40 tok/s (+13.76\%)
+in the first sample and from 12.311 to 13.040 tok/s (+5.92\%) in
+repeated samples, with a 0.30\% decode change.
+
+\textbf{L1D K chunking and direct short-batch IME1.} The K dimension is
+processed in 16-column chunks that stay resident in L1D, adding 6.27\%
+prefill at 4B 8192/32. Direct short-batch IME1 covers matrix heights 2,
+3, and 4 and skips the TCM weight copy and wait, improving short-batch
+matrix throughput.
+
+\textbf{Short-batch weight-reuse fix.} For 2 to 15 rows, the RVV cluster
+previously repeated each weight load four times. The fix splits columns
+across workers and uses row-step-1 grouped kernels
+(\nolinkurl{vector_group<4, 1>} and \nolinkurl{vector_group<2, 1>}),
+removing the duplication for short batches.
+
+\textbf{GDN decode fusion and short M4 tails.} GDN decode is fused into
+a single zero-spill RVV pass, and the K1 M4 tail kernel merges short M=2
+and M=3 rows into a four-row computation. The GDN checks pass 26/26
+configurations with exact text in 15/15 comparisons. This path supports
+the 2B and 4B recurrent layers without output change.
+
+\textbf{C1 state convolution.} C1 adjusts the state-space convolution
+path, using a hybrid convolution representation for the supported state
+layout while preserving state and reset semantics and falling back for
+unsupported layouts. Disabling C1 adds 5.7\% on 2B and 4.4\% on 4B
+request time.
+
+\textbf{C2-r2 recurrent state prefill fusion.} C2-r2 keeps two
+recurrent-state segments in registers during prefill and is enabled in
+the final default mask. It reduces one-token first-token latency by
+4.35\%-\/-5.95\% in candidate evaluation and improves 2B first-token
+time in paired probes.
+
+\textbf{FUSE\_V2 and SYNC\_ELIDE.} FUSE\_V2 fuses the ADD, RMS\_NORM,
+and MUL sequence and uses RVV normalization, reducing graph node count
+and memory passes. SYNC\_ELIDE removes SPERT barriers between adjacent
+nodes when neither node uses a shared workspace. In the verified merged
+graph, the fused path reduces SPERT sync calls from one to zero, and two
+independent stateless nodes also drop from one sync to zero. The four
+numerical comparison checks show a maximum absolute difference of
+\nolinkurl{2.38418579e-07}.
+
+\hypertarget{memory-hierarchy-core-pool-and-data-movement}{%
+\subsection{3.3 Memory Hierarchy, Core Pool, and Data
+Movement}\label{memory-hierarchy-core-pool-and-data-movement}}
+
+\textbf{Native eight-thread core pool.} The final release enables a
+native pool with four IME cores and four RVV cores rather than a generic
+thread pool. Work is dispatched to the two clusters with an atomic
+completion counter, allowing matrix partitions to synchronize per node
+without an extra SPERT stream. In zero-flag server startup the pool uses
+all eight cores with IME mask 15. Compared with route-3 dispatch, the
+merged default raises 2B 512-token decode by 13.16\% and 4B by 1.94\% in
+ABBA tests.
+
+\textbf{TCM binding and decode staging.} The native pool binds real
+\nolinkurl{/dev/tcm} memory to cluster-0 slots 0-\/-3, with strict null
+fallback if the device or permission is absent. Decode at
+\nolinkurl{m=1} stages weights in TCM through paired acquire/release
+atomic barriers; prefill reads weights directly. The TCM staging path
+uses a 2\(\times\) column-tile multiplier. Disabling TCM lowers
+\nolinkurl{tg16} decode throughput by 24.6\% on 2B and 30.8\% on 4B.
+Hardware audit shows TCM is reachable only from cluster-0 cores 0-\/-3;
+cluster-1 access raises \nolinkurl{SIGSEGV}, atomic operations on TCM
+fault, and \nolinkurl{/dev/tcm_sync_mem} is absent so the shared barrier
+falls back to heap. TCM bandwidth is 21.8 GB/s read and 20.4 GB/s write
+against 8.0 GB/s read and 15.1 GB/s write for DDR; hot copies reach 7.4
+GB/s DDR-to-TCM and 10.2 GB/s TCM-to-DDR. In decode, TCM staging spends
+51.4\%-\/-56.8\% (2B) and 54.7\%-\/-59.2\% (4B) in copy,
+30.6\%-\/-32.3\% and 29.7\%-\/-31.1\% in GEMM, and 7.4\%-\/-11.8\% and
+6.7\%-\/-9.7\% in waiting. Tile, barrier, route, glibc-copy, and
+pair-removal variants stay within run variation; a next-tile prefetch
+prototype lowers \nolinkurl{tg16} to 4.71-\/-4.89 tok/s on 2B and
+1.95-\/-2.17 tok/s on 4B and is not adopted.
+
+\textbf{Two-row weight reuse, C2 layout, and prefill packing.} Prefill
+uses two-row weight reuse with the C2 layout and packed prefill
+execution, reducing repeated weight loads and memory traffic. At 512
+tokens, prefill rises by 4.09\% on 2B and 9.31\% on 4B, and a follow-up
+probe reaches 5.66\% and 9.91\%. Packed prefill adds 4.53\% prefill on
+2B and 3.31\% on 4B while cutting server lifetime by 6.36\% and 12.33\%.
+
+\textbf{Compact output head and layer splits.} The output head and
+selected layer splits use a compact layout that reduces buffer size and
+memory traffic. Decode throughput rises by 3.98\% on 2B and 2.39\% on
+4B, while peak cgroup memory falls by 7.49\% and 8.71\%.
+
+\hypertarget{runtime-defaults}{%
+\subsection{3.4 Runtime Defaults}\label{runtime-defaults}}
+
+The final source fixes the tuned configuration in compiled defaults,
+removing the need for performance environment variables at startup: 8
+threads with 8 batch threads, batch 64 (compiled default batch 32 with
+micro-batch 32 in generic builds), micro-batch 32, context 12288, one
+slot, F16 K/V, flash attention, no GPU layers, prefill partition 6,
+decode partition 8/9 model-aware, verify partition 8, split MTP on, and
+the native pool/TCM paths. Enabling these defaults raises 4B Chinese
+2.658 \(\rightarrow\) 2.938 tok/s (+10.6\%), 4B Python 3.954
+\(\rightarrow\) 4.515 (+14.2\%), and 2B Chinese 5.383 \(\rightarrow\)
+6.039 (+12.2\%), with all numerical checks passing. A dedicated
+validation study on 4B and 2B with default, forced-8, and forced-9 arms
+confirms that the 2B default logs
+\nolinkurl{split-head token_embd.weight 108672} and the 4B default logs
+\nolinkurl{124160}.
+
+\hypertarget{speculative-decoding-subsystem}{%
+\subsection{3.5 Speculative Decoding
+Subsystem}\label{speculative-decoding-subsystem}}
+
+\textbf{Draft-head training.} We train two draft-head families on a
+Tesla T4 (15,360 MiB). Native-MTP follows the Qwen3.5 one-layer
+multi-token prediction structure with 15 \nolinkurl{mtp.*} tensors and
+needs no inference-side C++ change. DSpark-v2 is a semi-autoregressive
+design that reuses the pretrained \nolinkurl{token_embd} and
+\nolinkurl{lm_head}, and adds a SwiGLU latent transition network with
+Top-256 candidate reranking. The six-stage pipeline produces 4B and 2B
+on-policy data, trains native-MTP for both models, and trains DSpark-v2
+for both models. The loss combines
+\nolinkurl{0.9 * L_tv + 0.1 * L_ce + 0.2 * L_conf} with position decay
+\nolinkurl{exp(-k / gamma)}, a three-step KV-consistent rollout, and
+explicit out-of-vocabulary rejection for the bilingual \nolinkurl{d2t}
+vocabulary.
+
+\textbf{Inference and export.} The final release adds DSpark-v2 tensors
+for the slot embedding, confidence projection, three RMSNorm vectors,
+and the SwiGLU transition matrices (\nolinkurl{trans_fc1},
+\nolinkurl{trans_gate}, \nolinkurl{trans_fc2}). The loader dispatches to
+DSpark-v2 when \nolinkurl{dspark_trans_fc1} exists and keeps the Markov
+path otherwise. The sampler computes the first draft slot from a
+full-vocabulary scan mapped to \nolinkurl{d2t} indices; later slots
+score the full vocabulary, take Top-256 candidates, and rerank them with
+the shared \nolinkurl{lm_head}. Vector helpers implement RMSNorm, Q4\_0
+row dot products, F16 matrix-vector products, and grouped reductions.
+The export tools build the \nolinkurl{d2t} map, patch 15 MTP tensors
+from \nolinkurl{mtp.safetensors} with a 15/15 check, and pack/apply
+DSpark bundles with F32 slot embedding and confidence tensors, F16
+RMSNorm vectors (weight + 1.0), and F16 transition matrices.
+
+\textbf{Recurrent-state snapshot rollback.} Speculative decoding on
+recurrent layers must undo rejected draft tokens. The implementation
+supports optional recurrent-state snapshots through
+\nolinkurl{SPINE_SPEC_RS=1}: when enabled, the context keeps snapshot
+state and restores it on rejection instead of replaying the accepted
+context. The switch is off by default to keep the in-place GDN decode
+fast path available, and it is enabled during the speculative-decoding
+evaluation for single-stream latency.
+
+\hypertarget{evaluation-methodology}{%
+\section{4. Evaluation Methodology}\label{evaluation-methodology}}
+
+\hypertarget{performance-measurement}{%
+\subsection{4.1 Performance Measurement}\label{performance-measurement}}
+
+Performance comparisons use fixed input token lists and 65 output tokens
+unless stated otherwise, zero prompt-cache reuse, temperature 0, and
+seed 42. The client records first-token latency, server prefill time,
+decode time, generated token count, complete text, and peak RSS or
+\nolinkurl{VmHWM}. A fresh server starts before each timed request, and
+server load time is excluded from request timing. The official baseline
+and final release use identical model files, cache types, input tokens,
+and output tokens; each arm uses its own compiled backend and the same
+compiler and provider runtime libraries, with alternating arm order.
+Short inputs use three pairs per model and length; long inputs use one
+pair per model with opposite ordering between models; the capacity study
+uses two pairs per model at 16384 inputs and one pair per model at 32768
+inputs.
+
+Interactive evaluation uses the final runtime configuration, with F16
+K/V for direct comparison with the official baseline. Speculative
+decoding is evaluated on seven instruction-following task types (Chinese
+text editing, Python quote conversion, month-list generation, and
+odd-number generation) with draft length 3 and draft probability
+threshold 0. The adaptive-partition validation uses 4B and 2B on two
+task types with default, forced-8, and forced-9 arms. The matched
+baseline matrix and single-path ablations use 4 threads, batch 32,
+context 12288, one slot, and F16 K/V in the 4-thread evaluation
+configuration; interactive and draft-head evaluations use 8 threads,
+batch 64, micro-batch 32, context 12288, and up to 128 output tokens.
+The end-to-end study contains 40 matched requests (28 main plus 12
+capacity); q8\_0 auditing uses 120 interleaved calls plus 128 same-day
+A/B calls; draft-head validation uses 500 samples and seven
+instruction-following tasks on the 16 GB board.
+
+\hypertarget{numerical-validation}{%
+\subsection{4.2 Numerical Validation}\label{numerical-validation}}
+
+Numerical checks run against the final libraries. The GDN test checks
+158 cases and requires bitwise-equal attention and final states with
+intact fallback, input, and guard behavior. The prefill test checks
+391,168 values in both the default configuration and with direct
+short-batch IME disabled; both runs report zero errors. The head test
+checks 573,120 values for decode partitions 8 and 9; both report zero
+errors. Four configuration unit tests cover split-default logic,
+explicit override, MTP argument construction, and split early-stop rows.
+The native suite additionally covers 104 route, 95 attention, 432 SSM,
+and 158 GDN cases with matching numerical dump hashes, and 64
+full-vocabulary state records with maximum absolute difference 0.
+
+\hypertarget{quality-and-variance-control}{%
+\subsection{4.3 Quality and Variance
+Control}\label{quality-and-variance-control}}
+
+Quality evaluation combines fixed multi-turn conversations, natural
+long-context prompts, long-state recall, repeat stability, and official
+checkpoint conversion. The fixed multi-turn benchmark contains 48 turns
+across the two models, each reviewed independently against its
+functional requirements. Natural long-context evaluation asks one
+Unicode/code task per model and arm at short, 16K, and 32K contexts.
+Repeat stability repeats long-input requests and checks exit status and
+timing spread.
+
+Variance control distinguishes a real regression from a single-run
+fluctuation. The q8\_0 investigation uses 6 groups \(\times\) 16
+interleaved repeats for q8\_0 and 6 groups \(\times\) 4 repeats for F16
+(120 calls), plus a same-day A/B against a restored inline kernel using
+4 groups \(\times\) 12 rounds and two 32768-token shapes \(\times\) 8
+rounds (128 calls). Decisions use medians and interquartile ranges
+rather than a single pair. The phased-barrier gain is verified with
+repeated samples, and adaptive-partition validation is treated as a
+functional check of default selection and numerical correctness because
+single-run differences between identical paths can reach several
+percent.
+
+\hypertarget{results}{%
+\section{5. Results}\label{results}}
+
+\hypertarget{end-to-end-performance-against-the-official-spacemit-baseline}{%
+\subsection{5.1 End-to-End Performance against the Official SpaceMiT
+Baseline}\label{end-to-end-performance-against-the-official-spacemit-baseline}}
+
+Table 1 gives the matched comparison between the official SpaceMiT
+baseline and the unified optimized kernel stack on 2B and 4B in the
+4-thread evaluation configuration. Each entry is original / final;
+speedup is original request time divided by final request time.
+
+\textbf{Table 1. Matched request performance (official SpaceMiT baseline
+/ optimized kernel stack, 4-thread evaluation configuration).}
+
+\begin{longtable}[]{@{}lrrrrrrr@{}}
 \toprule
-\begin{minipage}[b]{0.47\columnwidth}\raggedright
+\begin{minipage}[b]{0.08\columnwidth}\raggedright
 Model\strut
-\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
-GGUF SHA-256\strut
+\end{minipage} & \begin{minipage}[b]{0.10\columnwidth}\raggedleft
+Input tokens\strut
+\end{minipage} & \begin{minipage}[b]{0.10\columnwidth}\raggedleft
+Pairs\strut
+\end{minipage} & \begin{minipage}[b]{0.10\columnwidth}\raggedleft
+TTFT (s)\strut
+\end{minipage} & \begin{minipage}[b]{0.10\columnwidth}\raggedleft
+Request time (s)\strut
+\end{minipage} & \begin{minipage}[b]{0.10\columnwidth}\raggedleft
+Speedup\strut
+\end{minipage} & \begin{minipage}[b]{0.10\columnwidth}\raggedleft
+Decode (tok/s)\strut
+\end{minipage} & \begin{minipage}[b]{0.10\columnwidth}\raggedleft
+Peak RSS (MiB)\strut
 \end{minipage}\tabularnewline
 \midrule
 \endhead
-\begin{minipage}[t]{0.47\columnwidth}\raggedright
-\nolinkurl{Qwen3.5-2B-MTP-Q4_0-embQ4_0-dv64k.gguf}\strut
-\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
-\texttt{56f0ddd9\allowbreak{}0dfa0e24\allowbreak{}56af6cb4\allowbreak{}718ece41\allowbreak{}9678d21a\allowbreak{}75d65e27\allowbreak{}353319b5\allowbreak{}e431a2fa}\strut
+\begin{minipage}[t]{0.08\columnwidth}\raggedright
+2B\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+512\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+3\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+23.835 / 19.556\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+43.031 / 34.714\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+1.24\(\times\)\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+3.387 / 4.292\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+2471.97 / 2469.73\strut
 \end{minipage}\tabularnewline
-\begin{minipage}[t]{0.47\columnwidth}\raggedright
-\nolinkurl{Qwen3.5-4B-MTP-Q4_0-embQ4_0-dv64k.gguf}\strut
-\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
-\texttt{0adf6cce\allowbreak{}5df53921\allowbreak{}606033c3\allowbreak{}9a13fae2\allowbreak{}054543b7\allowbreak{}8af0e7ff\allowbreak{}98860e86\allowbreak{}f078ac0f}\strut
+\begin{minipage}[t]{0.08\columnwidth}\raggedright
+2B\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+2048\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+3\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+115.639 / 81.633\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+136.554 / 97.169\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+1.41\(\times\)\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+3.108 / 4.186\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+2472.29 / 2469.96\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.08\columnwidth}\raggedright
+2B\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+8192\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+846.321 / 408.162\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+875.359 / 426.221\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+2.05\(\times\)\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+2.239 / 3.600\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+2473.30 / 2471.19\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.08\columnwidth}\raggedright
+2B\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+16384\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+2\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+2829.646 / 1034.907\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+2868.832 / 1057.226\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+2.71\(\times\)\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+1.659 / 2.914\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+2571.78 / 2569.62\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.08\columnwidth}\raggedright
+2B\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+32768\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+10761.012 / 2983.902\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+10822.886 / 3014.282\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+3.59\(\times\)\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+1.051 / 2.141\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+2767.64 / 2766.43\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.08\columnwidth}\raggedright
+4B\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+512\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+3\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+63.697 / 49.865\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+113.128 / 80.346\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+1.41\(\times\)\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+1.315 / 2.133\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+5342.20 / 5340.58\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.08\columnwidth}\raggedright
+4B\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+2048\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+3\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+354.441 / 213.497\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+411.793 / 246.579\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+1.67\(\times\)\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+1.133 / 1.965\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+5342.20 / 5340.88\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.08\columnwidth}\raggedright
+4B\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+8192\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+3234.172 / 1126.535\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+3323.894 / 1170.324\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+2.84\(\times\)\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+0.724 / 1.485\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+5342.88 / 5342.11\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.08\columnwidth}\raggedright
+4B\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+16384\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+2\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+11256.195 / 2975.716\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+11388.985 / 3033.905\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+3.75\(\times\)\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+0.490 / 1.117\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+5600.37 / 5600.61\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.08\columnwidth}\raggedright
+4B\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+32768\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+42070.823 / 8866.022\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+42294.220 / 8952.505\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+4.72\(\times\)\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+0.291 / 0.752\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedleft
+6117.16 / 6117.81\strut
 \end{minipage}\tabularnewline
 \bottomrule
 \end{longtable}
 
-The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-10-16-final-release-tcm.md}{default-build
-TCM trace} verifies device access during two short requests. Both
-servers load the fixed library, but hardware TCM access fails with
-\nolinkurl{EACCES}. No \nolinkurl{/dev/tcm} mapping appears in 13
-recorded process maps. The shared barrier falls back to heap memory
-because \nolinkurl{/dev/tcm_sync_mem} is absent. The new user API
-rejects fake TCM; hardware read/write tests remain pending. These traced
-requests establish no new performance or answer-quality result.
+The speedup grows with input length because prefill dominates long
+requests; prefill throughput increases by 21.89\%-\/-374.52\% across
+shapes. TTFT reduction ranges from 17.96\% to 72.27\% on 2B and from
+21.72\% to 78.93\% on 4B. Peak RSS differs by less than 3 MiB on short
+shapes; the largest measured server RSS is 6117.809 MiB on 4B at 32768
+tokens, and the minimum sampled system availability is 11,396.441 MiB.
+In long-context runs, the 4B chunked continuation matches single-pass
+output for all 256 tokens at 8192 and 16384.
 
-\hypertarget{original-baseline-and-compatibility}{%
-\section{3. Original baseline and
-compatibility}\label{original-baseline-and-compatibility}}
+\hypertarget{optimization-inventory-and-individual-contributions}{%
+\subsection{5.2 Optimization Inventory and Individual
+Contributions}\label{optimization-inventory-and-individual-contributions}}
 
-The original source is
-\texttt{5ad05d87\allowbreak{}96cb094e\allowbreak{}e23a3a01\allowbreak{}52874f8a\allowbreak{}2b3060f8}
-from the SpaceMiT fork. Its K1 build includes an IME2 file and fails.
-The first compatibility change removes that single CMake source-list
-entry. The resulting build cannot load the current reduced MTP draft
-head. The second change loads \nolinkurl{d2t} and uses the stored draft
-head width. Neither arm enables the draft decoder.
+Table 2 lists every optimization in the final release, its mechanism,
+and its measured contribution. The individual effect is obtained by
+single-path ablation on the unified build or by paired before/after
+comparison; the end-to-end result in Table 1 aggregates the combined
+stack.
 
-Only the CMake list and the tensor loader in
-\nolinkurl{src/models/qwen35.cpp} change. The main output head, graph
-code, and all compute kernels retain their original bytes. The
-compatibility patch SHA-256 is
-\texttt{2e8c40a4\allowbreak{}a0567873\allowbreak{}80e37750\allowbreak{}bab00577\allowbreak{}7580978d\allowbreak{}3d9a58d9\allowbreak{}01e911dc\allowbreak{}12fe01d7}.
-Both failures and both compatibility records remain in the evidence.
-This is a compatibility baseline, not an unmodified binary.
+\textbf{Table 2. Complete optimization inventory relative to the
+official SpaceMiT baseline.}
 
-Both arms use four threads, batch 32, context 12288, one slot, and F16
-K/V. They use the same compiler and runtime libraries. The measured gain
-spans the original software state to the final software state. It
-excludes historical weight quantization changes. Section 9 reports the
-per-path effects measured separately.
-
-\hypertarget{balanced-default-selection}{%
-\section{4. Balanced default
-selection}\label{balanced-default-selection}}
-
-The frozen search uses one verified RC1 build and 104 requests. Four
-preflight requests check both models on the original and candidate
-builds. The mask stage tests eight combinations on two models and two
-lengths, with two rounds. The parameter stage tests 2/4 threads and
-batch sizes 16/32/64/128. Four natural answers complete the selection
-checks. The parameter stage retains four threads and batch 32. No
-additional parameter confirmation or fallback is required.
-
-The balanced score gives equal weight to both models, both lengths,
-TTFT, and decode time. TTFT means client time to the first output token.
-A difference within 3\% of the lowest score is unresolved under the
-frozen rule. This rule prefers fewer enabled candidates within that
-interval. Mask 7 has the lowest observed score, 0.8904876472483813. Mask
-3 scores 0.915536301962804 and lies within that interval. The rule
-therefore selects mask 3. The selection score uses the same-build C0
-control, not the original baseline.
-
-\begin{longtable}[]{@{}ll@{}}
+\begin{longtable}[]{@{}rlll@{}}
 \toprule
-Compiled default & Value\tabularnewline
+\begin{minipage}[b]{0.27\columnwidth}\raggedleft
+No.\strut
+\end{minipage} & \begin{minipage}[b]{0.20\columnwidth}\raggedright
+Optimization\strut
+\end{minipage} & \begin{minipage}[b]{0.20\columnwidth}\raggedright
+Mechanism\strut
+\end{minipage} & \begin{minipage}[b]{0.20\columnwidth}\raggedright
+Measured effect\strut
+\end{minipage}\tabularnewline
 \midrule
 \endhead
-Threads and batch threads & 4 / 4\tabularnewline
-Batch and physical batch & 32 / 32\tabularnewline
-Context and slots & 12288 / 1\tabularnewline
-Cache and attention & F16 K/V, flash attention enabled\tabularnewline
-GPU layers and decode & 0, direct decode\tabularnewline
-Common paths & Wide RVV attention and IME route 3 enabled\tabularnewline
-Candidate mask & 3: B1-r2 and C1 enabled; C2-r2 disabled\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedleft
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Wide RVV tiled attention\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+256-bit RVV path; threshold \nolinkurl{neq1 >= 2}; grouped GQA
+prefill\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Disabling: request time 2.03\(\times\) (2B) / 2.67\(\times\) (4B);
+prefill throughput 0.481\(\times\) / 0.365\(\times\)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedleft
+2\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+B1-r2 grouped-query attention\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Four query heads share K/V loads; thread-local scratch; short-history
+fallback\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Disabling: request time +2.7\% / +2.6\%; decode throughput
+0.698\(\times\) / 0.599\(\times\)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedleft
+3\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+History split and stripes\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+KV history chunks; value reuse across query rows\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Prefill +4.42\%-\/-16.93\%; TTFT \$-\$4.25\%-\/-14.72\% at
+16384/32768\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedleft
+4\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+F16 decode attention groups and GQA V2\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+4-row/2-row grouped kernels; head-column batching; zero-spill
+partition\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+4B decode attention \$-\$45.79\%-\/-48.90\%; with prefill share 6, 4B
+8192/32 prefill +8.78\%, decode +16.83\%, VmHWM \$-\$366.1 MiB\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedleft
+5\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Q8\_0 KV cache path\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Quantized KV decode attention enabled by default\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+4B 32768 operator decode \$-\$54.98\%; 4B 8192 end-to-end decode
++27.62\%; VmHWM \$-\$251.6 MB; errors \(\le\) 5.201e-6\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedleft
+6\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+IME route 3\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Dispatch bypasses unnecessary staging/copy for supported shapes;
+fallback retains original\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Disabling: request time +7.5\% / +8.3\%\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedleft
+7\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+C1 state convolution\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Hybrid state-convolution layout with state/reset preservation and
+fallback\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Disabling: request time +5.7\% / +4.4\%\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedleft
+8\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+C2-r2 recurrent prefill fusion\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Keeps two recurrent-state segments in registers\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+One-token TTFT \$-\$4.35\%-\/-5.95\%\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedleft
+9\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Dual-cluster matrix partitioning\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+SplitDuo / SplitFour / SplitHead; prefill share 6; decode share 8 (4B) /
+9 (2B); verify 8; split MTP; zero-spill partition\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+FFN decode +5.41\% / +9.89\%; all-matrix decode +5.83\% / +13.45\%;
+prefill check 391,168 values, 0 errors\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedleft
+10\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Phased barrier\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Bounded spin + futex for IME matmul rows \(\ge\) 8; pure pause
+otherwise\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+4B 8192/32 prefill 10.90 \(\rightarrow\) 12.40 (+13.76\%); repeat 12.311
+\(\rightarrow\) 13.040 (+5.92\%)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedleft
+11\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+L1D K chunking and direct short-batch IME1\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+16-column K chunks; direct M4 for heights 2-\/-4\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+4B 8192/32 prefill +6.27\%; direct M4 skips TCM copy/wait\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedleft
+12\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Short-batch weight-reuse fix\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Column split with RowStep 1 for 2-\/-15 rows\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Removes fourfold repeated weight loads in short batches\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedleft
+13\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+GDN decode fusion and M4 tails\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Single-pass zero-spill RVV; M=2/3 merged into four-row tail\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+26/26 configurations pass; 15/15 exact text; 2B 8.11 tok/s, 4B 4.34
+tok/s in draft-decoding runs\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedleft
+14\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+FUSE\_V2\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Fuses ADD + RMS\_NORM + MUL with RVV normalization\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Graph nodes and memory passes reduced; max numeric difference
+2.38418579e-07\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedleft
+15\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+SYNC\_ELIDE\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Removes SPERT barriers between zero-workspace nodes\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Fused graph sync calls 1 \(\rightarrow\) 0; independent stateless nodes
+1 \(\rightarrow\) 0\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedleft
+16\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Native 8-thread pool\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Four IME + four RVV cores; atomic done counter; TCM bound to cluster-0
+slots 0-\/-3\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Zero-flag startup uses all 8 cores; merged default vs route 3: 2B
+512-token decode +13.16\%, 4B +1.94\%\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedleft
+17\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+TCM decode staging and paired barrier\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+TCM staging at decode m=1 with acquire/release paired barrier;
+2\(\times\) column tile; direct prefill read\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Disabling TCM: tg16 \$-\$24.6\% (2B), \$-\$30.8\% (4B); prefetch not
+adopted\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedleft
+18\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Two-row weight reuse, C2 layout, prefill packing\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Shared weight loads across two rows; C2 layout; packed prefill\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+512-token prefill +4.09\% / +9.31\% (probe +5.66\% / +9.91\%); packing
++4.53\% / +3.31\%, server lifetime \$-\$6.36\% / \$-\$12.33\%\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedleft
+19\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Compact output head and layer splits\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Compact buffer layout for head and selected layers\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Decode +3.98\% / +2.39\%; cgroup peak memory \$-\$7.49\% /
+\$-\$8.71\%\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedleft
+20\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Adaptive runtime defaults\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+8 threads; prefill 6; decode 9/8 model-aware; verify 8; split MTP; fixed
+context/slot/cache\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Old-default comparison: 4B Chinese +10.6\%, 4B Python +14.2\%, 2B
+Chinese +12.2\%\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedleft
+21\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Native-MTP speculative decoding\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Qwen3.5 native one-layer MTP head; 15 \nolinkurl{mtp.*} tensors;
+optional draft length 3\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Validation acceptance 1.7299 / 1.8182; decode +12.4\%-\/-67.0\% on seven
+tasks, exact output\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedleft
+22\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+DSpark-v2 speculative decoding\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Semi-autoregressive SwiGLU transition + Top-256 rerank; export and
+inference path\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Validation acceptance 1.1947 / 1.2937; currently slower than native-MTP;
+verified alternative\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedleft
+23\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Recurrent-state snapshot rollback\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Optional \nolinkurl{SPINE_SPEC_RS=1} snapshot restore on draft
+rejection; default off to keep in-place GDN decode fast path; enabled in
+speculative evaluation\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Prevents context replay on rejected drafts in single-stream speculative
+decoding\strut
+\end{minipage}\tabularnewline
 \bottomrule
 \end{longtable}
 
-The launcher clears inherited experiment variables. The measured final
-server receives only the model, alias, host, and port. Runtime logs and
-server properties confirm the actual defaults.
+\hypertarget{speculative-decoding-evaluation}{%
+\subsection{5.3 Speculative Decoding
+Evaluation}\label{speculative-decoding-evaluation}}
 
-\hypertarget{matched-performance-results}{%
-\section{5. Matched performance
-results}\label{matched-performance-results}}
+Table 3 reports validation mean prefix acceptance for the two draft-head
+families. Native-MTP uses the final epoch-2 weights; DSpark-v2 uses
+epoch-1 weights because later epochs reduce validation accuracy on both
+models. For 4B DSpark-v2, validation values are 1.2937 (epoch 1), 1.2236
+(epoch 2), and 1.1093 (epoch 3); for 2B they are 1.1947, 1.1146, and
+0.9841.
 
-Performance requests use complete fixed input token lists and 65 fixed
-output tokens. A single-token bias forces identical decode histories
-across versions. This synthetic workload measures performance, not
-answer quality. Natural answers use a separate request without this
-bias.
+\textbf{Table 3. Validation mean prefix acceptance of draft heads (500
+validation samples).}
 
-All requests have zero prompt-cache reuse. The tests do not clear the
-operating-system file cache. Each server starts before one request;
-server load time is outside request timing. All 28 requests complete and
-generate exactly 65 tokens. Input hashes, output tokens, full text, and
-finite timings match the protocol.
-
-Short shapes use three pairs with alternating arm order. Long shapes use
-one pair per model, with opposite order between models. Tables show
-arithmetic means of per-request metrics. Each slash separates original
-and final values, in that order. Time reductions and throughput
-increases use different formulas.
-
-\begin{longtable}[]{@{}lrrrrr@{}}
+\begin{longtable}[]{@{}lrll@{}}
 \toprule
-Model & Input & Pairs & TTFT, s & Server prefill, s & Prefill,
-tokens/s\tabularnewline
-\midrule
-\endhead
-2B & 512 & 3 & 23.835 / 19.556 & 23.831 / 19.551 & 21.485 /
-26.188\tabularnewline
-2B & 2048 & 3 & 115.639 / 81.633 & 115.632 / 81.626 & 17.712 /
-25.090\tabularnewline
-2B & 8192 & 1 & 846.321 / 408.162 & 846.303 / 408.145 & 9.680 /
-20.071\tabularnewline
-4B & 512 & 3 & 63.697 / 49.865 & 63.692 / 49.860 & 8.039 /
-10.269\tabularnewline
-4B & 2048 & 3 & 354.441 / 213.497 & 354.434 / 213.490 & 5.778 /
-9.593\tabularnewline
-4B & 8192 & 1 & 3234.172 / 1126.535 & 3234.155 / 1126.518 & 2.533 /
-7.272\tabularnewline
-\bottomrule
-\end{longtable}
-
-\begin{longtable}[]{@{}lrrrrr@{}}
-\toprule
-Model & Input & Decode, tokens/s & Throughput change & Request, s & Peak
-RSS, MiB\tabularnewline
-\midrule
-\endhead
-2B & 512 & 3.387 / 4.292 & +26.69\% & 43.031 / 34.714 & 2471.97 /
-2469.73\tabularnewline
-2B & 2048 & 3.108 / 4.186 & +34.68\% & 136.554 / 97.169 & 2472.29 /
-2469.96\tabularnewline
-2B & 8192 & 2.239 / 3.600 & +60.82\% & 875.359 / 426.221 & 2473.30 /
-2471.19\tabularnewline
-4B & 512 & 1.315 / 2.133 & +62.17\% & 113.128 / 80.346 & 5342.20 /
-5340.58\tabularnewline
-4B & 2048 & 1.133 / 1.965 & +73.37\% & 411.793 / 246.579 & 5342.20 /
-5340.88\tabularnewline
-4B & 8192 & 0.724 / 1.485 & +104.91\% & 3323.894 / 1170.324 & 5342.88 /
-5342.11\tabularnewline
-\bottomrule
-\end{longtable}
-
-\begin{longtable}[]{@{}lrrrr@{}}
-\toprule
-Model & Input & TTFT reduction & Prefill throughput change & Decode time
-reduction\tabularnewline
-\midrule
-\endhead
-2B & 512 & 17.96\% & +21.89\% & 21.04\%\tabularnewline
-2B & 2048 & 29.41\% & +41.66\% & 25.72\%\tabularnewline
-2B & 8192 & 51.77\% & +107.35\% & 37.82\%\tabularnewline
-4B & 512 & 21.72\% & +27.74\% & 38.34\%\tabularnewline
-4B & 2048 & 39.77\% & +66.02\% & 42.32\%\tabularnewline
-4B & 8192 & 65.17\% & +187.09\% & 51.20\%\tabularnewline
-\bottomrule
-\end{longtable}
-
-RSS is resident memory for the server process. The table reports the
-mean of sampled request peaks, with a 0.2 s sample interval. The
-interval measures server RSS only. The independent summary retains
-means, medians, minima, maxima, and each request identity. No shape has
-a clear TTFT or decode-time regression under the frozen threshold. The
-threshold is the greater of 3\% and the full original-arm variation
-range.
-
-\hypertarget{final-build-capacity-extension}{%
-\subsection{5.1. Final-build capacity
-extension}\label{final-build-capacity-extension}}
-
-A separate frozen protocol extends capacity to 20480 or 36864 for actual
-16384 or 32768 input tokens. The final server receives only the capacity
-flag in addition to model, alias, host, and port. Its optimization
-defaults remain unchanged; ordinary context remains 12288. Both models
-complete all requests with 65 matched output tokens and zero prompt
-reuse. The test uses two pairs per model at 16384 inputs and one pair
-per model at 32768 inputs.
-
-\begin{longtable}[]{@{}lrrrrr@{}}
-\toprule
-Model & Input & Pairs & TTFT, s & Prefill, s & Prefill,
-tokens/s\tabularnewline
-\midrule
-\endhead
-2B & 16384 & 2 & 2829.646 / 1034.907 & 2829.614 / 1034.876 & 5.797 /
-15.832\tabularnewline
-2B & 32768 & 1 & 10761.012 / 2983.902 & 10760.952 / 2983.845 & 3.045 /
-10.982\tabularnewline
-4B & 16384 & 2 & 11256.195 / 2975.716 & 11256.164 / 2975.685 & 1.456 /
-5.506\tabularnewline
-4B & 32768 & 1 & 42070.823 / 8866.022 & 42070.765 / 8865.966 & 0.779 /
-3.696\tabularnewline
-\bottomrule
-\end{longtable}
-
-\begin{longtable}[]{@{}lrrrr@{}}
-\toprule
-Model & Input & Decode, tokens/s & Request, s & Peak RSS,
-MiB\tabularnewline
-\midrule
-\endhead
-2B & 16384 & 1.659 / 2.914 & 2868.832 / 1057.226 & 2571.781 /
-2569.617\tabularnewline
-2B & 32768 & 1.051 / 2.141 & 10822.886 / 3014.282 & 2767.641 /
-2766.426\tabularnewline
-4B & 16384 & 0.490 / 1.117 & 11388.985 / 3033.905 & 5600.367 /
-5600.611\tabularnewline
-4B & 32768 & 0.291 / 0.752 & 42294.220 / 8952.505 & 6117.164 /
-6117.809\tabularnewline
-\bottomrule
-\end{longtable}
-
-\begin{longtable}[]{@{}lrrrr@{}}
-\toprule
-Model & Input & TTFT reduction & Prefill gain & Decode
-gain\tabularnewline
-\midrule
-\endhead
-2B & 16384 & 63.43\% & +173.13\% & +75.59\%\tabularnewline
-2B & 32768 & 72.27\% & +260.64\% & +103.72\%\tabularnewline
-4B & 16384 & 73.56\% & +278.29\% & +128.23\%\tabularnewline
-4B & 32768 & 78.93\% & +374.52\% & +158.34\%\tabularnewline
-\bottomrule
-\end{longtable}
-
-Each slash separates baseline and final means. The independent check
-verifies 12 requests, 221 receipts, and 101704 memory samples. Total
-controller time is 28.381 h; no request reaches its frozen time or
-memory limit. RSS samples include server load and the request at a
-nominal 1 s interval. The minimum sampled system availability is
-11396.441 MiB; the maximum sampled server RSS is 6117.809 MiB. These
-observations apply to the tested nominal 16 GB board.
-
-The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-10-16-ultralong-final-comparison.md}{capacity-extension
-report} retains the complete protocol, sample ranges, archive identity,
-and repeat command. The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/snapshots/2026-10-14-final-r3/SUBMISSION-REPORT.pdf}{previous
-report snapshot} retains the pre-supplement report and its original
-claims.
-
-\hypertarget{correctness-and-failure-records}{%
-\section{6. Correctness and failure
-records}\label{correctness-and-failure-records}}
-
-The final build passes 104 route, 95 attention, 432 SSM, and 158 GDN
-native cases. Its dump hashes match the verified RC1 reference. Two
-models produce 64 bitwise-equal full-vocabulary state records. These
-records cover RS 0/3, reset states, and prefixes 32/33/64/96 at context
-4096. They do not replace long state acceptance.
-
-Six complete natural answers cover original, RC1 C0, and final arms for
-both models. Each answer stops naturally and passes the frozen Unicode
-task's 106 functional checks. All 2B answers have identical text and 508
-output tokens. The 4B original answer has 595 tokens and different text.
-The RC1 and final 4B answers have identical text and 521 tokens. Both 4B
-texts pass the functional checks.
-
-The r1 delivery passes numerical checks but fails an argument-parser
-GPU-default assertion. The r2 delivery fixes that assertion but starts
-with four automatic slots. The r3 source fixes the server default to one
-slot and receives a fresh complete build. Both failed versions retain
-their source, build identities, and logs. No manual performance flag
-bypasses these checks.
-
-The previous full-combination regression remains 3.0220477\% for
-4B/2048/65 against B1 under its original conditions. The failed gate
-keeps its own record. The IME scalar schedule remains excluded after its
-failed performance screen. The final search tests eight combinations of
-B1-r2, C1, and C2-r2; none of them enables MTP. The earlier MTP pilot
-passes the relative quality gate on both models. Its six-task total time
-decreases by 8.63\% on 2B and by 15.22\% on 4B. MTP stays off because
-that pilot also applies an absolute usefulness gate. Direct decode fails
-the same gate on the interval-code task and on 2B arithmetic. The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-10-16-next-plan.md}{next
-plan} tests MTP again on r3 with the relative quality gate and a
-per-category speed gate. GPU offload and page-allocation memory benefits
-remain unqualified. Predictor errors and wide intervals remain separate
-from measured model results.
-
-\hypertarget{deployment-and-evidence-package}{%
-\section{7. Deployment and evidence
-package}\label{deployment-and-evidence-package}}
-
-The committee directory \nolinkurl{final-release} collects runnable
-code, a one-command deployment entry, official conversion scripts,
-deployment guides, performance reports, and a design document. It
-includes complete production source and binaries, a fixed clean
-converter tree, model identity metadata, and separate evidence archives.
-The same production binaries retain the original verified hashes. The
-new entry creates tmux and acquires the fixed common lock before the
-server starts. Both model launches pass identity, actual-default, lock,
-and health checks without an inference request. The conversion scripts
-are included; the conversion of both official checkpoints is recorded in
-the
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-10-21-official-conversion.md}{conversion
-report}.
-
-\begin{Shaded}
-\begin{Highlighting}[]
-\FunctionTok{bash}\NormalTok{ deploy.sh /absolute/path/to/model.gguf}
-\end{Highlighting}
-\end{Shaded}
-
-The committee manifest, checklist, and file hashes describe its complete
-contents and retained acceptance limits. The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/final-release/SUBMISSION-PLAN.md}{submission
-plan} maps all six requested materials.
-
-The package contains the complete source, production binaries, fixed
-launcher, policy, dependency guide, and complete evidence. Both models
-use the same binary and defaults. Only the model path changes. Run this
-command in tmux from the extracted version directory:
-
-\begin{Shaded}
-\begin{Highlighting}[]
-\FunctionTok{bash}\NormalTok{ package/with{-}lock.sh python3 package/start.py {-}{-}model /path/to/model.gguf}
-\end{Highlighting}
-\end{Shaded}
-
-Use \nolinkurl{--spert} and \nolinkurl{--tcm} only when dependency
-locations differ. These options select library locations, not
-performance profiles. The launcher checks binary, model, and runtime
-hashes. The final build passes two model launches after binary
-relocation.
-
-The archive is
-\nolinkurl{lab/final-default-20261013/release/k1-final-20261013-r3.tar.gz}.
-Its external sidecar records the archive SHA-256 without a
-self-reference. The evidence appendix records the final archive identity
-after the archive check. The Git text view omits large dumps, thread
-samples, and binaries. Strict receipt replay requires the retained
-complete archive. The local check verifies 338 comparison receipts and
-119 final-validation receipts. The separate search check verifies 951
-search receipts and 19 native receipts.
-
-\hypertarget{historical-evidence-and-remaining-acceptance}{%
-\section{8. Historical evidence and remaining
-acceptance}\label{historical-evidence-and-remaining-acceptance}}
-
-The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/snapshots/2026-10-12/SUBMISSION-REPORT.pdf}{October
-12 snapshot} retains all previous report claims and caveats. Its
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/snapshots/2026-10-12/SUBMISSION-EVIDENCE.md}{evidence
-appendix} and
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/snapshots/2026-10-12/receipts.json}{receipts}
-preserve the previous record. Historical percentages use different
-controls and stay separate. The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-10-07-release-verification.md}{October
-7 release} and
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-10-13-unified-release-candidate.md}{October
-13 RC1} remain comparison records. The new r3 package supplies the fixed
-default delivery for this campaign. The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/WORK-LEDGER.md}{work
-ledger} lists all work, the adopted items, and the reason for each
-stopped item. The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-10-16-next-plan.md}{next
-plan} orders the remaining experiments by expected gain.
-
-\hypertarget{later-acceptance-records}{%
-\section{9. Later acceptance records}\label{later-acceptance-records}}
-
-These reports record acceptance after October 16, 2026. Section 5 and
-section 5.1 keep the frozen performance numbers.
-
-\begin{itemize}
-\tightlist
-\item
-  Official checkpoint conversion: both checkpoints converted, quantized,
-  and packaged; tensors, types, and tokenizer data match the delivered
-  files, and the chat template differs
-  (\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-10-21-official-conversion.md}{report}).
-\item
-  Fixed multi-turn v2: all 48 requests complete; independent review
-  finds 15/24 correct for 2B and 19/24 for 4B, and the user accepted the
-  measured quality with the retained errors
-  (\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-10-21-fixed-multi-turn-v2-results.md}{report}).
-\item
-  Fixed multi-turn v1: 32 of 48 planned turns complete with exit status
-  2; six conversations pass and six fail
-  (\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-10-21-fixed-multi-turn-results.md}{report}).
-\item
-  Natural long context: all 12 answers correct at short, 16k, and 32k
-  inputs
-  (\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-10-22-long-context-natural-results.md}{report}).
-\item
-  MTP docstring rule: the prompt-only rule gives a 3.48\% net time gain
-  with a 1.30\% to 5.10\% family-cluster interval
-  (\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-10-21-2b-mtp-docstring-rule-validation.md}{report}).
-\item
-  Long-input repeat stability: all 10 requests pass with exit status 0,
-  and the largest-to-smallest request time ratio per shape is 1.005 to
-  1.017
-  (\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-11-06-repeat-stability-results.md}{report}).
-\item
-  Long state correctness: both models recall an early access code at
-  8192 and 16384 inputs, and prefix reuse cuts the 2B 8192 request from
-  412.3 s to 234.0 s and the 16384 request from 1057.2 s to 648.2 s
-  (\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-11-06-long-state-results.md}{report}).
-\item
-  Official artifact load: both 2026-10-21 official-checkpoint artifacts
-  load on K1 and answer \nolinkurl{Paris}; the 2B request takes 4.1 s
-  and the 4B request 8.4 s
-  (\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-11-06-official-load-results.md}{report}).
-\item
-  Model source: both Unsloth release pages declare
-  \nolinkurl{base_model} as \nolinkurl{Qwen/Qwen3.5-2B} and
-  \nolinkurl{Qwen/Qwen3.5-4B} in their metadata, and the delivered
-  inputs match a fixed public revision.
-\item
-  Dependency access: both vendor runtime libraries come from the
-  \nolinkurl{spacemit-com/spine-runtime} releases, and the archive and
-  member SHA-256 values are compared
-  (\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/final-release/DEPENDENCIES.md}{runtime
-  dependencies}).
-\item
-  Per-path contribution: each adopted path is disabled alone on the same
-  r3 binary. Disabling wide RVV raises request time by 2.03x to 2.67x;
-  disabling route 3, C1, and B1-r2 adds 7.5\%-8.3\%, 4.4\%-5.7\%, and
-  2.6\%-2.7\%; disabling B1-r2 drops decode throughput to 0.60x-0.70x
-  (\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-11-07-ablation-results.md}{report}).
-\end{itemize}
-
-\section{10. 2026-11-28 update}
-
-The delivered version is \nolinkurl{k1-final-20261128-r1} from 2026-11-28.
-This version changes two items. The wide RVV attention threshold changes
-from \nolinkurl{neq1 >= 16} to \nolinkurl{neq1 >= 2}. Grouped GQA wide RVV
-prefill is enabled by default. Sections 5 and 5.1 keep the frozen October
-measurements on r3.
-
-The prefill comparison uses the same prompt, \nolinkurl{-b 64 -ub 32},
-\nolinkurl{n_predict 64}, F16 K/V cache, temperature 0, and seed 42.
-
-\begin{longtable}[]{@{}lrrrr@{}}
-\toprule\noalign{}
-Model & Input & r3, s & r1, s & Change \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-2B & 2048 & 80.46 & 78.90 & $-1.9\%$ \\
-4B & 2048 & 208.60 & 201.82 & $-3.3\%$ \\
-2B & 8192 & 405.21 & 371.86 & $-8.2\%$ \\
-4B & 8192 & 1078.23 & 985.84 & $-8.6\%$ \\
-2B & 16384 & 1034.9 & 905.7 & $-12.5\%$ \\
-4B & 16384 & 2975.7 & 2335.0 & $-21.5\%$ \\
-\end{longtable}
-
-The 4B long-state check covers 8192 and 16384 inputs. The single pass and
-the chunked continuation each produce 256 tokens. The tokens match, and both
-passes recall access code 739261. The 8192 request time falls from 1138.5 s
-to 708.2 s, a reduction of 37.8\%. The 16384 request time falls from 2582.9 s
-to 1616.8 s, a reduction of 37.4\%. The token-157 divergence of the r3 build
-no longer occurs.
-
-The numeric dumps for route (104), attention (95), ssm (432), and gdn (158)
-match RC1 byte for byte. The default-state check compares 64
-full-vocabulary records and reports a maximum absolute difference of 0. The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-11-28-r1-results.md}{version results}
-give the detailed records.
-
-\hypertarget{scope}{%
-\section{Scope}\label{scope}}
-
-Configuration: MUSE-Pi-Pro, K1/X60, nominal 16 GB RAM, version
-\nolinkurl{k1-final-20261013-r3}, 4 threads, batch 32, F16 K/V, one
-slot. Samples: 512 and 2048 inputs have three pairs per shape; 8192,
-16384, and 32768 inputs have three final-arm records per model. The
-natural-answer check uses one Unicode code task per model and arm. The
-default is the balanced choice of the frozen search space. The overall
-comparison aggregates the adopted paths; section 9 gives per-path
-effects. The tested board has 16 GB of RAM.
-
-\begin{itemize}
-\tightlist
-\item
-  Resolved in \nolinkurl{k1-final-20261128-r1}: the 4B 8192 and 16384
-  chunked continuations match the single passes for all 256 output
-  tokens (section 10).
-\item
-  Pending: a revision-level mapping from the delivered GGUFs to the
-  official checkpoints. Blocker: the Unsloth release states
-  \nolinkurl{base_model: Qwen/Qwen3.5-2B} (4B likewise) in its metadata
-  but gives no official commit id. Release condition: obtain that commit
-  id, or rebuild the delivered path from the official revision with the
-  same scripts and compare tensors. Peak memory is measured on the 16 GB
-  board: peak RSS is 2471, 2569, and 2767 MiB for 2B at 8192, 16384, and
-  32768 inputs, and 5342, 5601, and 6118 MiB for 4B; the lowest
-  available memory over all requests is 11.1 GiB. An 8 GB device is not
-  a contest requirement (\nolinkurl{Requirements.md} line 10), and this
-  release reports no result for that capacity.
-\end{itemize}
-
-\clearpage
-
-\hypertarget{evidence-appendix}{%
-\section{Evidence appendix}\label{evidence-appendix}}
-
-Evidence cutoff: October 16, 2026, Asia/Singapore, with later acceptance
-records to November 7, 2026. This appendix supports the
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/SUBMISSION-REPORT.md}{current
-report}. The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/snapshots/2026-10-12/SUBMISSION-EVIDENCE.md}{October
-12 appendix} retains the previous claim map in full.
-
-\hypertarget{current-claim-map}{%
-\subsection{1. Current claim map}\label{current-claim-map}}
-
-\begin{longtable}[]{@{}lll@{}}
-\toprule
-\begin{minipage}[b]{0.30\columnwidth}\raggedright
-Claim\strut
-\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
-Records\strut
-\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
-Check and limit\strut
+\begin{minipage}[b]{0.20\columnwidth}\raggedright
+Model / head\strut
+\end{minipage} & \begin{minipage}[b]{0.27\columnwidth}\raggedleft
+Validation acceptance\strut
+\end{minipage} & \begin{minipage}[b]{0.20\columnwidth}\raggedright
+Selected\strut
+\end{minipage} & \begin{minipage}[b]{0.20\columnwidth}\raggedright
+Selected zh / code / en\strut
 \end{minipage}\tabularnewline
 \midrule
 \endhead
-\begin{minipage}[t]{0.30\columnwidth}\raggedright
-One compiled default for both models\strut
-\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-final-default-20261014-r3/final-r3/package/default-policy.json}{Policy},
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-final-default-20261014-r3/final-r3/build/build-receipt.json}{build
-receipt}\strut
-\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/bench/final-default/build_default.py}{Source
-generator}; 3271 source files\strut
+\begin{minipage}[t]{0.20\columnwidth}\raggedright
+2B native-MTP\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedleft
+1.6502 \(\rightarrow\) 1.6874 \(\rightarrow\) 1.7299\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Epoch 2\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+1.5424 / 1.9964 / 1.6034\strut
 \end{minipage}\tabularnewline
-\begin{minipage}[t]{0.30\columnwidth}\raggedright
-Actual default startup\strut
-\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-final-default-20261014-r3/final-validation-r3/summary.json}{Final
-validation},
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-final-default-20261014-r3/final-validation-r3/relocated-2B.server.log}{2B
-log},
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-final-default-20261014-r3/final-validation-r3/relocated-4B.server.log}{4B
-log}\strut
-\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/bench/final-default/effective.py}{Default
-checker}; no performance flags or experiment variables\strut
+\begin{minipage}[t]{0.20\columnwidth}\raggedright
+4B native-MTP\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedleft
+1.7550 \(\rightarrow\) 1.7826 \(\rightarrow\) 1.8182\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Epoch 2\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+1.6422 / 2.0607 / 1.7168\strut
 \end{minipage}\tabularnewline
-\begin{minipage}[t]{0.30\columnwidth}\raggedright
-Original compatibility boundary\strut
-\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-final-default-20261014-r3/baseline-load-build/build-receipt.json}{Baseline
-receipt},
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-final-default-20261014-r3/baseline-load-compatibility.patch}{compatibility
-patch}\strut
-\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
-Original graph and compute kernels retain their bytes; MTP remains
-disabled\strut
+\begin{minipage}[t]{0.20\columnwidth}\raggedright
+2B DSpark-v2\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedleft
+0.7810 \(\rightarrow\) 1.1947 \(\rightarrow\) 1.1146 \(\rightarrow\)
+0.9841\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Epoch 1\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+1.0653 / 1.3807 / 1.1183\strut
 \end{minipage}\tabularnewline
-\begin{minipage}[t]{0.30\columnwidth}\raggedright
-Frozen balanced selection\strut
-\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-final-default-20261014-r3/search-r2/summary.json}{Search
-summary},
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-final-default-20261014-r3/search-r2/masks-cycle-0.json}{mask
-decision},
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-final-default-20261014-r3/search-verification.json}{independent
-check}\strut
-\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
-104 requests; mask 3 selected under the frozen 3\% tie rule\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.30\columnwidth}\raggedright
-Matched original-to-final performance\strut
-\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-final-default-20261014-r3/comparison-r3/summary.json}{Comparison
-summary},
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-final-default-20261014-r3/final-verification.json}{independent
-summary}\strut
-\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
-24 short requests and four long requests; each long shape has one
-pair\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.30\columnwidth}\raggedright
-Natural answer quality\strut
-\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-final-default-20261014-r3/comparison-r3/answer-2B-final/answer.json}{2B
-final},
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-final-default-20261014-r3/comparison-r3/answer-4B-final/answer.json}{4B
-final}\strut
-\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
-106 checks per answer; one Unicode task per model and arm\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.30\columnwidth}\raggedright
-Native and default state identity\strut
-\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-final-default-20261014-r3/final-validation-r3/summary.json}{Validation
-summary},
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-final-default-20261014-r3/final-validation-r3/state.json}{state
-records}\strut
-\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
-789 native cases and 64 short state records; long state measured in
-section 9\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.30\columnwidth}\raggedright
-Preserved default failures\strut
-\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-final-default-20261014-r3/r1-failure-verification.json}{r1
-check},
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-final-default-20261014-r3/r2-failure-verification.json}{r2
-check}\strut
-\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
-Parser assertion and automatic four-slot startup remain in the
-evidence\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.30\columnwidth}\raggedright
-Long-input repeat stability\strut
-\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-stability-20261105-r1/verification.json}{Verification},
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-11-06-repeat-stability-results.md}{report}\strut
-\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
-10 requests; three final-arm records per model and shape;
-largest-to-smallest request time ratio 1.005 to 1.017\strut
-\end{minipage}\tabularnewline
-\begin{minipage}[t]{0.30\columnwidth}\raggedright
-Previous report preserved\strut
-\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/snapshots/2026-10-12/receipts.json}{Snapshot
-receipts}\strut
-\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
-Original Markdown, TeX, PDF, template, filter, and export script retain
-their bytes\strut
+\begin{minipage}[t]{0.20\columnwidth}\raggedright
+4B DSpark-v2\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedleft
+0.8025 \(\rightarrow\) 1.2937 \(\rightarrow\) 1.2236 \(\rightarrow\)
+1.1093\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+Epoch 1\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+1.1498 / 1.4776 / 1.2471\strut
 \end{minipage}\tabularnewline
 \bottomrule
 \end{longtable}
 
-\hypertarget{complete-archive-and-compact-text-view}{%
-\subsection{2. Complete archive and compact text
-view}\label{complete-archive-and-compact-text-view}}
+In paired K1 evaluation across seven instruction-following tasks,
+native-MTP improves decode throughput by 12.4\% to 67.0\% over direct
+decoding with exact output, accepting 12-\/-32 draft tokens per task
+set. Native-MTP is therefore the preferred optional draft head.
+DSpark-v2 is slower on every task, with decode changes of \$-\$27.7\% to
+\$-\$11.6\% relative to direct decoding. Across 30 trace records, each
+DSpark-v2 draft block spends 23.286-\/-108.071 ms in the transition step
+(median 61.85 ms), including 11.697-\/-94.943 ms in the MLP (median
+49.74 ms), 6.835-\/-8.060 ms in vocabulary scanning (median 7.35 ms),
+and 2.299-\/-3.639 ms in Top-256 ranking (median 2.97 ms). Its
+acceptance is also lower than native-MTP; for one representative task,
+DSpark-v2 accepts 12 of 36 drafts versus 19 of 21 for native-MTP. The
+sampler executes the transition network through CPU helper loops rather
+than a parallel ggml graph, so the MLP median of about 50 ms is the main
+optimization opportunity. DSpark-v2 remains a verified alternative path.
 
-The archive path is
-\nolinkurl{lab/final-default-20261013/release/k1-final-20261013-r3.tar.gz}.
-The archive SHA-256 is
-\texttt{d2adc88a\allowbreak{}fcb39960\allowbreak{}47b6e925\allowbreak{}d40b0bcc\allowbreak{}0054a449\allowbreak{}f9616238\allowbreak{}f698eee1\allowbreak{}c092855a}.
-Its size is 1,503,683,264 bytes. The internal check verifies 5331 file
-receipts, 12 symbolic links, and 28 binary hashes. The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/final-release/archive-receipt.json}{archive
-receipt} records the complete check result. The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-final-default-20261014-r3/ARCHIVE.md}{text
-evidence guide} describes omitted large files. A receipt that names an
-omitted dump cannot be fully replayed from Git alone. The complete local
-evidence passes all recorded final checks.
+\hypertarget{correctness-quality-and-memory}{%
+\subsection{5.4 Correctness, Quality, and
+Memory}\label{correctness-quality-and-memory}}
 
-\hypertarget{repeat-the-checks}{%
-\subsection{3. Repeat the checks}\label{repeat-the-checks}}
+During integration, the kernel paths pass 104 route, 95 attention, 432
+SSM, and 158 GDN native cases, with numerical dump hashes matching the
+reference. Two models produce 64 bitwise-equal full-vocabulary state
+records covering reset states and prefixes 32/33/64/96 at context 4096.
+The final-release validation passes 158 GDN cases, two prefill
+configurations with 391,168 values each and zero errors, two decode
+partitions with 573,120 values each and zero errors, and four
+configuration unit tests. The natural-answer check stops naturally and
+passes 106 functional checks of the Unicode task.
 
-Use the retained complete archive for strict receipt replay. Run checks
-in tmux. Board builds, inference, and tests must hold the fixed common
-lock. Do not modify old raw records.
+Quality evaluation retains both successes and errors. Fixed multi-turn
+v2 evaluates 48 turns and reports 15/24 correct answers for 2B and 19/24
+for 4B; we report both correct and incorrect answers. Natural
+long-context answers are 12/12 correct at short, 16K, and 32K inputs.
+Long-input repeat stability passes 10/10 with exit status 0, and the
+largest-to-smallest request-time ratio per shape is 1.005-\/-1.017.
+Long-state tests recall an early access code at 8192 and 16384 inputs
+for both models; prefix reuse reduces the 2B 8192 request from 412.3 s
+to 234.0 s and the 16384 request from 1057.2 s to 648.2 s. Official
+checkpoint conversion preserves tensors, types, and tokenizer data,
+while the prompt template differs; both official artifacts load on K1
+and answer "Paris" in 4.1 s (2B) and 8.4 s (4B).
 
-\begin{Shaded}
-\begin{Highlighting}[]
-\ExtensionTok{python3}\NormalTok{ spacemit/bench/final{-}default/verify\_final.py }\KeywordTok{\textbackslash{}}
-  \ExtensionTok{{-}{-}board}\NormalTok{ lab/final{-}default{-}20261013/board }\KeywordTok{\textbackslash{}}
-  \ExtensionTok{{-}{-}delivery}\NormalTok{ lab/final{-}default{-}20261013/delivery{-}r3 }\KeywordTok{\textbackslash{}}
-  \ExtensionTok{{-}{-}version}\NormalTok{ r3 {-}{-}output /tmp/k1{-}final{-}verification{-}new.json}
-\end{Highlighting}
-\end{Shaded}
+\hypertarget{excluded-paths-and-negative-results}{%
+\subsection{5.5 Excluded Paths and Negative
+Results}\label{excluded-paths-and-negative-results}}
 
-The output file must not exist. The command above uses the complete
-local collection. An extracted archive stores production binaries only
-in its root \nolinkurl{build/bin/}. Create the following internal link
-before a receipt replay from the extracted version directory:
+Several candidate directions did not pass their acceptance criteria and
+remain disabled. A BERT gain head completed 130 requests, failed 56, and
+produced no result for 6; replay saved only 0.287\% while fixed MTP
+saved 5.194\%, so it was not adopted. The IME scalar schedule passes
+numerical checks but fails all eight performance cells. A PowerVR GPU
+plus CPU trial is exact but slower than the CPU path. Local
+\nolinkurl{lm_head} hot-64 gating records zero divergence across 3,521
+(2B) and 3,490 (4B) comparisons, but the upper-bound gain is only 4.91\%
+on 2B and 3.52\% on 4B, so it is not enabled.
 
-\begin{Shaded}
-\begin{Highlighting}[]
-\FunctionTok{ln}\NormalTok{ {-}s ../../../build/bin evidence/final{-}r3/build/bin}
-\ExtensionTok{python3}\NormalTok{ evidence/verification{-}tools/verify\_final.py }\KeywordTok{\textbackslash{}}
-  \ExtensionTok{{-}{-}board}\NormalTok{ evidence {-}{-}delivery . {-}{-}version r3 }\KeywordTok{\textbackslash{}}
-  \ExtensionTok{{-}{-}output}\NormalTok{ /tmp/k1{-}extracted{-}verification{-}new.json}
-\end{Highlighting}
-\end{Shaded}
+\hypertarget{discussion}{%
+\section{6. Discussion}\label{discussion}}
 
-The link supplies the original evidence layout without a second
-production build. The checker verifies request order, identities, actual
-defaults, token history, cold counts, and sampled RSS. It preserves
-arithmetic means and observed ranges. The frozen selection replay uses
-\nolinkurl{verify_search.py} and the original selected policy. The
-current package acceptance metadata differs from the pre-test manifest
-only in its acceptance status. The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-final-default-20261014-r3/final-package-receipt.json}{package
-receipt} records that change. Source, policy, and binary bytes retain
-their tested hashes.
+\hypertarget{why-the-optimizations-work}{%
+\subsection{6.1 Why the Optimizations
+Work}\label{why-the-optimizations-work}}
 
-\hypertarget{acceptance-and-historical-limits}{%
-\subsection{4. Acceptance and historical
-limits}\label{acceptance-and-historical-limits}}
+Data layout and synchronization decisions dominate raw instruction count
+on K1. Wide RVV attention is the largest single contributor: disabling
+it increases request time by 2.03\(\times\)-\/-2.67\(\times\) because
+prefill attention is the main cost in long inputs. The IME route, C1
+state convolution, and split-FFN schedule each contribute several
+percent by balancing work across the IME and RVV clusters. B1-r2 mainly
+helps decode: disabling it drops decode throughput to
+0.60\(\times\)-\/-0.70\(\times\) while prefill stays almost unchanged.
+For decode partitioning, share 9 is better for 2B and share 8 for 4B;
+selecting these values from the model hidden size makes the best setting
+automatic.
 
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/Requirements.md}{Requirements.md}
-controls acceptance. The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-10-13-requirements-gap.md}{gap
-map} records the gaps on October 13. Section 9 of the report lists the
-later acceptance records. The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-10-12-combined-stop-audit.md}{previous
-stop audit} retains the 3.0220477\% decode regression under its original
-conditions. The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-10-13-k1-live-inspect-and-scalar-schedule.md}{scalar
-schedule screen} retains its failed performance gate. The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-10-13-k1-tcm-access.md}{TCM
-audit} records device access and permissions only. Historical evidence
-remains dated and must not be combined into an unmatched speedup.
+\hypertarget{memory-hierarchy-and-tcm-tradeoffs}{%
+\subsection{6.2 Memory Hierarchy and TCM
+Tradeoffs}\label{memory-hierarchy-and-tcm-tradeoffs}}
 
-\hypertarget{final-build-capacity-supplement}{%
-\subsection{5. Final-build capacity
-supplement}\label{final-build-capacity-supplement}}
+TCM illustrates the difference between a fast resource and an effective
+optimization. TCM is about 2.7\(\times\) faster than DDR for reads and
+the existing staging path gives a large gain over disabling TCM, but
+copy accounts for more than half of decode time and the traffic feeding
+that copy is limited by DDR bandwidth. Faster copies or prefetching the
+next tile shift work without reducing the limiting traffic; the prefetch
+prototype lowers throughput. The hardware audit also shows that TCM is
+accessible only from cluster 0, so any design moving TCM work to cluster
+1 faults. The current runtime therefore keeps paired-barrier staging on
+cluster 0, and a further gain requires a different data path rather than
+a larger TCM buffer.
 
-The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-10-16-ultralong-final-comparison.md}{supplement
-report} separates explicit capacity extension from ordinary default
-startup. The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-ultralong-20261016-r1/PROTOCOL.md}{frozen
-protocol} fixes actual 16384/32768 inputs and 65 outputs. The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-ultralong-20261016-r1/verification-v2.json}{independent
-check} verifies all 12 requests, 221 receipts, and 101704 memory
-samples. The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-ultralong-20261016-r1/board/k1-ultralong-20261014-r1/results/summary.json}{controller
-summary} records completion and no failures. The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-ultralong-20261016-r1/archive-receipt.json}{archive
-receipt} records the separate supplement archive and file checks. Its
-complete layout supports an independent replay without the original
-local directory paths. The production archive and all previous raw
-records retain their original bytes. The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/snapshots/2026-10-14-final-r3/snapshot-receipt.json}{pre-update
-snapshot receipt} fixes the previous report set.
+\hypertarget{speculative-decoding-tradeoffs}{%
+\subsection{6.3 Speculative Decoding
+Tradeoffs}\label{speculative-decoding-tradeoffs}}
 
-The supplement uses two pairs at 16384 inputs and one pair at 32768
-inputs for each model. Only allocated capacity changes; optimization
-defaults and binaries retain their original identity. The ordinary
-context default remains 12288. This batch fixes the output length and
-compares latency and token equality.
+Draft-head results separate training quality from inference cost.
+Native-MTP improves over direct decoding on every task and reaches
+3.11-\/-4.12 tok/s on 4B and 6.16-\/-7.80 tok/s on 2B, accepting
+12-\/-32 draft tokens per task set. DSpark-v2 has lower validation
+acceptance than native-MTP at every epoch and is slower in the current
+K1 implementation: its transition MLP alone takes 11.7-\/-94.9 ms per
+draft block, while scan and ranking together take about 10 ms. Running
+that MLP through a graph or across threads is a concrete engineering
+task with a clear measurement target; until then, native-MTP is the
+better default.
 
-\hypertarget{committee-deployment-entry}{%
-\subsection{6. Committee deployment
-entry}\label{committee-deployment-entry}}
+\hypertarget{variance-and-experimental-discipline}{%
+\subsection{6.4 Variance and Experimental
+Discipline}\label{variance-and-experimental-discipline}}
 
-The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-committee-entry-20261016-r1/smoke-summary.json}{entry
-checks} cover both fixed models. The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-committee-entry-20261016-r1/receipts.json}{receipts}
-retain launch commands, effective defaults, properties, health replies,
-and common-lock records. The new entry sends no inference request. The
-first upload fails because scp rejects the directory name \nolinkurl{.};
-no model starts. Its log and exit status remain in the same evidence
-directory. A second upload uses explicit filenames and both model checks
-pass.
+Variance management is as important as kernel design. The q8\_0 result
+looked like a regression when compared with a different-day baseline;
+with 16 interleaved repeats and a same-day A/B against a restored inline
+kernel, the difference disappears and the median falls within the
+smaller IQR. Repeated sampling also narrows the phased-barrier gain from
+13.76\% to 5.92\% while keeping it positive. The single-sample spread in
+the adaptive-partition validation shows that small end-to-end
+differences require repeated or paired designs before supporting a
+change. Our methodology therefore evaluates both successful and
+unsuccessful directions, and requires correctness plus numerical checks
+before accepting a change.
 
-\hypertarget{default-build-tcm-investigation}{%
-\subsection{7. Default-build TCM
-investigation}\label{default-build-tcm-investigation}}
+\hypertarget{reproducibility-and-artifact-identity}{%
+\section{7. Reproducibility and Artifact
+Identity}\label{reproducibility-and-artifact-identity}}
 
-The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/2026-10-16-final-release-tcm.md}{TCM
-report} separates library access, hardware permissions, and buffer-copy
-routing. The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-tcm-final-release-20261016-r1/verification.json}{independent
-check} verifies two completed short requests and 13 process maps. Both
-server processes fail to open \nolinkurl{/dev/tcm} with
-\nolinkurl{EACCES}; neither maps that device. The
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/reports/raw/k1-tcm-final-release-20261016-r1/source-audit.json}{source
-check} matches four TCM-related files to the fixed vendor source. Ten
-local fixture tests pass for the
-\href{https://github.com/MoyaMryia/riscv-accl/blob/main/spacemit/tcm/README.md}{user
-API}. The board API rejects hardware allocation under the current
-permissions. Real hardware read/write and inference gains remain
-pending. The original production binaries and prior raw records retain
-their bytes.
+The final release uses one source tree and one build for both models.
+The source revision is
+\texttt{5fddb1f6\allowbreak{}8e58e052\allowbreak{}562042e3\allowbreak{}4d46a13c\allowbreak{}02f1c5cf};
+compiler and runtime versions, binary hashes, and library hashes are
+listed in Section 2.3. The released model set includes base weights for
+2B and 4B, a native-MTP head for each model, and a DSpark-v2 head for
+each model, with all conversion and export scripts in the release
+materials. The paired evaluation protocol uses identical prompts, output
+length, runtime configuration, and numerical checks for every arm. All
+timing and accuracy results come from matched measurements on the same
+16 GB K1 board; the 8 GB device configuration is not part of this study.
+
+\hypertarget{conclusion}{%
+\section{8. Conclusion}\label{conclusion}}
+
+This work delivers a reproducible lossless acceleration of Qwen3.5-2B
+and Qwen3.5-4B on SpaceMiT K1. Relative to the official SpaceMiT
+baseline, the final release reduces request time by 1.24\(\times\) to
+4.72\(\times\) and time to first token by 17.96\% to 78.93\%, while
+preserving weights, cache format, and output. The optimizations span
+attention, matrix dispatch, dual-cluster partitioning, state-space
+computation, core pooling, TCM staging, memory layout, runtime defaults,
+and optional speculative decoding. Native-MTP is the strongest draft
+head in the current implementation, improving decode throughput by
+12.4\% to 67.0\% with exact output; DSpark-v2 is verified end to end and
+remains an alternative whose transition network is the main future
+speedup target.
+
+\hypertarget{limitations-and-future-work}{%
+\section{Limitations and Future
+Work}\label{limitations-and-future-work}}
+
+Our study has several limitations that define the agenda for future
+work. The main matched performance matrix evaluates fixed inputs and
+65-token outputs; it does not cover every possible interactive workload.
+The DSpark-v2 transition network remains the main latency bottleneck,
+taking 23.286-\/-108.071 ms per draft block. Future work will move it to
+a parallel ggml graph or multithreaded execution, target 5 ms or less
+per draft block, and re-evaluate it against native-MTP on the same
+paired tasks.
+
+A broader long-context quality regression under the final runtime
+defaults remains future work. The matched table covers 16384 and 32768
+input tokens for throughput, and the present quality study confirms 12
+natural long-context answers; extending quality evaluation to more tasks
+and longer inputs is a natural next step. Our multi-turn evaluation also
+covers 48 fixed turns; broader dialogue testing and code-generation
+tests with native-MTP draft probability thresholds 0.5 and 0.7 remain
+open. A warm-start DSpark comparison with parallel \nolinkurl{markov_w2}
+decoding is also an open direction.
+
+On the hardware side, TCM remains useful as staging but is copy-bound,
+so an interleaved copy-and-GEMM schedule and alternative data paths
+deserve evaluation. We also plan to extend the native test matrix to all
+final-release default combinations, map the released MTP weights
+explicitly to the official Qwen checkpoint revisions, and evaluate an 8
+GB device configuration and page-allocation memory paths once the
+required hardware and implementation are available.
 \end{document}

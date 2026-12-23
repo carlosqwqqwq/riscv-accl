@@ -170,7 +170,7 @@ Table 2 lists every optimization in the final release, its mechanism, and its me
 | 6 | IME route 3 | Dispatch bypasses unnecessary staging/copy for supported shapes; fallback retains original | Disabling: request time +7.5% / +8.3% |
 | 7 | C1 state convolution | Hybrid state-convolution layout with state/reset preservation and fallback | Disabling: request time +5.7% / +4.4% |
 | 8 | C2-r2 recurrent prefill fusion | Keeps two recurrent-state segments in registers | One-token TTFT −4.35%–5.95% |
-| 9 | Dual-cluster matrix partitioning | SplitDuo/SplitFour/SplitHead; prefill share 6; decode share 8 (4B) / 9 (2B); verify 8; split MTP; zero-spill partition | FFN decode +5.41% / +9.89%; all-matrix decode +5.83% / +13.45%; prefill check 391,168 values, 0 errors |
+| 9 | Dual-cluster matrix partitioning | SplitDuo / SplitFour / SplitHead; prefill share 6; decode share 8 (4B) / 9 (2B); verify 8; split MTP; zero-spill partition | FFN decode +5.41% / +9.89%; all-matrix decode +5.83% / +13.45%; prefill check 391,168 values, 0 errors |
 | 10 | Phased barrier | Bounded spin + futex for IME matmul rows ≥ 8; pure pause otherwise | 4B 8192/32 prefill 10.90 → 12.40 (+13.76%); repeat 12.311 → 13.040 (+5.92%) |
 | 11 | L1D K chunking and direct short-batch IME1 | 16-column K chunks; direct M4 for heights 2–4 | 4B 8192/32 prefill +6.27%; direct M4 skips TCM copy/wait |
 | 12 | Short-batch weight-reuse fix | Column split with RowStep 1 for 2–15 rows | Removes fourfold repeated weight loads in short batches |
