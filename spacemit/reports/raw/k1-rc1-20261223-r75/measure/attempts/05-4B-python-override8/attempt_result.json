@@ -1,0 +1,53 @@
+{
+  "cell_id": "05-4B-python-override8",
+  "status": "passed",
+  "failure_reason": null,
+  "memory": {
+    "scope_limit": 6999998464,
+    "swap_limit": 0,
+    "idle": 811413504,
+    "poll_s": 0.05,
+    "scope_sample_peak": 3763621888,
+    "hwm": 6265868288,
+    "used_peak": 4559622144,
+    "scope_kernel_peak": 3763621888,
+    "scope_peak": 3763621888,
+    "packed": 270950400
+  },
+  "client_exit": 0,
+  "server_exit": 0,
+  "metrics": {
+    "peak_vmhwm_kib": 6119012,
+    "server_lifetime_ms": 23399.71745799994
+  },
+  "quality": {
+    "turns": [
+      {
+        "reply": "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")",
+        "correct": true,
+        "metrics": {
+          "cache_n": 0,
+          "prompt_n": 68,
+          "prompt_ms": 5686.53,
+          "prompt_per_token_ms": 83.62544117647059,
+          "prompt_per_second": 11.958083400597552,
+          "predicted_n": 20,
+          "predicted_ms": 5308.312,
+          "predicted_per_token_ms": 265.4156,
+          "predicted_per_second": 3.7676760521988912,
+          "draft_n": 18,
+          "draft_n_accepted": 16,
+          "first_accepted": 16,
+          "replay_batches": 0,
+          "target_rows": 24,
+          "target_batches": 6
+        },
+        "client_ttft_ms": 5691.271140007302,
+        "client_total_ms": 11002.814122010022
+      }
+    ],
+    "correct": true
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-rc1-20261223-r75/main/build/bin/libggml-cpu.so.0.16.0",
+  "split_calls_layer0": 0
+}

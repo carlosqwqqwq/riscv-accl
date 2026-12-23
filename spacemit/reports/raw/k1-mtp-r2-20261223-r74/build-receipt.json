@@ -1,0 +1,7 @@
+{
+  "run": "k1-mtp-r2-20261223-r74",
+  "libggml_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+  "libllama_sha256": "caa9521633a9016aa38edc062c3bcf202c7cc295e7adaf089f54524bc51740df",
+  "libllama_common_sha256": "ee94a77eec23e5163398acb83856b45e451856c673996d86c6b4542403bd81ef",
+  "build_bin": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-r2-20261223-r74/main/build/bin"
+}

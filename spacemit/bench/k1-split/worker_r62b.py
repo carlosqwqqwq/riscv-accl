@@ -130,7 +130,8 @@ def split_settings(cell):
         native = env.get('SPINE_K1_NATIVE_POOL', '1') != '0'
         mode = env.get('SPINE_K1_SPLIT_FFN', '2')
         prefill = _parse_share(env, 'SPINE_K1_SPLIT_PREFILL', 6)
-        decode = _parse_share(env, 'SPINE_K1_SPLIT_DECODE', 8)
+        decode_default = 9 if cell.get('model') == '2B' else 8
+        decode = _parse_share(env, 'SPINE_K1_SPLIT_DECODE', decode_default)
         head_decode = _parse_share(env, 'SPINE_K1_SPLIT_HEAD_DECODE', decode)
         verify = _parse_share(env, 'SPINE_K1_SPLIT_VERIFY', 8)
         pack = env.get('SPINE_K1_SPLIT_PACK', '1' if native else '0')

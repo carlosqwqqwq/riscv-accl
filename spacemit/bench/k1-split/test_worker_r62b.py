@@ -51,6 +51,13 @@ class WorkerR62bMtpTests(unittest.TestCase):
         mode, prefill, decode, head_decode, verify, pack, split_mtp = w.split_settings(cell)
         self.assertEqual((mode, prefill, decode, verify), ('2', 6, 8, 8))
         self.assertEqual(split_mtp, '1')
+        cell_2b = {'split_defaults': True, 'model': '2B', 'env_extra': {}}
+        mode, prefill, decode, head_decode, verify, pack, split_mtp = w.split_settings(cell_2b)
+        self.assertEqual((mode, prefill, decode, head_decode, verify), ('2', 6, 9, 9, 8))
+        cell_4b = {'split_defaults': True, 'model': '4B', 'env_extra': {}}
+        self.assertEqual(w.split_settings(cell_4b)[2], 8)
+        override = {'split_defaults': True, 'model': '2B', 'env_extra': {'SPINE_K1_SPLIT_DECODE': '8'}}
+        self.assertEqual(w.split_settings(override)[2], 8)
 
     def test_mtp_rows_early_stop_empty_and_multi(self):
         metrics = {'draft_n': 0, 'draft_n_accepted': 0, 'predicted_n': 5}

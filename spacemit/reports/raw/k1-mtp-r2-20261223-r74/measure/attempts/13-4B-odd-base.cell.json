@@ -1,0 +1,34 @@
+{
+  "cell_id": "13-4B-odd-base",
+  "group": "4B-odd",
+  "kind": "chat",
+  "model": "4B",
+  "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf",
+  "arm": "base",
+  "threads": 8,
+  "kv_type": "f16",
+  "prompt_tokens": 0,
+  "n_predict": 128,
+  "context": 12288,
+  "port": 18912,
+  "deadline_s": 300,
+  "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+  "env_extra": {
+    "LLAMA_TRACE": "1",
+    "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+    "SPINE_K1_SPLIT_VERIFY": "8",
+    "SPINE_K1_IME_DIRECT_M4": "1",
+    "SPINE_K1_K_CHUNK": "16",
+    "SPINE_SPEC_RS": "0",
+    "SPINE_K1_SPLIT_MTP": "0"
+  },
+  "chatml_nothink": true,
+  "split_defaults": true,
+  "compact_defaults": true,
+  "turns": [
+    [
+      "List the first twelve positive odd numbers in ascending order. Use a comma and a space between numbers. Output only the list. Do not add a period.",
+      "1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23"
+    ]
+  ]
+}

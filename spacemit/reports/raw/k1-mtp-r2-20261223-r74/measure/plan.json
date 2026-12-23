@@ -1,0 +1,1018 @@
+{
+  "retry_count": 1,
+  "cells": [
+    {
+      "cell_id": "01-4B-zh-base",
+      "group": "4B-zh",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18900,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "0",
+        "SPINE_K1_SPLIT_MTP": "0"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "请将下列通知中的“星期一”改为“星期三”。只输出修改后的通知，保留原文的其他内容和标点。\n\n图书馆将于星期一上午九点开放。请读者从东门进入，携带有效证件。",
+          "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。"
+        ]
+      ]
+    },
+    {
+      "cell_id": "02-4B-zh-native-r1",
+      "group": "4B-zh",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf",
+      "arm": "native-r1",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18901,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "请将下列通知中的“星期一”改为“星期三”。只输出修改后的通知，保留原文的其他内容和标点。\n\n图书馆将于星期一上午九点开放。请读者从东门进入，携带有效证件。",
+          "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "03-4B-zh-native-r2",
+      "group": "4B-zh",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-r2-20261223-r74/models/4B-r2-native-mtp-d2t64k.gguf",
+      "arm": "native-r2",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18902,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "请将下列通知中的“星期一”改为“星期三”。只输出修改后的通知，保留原文的其他内容和标点。\n\n图书馆将于星期一上午九点开放。请读者从东门进入，携带有效证件。",
+          "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "04-4B-zh-dspark-v2",
+      "group": "4B-zh",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-r2-20261223-r74/models/4B-dspark-v2-e1-d2t64k.gguf",
+      "arm": "dspark-v2",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18903,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1",
+        "SPINE_SPEC_DSPARK": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "请将下列通知中的“星期一”改为“星期三”。只输出修改后的通知，保留原文的其他内容和标点。\n\n图书馆将于星期一上午九点开放。请读者从东门进入，携带有效证件。",
+          "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "05-4B-python-base",
+      "group": "4B-python",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18904,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "0",
+        "SPINE_K1_SPLIT_MTP": "0"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "Convert the following Python calls to use double quotes instead of single quotes. Keep the same indentation and line breaks. Output only the four lines of Python code. Do not use Markdown.\n\nprint('start')\nprint('read')\nprint('write')\nprint('done')",
+          "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")"
+        ]
+      ]
+    },
+    {
+      "cell_id": "06-4B-python-native-r1",
+      "group": "4B-python",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf",
+      "arm": "native-r1",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18905,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "Convert the following Python calls to use double quotes instead of single quotes. Keep the same indentation and line breaks. Output only the four lines of Python code. Do not use Markdown.\n\nprint('start')\nprint('read')\nprint('write')\nprint('done')",
+          "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "07-4B-python-native-r2",
+      "group": "4B-python",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-r2-20261223-r74/models/4B-r2-native-mtp-d2t64k.gguf",
+      "arm": "native-r2",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18906,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "Convert the following Python calls to use double quotes instead of single quotes. Keep the same indentation and line breaks. Output only the four lines of Python code. Do not use Markdown.\n\nprint('start')\nprint('read')\nprint('write')\nprint('done')",
+          "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "08-4B-python-dspark-v2",
+      "group": "4B-python",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-r2-20261223-r74/models/4B-dspark-v2-e1-d2t64k.gguf",
+      "arm": "dspark-v2",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18907,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1",
+        "SPINE_SPEC_DSPARK": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "Convert the following Python calls to use double quotes instead of single quotes. Keep the same indentation and line breaks. Output only the four lines of Python code. Do not use Markdown.\n\nprint('start')\nprint('read')\nprint('write')\nprint('done')",
+          "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "09-4B-months-base",
+      "group": "4B-months",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18908,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "0",
+        "SPINE_K1_SPLIT_MTP": "0"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "List the full English names of the twelve months in calendar order. Use a comma and a space between names. Output only the list. Do not add a period.",
+          "January, February, March, April, May, June, July, August, September, October, November, December"
+        ]
+      ]
+    },
+    {
+      "cell_id": "10-4B-months-native-r1",
+      "group": "4B-months",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf",
+      "arm": "native-r1",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18909,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "List the full English names of the twelve months in calendar order. Use a comma and a space between names. Output only the list. Do not add a period.",
+          "January, February, March, April, May, June, July, August, September, October, November, December"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "11-4B-months-native-r2",
+      "group": "4B-months",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-r2-20261223-r74/models/4B-r2-native-mtp-d2t64k.gguf",
+      "arm": "native-r2",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18910,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "List the full English names of the twelve months in calendar order. Use a comma and a space between names. Output only the list. Do not add a period.",
+          "January, February, March, April, May, June, July, August, September, October, November, December"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "12-4B-months-dspark-v2",
+      "group": "4B-months",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-r2-20261223-r74/models/4B-dspark-v2-e1-d2t64k.gguf",
+      "arm": "dspark-v2",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18911,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1",
+        "SPINE_SPEC_DSPARK": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "List the full English names of the twelve months in calendar order. Use a comma and a space between names. Output only the list. Do not add a period.",
+          "January, February, March, April, May, June, July, August, September, October, November, December"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "13-4B-odd-base",
+      "group": "4B-odd",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18912,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "0",
+        "SPINE_K1_SPLIT_MTP": "0"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "List the first twelve positive odd numbers in ascending order. Use a comma and a space between numbers. Output only the list. Do not add a period.",
+          "1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23"
+        ]
+      ]
+    },
+    {
+      "cell_id": "14-4B-odd-native-r1",
+      "group": "4B-odd",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r60/models/4B-orig-d2t64k.gguf",
+      "arm": "native-r1",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18913,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "List the first twelve positive odd numbers in ascending order. Use a comma and a space between numbers. Output only the list. Do not add a period.",
+          "1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "15-4B-odd-native-r2",
+      "group": "4B-odd",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-r2-20261223-r74/models/4B-r2-native-mtp-d2t64k.gguf",
+      "arm": "native-r2",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18914,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "List the first twelve positive odd numbers in ascending order. Use a comma and a space between numbers. Output only the list. Do not add a period.",
+          "1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "16-4B-odd-dspark-v2",
+      "group": "4B-odd",
+      "kind": "chat",
+      "model": "4B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-r2-20261223-r74/models/4B-dspark-v2-e1-d2t64k.gguf",
+      "arm": "dspark-v2",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18915,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1",
+        "SPINE_SPEC_DSPARK": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "List the first twelve positive odd numbers in ascending order. Use a comma and a space between numbers. Output only the list. Do not add a period.",
+          "1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "17-2B-zh-base",
+      "group": "2B-zh",
+      "kind": "chat",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r61/models/2B-orig-d2t64k.gguf",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18916,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_K1_SPLIT_DECODE": "9",
+        "SPINE_SPEC_RS": "0",
+        "SPINE_K1_SPLIT_MTP": "0"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "请将下列通知中的“星期一”改为“星期三”。只输出修改后的通知，保留原文的其他内容和标点。\n\n图书馆将于星期一上午九点开放。请读者从东门进入，携带有效证件。",
+          "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。"
+        ]
+      ]
+    },
+    {
+      "cell_id": "18-2B-zh-native-r1",
+      "group": "2B-zh",
+      "kind": "chat",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r61/models/2B-orig-d2t64k.gguf",
+      "arm": "native-r1",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18917,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_K1_SPLIT_DECODE": "9",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "请将下列通知中的“星期一”改为“星期三”。只输出修改后的通知，保留原文的其他内容和标点。\n\n图书馆将于星期一上午九点开放。请读者从东门进入，携带有效证件。",
+          "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "19-2B-zh-native-r2",
+      "group": "2B-zh",
+      "kind": "chat",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-r2-20261223-r74/models/2B-r2-native-mtp-d2t64k.gguf",
+      "arm": "native-r2",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18918,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_K1_SPLIT_DECODE": "9",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "请将下列通知中的“星期一”改为“星期三”。只输出修改后的通知，保留原文的其他内容和标点。\n\n图书馆将于星期一上午九点开放。请读者从东门进入，携带有效证件。",
+          "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "20-2B-zh-dspark-v2",
+      "group": "2B-zh",
+      "kind": "chat",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-r2-20261223-r74/models/2B-dspark-v2-e1-d2t64k.gguf",
+      "arm": "dspark-v2",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18919,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_K1_SPLIT_DECODE": "9",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1",
+        "SPINE_SPEC_DSPARK": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "请将下列通知中的“星期一”改为“星期三”。只输出修改后的通知，保留原文的其他内容和标点。\n\n图书馆将于星期一上午九点开放。请读者从东门进入，携带有效证件。",
+          "图书馆将于星期三上午九点开放。请读者从东门进入，携带有效证件。"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "21-2B-python-base",
+      "group": "2B-python",
+      "kind": "chat",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r61/models/2B-orig-d2t64k.gguf",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18920,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_K1_SPLIT_DECODE": "9",
+        "SPINE_SPEC_RS": "0",
+        "SPINE_K1_SPLIT_MTP": "0"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "Convert the following Python calls to use double quotes instead of single quotes. Keep the same indentation and line breaks. Output only the four lines of Python code. Do not use Markdown.\n\nprint('start')\nprint('read')\nprint('write')\nprint('done')",
+          "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")"
+        ]
+      ]
+    },
+    {
+      "cell_id": "22-2B-python-native-r1",
+      "group": "2B-python",
+      "kind": "chat",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r61/models/2B-orig-d2t64k.gguf",
+      "arm": "native-r1",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18921,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_K1_SPLIT_DECODE": "9",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "Convert the following Python calls to use double quotes instead of single quotes. Keep the same indentation and line breaks. Output only the four lines of Python code. Do not use Markdown.\n\nprint('start')\nprint('read')\nprint('write')\nprint('done')",
+          "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "23-2B-python-native-r2",
+      "group": "2B-python",
+      "kind": "chat",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-r2-20261223-r74/models/2B-r2-native-mtp-d2t64k.gguf",
+      "arm": "native-r2",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18922,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_K1_SPLIT_DECODE": "9",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "Convert the following Python calls to use double quotes instead of single quotes. Keep the same indentation and line breaks. Output only the four lines of Python code. Do not use Markdown.\n\nprint('start')\nprint('read')\nprint('write')\nprint('done')",
+          "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "24-2B-python-dspark-v2",
+      "group": "2B-python",
+      "kind": "chat",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-r2-20261223-r74/models/2B-dspark-v2-e1-d2t64k.gguf",
+      "arm": "dspark-v2",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18923,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_K1_SPLIT_DECODE": "9",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1",
+        "SPINE_SPEC_DSPARK": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "Convert the following Python calls to use double quotes instead of single quotes. Keep the same indentation and line breaks. Output only the four lines of Python code. Do not use Markdown.\n\nprint('start')\nprint('read')\nprint('write')\nprint('done')",
+          "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "25-2B-months-base",
+      "group": "2B-months",
+      "kind": "chat",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r61/models/2B-orig-d2t64k.gguf",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18924,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_K1_SPLIT_DECODE": "9",
+        "SPINE_SPEC_RS": "0",
+        "SPINE_K1_SPLIT_MTP": "0"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "List the full English names of the twelve months in calendar order. Use a comma and a space between names. Output only the list. Do not add a period.",
+          "January, February, March, April, May, June, July, August, September, October, November, December"
+        ]
+      ]
+    },
+    {
+      "cell_id": "26-2B-months-native-r1",
+      "group": "2B-months",
+      "kind": "chat",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-20261222-r61/models/2B-orig-d2t64k.gguf",
+      "arm": "native-r1",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18925,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_K1_SPLIT_DECODE": "9",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "List the full English names of the twelve months in calendar order. Use a comma and a space between names. Output only the list. Do not add a period.",
+          "January, February, March, April, May, June, July, August, September, October, November, December"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "27-2B-months-native-r2",
+      "group": "2B-months",
+      "kind": "chat",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-r2-20261223-r74/models/2B-r2-native-mtp-d2t64k.gguf",
+      "arm": "native-r2",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18926,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_K1_SPLIT_DECODE": "9",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "List the full English names of the twelve months in calendar order. Use a comma and a space between names. Output only the list. Do not add a period.",
+          "January, February, March, April, May, June, July, August, September, October, November, December"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    },
+    {
+      "cell_id": "28-2B-months-dspark-v2",
+      "group": "2B-months",
+      "kind": "chat",
+      "model": "2B",
+      "model_path": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-r2-20261223-r74/models/2B-dspark-v2-e1-d2t64k.gguf",
+      "arm": "dspark-v2",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "n_predict": 128,
+      "context": 12288,
+      "port": 18927,
+      "deadline_s": 300,
+      "expected_cpu_sha256": "76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829",
+      "env_extra": {
+        "LLAMA_TRACE": "1",
+        "SPINE_K1_BARRIER_PREFILL_SPIN": "2000",
+        "SPINE_K1_SPLIT_VERIFY": "8",
+        "SPINE_K1_IME_DIRECT_M4": "1",
+        "SPINE_K1_K_CHUNK": "16",
+        "SPINE_K1_SPLIT_DECODE": "9",
+        "SPINE_SPEC_RS": "1",
+        "SPINE_K1_SPLIT_MTP": "1",
+        "SPINE_SPEC_DSPARK": "1"
+      },
+      "chatml_nothink": true,
+      "split_defaults": true,
+      "compact_defaults": true,
+      "turns": [
+        [
+          "List the full English names of the twelve months in calendar order. Use a comma and a space between names. Output only the list. Do not add a period.",
+          "January, February, March, April, May, June, July, August, September, October, November, December"
+        ]
+      ],
+      "mtp_max": 3,
+      "mtp_p_min": 0.0
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "planned": 3,
+  "counts": {
+    "passed": 3,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "gate_passed": true,
+  "arm_summaries": [],
+  "records": [
+    {
+      "cell_id": "01-4B-py-base",
+      "group": "smoke-4B-py",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "base",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6010760,
+        "server_lifetime_ms": 25850.948501029052
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 68,
+              "prompt_ms": 5679.711,
+              "prompt_per_token_ms": 83.52516176470589,
+              "prompt_per_second": 11.972440147042692,
+              "predicted_n": 20,
+              "predicted_ms": 4529.625,
+              "predicted_per_token_ms": 226.48125,
+              "predicted_per_second": 4.415376548831305,
+              "draft_n": 15,
+              "draft_n_accepted": 15,
+              "first_accepted": 15,
+              "replay_batches": 0,
+              "target_rows": 20,
+              "target_batches": 5
+            },
+            "client_ttft_ms": 5685.168552037794,
+            "client_total_ms": 10219.976324995514
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "02-4B-py-native-r2",
+      "group": "smoke-4B-py",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "native-rs3",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6118512,
+        "server_lifetime_ms": 33189.23823401565
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 68,
+              "prompt_ms": 5743.456,
+              "prompt_per_token_ms": 84.46258823529412,
+              "prompt_per_second": 11.839561406929905,
+              "predicted_n": 20,
+              "predicted_ms": 5273.241,
+              "predicted_per_token_ms": 263.66205,
+              "predicted_per_second": 3.7927339182866855,
+              "draft_n": 18,
+              "draft_n_accepted": 16,
+              "first_accepted": 16,
+              "replay_batches": 0,
+              "target_rows": 24,
+              "target_batches": 6
+            },
+            "client_ttft_ms": 5747.788695036434,
+            "client_total_ms": 11023.539309040643
+          }
+        ],
+        "correct": true
+      }
+    },
+    {
+      "cell_id": "03-4B-py-dspark-v2",
+      "group": "smoke-4B-py",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "dspark-v2",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6133552,
+        "server_lifetime_ms": 37775.87929996662
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 68,
+              "prompt_ms": 5649.285,
+              "prompt_per_token_ms": 83.0777205882353,
+              "prompt_per_second": 12.0369214865244,
+              "predicted_n": 20,
+              "predicted_ms": 7993.15,
+              "predicted_per_token_ms": 399.65749999999997,
+              "predicted_per_second": 2.5021424594809307,
+              "draft_n": 27,
+              "draft_n_accepted": 11,
+              "first_accepted": 11,
+              "replay_batches": 0,
+              "target_rows": 36,
+              "target_batches": 9
+            },
+            "client_ttft_ms": 5654.296220978722,
+            "client_total_ms": 13652.974521974102
+          }
+        ],
+        "correct": true
+      }
+    }
+  ]
+}

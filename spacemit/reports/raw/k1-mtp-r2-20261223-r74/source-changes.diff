@@ -1,0 +1,804 @@
+diff --git a/ggml/src/ggml-cpu/spacemit/ime.cpp b/ggml/src/ggml-cpu/spacemit/ime.cpp
+index 8e95a54..68393a1 100644
+--- a/ggml/src/ggml-cpu/spacemit/ime.cpp
++++ b/ggml/src/ggml-cpu/spacemit/ime.cpp
+@@ -1865,32 +1865,78 @@ static bool eligible(const ggml_tensor * w) {
+     return false;
+ }
+ 
++static int parse_share(const char * env_name, int def_val);
+ static int parse_share(const char * env_name, int def_val);
+ static int prefill_share();
+-static int decode_share();
+-static int head_decode_share();
+ static int verify_share();
+ constexpr int split_den = 16;
+ 
++static int model_hidden(const ggml_tensor * w) {
++    const bool is_2b = w->ne[0] == 2048 || w->ne[1] == 2048;
++    const bool is_4b = w->ne[0] == 2560 || w->ne[1] == 2560;
++    GGML_ASSERT(is_2b != is_4b);
++    return is_2b ? 2048 : 2560;
++}
++
++static int decode_share_env() {
++    static const int value = [] {
++        if (std::getenv("SPINE_K1_SPLIT_DECODE") == nullptr) {
++            return -1;
++        }
++        return parse_share("SPINE_K1_SPLIT_DECODE", -1);
++    }();
++    return value;
++}
++
++static int head_decode_share_env() {
++    static const int value = [] {
++        if (std::getenv("SPINE_K1_SPLIT_HEAD_DECODE") == nullptr) {
++            return -1;
++        }
++        return parse_share("SPINE_K1_SPLIT_HEAD_DECODE", -1);
++    }();
++    return value;
++}
++
++// Decode split is model-aware when the environment does not override it:
++// 2B uses 9/16 and 4B uses 8/16 (r58split; r75 paired check).
++static int decode_share_for(const ggml_tensor * w) {
++    const int env = decode_share_env();
++    if (env >= 0) {
++        return env;
++    }
++    return model_hidden(w) == 2048 ? 9 : 8;
++}
++
++static int head_decode_share_for(const ggml_tensor * w) {
++    const int env = head_decode_share_env();
++    if (env >= 0) {
++        return env;
++    }
++    return decode_share_for(w);
++}
++
+ static int prefill_rvv_tiles(int n) {
+     return (n / width) * prefill_share() / split_den;
+ }
+ 
+-static int decode_rvv_tiles(int n, bool output) {
+-    return (n / width) * (output ? head_decode_share() : decode_share()) / split_den;
++static int decode_rvv_tiles(const ggml_tensor * w, bool output) {
++    const int n = w->ne[1];
++    return (n / width) * (output ? head_decode_share_for(w) : decode_share_for(w)) / split_den;
+ }
+ 
+ static int verify_rvv_tiles(int n) {
+     return (n / width) * verify_share() / split_den;
+ }
+ 
+-static int pack_rvv_tiles(int n, bool output) {
+-    return output ? decode_rvv_tiles(n, true)
+-                  : std::max({decode_rvv_tiles(n, false), prefill_rvv_tiles(n), verify_rvv_tiles(n)});
++static int pack_rvv_tiles(const ggml_tensor * w, bool output) {
++    const int n = w->ne[1];
++    return output ? decode_rvv_tiles(w, true)
++                  : std::max({decode_rvv_tiles(w, false), prefill_rvv_tiles(n), verify_rvv_tiles(n)});
+ }
+ 
+-static int rvv_first_col(int n, bool output) {
+-    return n - pack_rvv_tiles(n, output) * width;
++static int rvv_first_col(const ggml_tensor * w, bool output) {
++    return w->ne[1] - pack_rvv_tiles(w, output) * width;
+ }
+ 
+ static bool compact_layers() {
+@@ -1906,23 +1952,24 @@ static bool compact_layers() {
+ }
+ 
+ // Decode uses decode_rvv_tiles; verify uses verify_rvv_tiles; prefill uses prefill_rvv_tiles.
+-static int ime_columns(int n, bool output) {
++static int ime_columns(const ggml_tensor * w, bool output) {
++    const int n = w->ne[1];
+     if (output) {
+-        return n - decode_rvv_tiles(n, true) * width;
++        return n - decode_rvv_tiles(w, true) * width;
+     }
+     return compact_layers()
+-        ? n - std::min({decode_rvv_tiles(n, false), prefill_rvv_tiles(n), verify_rvv_tiles(n)}) * width
++        ? n - std::min({decode_rvv_tiles(w, false), prefill_rvv_tiles(n), verify_rvv_tiles(n)}) * width
+         : n;
+ }
+ 
+ static size_t overlap_bytes(const ggml_tensor * w, bool output) {
+-    const int overlap = ime_columns(w->ne[1], output) + pack_rvv_tiles(w->ne[1], output) * width - w->ne[1];
++    const int overlap = ime_columns(w, output) + pack_rvv_tiles(w, output) * width - w->ne[1];
+     GGML_ASSERT(overlap >= 0);
+     return size_t(overlap) * ggml_row_size(w->type, w->ne[0]);
+ }
+ 
+ static Tile * tail(const ggml_tensor * w) {
+-    const int columns = ime_columns(w->ne[1], w->extra == &projection);
++    const int columns = ime_columns(w, w->extra == &projection);
+     const size_t offset = columns * ggml_row_size(w->type, w->ne[0]);
+     return reinterpret_cast<Tile *>(static_cast<uint8_t *>(w->data) + offset);
+ }
+@@ -1943,7 +1990,7 @@ static void pack(ggml_tensor * w, const block_q4_0 * raw) {
+     }();
+     const bool is_head = w->extra == &projection;
+     const int blocks = w->ne[0] / block;
+-    const int first = rvv_first_col(w->ne[1], is_head);
++    const int first = rvv_first_col(w, is_head);
+     const int rvv_cols = w->ne[1] - first;
+     auto * tiles = new (tail(w)) Tile[(rvv_cols / width) * blocks];
+     struct Work {
+@@ -1956,7 +2003,7 @@ static void pack(ggml_tensor * w, const block_q4_0 * raw) {
+         const auto & [w, raw, tiles, first, rvv_cols, blocks] = *static_cast<Work *>(data);
+         // Each worker owns complete IME groups and complete RVV tiles.
+         ggml_tensor slice = *w;
+-        const int groups_ime = ime_columns(w->ne[1], w->extra == &projection) / ime_group;
++        const int groups_ime = ime_columns(w, w->extra == &projection) / ime_group;
+         const int begin = rank * groups_ime / nth;
+         slice.ne[1] = ((rank + 1) * groups_ime / nth - begin) * ime_group;
+         const size_t offset = size_t(begin) * ime_group * blocks;
+@@ -2005,16 +2052,6 @@ static int prefill_share() {
+     return value;
+ }
+ 
+-static int decode_share() {
+-    static const int value = parse_share("SPINE_K1_SPLIT_DECODE", 8);
+-    return value;
+-}
+-
+-static int head_decode_share() {
+-    static const int value = parse_share("SPINE_K1_SPLIT_HEAD_DECODE", decode_share());
+-    return value;
+-}
+-
+ static int verify_share() {
+     static const int value = parse_share("SPINE_K1_SPLIT_VERIFY", 8);
+     return value;
+@@ -2718,7 +2755,7 @@ static void vector_group(int start, int count, const ggml_tensor * w, const floa
+         auto * dst = reinterpret_cast<uint8_t *>(rp + r * blocks);
+         spacemit_kernels::ime1::quantize_a_row_i8(block, x + r * RowStep * k, k, dst);
+     }
+-    const int first_col = rvv_first_col(n, Output);
++    const int first_col = rvv_first_col(w, Output);
+     const int cfg_chunk = k_chunk_blocks();
+     const int chunk = cfg_chunk > 0 ? cfg_chunk : blocks;
+     for (int i = start; i < start + count; ++i) {
+@@ -2788,7 +2825,7 @@ static void vector_group(int start, int count, const ggml_tensor * w, const floa
+ 
+ template<bool Output = false>
+ static void vector_part(int start, int count, const ggml_tensor * w, const float * x, float * result) {
+-    const int k = w->ne[0], first = rvv_first_col(w->ne[1], Output);
++    const int k = w->ne[0], first = rvv_first_col(w, Output);
+     const int blocks = k / block;
+     const Tile * tiles = tail(w);
+     static thread_local std::vector<A> storage;
+@@ -2830,7 +2867,7 @@ static void vector_part(int start, int count, const ggml_tensor * w, const float
+ }
+ 
+ static void head_columns(int rank, int nth, const ggml_tensor * w, const ggml_tensor * x, ggml_tensor * out) {
+-    const int tiles = decode_rvv_tiles(w->ne[1], true);
++    const int tiles = decode_rvv_tiles(w, true);
+     const int start = tiles * rank / nth;
+     const int count = tiles * (rank + 1) / nth - start;
+     if (count <= 0) {
+@@ -2876,7 +2913,7 @@ bool Head::compute_forward(ggml_compute_params * params, ggml_tensor * op) {
+         }
+     }
+     out.src[1] = &input;
+-    left.ne[1] = rvv_first_col(w->ne[1], true);
++    left.ne[1] = rvv_first_col(w, true);
+     left.extra = &packed;
+     out.src[0] = &left;
+     GGML_ASSERT(ggml_cpu_extra_compute_forward(params, &out));
+@@ -2904,14 +2941,14 @@ extern "C" bool spine_k1_split_ffn(const ggml_compute_params * params, ggml_tens
+     const int64_t rows = x->ne[1];
+     const int n = w->ne[1];
+     constexpr int short_batch_max = four_rows * cores - 1;
+-    const int d_tiles = decode_rvv_tiles(n, is_head);
++    const int d_tiles = decode_rvv_tiles(w, is_head);
+     const int p_tiles = is_head ? d_tiles : prefill_rvv_tiles(n);
+     const int v_tiles = is_head ? d_tiles : verify_rvv_tiles(n);
+     const int count = (is_head || rows == 1) ? d_tiles : (rows <= short_batch_max ? v_tiles : p_tiles);
+     if (!count) {
+         return false;
+     }
+-    const int packed_tiles = pack_rvv_tiles(n, is_head);
++    const int packed_tiles = pack_rvv_tiles(w, is_head);
+ 
+     if (params->ith < cores) {
+         ggml_tensor head = *w, out = *node;
+@@ -3025,7 +3062,7 @@ static void ggml_backend_riscv64_spacemit_buffer_set_tensor(ggml_backend_buffer_
+             if (split_ffn::is_output_head(tensor)) {
+                 tensor->extra = &split_ffn::projection;
+             } else {
+-                tensor->extra = split_ffn::ime_columns(tensor->ne[1], false) < tensor->ne[1] ? &split_ffn::partial : &split_ffn::packed;
++                tensor->extra = split_ffn::ime_columns(tensor, false) < tensor->ne[1] ? &split_ffn::partial : &split_ffn::packed;
+             }
+             split_ffn::pack(tensor, static_cast<const block_q4_0 *>(data));
+             return;
+diff --git a/src/llama-arch.cpp b/src/llama-arch.cpp
+index df5c1c1..856c89c 100644
+--- a/src/llama-arch.cpp
++++ b/src/llama-arch.cpp
+@@ -503,6 +503,12 @@ static const std::map<llm_tensor, const char *> LLM_TENSOR_NAMES = {
+     { LLM_TENSOR_NEXTN_DSPARK_MARKOV_GATE,               "blk.%d.nextn.dspark_markov_gate" },
+     { LLM_TENSOR_NEXTN_DSPARK_MARKOV_W2,                 "blk.%d.nextn.dspark_markov_w2" },
+     { LLM_TENSOR_NEXTN_DSPARK_CONF,                      "blk.%d.nextn.dspark_conf" },
++    { LLM_TENSOR_NEXTN_DSPARK_TRANS_HNORM,               "blk.%d.nextn.dspark_trans_hnorm" },
++    { LLM_TENSOR_NEXTN_DSPARK_TRANS_ENORM,               "blk.%d.nextn.dspark_trans_enorm" },
++    { LLM_TENSOR_NEXTN_DSPARK_TRANS_PNORM,               "blk.%d.nextn.dspark_trans_pnorm" },
++    { LLM_TENSOR_NEXTN_DSPARK_TRANS_FC1,                 "blk.%d.nextn.dspark_trans_fc1" },
++    { LLM_TENSOR_NEXTN_DSPARK_TRANS_GATE,                "blk.%d.nextn.dspark_trans_gate" },
++    { LLM_TENSOR_NEXTN_DSPARK_TRANS_FC2,                 "blk.%d.nextn.dspark_trans_fc2" },
+     { LLM_TENSOR_ATTN_SUB_NORM,                          "blk.%d.attn_sub_norm" },
+     { LLM_TENSOR_FFN_SUB_NORM,                           "blk.%d.ffn_sub_norm" },
+     { LLM_TENSOR_DEC_OUTPUT_NORM,                        "dec.output_norm" },
+@@ -856,6 +862,12 @@ static const std::map<llm_tensor, llm_tensor_info> LLM_TENSOR_INFOS = {
+     {LLM_TENSOR_NEXTN_DSPARK_MARKOV_GATE,   {LLM_TENSOR_LAYER_REPEATING, GGML_OP_MUL_MAT}},
+     {LLM_TENSOR_NEXTN_DSPARK_MARKOV_W2,     {LLM_TENSOR_LAYER_REPEATING, GGML_OP_MUL_MAT}},
+     {LLM_TENSOR_NEXTN_DSPARK_CONF,          {LLM_TENSOR_LAYER_REPEATING, GGML_OP_MUL_MAT}},
++    {LLM_TENSOR_NEXTN_DSPARK_TRANS_HNORM,   {LLM_TENSOR_LAYER_REPEATING, GGML_OP_MUL}},
++    {LLM_TENSOR_NEXTN_DSPARK_TRANS_ENORM,   {LLM_TENSOR_LAYER_REPEATING, GGML_OP_MUL}},
++    {LLM_TENSOR_NEXTN_DSPARK_TRANS_PNORM,   {LLM_TENSOR_LAYER_REPEATING, GGML_OP_MUL}},
++    {LLM_TENSOR_NEXTN_DSPARK_TRANS_FC1,     {LLM_TENSOR_LAYER_REPEATING, GGML_OP_MUL_MAT}},
++    {LLM_TENSOR_NEXTN_DSPARK_TRANS_GATE,    {LLM_TENSOR_LAYER_REPEATING, GGML_OP_MUL_MAT}},
++    {LLM_TENSOR_NEXTN_DSPARK_TRANS_FC2,     {LLM_TENSOR_LAYER_REPEATING, GGML_OP_MUL_MAT}},
+     // Nemotron 3 Super
+     // latent projections feed ggml_mul_mat, the buft probe must use MUL_MAT to keep them on GPU
+     {LLM_TENSOR_FFN_LATENT_DOWN,            {LLM_TENSOR_LAYER_REPEATING, GGML_OP_MUL_MAT}},
+diff --git a/src/llama-arch.h b/src/llama-arch.h
+index 4e05c69..092d09b 100644
+--- a/src/llama-arch.h
++++ b/src/llama-arch.h
+@@ -613,6 +613,12 @@ enum llm_tensor {
+     LLM_TENSOR_NEXTN_DSPARK_MARKOV_GATE,
+     LLM_TENSOR_NEXTN_DSPARK_MARKOV_W2,
+     LLM_TENSOR_NEXTN_DSPARK_CONF,
++    LLM_TENSOR_NEXTN_DSPARK_TRANS_HNORM,
++    LLM_TENSOR_NEXTN_DSPARK_TRANS_ENORM,
++    LLM_TENSOR_NEXTN_DSPARK_TRANS_PNORM,
++    LLM_TENSOR_NEXTN_DSPARK_TRANS_FC1,
++    LLM_TENSOR_NEXTN_DSPARK_TRANS_GATE,
++    LLM_TENSOR_NEXTN_DSPARK_TRANS_FC2,
+     LLM_TENSOR_MASKED_EMBD_CENTROIDS,
+     LLM_TENSOR_MASKED_EMBD_ORDERING,
+     LLM_TENSOR_FC,
+diff --git a/src/llama-context.cpp b/src/llama-context.cpp
+index f7f48f3..f6e608a 100644
+--- a/src/llama-context.cpp
++++ b/src/llama-context.cpp
+@@ -3787,6 +3787,213 @@ static inline float dspark_dot_f16_f32(const uint16_t * a, const float * b, int6
+ #endif
+ }
+ 
++static inline void dspark_rms_norm_f32(const float * x, const float * w, int64_t n, float eps, float * out) {
++    float ss = 0.0f;
++    for (int64_t i = 0; i < n; ++i) {
++        ss += x[i] * x[i];
++    }
++    const float scale = 1.0f / std::sqrt(ss / (float) n + eps);
++    for (int64_t i = 0; i < n; ++i) {
++        out[i] = x[i] * scale * w[i];
++    }
++}
++
++static inline void dspark_dequant_row_f32(const ggml_tensor * t, int64_t row, float * out) {
++    const int64_t n = t->ne[0];
++    const size_t row_bytes = ggml_row_size(t->type, n);
++    const uint8_t * p = static_cast<const uint8_t *>(t->data) + (size_t) row * row_bytes;
++    if (t->type == GGML_TYPE_Q4_0) {
++        const int64_t nb = n / 32;
++        for (int64_t b = 0; b < nb; ++b) {
++            uint16_t hbits = 0;
++            std::memcpy(&hbits, p + b * 18, 2);
++            const float d = dspark_f16_to_f32(hbits);
++            const uint8_t * qs = p + b * 18 + 2;
++            float * o = out + b * 32;
++            for (int i = 0; i < 16; ++i) {
++                o[i]      = d * (float) ((int) (qs[i] & 0x0F) - 8);
++                o[16 + i] = d * (float) ((int) (qs[i] >> 4) - 8);
++            }
++        }
++        return;
++    }
++    if (t->type == GGML_TYPE_F16) {
++        const uint16_t * q = reinterpret_cast<const uint16_t *>(p);
++        for (int64_t i = 0; i < n; ++i) {
++            out[i] = dspark_f16_to_f32(q[i]);
++        }
++        return;
++    }
++    if (t->type == GGML_TYPE_F32) {
++        std::memcpy(out, p, (size_t) n * sizeof(float));
++        return;
++    }
++    GGML_ABORT("dspark: unsupported tensor type %d", (int) t->type);
++}
++
++static inline float dspark_dot_q4_row_f32(const uint8_t * p, const float * x, int64_t n) {
++    const int64_t nb = n / 32;
++#if defined(__riscv_v_intrinsic)
++    const size_t vlmax = __riscv_vsetvlmax_e32m4();
++    vfloat32m4_t vacc = __riscv_vfmv_v_f_f32m4(0.0f, vlmax);
++    for (int64_t b = 0; b < nb; ++b) {
++        uint16_t hbits = 0;
++        std::memcpy(&hbits, p + b * 18, 2);
++        const float d = dspark_f16_to_f32(hbits);
++        const uint8_t * qs = p + b * 18 + 2;
++        const float * xb = x + b * 32;
++        const vuint8m1_t qv = __riscv_vle8_v_u8m1(qs, 16);
++        const vuint8m1_t lo_u = __riscv_vsub_vx_u8m1(__riscv_vand_vx_u8m1(qv, (uint8_t) 0x0F, 16), (uint8_t) 8, 16);
++        const vuint8m1_t hi_u = __riscv_vsub_vx_u8m1(__riscv_vsrl_vx_u8m1(qv, 4, 16), (uint8_t) 8, 16);
++        const vint16m2_t lo_i = __riscv_vsext_vf2_i16m2(__riscv_vreinterpret_v_u8m1_i8m1(lo_u), 16);
++        const vint16m2_t hi_i = __riscv_vsext_vf2_i16m2(__riscv_vreinterpret_v_u8m1_i8m1(hi_u), 16);
++        const vfloat32m4_t lo_f = __riscv_vfmul_vf_f32m4(__riscv_vfwcvt_f_x_v_f32m4(lo_i, 16), d, 16);
++        const vfloat32m4_t hi_f = __riscv_vfmul_vf_f32m4(__riscv_vfwcvt_f_x_v_f32m4(hi_i, 16), d, 16);
++        const vfloat32m4_t xlo = __riscv_vle32_v_f32m4(xb, 16);
++        const vfloat32m4_t xhi = __riscv_vle32_v_f32m4(xb + 16, 16);
++        vacc = __riscv_vfmacc_vv_f32m4(vacc, lo_f, xlo, 16);
++        vacc = __riscv_vfmacc_vv_f32m4(vacc, hi_f, xhi, 16);
++    }
++    vfloat32m1_t sum = __riscv_vfmv_v_f_f32m1(0.0f, 1);
++    sum = __riscv_vfredusum_vs_f32m4_f32m1(vacc, sum, 16);
++    return __riscv_vfmv_f_s_f32m1_f32(sum);
++#else
++    float acc = 0.0f;
++    for (int64_t b = 0; b < nb; ++b) {
++        uint16_t hbits = 0;
++        std::memcpy(&hbits, p + b * 18, 2);
++        const float d = dspark_f16_to_f32(hbits);
++        const uint8_t * qs = p + b * 18 + 2;
++        const float * xb = x + b * 32;
++        float sum = 0.0f;
++        for (int i = 0; i < 16; ++i) {
++            const float lo = (float) ((int) (qs[i] & 0x0F) - 8);
++            const float hi = (float) ((int) (qs[i] >> 4) - 8);
++            sum += lo * xb[i] + hi * xb[16 + i];
++        }
++        acc += d * sum;
++    }
++    return acc;
++#endif
++}
++
++static inline float dspark_silu(float x);
++
++static inline float dspark_reduce_f32m4(vfloat32m4_t v) {
++#if defined(__riscv_v_intrinsic)
++    const size_t vlmax = __riscv_vsetvlmax_e32m4();
++    vfloat32m1_t sum = __riscv_vfmv_v_f_f32m1(0.0f, 1);
++    sum = __riscv_vfredusum_vs_f32m4_f32m1(v, sum, vlmax);
++    return __riscv_vfmv_f_s_f32m1_f32(sum);
++#else
++    (void) v; return 0.0f;
++#endif
++}
++
++// Fill act[0..trans_dim-1] with fc1(inp) * silu(gate(inp)), sharing x loads.
++static inline void dspark_trans_fc1_gate_f16(
++        const uint8_t * fc1_data, size_t fc1_row,
++        const uint8_t * gate_data, size_t gate_row,
++        const float * inp, int64_t nin, int64_t trans_dim, float * act) {
++    int64_t d = 0;
++#if defined(__riscv_v_intrinsic)
++    const size_t vlmax4 = __riscv_vsetvlmax_e32m4();
++    for (; d + 2 <= trans_dim; d += 2) {
++        const _Float16 * f0 = reinterpret_cast<const _Float16 *>(fc1_data + (size_t) d * fc1_row);
++        const _Float16 * f1 = reinterpret_cast<const _Float16 *>(fc1_data + (size_t) (d + 1) * fc1_row);
++        const _Float16 * g0 = reinterpret_cast<const _Float16 *>(gate_data + (size_t) d * gate_row);
++        const _Float16 * g1 = reinterpret_cast<const _Float16 *>(gate_data + (size_t) (d + 1) * gate_row);
++        vfloat32m4_t a0 = __riscv_vfmv_v_f_f32m4(0.0f, vlmax4);
++        vfloat32m4_t a1 = a0, b0 = a0, b1 = a0;
++        for (int64_t i = 0; i < nin; ) {
++            const size_t vl = __riscv_vsetvl_e16m2(nin - i);
++            __builtin_prefetch(f0 + i + 64, 0, 0);
++            __builtin_prefetch(f1 + i + 64, 0, 0);
++            __builtin_prefetch(g0 + i + 64, 0, 0);
++            __builtin_prefetch(g1 + i + 64, 0, 0);
++            const vfloat32m4_t vx = __riscv_vle32_v_f32m4(inp + i, vl);
++            const vfloat32m4_t vf0 = __riscv_vfwcvt_f_f_v_f32m4(__riscv_vle16_v_f16m2(f0 + i, vl), vl);
++            const vfloat32m4_t vf1 = __riscv_vfwcvt_f_f_v_f32m4(__riscv_vle16_v_f16m2(f1 + i, vl), vl);
++            const vfloat32m4_t vg0 = __riscv_vfwcvt_f_f_v_f32m4(__riscv_vle16_v_f16m2(g0 + i, vl), vl);
++            const vfloat32m4_t vg1 = __riscv_vfwcvt_f_f_v_f32m4(__riscv_vle16_v_f16m2(g1 + i, vl), vl);
++            a0 = __riscv_vfmacc_vv_f32m4(a0, vf0, vx, vl);
++            a1 = __riscv_vfmacc_vv_f32m4(a1, vf1, vx, vl);
++            b0 = __riscv_vfmacc_vv_f32m4(b0, vg0, vx, vl);
++            b1 = __riscv_vfmacc_vv_f32m4(b1, vg1, vx, vl);
++            i += (int64_t) vl;
++        }
++        act[d]     = dspark_reduce_f32m4(a0) * dspark_silu(dspark_reduce_f32m4(b0));
++        act[d + 1] = dspark_reduce_f32m4(a1) * dspark_silu(dspark_reduce_f32m4(b1));
++    }
++#endif
++    for (; d < trans_dim; ++d) {
++        const float a = dspark_dot_f16_f32(
++                reinterpret_cast<const uint16_t *>(fc1_data + (size_t) d * fc1_row), inp, nin);
++        const float g = dspark_dot_f16_f32(
++                reinterpret_cast<const uint16_t *>(gate_data + (size_t) d * gate_row), inp, nin);
++        act[d] = a * dspark_silu(g);
++    }
++}
++
++// out[r] = dot(f16 row r, x), rows grouped by 4 for load parallelism.
++static inline void dspark_matvec_f16_rows(
++        const uint8_t * w_data, size_t row_stride, const float * x,
++        int64_t nin, int64_t nout, float * out) {
++    int64_t r = 0;
++#if defined(__riscv_v_intrinsic)
++    const size_t vlmax4 = __riscv_vsetvlmax_e32m4();
++    for (; r + 4 <= nout; r += 4) {
++        const _Float16 * w0 = reinterpret_cast<const _Float16 *>(w_data + (size_t) r * row_stride);
++        const _Float16 * w1 = reinterpret_cast<const _Float16 *>(w_data + (size_t) (r + 1) * row_stride);
++        const _Float16 * w2 = reinterpret_cast<const _Float16 *>(w_data + (size_t) (r + 2) * row_stride);
++        const _Float16 * w3 = reinterpret_cast<const _Float16 *>(w_data + (size_t) (r + 3) * row_stride);
++        vfloat32m4_t a0 = __riscv_vfmv_v_f_f32m4(0.0f, vlmax4);
++        vfloat32m4_t a1 = a0, a2 = a0, a3 = a0;
++        for (int64_t i = 0; i < nin; ) {
++            const size_t vl = __riscv_vsetvl_e16m2(nin - i);
++            __builtin_prefetch(w0 + i + 64, 0, 0);
++            __builtin_prefetch(w1 + i + 64, 0, 0);
++            __builtin_prefetch(w2 + i + 64, 0, 0);
++            __builtin_prefetch(w3 + i + 64, 0, 0);
++            const vfloat32m4_t vx = __riscv_vle32_v_f32m4(x + i, vl);
++            a0 = __riscv_vfmacc_vv_f32m4(a0, __riscv_vfwcvt_f_f_v_f32m4(__riscv_vle16_v_f16m2(w0 + i, vl), vl), vx, vl);
++            a1 = __riscv_vfmacc_vv_f32m4(a1, __riscv_vfwcvt_f_f_v_f32m4(__riscv_vle16_v_f16m2(w1 + i, vl), vl), vx, vl);
++            a2 = __riscv_vfmacc_vv_f32m4(a2, __riscv_vfwcvt_f_f_v_f32m4(__riscv_vle16_v_f16m2(w2 + i, vl), vl), vx, vl);
++            a3 = __riscv_vfmacc_vv_f32m4(a3, __riscv_vfwcvt_f_f_v_f32m4(__riscv_vle16_v_f16m2(w3 + i, vl), vl), vx, vl);
++            i += (int64_t) vl;
++        }
++        out[r]     = dspark_reduce_f32m4(a0);
++        out[r + 1] = dspark_reduce_f32m4(a1);
++        out[r + 2] = dspark_reduce_f32m4(a2);
++        out[r + 3] = dspark_reduce_f32m4(a3);
++    }
++#endif
++    for (; r < nout; ++r) {
++        out[r] = dspark_dot_f16_f32(
++                reinterpret_cast<const uint16_t *>(w_data + (size_t) r * row_stride), x, nin);
++    }
++}
++
++static inline float dspark_dot_row_f32(const ggml_tensor * t, int64_t row, const float * x) {
++    const int64_t n = t->ne[0];
++    const size_t row_bytes = ggml_row_size(t->type, n);
++    const uint8_t * p = static_cast<const uint8_t *>(t->data) + (size_t) row * row_bytes;
++    if (t->type == GGML_TYPE_Q4_0) {
++        return dspark_dot_q4_row_f32(p, x, n);
++    }
++    if (t->type == GGML_TYPE_F16) {
++        return dspark_dot_f16_f32(reinterpret_cast<const uint16_t *>(p), x, n);
++    }
++    if (t->type == GGML_TYPE_F32) {
++        return dspark_dot_f32_f32(reinterpret_cast<const float *>(p), x, n);
++    }
++    GGML_ABORT("dspark: unsupported tensor type %d", (int) t->type);
++}
++
++static inline float dspark_silu(float x) {
++    return x / (1.0f + std::exp(-x));
++}
++
+ void llama_context::set_nextn_dspark_draft(bool value) {
+     cparams.nextn_dspark_draft = value;
+ }
+@@ -3802,16 +4009,30 @@ int32_t llama_context::nextn_dspark_sample_block(
+     const uint32_t il = hparams.n_layer() + (uint32_t) cparams.nextn_layer_offset;
+     GGML_ASSERT(il < model.layers.size());
+     const auto & nextn = model.layers[il].nextn;
+-    GGML_ASSERT(nextn.dspark_slot_emb != nullptr && nextn.dspark_markov_w1 != nullptr &&
+-                nextn.dspark_markov_gate != nullptr && nextn.dspark_markov_gate_b != nullptr &&
+-                nextn.dspark_markov_w2 != nullptr && model.d2t != nullptr);
++    const bool is_dspark_v2 = nextn.dspark_trans_fc1 != nullptr;
++    GGML_ASSERT(nextn.dspark_slot_emb != nullptr && model.d2t != nullptr);
+     GGML_ASSERT(n_slots >= 1 && n_slots <= nextn.dspark_slot_emb->ne[1]);
+-    GGML_ASSERT(nextn.dspark_markov_w1->type == GGML_TYPE_F16 &&
+-                nextn.dspark_markov_gate->type == GGML_TYPE_F16 &&
+-                nextn.dspark_markov_w2->type == GGML_TYPE_F16);
+-    GGML_ASSERT(nextn.dspark_slot_emb->type == GGML_TYPE_F32 &&
+-                nextn.dspark_markov_gate_b->type == GGML_TYPE_F32);
++    GGML_ASSERT(nextn.dspark_slot_emb->type == GGML_TYPE_F32);
+     GGML_ASSERT(model.d2t->type == GGML_TYPE_I64);
++    if (!is_dspark_v2) {
++        GGML_ASSERT(nextn.dspark_markov_w1 != nullptr && nextn.dspark_markov_gate != nullptr &&
++                    nextn.dspark_markov_gate_b != nullptr && nextn.dspark_markov_w2 != nullptr);
++        GGML_ASSERT(nextn.dspark_markov_w1->type == GGML_TYPE_F16 &&
++                    nextn.dspark_markov_gate->type == GGML_TYPE_F16 &&
++                    nextn.dspark_markov_w2->type == GGML_TYPE_F16);
++        GGML_ASSERT(nextn.dspark_markov_gate_b->type == GGML_TYPE_F32);
++    } else {
++        GGML_ASSERT(nextn.dspark_trans_hnorm != nullptr && nextn.dspark_trans_enorm != nullptr &&
++                    nextn.dspark_trans_pnorm != nullptr && nextn.dspark_trans_gate != nullptr &&
++                    nextn.dspark_trans_fc2 != nullptr);
++        GGML_ASSERT(nextn.dspark_trans_hnorm->type == GGML_TYPE_F32 &&
++                    nextn.dspark_trans_enorm->type == GGML_TYPE_F32 &&
++                    nextn.dspark_trans_pnorm->type == GGML_TYPE_F32);
++        GGML_ASSERT(nextn.dspark_trans_fc1->type == GGML_TYPE_F16 &&
++                    nextn.dspark_trans_gate->type == GGML_TYPE_F16 &&
++                    nextn.dspark_trans_fc2->type == GGML_TYPE_F16);
++        GGML_ASSERT(model.tok_embd != nullptr && nextn.shared_head_head != nullptr);
++    }
+ 
+     static const bool trace = [] {
+         const char * e = std::getenv("SPINE_SPEC_DSPARK_TRACE");
+@@ -3820,13 +4041,13 @@ int32_t llama_context::nextn_dspark_sample_block(
+     const int64_t t0 = trace ? ggml_time_us() : 0;
+ 
+     const int64_t v_dft = model.d2t->ne[0];
+-    const int64_t rank = nextn.dspark_markov_w1->ne[0];
++    const int64_t rank = is_dspark_v2 ? 0 : nextn.dspark_markov_w1->ne[0];
+     const int64_t n_embd = hparams.n_embd;
+     const int64_t * d2t = static_cast<const int64_t *>(model.d2t->data);
+-    const uint16_t * w1 = static_cast<const uint16_t *>(nextn.dspark_markov_w1->data);
+-    const uint16_t * gate_w = static_cast<const uint16_t *>(nextn.dspark_markov_gate->data);
+-    const float * gate_b = static_cast<const float *>(nextn.dspark_markov_gate_b->data);
+-    const uint16_t * w2 = static_cast<const uint16_t *>(nextn.dspark_markov_w2->data);
++    const uint16_t * w1 = is_dspark_v2 ? nullptr : static_cast<const uint16_t *>(nextn.dspark_markov_w1->data);
++    const uint16_t * gate_w = is_dspark_v2 ? nullptr : static_cast<const uint16_t *>(nextn.dspark_markov_gate->data);
++    const float * gate_b = is_dspark_v2 ? nullptr : static_cast<const float *>(nextn.dspark_markov_gate_b->data);
++    const uint16_t * w2 = is_dspark_v2 ? nullptr : static_cast<const uint16_t *>(nextn.dspark_markov_w2->data);
+     const bool has_conf = (nextn.dspark_conf != nullptr && nextn.dspark_conf_b != nullptr);
+     const float * conf_w = has_conf ? static_cast<const float *>(nextn.dspark_conf->data) : nullptr;
+     const float * conf_b = has_conf ? static_cast<const float *>(nextn.dspark_conf_b->data) : nullptr;
+@@ -3852,18 +4073,159 @@ int32_t llama_context::nextn_dspark_sample_block(
+     if (!check_conf(i_batch_start, &p_conf)) {
+         return 0;
+     }
++    static thread_local std::vector<int32_t> dspark_full_to_dft;
++    static thread_local const void * dspark_d2t_key = nullptr;
+     int64_t best_j = 0;
+-    float best_v = logits0[d2t[0]];
+-    for (int64_t j = 1; j < v_dft; ++j) {
+-        const float v = logits0[d2t[j]];
+-        if (v > best_v) {
+-            best_v = v;
+-            best_j = j;
++    float best_v = -INFINITY;
++    if (is_dspark_v2) {
++        const int64_t n_vocab_full = model.vocab.n_tokens();
++        if (dspark_d2t_key != static_cast<const void *>(model.d2t) ||
++                (int64_t) dspark_full_to_dft.size() != n_vocab_full) {
++            dspark_full_to_dft.assign((size_t) n_vocab_full, -1);
++            for (int64_t j = 0; j < v_dft; ++j) {
++                const int64_t tid = d2t[j];
++                if (tid >= 0 && tid < n_vocab_full) {
++                    dspark_full_to_dft[(size_t) tid] = (int32_t) j;
++                }
++            }
++            dspark_d2t_key = static_cast<const void *>(model.d2t);
++        }
++        int64_t best_full = 0;
++        float best_logit = -INFINITY;
++        for (int64_t tid = 0; tid < n_vocab_full; ++tid) {
++            const float v = logits0[tid];
++            if (v > best_logit) {
++                best_logit = v;
++                best_full = tid;
++            }
++        }
++        best_j = dspark_full_to_dft[(size_t) best_full];
++        GGML_ASSERT(best_j >= 0);
++    } else {
++        best_v = logits0[d2t[0]];
++        for (int64_t j = 1; j < v_dft; ++j) {
++            const float v = logits0[d2t[j]];
++            if (v > best_v) {
++                best_v = v;
++                best_j = j;
++            }
+         }
+     }
+     out_tokens[emitted++] = (llama_token) d2t[best_j];
+     int64_t prev_j = best_j;
+ 
++    if (is_dspark_v2) {
++        const ggml_tensor * fc1_t = nextn.dspark_trans_fc1;
++        const ggml_tensor * gate_t = nextn.dspark_trans_gate;
++        const ggml_tensor * fc2_t = nextn.dspark_trans_fc2;
++        const int64_t trans_dim = fc1_t->ne[1];
++        const int64_t inp_dim = 3 * n_embd;
++        const float eps = hparams.f_norm_rms_eps > 0.0f ? hparams.f_norm_rms_eps : 1e-6f;
++        const float * hn_w = static_cast<const float *>(nextn.dspark_trans_hnorm->data);
++        const float * en_w = static_cast<const float *>(nextn.dspark_trans_enorm->data);
++        const float * pn_w = static_cast<const float *>(nextn.dspark_trans_pnorm->data);
++        const size_t fc1_row = ggml_row_size(fc1_t->type, fc1_t->ne[0]);
++        const size_t gate_row = ggml_row_size(gate_t->type, gate_t->ne[0]);
++        const size_t fc2_row = ggml_row_size(fc2_t->type, fc2_t->ne[0]);
++        const uint8_t * fc1_data = static_cast<const uint8_t *>(fc1_t->data);
++        const uint8_t * gate_data = static_cast<const uint8_t *>(gate_t->data);
++        const uint8_t * fc2_data = static_cast<const uint8_t *>(fc2_t->data);
++
++        static thread_local std::vector<float> v2_hprev, v2_eprev, v2_inp, v2_act, v2_delta;
++        static thread_local std::vector<float> v2_cval;
++        static thread_local std::vector<int64_t> v2_cidx;
++        v2_hprev.resize((size_t) n_embd);
++        v2_eprev.resize((size_t) n_embd);
++        v2_inp.resize((size_t) inp_dim);
++        v2_act.resize((size_t) trans_dim);
++        v2_delta.resize((size_t) n_embd);
++        const int64_t top_m = std::min<int64_t>(256, v_dft);
++        v2_cval.resize((size_t) top_m);
++        v2_cidx.resize((size_t) top_m);
++
++        const float * h0 = get_embeddings_nextn_ith(i_batch_start);
++        GGML_ASSERT(h0 != nullptr);
++        std::memcpy(v2_hprev.data(), h0, (size_t) n_embd * sizeof(float));
++        const ggml_tensor * head_w = nextn.shared_head_head;
++        int64_t t_mlp = 0, t_scan = 0, t_rank = 0;
++
++        for (int32_t k = 1; k < n_slots; ++k) {
++            const int32_t row_idx = i_batch_start + k;
++            if (!check_conf(row_idx, &p_conf)) {
++                if (trace) {
++                    std::fprintf(stderr, "dspark_v2_conf_stop k=%d p=%.4f min=%.4f\n", k, p_conf, conf_min);
++                }
++                break;
++            }
++            const float * h_k = get_embeddings_nextn_ith(row_idx);
++            GGML_ASSERT(h_k != nullptr);
++            const int64_t t_a = ggml_time_us();
++            const int64_t prev_full = d2t[prev_j];
++            GGML_ASSERT(prev_full >= 0 && prev_full < model.tok_embd->ne[1]);
++            dspark_dequant_row_f32(model.tok_embd, prev_full, v2_eprev.data());
++            dspark_rms_norm_f32(h_k, hn_w, n_embd, eps, v2_inp.data());
++            dspark_rms_norm_f32(v2_eprev.data(), en_w, n_embd, eps, v2_inp.data() + n_embd);
++            dspark_rms_norm_f32(v2_hprev.data(), pn_w, n_embd, eps, v2_inp.data() + 2 * n_embd);
++
++            dspark_trans_fc1_gate_f16(fc1_data, fc1_row, gate_data, gate_row,
++                    v2_inp.data(), inp_dim, trans_dim, v2_act.data());
++            dspark_matvec_f16_rows(fc2_data, fc2_row, v2_act.data(),
++                    trans_dim, n_embd, v2_delta.data());
++            for (int64_t i = 0; i < n_embd; ++i) {
++                v2_hprev[(size_t) i] = h_k[i] + v2_delta[(size_t) i];
++            }
++            const int64_t t_b = ggml_time_us();
++            t_mlp += t_b - t_a;
++
++            const float * logits_k = get_logits_ith(row_idx);
++            GGML_ASSERT(logits_k != nullptr);
++            const int64_t n_vocab_full = model.vocab.n_tokens();
++            for (int64_t m = 0; m < top_m; ++m) {
++                v2_cval[(size_t) m] = -INFINITY;
++                v2_cidx[(size_t) m] = 0;
++            }
++            int64_t mp = 0;
++            for (int64_t tid = 0; tid < n_vocab_full; ++tid) {
++                const float v = logits_k[tid];
++                if (v > v2_cval[(size_t) mp]) {
++                    v2_cval[(size_t) mp] = v;
++                    v2_cidx[(size_t) mp] = tid;
++                    mp = 0;
++                    for (int64_t m = 1; m < top_m; ++m) {
++                        if (v2_cval[(size_t) m] < v2_cval[(size_t) mp]) {
++                            mp = m;
++                        }
++                    }
++                }
++            }
++            const int64_t t_c = ggml_time_us();
++            t_scan += t_c - t_b;
++            int64_t cand_best_j = -1;
++            float cand_best_s = -INFINITY;
++            for (int64_t m = 0; m < top_m; ++m) {
++                const int64_t full_id = v2_cidx[(size_t) m];
++                const int64_t j = dspark_full_to_dft[(size_t) full_id];
++                GGML_ASSERT(j >= 0);
++                const float s = v2_cval[(size_t) m] + dspark_dot_row_f32(head_w, j, v2_delta.data());
++                if (s > cand_best_s) {
++                    cand_best_s = s;
++                    cand_best_j = j;
++                }
++            }
++            GGML_ASSERT(cand_best_j >= 0);
++            out_tokens[emitted++] = (llama_token) d2t[cand_best_j];
++            prev_j = cand_best_j;
++            t_rank += ggml_time_us() - t_c;
++        }
++        if (trace) {
++            const int64_t dt = ggml_time_us() - t0;
++            std::fprintf(stderr, "dspark_v2 emitted=%d/%d trans_us=%lld last_conf=%.4f top_m=%lld mlp_us=%lld scan_us=%lld rank_us=%lld\n",
++                         emitted, n_slots, (long long) dt, p_conf, (long long) top_m,
++                         (long long) t_mlp, (long long) t_scan, (long long) t_rank);
++        }
++        return emitted;
++    }
++
+     std::vector<float> z((size_t) rank);
+     for (int32_t k = 1; k < n_slots; ++k) {
+         const int32_t row_idx = i_batch_start + k;
+@@ -3913,12 +4275,17 @@ int32_t llama_model_nextn_dspark_block_size(const llama_model * model) {
+         return 0;
+     }
+     const auto & nextn = model->layers[il].nextn;
+-    if (nextn.dspark_slot_emb != nullptr &&
+-        nextn.dspark_markov_w1 != nullptr &&
++    const bool markov_ok = nextn.dspark_markov_w1 != nullptr &&
+         nextn.dspark_markov_gate != nullptr &&
+         nextn.dspark_markov_gate_b != nullptr &&
+-        nextn.dspark_markov_w2 != nullptr &&
+-        model->d2t != nullptr) {
++        nextn.dspark_markov_w2 != nullptr;
++    const bool v2_ok = nextn.dspark_trans_fc1 != nullptr &&
++        nextn.dspark_trans_gate != nullptr &&
++        nextn.dspark_trans_fc2 != nullptr &&
++        nextn.dspark_trans_hnorm != nullptr &&
++        nextn.dspark_trans_enorm != nullptr &&
++        nextn.dspark_trans_pnorm != nullptr;
++    if (nextn.dspark_slot_emb != nullptr && model->d2t != nullptr && (markov_ok || v2_ok)) {
+         return (int32_t) nextn.dspark_slot_emb->ne[1];
+     }
+     return 0;
+diff --git a/src/llama-model.h b/src/llama-model.h
+index 42bda2b..4543501 100644
+--- a/src/llama-model.h
++++ b/src/llama-model.h
+@@ -226,6 +226,12 @@ struct llama_layer_nextn {
+     struct ggml_tensor * dspark_markov_w2      = nullptr;
+     struct ggml_tensor * dspark_conf           = nullptr;
+     struct ggml_tensor * dspark_conf_b         = nullptr;
++    struct ggml_tensor * dspark_trans_hnorm    = nullptr;
++    struct ggml_tensor * dspark_trans_enorm    = nullptr;
++    struct ggml_tensor * dspark_trans_pnorm    = nullptr;
++    struct ggml_tensor * dspark_trans_fc1      = nullptr;
++    struct ggml_tensor * dspark_trans_gate     = nullptr;
++    struct ggml_tensor * dspark_trans_fc2      = nullptr;
+ };
+ 
+ struct llama_layer {
+diff --git a/src/models/qwen35.cpp b/src/models/qwen35.cpp
+index fe0047a..c3b9bca 100644
+--- a/src/models/qwen35.cpp
++++ b/src/models/qwen35.cpp
+@@ -133,21 +133,39 @@ void llama_model_qwen35::load_arch_tensors(llama_model_loader & ml) {
+         const std::string slot_name = tn(LLM_TENSOR_NEXTN_DSPARK_SLOT_EMB, "weight", il).str();
+         const ggml_tensor * slot_meta = ml.get_tensor_meta(slot_name.c_str());
+         if (slot_meta != nullptr) {
+-            GGML_ASSERT(d2t != nullptr && "DSpark warm-start MTP requires d2t tensor");
++            GGML_ASSERT(d2t != nullptr && "DSpark MTP requires d2t tensor");
+             GGML_ASSERT(slot_meta->ne[0] == n_embd && slot_meta->ne[1] >= 2);
+-            const std::string w1_name = tn(LLM_TENSOR_NEXTN_DSPARK_MARKOV_W1, "weight", il).str();
+-            const ggml_tensor * w1_meta = ml.get_tensor_meta(w1_name.c_str());
+-            GGML_ASSERT(w1_meta != nullptr && w1_meta->ne[0] > 0);
+             const int64_t block_size = slot_meta->ne[1];
+-            const int64_t rank = w1_meta->ne[0];
+-            const int64_t n_vocab_dft = d2t->ne[0];
+-            layer.nextn.dspark_slot_emb      = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_SLOT_EMB,    "weight", il), { n_embd, block_size },  0);
+-            layer.nextn.dspark_markov_w1     = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_MARKOV_W1,   "weight", il), { rank, n_vocab_dft },   0);
+-            layer.nextn.dspark_markov_gate   = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_MARKOV_GATE, "weight", il), { n_embd, rank },        0);
+-            layer.nextn.dspark_markov_gate_b = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_MARKOV_GATE, "bias",   il), { rank },                0);
+-            layer.nextn.dspark_markov_w2     = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_MARKOV_W2,   "weight", il), { rank, n_vocab_dft },   0);
+-            layer.nextn.dspark_conf          = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_CONF,        "weight", il), { n_embd, 1 },           0);
+-            layer.nextn.dspark_conf_b        = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_CONF,        "bias",   il), { 1 },                   0);
++            layer.nextn.dspark_slot_emb = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_SLOT_EMB, "weight", il), { n_embd, block_size }, 0);
++
++            const std::string conf_name = tn(LLM_TENSOR_NEXTN_DSPARK_CONF, "weight", il).str();
++            if (ml.get_tensor_meta(conf_name.c_str()) != nullptr) {
++                layer.nextn.dspark_conf   = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_CONF, "weight", il), { n_embd, 1 }, 0);
++                layer.nextn.dspark_conf_b = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_CONF, "bias",   il), { 1 },        0);
++            }
++
++            const std::string fc1_name = tn(LLM_TENSOR_NEXTN_DSPARK_TRANS_FC1, "weight", il).str();
++            const ggml_tensor * fc1_meta = ml.get_tensor_meta(fc1_name.c_str());
++            if (fc1_meta != nullptr) {
++                GGML_ASSERT(fc1_meta->ne[0] == 3 * n_embd && fc1_meta->ne[1] > 0);
++                const int64_t trans_dim = fc1_meta->ne[1];
++                layer.nextn.dspark_trans_hnorm = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_TRANS_HNORM, "weight", il), { n_embd }, 0);
++                layer.nextn.dspark_trans_enorm = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_TRANS_ENORM, "weight", il), { n_embd }, 0);
++                layer.nextn.dspark_trans_pnorm = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_TRANS_PNORM, "weight", il), { n_embd }, 0);
++                layer.nextn.dspark_trans_fc1   = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_TRANS_FC1,   "weight", il), { 3 * n_embd, trans_dim }, 0);
++                layer.nextn.dspark_trans_gate  = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_TRANS_GATE,  "weight", il), { 3 * n_embd, trans_dim }, 0);
++                layer.nextn.dspark_trans_fc2   = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_TRANS_FC2,   "weight", il), { trans_dim, n_embd },    0);
++            } else {
++                const std::string w1_name = tn(LLM_TENSOR_NEXTN_DSPARK_MARKOV_W1, "weight", il).str();
++                const ggml_tensor * w1_meta = ml.get_tensor_meta(w1_name.c_str());
++                GGML_ASSERT(w1_meta != nullptr && w1_meta->ne[0] > 0);
++                const int64_t rank = w1_meta->ne[0];
++                const int64_t n_vocab_dft = d2t->ne[0];
++                layer.nextn.dspark_markov_w1     = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_MARKOV_W1,   "weight", il), { rank, n_vocab_dft }, 0);
++                layer.nextn.dspark_markov_gate   = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_MARKOV_GATE, "weight", il), { n_embd, rank },      0);
++                layer.nextn.dspark_markov_gate_b = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_MARKOV_GATE, "bias",   il), { rank },              0);
++                layer.nextn.dspark_markov_w2     = create_tensor(tn(LLM_TENSOR_NEXTN_DSPARK_MARKOV_W2,   "weight", il), { rank, n_vocab_dft }, 0);
++            }
+         }
+     };
+ 

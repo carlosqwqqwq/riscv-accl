@@ -1,0 +1,58 @@
+{
+  "planned": 1,
+  "completed": 1,
+  "counts": {
+    "passed": 1,
+    "failed": 0,
+    "incomplete": 0,
+    "blocked": 0,
+    "unattempted": 0
+  },
+  "records": [
+    {
+      "cell_id": "03-4B-py-dspark-v2",
+      "group": "smoke-4B-py",
+      "kind": "chat",
+      "model": "4B",
+      "arm": "dspark-v2",
+      "threads": 8,
+      "kv_type": "f16",
+      "prompt_tokens": 0,
+      "status": "passed",
+      "failure_reason": null,
+      "exit_status": 0,
+      "metrics": {
+        "peak_vmhwm_kib": 6137004,
+        "server_lifetime_ms": 26937.43535404792
+      },
+      "quality": {
+        "turns": [
+          {
+            "reply": "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")",
+            "correct": true,
+            "metrics": {
+              "cache_n": 0,
+              "prompt_n": 68,
+              "prompt_ms": 5629.803,
+              "prompt_per_token_ms": 82.79122058823529,
+              "prompt_per_second": 12.078575395977444,
+              "predicted_n": 20,
+              "predicted_ms": 9187.729,
+              "predicted_per_token_ms": 459.38644999999997,
+              "predicted_per_second": 2.1768164907780805,
+              "draft_n": 30,
+              "draft_n_accepted": 10,
+              "first_accepted": 10,
+              "replay_batches": 0,
+              "target_rows": 40,
+              "target_batches": 10
+            },
+            "client_ttft_ms": 5633.819661976304,
+            "client_total_ms": 14822.66611797968
+          }
+        ],
+        "correct": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "metrics": {},
+  "quality": {
+    "turns": [
+      {
+        "reply": "print(\"start\")\nprint(\"read\")\nprint(\"write\")\nprint(\"done\")",
+        "correct": true,
+        "metrics": {
+          "cache_n": 0,
+          "prompt_n": 68,
+          "prompt_ms": 5743.456,
+          "prompt_per_token_ms": 84.46258823529412,
+          "prompt_per_second": 11.839561406929905,
+          "predicted_n": 20,
+          "predicted_ms": 5273.241,
+          "predicted_per_token_ms": 263.66205,
+          "predicted_per_second": 3.7927339182866855,
+          "draft_n": 18,
+          "draft_n_accepted": 16
+        },
+        "client_ttft_ms": 5747.788695036434,
+        "client_total_ms": 11023.539309040643
+      }
+    ],
+    "correct": true
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-r2-20261223-r74/main/build/bin/libggml-cpu.so.0.16.0"
+}

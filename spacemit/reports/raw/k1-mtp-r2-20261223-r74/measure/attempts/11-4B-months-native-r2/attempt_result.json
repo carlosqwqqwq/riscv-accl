@@ -1,0 +1,53 @@
+{
+  "cell_id": "11-4B-months-native-r2",
+  "status": "passed",
+  "failure_reason": null,
+  "memory": {
+    "scope_limit": 6999998464,
+    "swap_limit": 0,
+    "idle": 820764672,
+    "poll_s": 0.05,
+    "scope_sample_peak": 3760603136,
+    "hwm": 6265802752,
+    "used_peak": 4556423168,
+    "scope_kernel_peak": 3760603136,
+    "scope_peak": 3760603136,
+    "packed": 270950400
+  },
+  "client_exit": 0,
+  "server_exit": 0,
+  "metrics": {
+    "peak_vmhwm_kib": 6118948,
+    "server_lifetime_ms": 23495.325215975754
+  },
+  "quality": {
+    "turns": [
+      {
+        "reply": "January, February, March, April, May, June, July, August, September, October, November, December",
+        "correct": true,
+        "metrics": {
+          "cache_n": 0,
+          "prompt_n": 45,
+          "prompt_ms": 4682.904,
+          "prompt_per_token_ms": 104.06453333333334,
+          "prompt_per_second": 9.609421845931498,
+          "predicted_n": 24,
+          "predicted_ms": 6444.455,
+          "predicted_per_token_ms": 268.51895833333333,
+          "predicted_per_second": 3.7241318311633798,
+          "draft_n": 21,
+          "draft_n_accepted": 19,
+          "first_accepted": 19,
+          "replay_batches": 0,
+          "target_rows": 28,
+          "target_batches": 7
+        },
+        "client_ttft_ms": 4687.3103540274315,
+        "client_total_ms": 11133.885018993169
+      }
+    ],
+    "correct": true
+  },
+  "library": "/home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-mtp-r2-20261223-r74/main/build/bin/libggml-cpu.so.0.16.0",
+  "split_calls_layer0": 0
+}
