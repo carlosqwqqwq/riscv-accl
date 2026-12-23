@@ -1,0 +1,1 @@
+76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829  /home/moyamryia/Projects/riscv-accl-bench-2026-09-27/k1-defaults-20261223-r68b/main/build/bin/libggml-cpu.so.0.16.0
