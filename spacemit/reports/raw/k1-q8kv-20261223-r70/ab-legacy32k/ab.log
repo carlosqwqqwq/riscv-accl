@@ -1,0 +1,35 @@
+r01 cur    2B 32768   12.121 ms err=5.02e-06
+r01 legacy 2B 32768   11.763 ms err=5.02e-06
+r01 cur    4B 32768   23.423 ms err=5.04e-06
+r01 legacy 4B 32768   23.707 ms err=5.04e-06
+r02 legacy 2B 32768   11.750 ms err=5.02e-06
+r02 cur    2B 32768   11.741 ms err=5.02e-06
+r02 legacy 4B 32768   23.166 ms err=5.04e-06
+r02 cur    4B 32768   27.380 ms err=5.04e-06
+r03 cur    2B 32768   14.528 ms err=5.02e-06
+r03 legacy 2B 32768   11.810 ms err=5.02e-06
+r03 cur    4B 32768   23.085 ms err=5.04e-06
+r03 legacy 4B 32768   23.039 ms err=5.04e-06
+r04 legacy 2B 32768   12.043 ms err=5.02e-06
+r04 cur    2B 32768   11.745 ms err=5.02e-06
+r04 legacy 4B 32768   23.017 ms err=5.04e-06
+r04 cur    4B 32768   25.631 ms err=5.04e-06
+r05 cur    2B 32768   12.126 ms err=5.02e-06
+r05 legacy 2B 32768   12.536 ms err=5.02e-06
+r05 cur    4B 32768   23.078 ms err=5.04e-06
+r05 legacy 4B 32768   23.996 ms err=5.04e-06
+r06 legacy 2B 32768   11.826 ms err=5.02e-06
+r06 cur    2B 32768   11.943 ms err=5.02e-06
+r06 legacy 4B 32768   23.018 ms err=5.04e-06
+r06 cur    4B 32768   23.427 ms err=5.04e-06
+r07 cur    2B 32768   11.991 ms err=5.02e-06
+r07 legacy 2B 32768   12.131 ms err=5.02e-06
+r07 cur    4B 32768   25.333 ms err=5.04e-06
+r07 legacy 4B 32768   23.315 ms err=5.04e-06
+r08 legacy 2B 32768   11.845 ms err=5.02e-06
+r08 cur    2B 32768   12.043 ms err=5.02e-06
+r08 legacy 4B 32768   24.327 ms err=5.04e-06
+r08 cur    4B 32768   23.537 ms err=5.04e-06
+SUMMARY 2B 32768 cur=  12.017 legacy=  11.836 delta= -1.51% cur_iqr=3.14% legacy_iqr=2.37%
+SUMMARY 4B 32768 cur=  23.482 legacy=  23.241 delta= -1.03% cur_iqr=9.57% legacy_iqr=2.96%
+DONE

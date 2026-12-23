@@ -1,0 +1,16 @@
+Legacy library build record (observed 2026-12-23, board 192.168.1.212).
+
+Source tree: /home/moyamryia/Projects/spacemit-llama-k1-main/source (HEAD 083dc13, clean before and after).
+Edit: in ggml/src/ggml-cpu/spine-k1-local-attention.h, replace the RVV body of
+spine_k1_gqa_chunk_q8_0_groups with the inline body from the r50 snapshot file
+k1-q8kv-20261221-r50/main/patched-src/ggml/src/ggml-cpu/spine-k1-local-attention.h.
+Rename only: spine_k1_multi_scratch_q8 -> spine_k1_multi_scratch,
+SPINE_K1_Q8_MAX_GROUPS -> SPINE_K1_FA_MAX_GROUPS, SPINE_K1_Q8_TILE_T -> SPINE_K1_FA_TILE_T.
+Other functions in the header and all other files are unchanged.
+
+Build command: cd /home/moyamryia/Projects/spacemit-llama-k1-main/build && cmake --build . --target ggml-cpu -j4
+legacy library sha256: 24bd7dfd71b2b0ba14f7490da11321f965ea459f6fd5fcc75b18e4a72a541e13
+
+Header restored from /tmp/attn-header-backup.h; git diff --stat line count in source tree = 0.
+Rebuild command: cmake --build . --target ggml-cpu -j4
+restored library sha256: 76f4143f0efff483f84f5b53cb462b84c75966595cf4f6983a03b924552e8829
