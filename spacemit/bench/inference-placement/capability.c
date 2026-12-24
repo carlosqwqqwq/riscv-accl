@@ -58,8 +58,8 @@ static int report_vfma(void) {
     long passes = 0;
     float acc0 = 0.0f;
     do {
-        for (size_t i = 0; i < n; i += 16) {
-            size_t vl = __riscv_vsetvl_e32m4(n - i);
+        for (size_t i = 0, vl; i < n; i += vl) {
+            vl = __riscv_vsetvl_e32m4(n - i);
             vfloat32m4_t v = __riscv_vle32_v_f32m4(a + i, vl);
             vfloat32m4_t s = __riscv_vfmv_v_f_f32m4(0.5f, vl);
             for (int r = 0; r < 32; r++) {
